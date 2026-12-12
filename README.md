@@ -9,6 +9,7 @@ Feito por [Rodrigo Sanguanini](https://sanguanini.dev), com trilha sonora origin
 **Publicar:** `git push` na branch `main`. O GitHub Pages serve a pasta inteira, sem build step.
 **Visitas:** o site publicado conta visitas de forma anônima pelo Umami Cloud (sem cookie, sem dado pessoal, só em www.universatlas.com; nada roda em file:// ou localhost). Para não contar o seu navegador, abra o mapa com `?nao-contar=1`; para ver no console o que seria enviado, `?analise=log`. `node tools/sonda_analise.js` confere tudo isso.
 **Verificar os dados:** `node tools/verifica.js` confere a integridade do catálogo antes de publicar.
+**Medir a travada da primeira visita:** `node tools/trava.js "sistema=sol" pt-BR` abre o app com o cache de shaders frio e mede, por uma segunda aba, quanto o processo de GPU do Chrome fica preso (o que o visitante sente como o navegador inteiro congelado); `TRAVA_QUENTE=1` mede a segunda visita junto e `TRAVA_HTML=<arquivo>` mede outro build para comparar.
 **Continuar com IA:** abra a pasta no VS Code com Claude Code. O `CLAUDE.md` carrega todo o contexto do projeto.
 
 **Modo ao vivo:** na Terra e na Lua, o botão LIVE ao lado do nome mostra o mapa real, a rotação da hora atual e a fase da Lua de agora. Não pede nenhuma permissão.

@@ -8,9 +8,15 @@ Este arquivo passa a ser a fonte única dessa lista, que antes vivia solta no
 CLAUDE.md. Ele cresce a cada entrega, e o painel de novidades dentro do app vai
 ler o mesmo conteúdo, então marcar lá ou aqui dá no mesmo.
 
-Hoje: 299 testes pendentes (do r131 ao r322) e 4 decisões suas.
+Hoje: 302 testes pendentes (do r131 ao r323) e 4 decisões suas.
 
 ---
+
+## r323 · a primeira abertura que não trava o navegador
+
+- [ ] **A primeira abertura.** A travada só aparece com o cache do Chrome frio, então o jeito de ver é numa janela anônima (Ctrl+Shift+N) ou logo depois de o Chrome se atualizar: abra www.universatlas.com e, durante o carregamento, troque de aba, mexa em outra janela e passe o mouse no ✕ da aba. Antes o navegador inteiro parava uns segundos; agora pode haver um soluço curto bem no começo (o Chrome pintando a página pela primeira vez) e o resto anda. A linha COMPILANDO continua contando os corpos, só que mais rápido.
+- [ ] **Tocar para pular.** Ainda no carregamento, toque (ou clique) na tela: se os gráficos ainda estiverem compilando, o carregamento espera terminar e sai sozinho em seguida, sem travar o mapa no primeiro quadro.
+- [ ] **O topo no carregamento.** No seu PC (que o Chrome trata como tela de toque) e no celular, os botões do topo (▤ ⌕ ♪ ⋯) não aparecem mais por cima da tela de carregamento; surgem quando o mapa abre. O logo do Saturno azul deve estar igual (agora é uma imagem, não um desenho vetorial).
 
 ## r322 · a ficha de cada mancha, os raios X ao vivo e o celular de novo
 

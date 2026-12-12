@@ -107,6 +107,7 @@ body.touch #topright{z-index:76}
    30px do botão. Como no celular não existe ESC, o painel ficava SEM SAÍDA.
    Vale para os nove modais, e some junto com eles. */
 body.touch:has(#localpop.on,#mission.on,#finder.on,#cmp.on,#help.on,#habpop.on,#evtpop.on,#satpop.on,#tourpop.on) #topright{visibility:hidden;pointer-events:none}
+body.touch:has(#boot:not(.off)) #topright{visibility:hidden;pointer-events:none}   /* r323 · no toque o topo fica por cima de tudo (z 76) e aparecia sobre a tela de carregamento, clicável antes de o mapa existir */
 /* no desktop tudo fica numa linha só (display:contents), na ordem original */
 #morebtns{display:contents}
 /* r176: o relógio do canto não existe no celular; a data ganhou um botão no ⋯ */
@@ -1556,22 +1557,8 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
   </div>
 
   <div id="boot"><div id="bootinner">
-    <svg id="bootlogo" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UNIVERSATLAS">
-      <defs>
-        <radialGradient id="uaPl" cx=".38" cy=".32" r=".9">
-          <stop offset="0" stop-color="#8fd0ff"/><stop offset=".55" stop-color="#3f8cff"/><stop offset="1" stop-color="#1c4d95"/>
-        </radialGradient>
-        <linearGradient id="uaAn" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stop-color="#d6ecff"/><stop offset="1" stop-color="#6fb7ff"/>
-        </linearGradient>
-      </defs>
-      <g transform="rotate(-20 64 64)">
-        <path d="M23 64 A41 15 0 0 1 105 64" fill="none" stroke="#2c5e9e" stroke-width="5.5" stroke-linecap="round"/>
-        <circle cx="64" cy="64" r="26" fill="url(#uaPl)"/>
-        <path d="M23 64 A41 15 0 0 0 105 64" fill="none" stroke="url(#uaAn)" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="100" cy="71" r="4.2" fill="#e2f2ff"/>
-      </g>
-    </svg>
+    <!-- r323 · o logo da tela de loading é uma IMAGEM (o mesmo Saturno azul do tools/logo.html, versão V1, renderizado a 3x): como SVG com gradientes ele custava 346 ms de processo de GPU preso na primeira pintura com o cache frio do Chrome, como PNG 125 -->
+    <img id="bootlogo" alt="UNIVERSATLAS" src="data:image/png;base64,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">
     <div id="bootword"><i>UNIVERS</i><b>ATLAS</b></div>
     <div id="bootbar"><i></i></div>
     <div id="bootlines"></div>
@@ -10865,9 +10852,15 @@ function _fbm2(R, u, v, oct){
 }
 /* uma folha de ruído em tons de cinza, pequena de propósito: ela é esticada
    depois, e é esse esticar que dá as manchas grandes do fundo do mar */
+/* r323 · os canvases das TEXTURAS ficam na CPU (willReadFrequently). No Chrome o canvas 2D comum é desenhado
+   NO PROCESSO DE GPU, e com o cache frio cada tipo de traço compila um programa do Skia ali dentro, o que
+   prendia o navegador inteiro (medido na primeira visita: 176 ms no mapa da Terra, mais a leitura de 3072 px
+   da máscara para as luzes; 250 ms na Lua e em Marte). Na CPU o desenho custa o mesmo para a aba e o
+   navegador fica livre; a subida para o WebGL é uma cópia só */
+function ctx2dCPU(c){ return c.getContext('2d', {willReadFrequently:true}); }
 function _folhaRuido(w, h, seed, oct, esc){
   const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const g = c.getContext('2d'), img = g.createImageData(w, h), R = _ruidoTab(seed, esc);
+  const g = ctx2dCPU(c), img = g.createImageData(w, h), R = _ruidoTab(seed, esc);
   for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
     const n = _fbm2(R, x/w*esc, y/h*esc*0.5, oct);
     const v = Math.max(0, Math.min(255, Math.round(n*255)));
@@ -10927,7 +10920,7 @@ function texturaTerra(){
   const W = QLOW ? 1536 : 3072, H = W >> 1;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
-  const g = c.getContext('2d');
+  const g = ctx2dCPU(c);
   const px = (lon, lat)=>[ (lon + 180)/360*W, (90 - lat)/180*H ];
   const COSTAS = CONTINENTES.map((poly, i)=>costaRecortada(poly, i, 3));
   const contorno = (ctx, poly)=>tracarSuave(ctx, poly, px);
@@ -10969,7 +10962,7 @@ function texturaTerra(){
 
   /* 3 · A TERRA num canvas próprio, para os biomas ficarem presos na máscara */
   const lc = document.createElement('canvas'); lc.width = W; lc.height = H;
-  const lg = lc.getContext('2d');
+  const lg = ctx2dCPU(lc);
   lg.lineJoin = lg.lineCap = 'round';
   for(const poly of COSTAS){
     contorno(lg, poly);
@@ -11039,7 +11032,7 @@ function texturaTerra(){
      cara de aquarela ao lado da foto */
   const rel = _folhaRuido(1024, 512, 8802, 6, 46);
   const rm = document.createElement('canvas'); rm.width = W; rm.height = H;
-  const rmg = rm.getContext('2d');
+  const rmg = ctx2dCPU(rm);
   rmg.lineJoin = rmg.lineCap = 'round';
   for(const poly of COSTAS){ contorno(rmg, poly); rmg.fillStyle = '#fff'; rmg.fill(); }
   rmg.globalCompositeOperation = 'source-in';
@@ -11069,7 +11062,7 @@ function texturaTerra(){
      faz a montanha pegar luz de lado perto do terminador */
   {
     const ac = document.createElement('canvas'); ac.width = W; ac.height = H;
-    const ag = ac.getContext('2d');
+    const ag = ctx2dCPU(ac);
     ag.fillStyle = '#1c1c1c'; ag.fillRect(0, 0, W, H);        /* planície abissal */
     const fa = _folhaRuido(384, 192, 1337, 5, 6);
     ag.save(); ag.globalAlpha = 0.5; ag.drawImage(fa, 0, 0, W, H); ag.restore();
@@ -11103,7 +11096,7 @@ function texturaTerra(){
        porque source-atop num fundo opaco clipa em NADA): cadeia de morrinhos
        com jitter ao longo da curva, recortada na MÁSCARA da terra firme */
     { const cc = document.createElement('canvas'); cc.width = W; cc.height = H;
-      const cg = cc.getContext('2d');
+      const cg = ctx2dCPU(cc);
       let semC = 4242;
       const rrC = ()=>{ semC ^= semC << 13; semC >>>= 0; semC ^= semC >> 17; semC ^= semC << 5; semC >>>= 0; return semC/4294967296; };
       for(const b of BIOMAS){
@@ -11151,7 +11144,7 @@ function texturaLua(){
   const W = QLOW ? 1536 : 3072, H = W >> 1;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
-  const g = c.getContext('2d');
+  const g = ctx2dCPU(c);
   const px = (lon, lat)=>[ (lon + 180)/360*W, (90 - lat)/180*H ];
   let seed = 19690720;                       /* 20 de julho de 1969 */
   const rnd = ()=>{ seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0; return seed/4294967296; };
@@ -11193,7 +11186,7 @@ function texturaLua(){
       bolhas.push([m[0] + (rnd() - 0.5)*m[2]*0.55, m[1] + (rnd() - 0.5)*m[3]*0.55, m[2], m[3], m[4]]);
   const mareMask = document.createElement('canvas');
   mareMask.width = W; mareMask.height = H;
-  const mg = mareMask.getContext('2d');
+  const mg = ctx2dCPU(mareMask);
   const porMar = (ctx, b, cor)=>{
     const xy = px(b[0], b[1]);
     const rx = b[2]*0.86/360*W, ry = b[3]*0.86/180*H;
@@ -11327,7 +11320,7 @@ function texturaNuvens(){
   const W = QLOW ? 1024 : 2048, H = W >> 1;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
-  const g = c.getContext('2d');
+  const g = ctx2dCPU(c);
   const img = g.createImageData(W, H);
   const PER = 22;                      /* período do ruído: fecha em volta do globo */
   const R = _ruidoTab(4242, PER), Rw = _ruidoTab(777, PER), Rd = _ruidoTab(3131, PER*3);
@@ -11403,7 +11396,7 @@ function texturaMarte(){
   const W = QLOW ? 1536 : 3072, H = W >> 1;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
-  const g = c.getContext('2d');
+  const g = ctx2dCPU(c);
   const px = (lon, lat)=>[ (lon + 180)/360*W, (90 - lat)/180*H ];
   const mancha = (lon, lat, rlon, rlat, cor, miolo)=>{
     const [x, y] = px(lon, lat);
@@ -11547,7 +11540,7 @@ function texturaLuzes(){
   texturaTerra();   /* garante a mascara de terra firme */
   const W = 1024, H = 512, c = document.createElement('canvas');
   c.width = W; c.height = H;
-  const g = c.getContext('2d');
+  const g = ctx2dCPU(c);
   g.fillStyle = '#000'; g.fillRect(0,0,W,H);
   const md = _mascaraTerra.getContext('2d').getImageData(0,0,_mascaraTerra.width,_mascaraTerra.height).data;
   const emTerra = (x,y)=>{
@@ -18869,12 +18862,12 @@ head.addEventListener('pointerup', e=>{
 });
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r322';
+const BUILD = 'r323';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
    pendente, o laço não desenha (senão o primeiro quadro compilaria tudo de uma vez, calado) */
-const BOOTCOMP = {fila:[], i:0, pendente:false, ms:0};
+const BOOTCOMP = {fila:[], i:0, pendente:false, ms:0, par:false, pular:false, n:0};
 const CRECT = {left:0, top:0, width:1, height:1};
 function resize(){
   const r = canvas.getBoundingClientRect();
@@ -19021,7 +19014,11 @@ resize();
 /* r200 · WARM-UP: os canvases pesados (Lua e Marte) são desenhados DEPOIS do
    primeiro quadro, em folga, e a Lua troca de pele no lugar; a luz real é
    registrada no solLuz da cena para o terminador não virar farol */
-setTimeout(function(){
+/* r323 · com nome: a compilação paralela do boot chama este warm-up ANTES de capturar os programas, senão
+   a pele nova da Lua (outro shader) só compilaria no primeiro quadro, travando o navegador. Roda uma vez */
+function luaWarm(){
+  if(window.__luaWarmFeito) return;
+  window.__luaWarmFeito = 1;
   const _tw = performance.now();
   try{ texturaLua(); texturaMarte(); }catch(e){}
   window.__luaPronta = 1;
@@ -19036,7 +19033,8 @@ setTimeout(function(){
     window.__luaTarde = null;
   }
   try{ RLOG.push('crono warm ' + Math.round(performance.now() - _tw) + 'ms'); }catch(e){}
-}, 1400);
+}
+setTimeout(luaWarm, 1400);
 uiSync();
 pushNav();
 syncHash();
@@ -19502,6 +19500,7 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'12 DEZ 2026', l:'Na primeira abertura (e de novo depois de cada atualização do Chrome) o navegador inteiro congelava alguns segundos enquanto o mapa preparava os gráficos, a ponto de não dar para trocar de aba nem fechar; agora essa preparação corre em segundo plano durante o carregamento, que também ficou mais curto. No celular, os botões do topo não aparecem mais por cima da tela de carregamento.'},
   {d:'20 OUT 2026', l:'No celular apareciam dois ♪ (o liga e desliga de poucas horas atrás saiu; o ♪ da trilha ficou fixo no topo), o ◈ do menu ⋯ saía com o ícone no canto do botão, e os ‹ › passaram para a linha de baixo dos botões do topo.'},
   {d:'20 OUT 2026', l:'No celular, o ✕ do planetário ficava fora da tela, a legenda LINHA e OBJETO do filtro ficava embaixo do ✕ e a barra da linha do tempo cobria o relógio e o aviso do marco.'},
   {d:'20 OUT 2026', l:'Na primeira abertura num PC com Windows o mapa travava até um minuto compilando o shader dos planetas (nas visitas seguintes o cache do navegador escondia isso, até o Chrome se atualizar); agora cada tipo de planeta compila só o que usa e a espera caiu para poucos segundos.'},
@@ -20419,7 +20418,7 @@ let bootI = 0;
 function bootNext(){
   if(bootI < BOOTLINES.length){
     /* r320 · antes da última linha (as boas-vindas) a fila de compilação passa, contando no console */
-    if(bootI === BOOTLINES.length - 1 && BOOTCOMP.pendente){ bootCompila(); return; }
+    if(bootI === BOOTLINES.length - 1 && (BOOTCOMP.pendente || BOOTCOMP.par) && !BOOTCOMP.fimFeito){ bootCompila(); return; }   /* r323 · na compilação paralela a linha confirma mesmo se ela já acabou */
     const d = document.createElement('div');
     d.innerHTML = t(BOOTLINES[bootI++]);
     $('#bootlines').appendChild(d);
@@ -20428,16 +20427,149 @@ function bootNext(){
 }
 /* r320 · uma linha que anda (COMPILANDO · VÊNUS) e fecha com o OK. Cada programa pesado ganha um quadro para a
    linha aparecer antes de bloquear; os que já estão no cache passam em lote dentro de 40 ms */
+/* r323 · A COMPILAÇÃO QUE NÃO TRAVA O NAVEGADOR. No Windows o Chrome compila o shader no fio principal do
+   processo de GPU, que é o mesmo que desenha TODAS as abas e a janela: com o cache frio (primeira visita, ou
+   depois de cada atualização do Chrome) o navegador inteiro parava até 1,9 s por programa, trocar de aba e
+   fechar inclusive. A extensão KHR_parallel_shader_compile manda a compilação para fios de fundo, MAS só
+   adianta se ninguém perguntar nada ao programa antes de ele ficar pronto, e o three r128 pergunta na hora
+   (getProgramInfoLog e os uniforms no initMaterial). Então: (1) CAPTURA: o three monta os programas da cena
+   com o compile e o link desligados, só para o texto exato de cada shader ficar registrado; os materiais
+   são descartados (o three esquece os programas de mentira); (2) DISPARO: os mesmos textos viram programas
+   crus, compilados em paralelo; (3) a tela de loading pergunta COMPLETION_STATUS_KHR, que não bloqueia;
+   (4) no fim o three monta os programas de verdade e cada um acha o binário pronto no cache do Chrome
+   (medido: 2 ms em vez de 2,3 s). Sem a extensão, o caminho do r320 continua valendo */
+const PRECOMP = {ext:undefined};
+function precompExt(){
+  if(PRECOMP.ext === undefined){ try{ PRECOMP.ext = renderer.getContext().getExtension('KHR_parallel_shader_compile') || null; }catch(e){ PRECOMP.ext = null; } }
+  return PRECOMP.ext;
+}
+/* cenas = [[cena, câmera, nome padrão]]; nomeDe(material) dá o nome do corpo para a narração */
+function precompCaptura(cenas, nomeDe){
+  const gl = renderer.getContext();
+  const mats = new Set();
+  for(const [sc] of cenas) if(sc) sc.traverse(o=>{ const m = o.material; if(!m) return; (Array.isArray(m) ? m : [m]).forEach(x=>{ if(x) mats.add(x); }); });
+  let atual = null, padrao = '';
+  mats.forEach(m=>{ m.onBuild = function(){ atual = m; }; });   /* o three chama onBuild logo antes de montar um programa novo; não entra na chave do cache */
+  const progs = [], vistos = new Set();
+  const cs = gl.createShader, gpp = gl.getProgramParameter;
+  const W = {
+    createShader(tipo){ const s = cs.call(gl, tipo); if(s) s.__tipo = tipo; return s; },
+    shaderSource(s, src){ if(s) s.__src = src; },
+    compileShader(){},
+    attachShader(p, s){ if(p) (p.__sh = p.__sh || []).push(s); },
+    bindAttribLocation(p, i, n){ if(p) (p.__bind = p.__bind || []).push([i, n]); },
+    linkProgram(p){
+      if(!p) return; p.__cap = 1;
+      const sh = p.__sh || [], v = sh.find(s=>s && s.__tipo === gl.VERTEX_SHADER), f = sh.find(s=>s && s.__tipo === gl.FRAGMENT_SHADER);
+      if(!v || !f) return;
+      const chave = v.__src + '\u0000' + f.__src + '\u0000' + JSON.stringify(p.__bind || []);
+      if(vistos.has(chave)) return;
+      vistos.add(chave);
+      progs.push({vs:v.__src, fs:f.__src, bind:p.__bind || [], nome:(atual && nomeDe(atual)) || padrao});
+    },
+    getProgramParameter(p, q){ if(p && p.__cap) return q === gl.LINK_STATUS ? true : 0; return gpp.call(gl, p, q); }
+  };
+  const dbg = renderer.debug.checkShaderErrors;
+  renderer.debug.checkShaderErrors = false;
+  for(const k in W) gl[k] = W[k];
+  try{ for(const [sc, cam, nome] of cenas){ if(!sc) continue; padrao = nome; renderer.compile(sc, cam); } }
+  finally{
+    for(const k in W) delete gl[k];
+    renderer.debug.checkShaderErrors = dbg;
+    mats.forEach(m=>{ delete m.onBuild; try{ m.dispose(); }catch(e){} });   /* o three solta os programas de mentira; o material segue inteiro e remonta no próximo uso */
+  }
+  return progs;
+}
+/* em duas etapas: primeiro só COMPILA (a tradução do shader vai para os fios de fundo); o link espera os
+   dois shaders ficarem prontos, senão o próprio linkProgram aguarda a tradução no fio principal (medido:
+   254 ms de navegador preso no disparo dos 20 programas) */
+function precompDispara(progs){
+  const gl = renderer.getContext();
+  return progs.map(pr=>{
+    const v = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(v, pr.vs); gl.compileShader(v);
+    const f = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(f, pr.fs); gl.compileShader(f);
+    return {p:null, v, f, bind:pr.bind, nome:pr.nome, feito:false};
+  });
+}
+/* linka quem já compilou, fecha os que terminaram (a consulta do LINK_STATUS depois de pronto não espera e é
+   ela que grava no cache) e devolve quantos faltam */
+function precompAnda(itens){
+  const gl = renderer.getContext(), ext = precompExt();
+  let falta = 0;
+  for(const it of itens){
+    if(it.feito) continue;
+    if(!it.p){
+      if(ext && !(gl.getShaderParameter(it.v, ext.COMPLETION_STATUS_KHR) && gl.getShaderParameter(it.f, ext.COMPLETION_STATUS_KHR))){ falta++; continue; }
+      it.p = gl.createProgram(); gl.attachShader(it.p, it.v); gl.attachShader(it.p, it.f);
+      it.bind.forEach(([i, n])=>gl.bindAttribLocation(it.p, i, n));
+      gl.linkProgram(it.p);
+      falta++; continue;
+    }
+    if(ext && !gl.getProgramParameter(it.p, ext.COMPLETION_STATUS_KHR)){ falta++; continue; }
+    try{ if(!gl.getProgramParameter(it.p, gl.LINK_STATUS)) RLOG.push('precomp-falhou ' + it.nome); }catch(e){}
+    gl.deleteProgram(it.p); gl.deleteShader(it.v); gl.deleteShader(it.f);
+    it.feito = true;
+  }
+  return falta;
+}
+function bootCompilaFim(d){
+  if(BOOTCOMP.fimFeito) return;
+  BOOTCOMP.fimFeito = true;
+  BOOTCOMP.pendente = false;
+  const s = BOOTCOMP.ms >= 1500 ? ' · ' + (BOOTCOMP.ms/1000).toFixed(1).replace('.', (typeof LANG === 'string' && LANG === 'en') ? '.' : ',') + ' s' : '';
+  d.innerHTML = t('MOTOR GRÁFICO COMPILADO ') + '.'.repeat(Math.max(3, 17 - s.length)) + ' <span class="ok">OK</span>' + s;
+  if(BOOTCOMP.pular){ endBoot(); return; }   /* r323 · tocaram para pular durante a compilação: sai já */
+  setTimeout(bootNext, 260);
+}
+/* r323 · começa JUNTO com as linhas do console (logo depois do boot montar a cena), não no fim delas: os fios de
+   fundo compilam enquanto o loading conta. Quando acaba, o laço já pode desenhar ATRÁS do loading (o primeiro
+   quadro sobe as texturas escondido) e a linha do console só confirma */
+function precompInicia(){
+  if(BOOTCOMP.par || !BOOTCOMP.pendente || !precompExt()) return;
+  BOOTCOMP.par = true;
+  const t0 = performance.now();
+  try{ luaWarm(); }catch(e){}
+  const nomes = new Map();
+  try{ if(Array.isArray(ACT.objs)) for(const r of ACT.objs){ if(!r || !r.holder || !ALLBODIES[r.id]) continue; const nm = ALLBODIES[r.id].name; r.holder.traverse(o=>{ const m = o.material; (Array.isArray(m) ? m : [m]).forEach(x=>{ if(x && !nomes.has(x)) nomes.set(x, nm); }); }); } }catch(e){}
+  const cenas = [[ACT.scene, camera, t('AS ÓRBITAS E A ESTRELA')]];
+  if(ACT.sceneCeu) cenas.push([ACT.sceneCeu, camCeu, t('AS ESTRELAS DO CÉU')]);
+  let itens = [];
+  try{ itens = precompDispara(precompCaptura(cenas, m=>nomes.get(m))); }catch(e){ RLOG.push('precomp-erro ' + (e && e.message)); itens = []; }
+  BOOTCOMP.itens = itens;
+  BOOTCOMP.n = itens.length;
+  const laco = ()=>{
+    const falta = precompAnda(itens);
+    if(falta > 0 && performance.now() - t0 < 120000){
+      const d = document.getElementById('bootcomp'), prox = itens.find(i=>!i.feito);
+      if(d && !BOOTCOMP.fimFeito) d.textContent = t('COMPILANDO') + ' · ' + (prox && prox.nome || '');
+      setTimeout(laco, 50);
+      return;
+    }
+    const t1 = performance.now();
+    try{ for(const [sc, cam] of cenas) renderer.compile(sc, cam); }catch(e){}
+    BOOTCOMP.ms = performance.now() - t0;
+    RLOG.push('crono compile ' + Math.round(BOOTCOMP.ms) + 'ms · paralelo ' + itens.length + ' programas · montagem ' + Math.round(performance.now() - t1) + 'ms');
+    BOOTCOMP.pronto = true;
+    BOOTCOMP.pendente = false;   /* o laço já desenha, atrás do loading */
+    if(BOOTCOMP.aoPronto){ const f = BOOTCOMP.aoPronto; BOOTCOMP.aoPronto = null; f(); }
+  };
+  laco();
+}
 function bootCompila(){
   let d = document.getElementById('bootcomp');
   if(!d){ d = document.createElement('div'); d.id = 'bootcomp'; $('#bootlines').appendChild(d); }
+  if(BOOTCOMP.par || precompExt()){
+    if(!BOOTCOMP.par) precompInicia();
+    if(BOOTCOMP.pronto){ bootCompilaFim(d); return; }
+    const prox = (BOOTCOMP.itens || []).find(i=>!i.feito);
+    d.textContent = t('COMPILANDO') + ' · ' + (prox && prox.nome || '');
+    BOOTCOMP.aoPronto = ()=>bootCompilaFim(d);
+    return;
+  }
   const compila = j=>{ const t0 = performance.now(); try{ renderer.compile(j.obj, j.cam || camera); }catch(e){} BOOTCOMP.ms += performance.now() - t0; BOOTCOMP.i++; };
   const fim = ()=>{
-    BOOTCOMP.pendente = false;
     RLOG.push('crono compile ' + Math.round(BOOTCOMP.ms) + 'ms');
-    const s = BOOTCOMP.ms >= 1500 ? ' · ' + (BOOTCOMP.ms/1000).toFixed(1).replace('.', (typeof LANG === 'string' && LANG === 'en') ? '.' : ',') + ' s' : '';
-    d.innerHTML = t('MOTOR GRÁFICO COMPILADO ') + '.'.repeat(Math.max(3, 17 - s.length)) + ' <span class="ok">OK</span>' + s;
-    setTimeout(bootNext, 260);
+    bootCompilaFim(d);
   };
   const passo = ()=>{
     if(!BOOTCOMP.pendente || BOOTCOMP.i >= BOOTCOMP.fila.length){ fim(); return; }
@@ -20453,6 +20585,9 @@ function bootCompila(){
   passo();
 }
 function endBoot(){
+  /* r323 · com a compilação paralela, pular não manda mais o resto para o primeiro quadro (que travaria o
+     navegador): o toque adianta a compilação e o loading sai assim que ela termina */
+  if(BOOTCOMP.pendente && precompExt()){ BOOTCOMP.pular = true; bootCompila(); return; }
   BOOTCOMP.pendente = false;   /* r320 · tocar para pular: o que faltou compila no primeiro quadro, como antes */
   $('#boot').classList.add('off');
   anlPagina();   /* r318 · a primeira página (se o boot já mandou pelo syncHash, não repete) */
@@ -20461,6 +20596,7 @@ function endBoot(){
 }
 $('#boot').addEventListener('pointerdown', endBoot);
 bootNext();
+if(BOOTCOMP.pendente) setTimeout(precompInicia, 0);   /* r323 · a compilação paralela começa junto com o console */
 
 let lastT = performance.now();
 let FPSC = 0, fpsT = performance.now();

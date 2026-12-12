@@ -32,6 +32,7 @@ var P = [
 ];
 if(window.__fase === 0){
   if(typeof ACT === 'undefined' || !ACT || !ACT.scene || typeof NOVIDADES === 'undefined') return;
+  if(!document.getElementById('boot').classList.contains('off')) return;   /* r323 · os fluxos comecam com o loading fora, como quem usa: antes, o hashchange para Marte corria contra o voo atrasado do proprio link (#corpo=terra no 1:1 voa 450 ms depois do boot) e a Terra ganhava */
   TUT.v.add('boasvindas');
   D.res = []; D.falhas = 0;
   /* r312 · o boot foi honrado? A fumaca dizia TUDO OK com o link caindo em casa pelo try/catch do r311 (achado da varredura) */
