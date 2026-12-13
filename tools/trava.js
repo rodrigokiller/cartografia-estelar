@@ -8,12 +8,16 @@
    TRAVA_HTML=<arquivo>  mede outro index (ex.: um build antigo tirado do git, para comparar)
    TRAVA_QUENTE=1        abre de novo no MESMO perfil (cache quente) e mede a segunda visita
    TRAVA_DETALHE=1       lista cada programa linkado (instante e tamanho dos shaders) e as texturas grandes
+   TRAVA_ACAO="js;;js"   (r324) depois do loading, roda cada trecho de JS na pagina do app e mede a janela
+                         seguinte (TRAVA_ESPERA s, padrao 7): mede a travada de uma TROCA DE CENA, ex.:
+                         TRAVA_ACAO="gotoSystem('trappist');;gotoFocus('t1e');;gotoGalaxy('vialactea')"
    Saida: cena pronta (o loading saiu), a maior espera da GPU vista pela outra aba, a soma das esperas
    acima de 100 ms, os trechos travados, as tarefas longas do proprio app e os programas linkados.
    Sai com codigo 1 se a maior espera da GPU passar de TRAVA_LIMITE ms (padrao 400).               */
 const fs = require('fs'), path = require('path'), cp = require('child_process'), http = require('http'), os = require('os');
 const HASH = process.argv[2] || 'sistema=sol', LANG = process.argv[3] || 'pt-BR', DEPOIS = +(process.argv[4] || 12);
 const LIMITE = +(process.env.TRAVA_LIMITE || 400);
+const ACOES = (process.env.TRAVA_ACAO || '').split(';;').map(x=>x.trim()).filter(Boolean), ESPERA = +(process.env.TRAVA_ESPERA || 7);
 const RAIZ = path.join(__dirname, '..');
 const CHROMES = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'];
 const chrome = CHROMES.find(p=>fs.existsSync(p));
@@ -58,6 +62,27 @@ const dorme = ms=>new Promise(ok=>setTimeout(ok, ms));
 const lista = ()=>new Promise((ok, erro)=>{ http.get('http://127.0.0.1:' + PORTA + '/json', res=>{ let s = ''; res.on('data', d=>s += d); res.on('end', ()=>{ try{ ok(JSON.parse(s)); }catch(e){ erro(e); } }); }).on('error', erro); });
 const abre = url=>new Promise(ok=>{ const rq = http.request({host:'127.0.0.1', port:PORTA, path:'/json/new?' + url, method:'PUT'}, res=>{ let s = ''; res.on('data', d=>s += d); res.on('end', ()=>{ try{ ok(JSON.parse(s)); }catch(e){ ok(null); } }); }); rq.on('error', ()=>ok(null)); rq.end(); });
 const fecha = id=>new Promise(ok=>{ http.get('http://127.0.0.1:' + PORTA + '/json/close/' + id, res=>{ res.resume(); res.on('end', ok); }).on('error', ok); });
+/* r324 · a janela depois de uma acao (troca de cena): as esperas da outra aba e os programas linkados nela */
+async function janela(acao, A, B, origem){
+  await B.eval('window.amostras = []');
+  const n0 = await A.eval('window.__tr.links');
+  const tA = await A.eval('(function(){ var t = performance.now(); window.__tr.lks = []; setTimeout(function(){ try{ (0, eval)(' + JSON.stringify(acao) + '); }catch(e){ window.__tr.erros.push("acao: " + e.message); } }, 0); return t; })()');
+  await dorme(ESPERA*1000);
+  const tr = JSON.parse(await A.eval('JSON.stringify(window.__tr)'));
+  const amostras = await B.eval('window.amostras');
+  const rel = amostras.map(([abs, d])=>[Math.round(abs - origem - tA), Math.round(d)]).filter(([t])=>t > -100);
+  const maior = rel.reduce((m, [, d])=>Math.max(m, d), 0);
+  const soma = rel.reduce((s, [, d])=>s + (d > 100 ? d : 0), 0);
+  const trechos = rel.filter(([, d])=>d > 150).map(([t, d])=>(t/1000).toFixed(1) + 's:' + d + 'ms');
+  const lt = tr.lt.filter(([t, d])=>t >= tA - 50 && d > 200);
+  console.log('-- ACAO ' + acao);
+  console.log('  GPU: maior espera ' + maior + ' ms · soma > 100 ms: ' + (soma/1000).toFixed(1) + ' s · trechos: ' + (trechos.length ? trechos.slice(0, 16).join(' ') : 'nenhum'));
+  console.log('  programas linkados: ' + (tr.links - n0) + (process.env.TRAVA_DETALHE ? ' · ' + tr.lks.map(([t, n])=>((t - tA)/1000).toFixed(2) + 's ' + n).join(' | ') : '') + ' · tarefas longas: ' + (lt.length ? lt.map(([t, d])=>((t - tA)/1000).toFixed(1) + 's:' + d).join(' ') : 'nenhuma'));
+  if(process.env.TRAVA_DETALHE){ const tx = tr.tex.filter(([t])=>t >= tA - 50), cv = tr.cv.filter(([t])=>t >= tA - 50);
+    if(tx.length) console.log('  texturas grandes: ' + tx.map(([t, d, w])=>((t - tA)/1000).toFixed(2) + 's ' + w + ' ' + d + 'ms').join(' | '));
+    if(cv.length) console.log('  canvas lentos: ' + cv.map(([t, d, n, w])=>((t - tA)/1000).toFixed(2) + 's ' + n + ' ' + w + ' ' + d + 'ms').join(' | ')); }
+  return {maior};
+}
 async function mede(rotulo, B){
   const url = 'file:///' + pagina.replace(/\\/g, '/') + '#' + HASH;
   await B.eval('window.amostras = []');
@@ -71,9 +96,8 @@ async function mede(rotulo, B){
     await dorme(100);
   }
   await dorme(DEPOIS*1000);
-  const app = JSON.parse(await A.eval('JSON.stringify({tr: window.__tr, rlog: (typeof RLOG !== "undefined" ? RLOG.filter(function(l){ return /crono/.test(l); }) : []), build: (typeof BUILD !== "undefined" ? BUILD : "?")})'));
+  const app = JSON.parse(await A.eval('JSON.stringify({tr: window.__tr, rlog: (typeof RLOG !== "undefined" ? RLOG.filter(function(l){ return /crono|^prep/.test(l); }) : []), build: (typeof BUILD !== "undefined" ? BUILD : "?")})'));
   const amostras = await B.eval('window.amostras');
-  A.fecha(); await fecha(alvo.id);
   /* as esperas da outra aba, no relogio do app (0 = a navegacao do app comecou) */
   const rel = amostras.map(([abs, d])=>[Math.round(abs - origem), Math.round(d)]).filter(([t])=>t > -500);
   const maior = rel.reduce((m, [, d])=>Math.max(m, d), 0);
@@ -88,8 +112,13 @@ async function mede(rotulo, B){
   console.log('  programas linkados: ' + app.tr.links + ' · consultas que esperaram o link: ' + app.tr.esperas.length + (app.tr.esperas.length ? ' · ' + app.tr.esperas.slice(0, 10).map(([t, d, n])=>(t/1000).toFixed(1) + 's:' + d + 'ms ' + n).join(' ') : ''));
   if(process.env.TRAVA_DETALHE){ console.log('  links: ' + app.tr.lks.map(([t, n])=>(t/1000).toFixed(2) + 's ' + n).join(' | ')); console.log('  canvas lentos: ' + app.tr.cv.map(([t, d, n, w])=>(t/1000).toFixed(2) + 's ' + n + ' ' + w + ' ' + d + 'ms').join(' | ')); console.log('  texturas grandes: ' + app.tr.tex.map(([t, d, w])=>(t/1000).toFixed(2) + 's ' + w + ' ' + d + 'ms').join(' | ')); }
   if(app.rlog.length) console.log('  ' + app.rlog.join(' · '));
-  if(app.tr.erros.length) console.log('  ERROS: ' + app.tr.erros.slice(0, 4).join(' || '));
-  return {maior, erros:app.tr.erros.length, pronta};
+  let maiorAcao = 0;
+  for(const ac of ACOES){ const r = await janela(ac, A, B, origem); maiorAcao = Math.max(maiorAcao, r.maior); }
+  const errosFim = await A.eval('window.__tr.erros');
+  if(ACOES.length){ const rl = await A.eval('(typeof RLOG !== "undefined" ? RLOG.filter(function(l){ return /^prep/.test(l); }) : [])'); if(rl.length) console.log('  guarda: ' + rl.join(' · ')); }
+  A.fecha(); await fecha(alvo.id);
+  if(errosFim.length) console.log('  ERROS: ' + errosFim.slice(0, 4).join(' || '));
+  return {maior:Math.max(maior, maiorAcao), erros:errosFim.length, pronta};
 }
 let proc = null;
 (async ()=>{

@@ -140,11 +140,14 @@ body.touch:has(#boot:not(.off)) #topright{visibility:hidden;pointer-events:none}
 
 /* ---------- 3D labels ---------- */
 #labels{position:absolute;top:0;left:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:hidden}
+body.preparando #labels{visibility:hidden}   /* r324 · quadro congelado: os rótulos da cena nova ainda não têm lugar */
 /* o clarilão do Sol fora de quadro (r172): um brilho quente na beirada da tela
    apontando de onde a luz vem, só nas cenas de foco */
 #solflare{position:absolute;z-index:6;width:64vmax;height:64vmax;border-radius:50%;pointer-events:none;
-  transform:translate(-50%,-50%);opacity:0;transition:opacity .6s;
-  background:radial-gradient(circle, rgba(255,216,150,.28), rgba(255,180,90,.09) 40%, rgba(255,180,90,0) 66%)}
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .6s;background:center/100% 100% no-repeat}
+/* r324 · o clarão era um radial-gradient de CSS: na primeira entrada num planeta o Chrome 155 compilava na GPU o
+   desenho desse degradê e o navegador inteiro parava duas vezes ~0,2 s. Agora é uma IMAGEM pronta (o mesmo degradê,
+   pintado uma vez num canvas na CPU, ver flareImagem): desenhar imagem é um caminho que o loading já aqueceu */
 /* o lightspeed (r174): riscos de estrela esticada correndo do centro para as
    bordas, desenhados por quadro só quando a viagem acelera de verdade */
 #lightspeed{position:absolute;top:0;left:0;width:100%;height:100%;z-index:8;pointer-events:none;opacity:0;transition:opacity .3s}
@@ -1084,6 +1087,21 @@ body.touch .touchonly{display:inline}
 @keyframes solpulsa{from{opacity:.5}to{opacity:1}}
 /* r320 · o ciclo solar no card do Sol: a linha e o gráfico de 2009 a 2030 */
 #solciclo{margin:8px 0 10px}
+#solflln{font-family:var(--mono);font-size:8.5px;letter-spacing:1.6px;color:var(--dim);margin-bottom:4px;line-height:1.5}   /* r324 */
+#solflcv{display:block;width:100%;height:52px;cursor:pointer}
+#solflchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
+#solflchips:empty{display:none}
+/* r324 · o aviso de clima espacial: pequeno, no topo, some sozinho */
+#solalerta{position:fixed;left:50%;top:62px;transform:translate(-50%,-10px);z-index:71;width:min(360px,calc(100vw - 24px));
+  background:var(--panel);border:1px solid rgba(255,180,84,.55);padding:11px 40px 12px 14px;opacity:0;pointer-events:none;
+  transition:opacity .35s, transform .35s}
+#solalerta.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#solalerta .sae{font-family:var(--mono);font-size:8.5px;letter-spacing:2.4px;color:var(--amber);animation:solpulsa 1.1s ease-in-out infinite alternate}
+#solalertat{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--txt);margin-top:5px;line-height:1.5}
+#solalertas{font-family:var(--mono);font-size:8.5px;letter-spacing:1.3px;color:var(--dim);margin-top:3px;line-height:1.5}
+#solalerta .xbtn{margin-top:10px;padding:8px}
+body.touch #solalerta{top:92px}
+body.photo #solalerta{display:none}
 #solcicloln{font-family:var(--mono);font-size:8.5px;letter-spacing:1.6px;color:var(--dim);margin-bottom:4px;line-height:1.5}
 #solciclocv{display:block;width:100%;height:64px}
 #solradarln{font-family:var(--mono);font-size:8.5px;letter-spacing:1.6px;color:var(--dim);margin:8px 0 4px;line-height:1.5}
@@ -1466,6 +1484,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
   </div>
 
   <div id="hint">TOQUE EM UM PLANETA PARA TRAVAR O LINK</div>
+  <div id="solalerta"><button class="fpx" id="solalertax" title="Fechar">✕</button><div class="sae">CLIMA ESPACIAL · AGORA</div><div id="solalertat"></div><div id="solalertas"></div><button class="xbtn" id="solalertaver">▸ VER O SOL</button></div>
 
   <div id="fader"><div id="fadertxt">ESTABELECENDO LINK</div></div>
 
@@ -1479,6 +1498,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <p><b>Botões ‹ ›</b> saltam entre planetas ou luas vizinhas<span class="kb">, assim como as setas do teclado</span>.</p>
       <p><b>≋ Camadas do mapa</b> (o ≋ do topo): cada classe numa linha só, com dois botões, LINHA (a órbita ou a rota) e OBJETO (o corpo inteiro, que leva a linha junto), e as camadas ao vivo da Terra na escala 1:1: satélites de verdade (CelesTrak), terremotos das últimas 24 h (USGS), a aurora (NOAA), os próximos lançamentos de foguete e, no zoom galáctico, o censo dos exoplanetas confirmados (NASA Exoplanet Archive), cada estrela com ENTRAR. Todas nascem desligadas.</p>
       <p><b>◎ Planetário:</b> no card da Terra, de Marte ou da Lua: o céu daquele lugar na data do relógio, com 5 mil estrelas, o Sol, a Lua na fase certa, os planetas e os eclipses. <b>ESTA NOITE</b> lista o que vale a pena olhar nas próximas horas, <b>ISS</b> as passagens da estação, <b>⛶</b> o mapa grande com busca de lugares<span class="touchonly">, <b>APONTAR</b> dirige o olhar pelos sensores do celular e <b>GPS</b> usa a sua posição</span>. <b>⧉</b> copia o link deste céu: lugar, direção do olhar e data.</p>
+      <p><b>O Sol de hoje:</b> o card do Sol mostra os raios X das últimas 24 h medidos pelo satélite GOES, com cada explosão marcada: tocar numa delas leva o relógio ao pico. Abaixo vêm o ciclo solar e o radar de 27 dias, e ENTRAR no Sol mostra as manchas de hoje. Quando o Sol está agitado (tempestade geomagnética, de radiação ou uma explosão forte agora), um aviso aparece no fim do carregamento com <b>▸ VER O SOL</b>.</p>
       <p><b>◫ Comparar:</b> toque no botão do card, abra outro corpo e toque de novo: os dois lado a lado em escala real. <b>◉ Bancada:</b> até doze mundos girando juntos em escala, com grupos prontos, busca para acrescentar qualquer corpo, e ⧉ para copiar o link da sua bancada.</p>
       <p><b>▤ Registro de bordo:</b> a lista completa do catálogo, o que você já visitou, sua patente e as <b>⬡ conquistas</b>: cada uma vale 2 corpos na carreira. Busca e filtros por habitáveis, planetas, luas, estrelas, regiões, missões e onde já chegamos.</p>
       <p><b>Relógio do sistema:</b> a data real corre no canto inferior esquerdo, com pause, a velocidade no » (do tempo real a 1 s = 1 mês) e o disquinho com a fase da Lua. O <b>◈</b> vai a qualquer data ou a um <b>evento do céu</b>: eclipses, oposições, estações, chuvas de meteoros e os lançamentos. Tudo no mapa segue o relógio, das órbitas ao planetário.</p>
@@ -7799,7 +7819,7 @@ function localFrame(){
   /* a câmera olha para (az, alt) */
   const dV = localDir(LOCAL.alt*D2R, LOCAL.az*D2R);
   cam.position.set(0, 0, 0); if(LOCAL.sens && LOCAL.sensUp) cam.up.copy(LOCAL.sensUp); else cam.up.set(0, 1, 0); cam.lookAt(dV.x*10, dV.y*10, dV.z*10);   /* r297 · o up vem do topo da tela do aparelho */
-  LOCAL.r.render(LOCAL.sc, cam);
+  if(guardaPronta(LOCAL.r, [[LOCAL.sc, cam]])) LOCAL.r.render(LOCAL.sc, cam);   /* r324 · a abóbada e o chão compilam no fundo na primeira abertura */
   /* os rótulos, projetados */
   const lb = document.getElementById('locallbls'); let hh = '';
   const proj = (dir)=>{ const v = dir.clone().multiplyScalar(500).project(cam); if(v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05) return null; return {x:(v.x*0.5 + 0.5)*LOCAL.W, y:(-v.y*0.5 + 0.5)*LOCAL.H}; };
@@ -8143,6 +8163,189 @@ function solXCarrega(){
     SOLX.pronto = true; SOLX.erro = false; SOLX.quando = Date.now(); SOLX.carregando = false;
   }).catch(()=>{ SOLX.erro = true; SOLX.carregando = false; });
 }
+/* r324 · AS EXPLOSÕES DAS ÚLTIMAS 24 H: o GOES mede o fluxo de raios X do Sol minuto a minuto e o SWPC lista cada
+   explosão (começo, pico com a classe, fim) dos últimos 7 dias (xray-flares-7-day.json, 13 KB). O card do Sol ganha o
+   gráfico do dia (xrays-1-day.json, o canal longo de 0,1 a 0,8 nm, ~100 KB comprimido, reduzido ao máximo de cada 5
+   minutos), com as faixas A B C M X em escala log, cada explosão marcada no pico e um cursor âmbar na hora do relógio;
+   embaixo, um botão por explosão (as 8 maiores, em ordem de hora) que leva o relógio ao pico dela. Tocar no gráfico
+   perto de um pico faz o mesmo. Tudo em memória por 10 minutos, pedido só quando o card do Sol abre */
+const SOLF = {pronto:false, carregando:false, erro:false, quando:0, lista:[], curva:[]};
+function solFlCarrega(){
+  if(SOLF.carregando) return Promise.resolve();
+  if(SOLF.pronto && Date.now() - SOLF.quando < 10*60e3) return Promise.resolve();
+  SOLF.carregando = true;
+  const base = 'https://services.swpc.noaa.gov/json/goes/primary/';
+  return Promise.all([
+    buscaComPrazo(base + 'xray-flares-7-day.json', 15000).then(r=>r.json()),
+    buscaComPrazo(base + 'xrays-1-day.json', 25000).then(r=>r.json()).catch(()=>null)
+  ]).then(([fl, xr])=>{
+    const ms = v=>v ? Date.parse(v) : NaN;
+    SOLF.lista = (Array.isArray(fl) ? fl : []).map(f=>({ini:ms(f.begin_time), pico:ms(f.max_time), fim:ms(f.end_time), classe:String(f.max_class || ''), fluxo:+f.max_xrlong || 0}))
+      .filter(f=>isFinite(f.pico) && /^[ABCMX]/.test(f.classe)).sort((a, b)=>a.pico - b.pico);
+    const cur = [];
+    if(Array.isArray(xr)){
+      const B = 5*60e3, m = new Map();
+      xr.forEach(p=>{ if(!p || p.energy !== '0.1-0.8nm') return; const f = +p.flux, t0 = Date.parse(p.time_tag); if(!(f > 0) || !isFinite(t0)) return; const k = Math.floor(t0/B), v = m.get(k); if(!v || f > v) m.set(k, f); });
+      [...m].sort((a, b)=>a[0] - b[0]).forEach(([k, f])=>cur.push([k*B + B/2, f]));
+    }
+    SOLF.curva = cur;
+    SOLF.pronto = true; SOLF.erro = false; SOLF.quando = Date.now(); SOLF.carregando = false;
+  }).catch(()=>{ SOLF.erro = true; SOLF.carregando = false; });
+}
+function solFl24(){ const t0 = Date.now() - 24*3600e3; return SOLF.lista.filter(f=>f.pico >= t0); }
+function solFlHora(ms){ const d = new Date(ms); return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); }
+function solFlDia(ms){ const d = new Date(ms); return d.getUTCDate() + ' ' + (typeof MESES_N !== 'undefined' ? MESES_N[d.getUTCMonth()] : (d.getUTCMonth() + 1)) + ' ' + solFlHora(ms); }
+/* as que viram botão: as 8 maiores do dia, em ordem de hora */
+function solFlBotoes(){ const l = solFl24(); if(l.length <= 8) return l; return l.slice().sort((a, b)=>b.fluxo - a.fluxo).slice(0, 8).sort((a, b)=>a.pico - b.pico); }
+function solFlLinha(){
+  if(!SOLF.pronto) return SOLF.erro ? t('RAIOS X DAS ÚLTIMAS 24 H SEM DADOS AGORA') : t('RAIOS X DAS ÚLTIMAS 24 H: BUSCANDO...');
+  const l = solFl24();
+  if(!l.length){
+    const u = SOLF.lista[SOLF.lista.length - 1];
+    return u ? t('ÚLTIMAS 24 H EM RAIOS X · NENHUMA EXPLOSÃO · A ÚLTIMA FOI {c} EM {d} UTC').replace('{c}', u.classe).replace('{d}', solFlDia(u.pico)) : t('ÚLTIMAS 24 H EM RAIOS X · NENHUMA EXPLOSÃO');
+  }
+  let mx = l[0]; l.forEach(f=>{ if(f.fluxo > mx.fluxo) mx = f; });
+  if(l.length === 1) return t('ÚLTIMAS 24 H EM RAIOS X · 1 EXPLOSÃO · {c} ÀS {h} UTC').replace('{c}', mx.classe).replace('{h}', solFlHora(mx.pico));
+  return t('ÚLTIMAS 24 H EM RAIOS X · {n} EXPLOSÕES · A MAIOR {c} ÀS {h} UTC').replace('{n}', l.length).replace('{c}', mx.classe).replace('{h}', solFlHora(mx.pico));
+}
+function solFlCor(cls, a){ const c = String(cls)[0]; return c === 'X' ? 'rgba(255,106,74,' + a + ')' : c === 'M' ? 'rgba(255,180,84,' + a + ')' : c === 'C' ? 'rgba(125,196,255,' + a + ')' : 'rgba(159,184,212,' + a + ')'; }
+function solFlEscala(W, H){
+  const agora = Date.now(), t0 = agora - 24*3600e3, pl = 4, pr = 14, pt = 9, pb = 12;
+  let mx = 1e-6; SOLF.curva.forEach(p=>{ if(p[0] >= t0 && p[1] > mx) mx = p[1]; }); solFl24().forEach(f=>{ if(f.fluxo > mx) mx = f.fluxo; });
+  const hi = Math.max(-4, Math.ceil(Math.log10(mx) + 0.15)), lo = hi - 4.6;
+  return {agora, t0, pl, pr, pt, pb, lo, hi, X:ms=>pl + (ms - t0)/(agora - t0)*(W - pl - pr), Y:f=>pt + (1 - (Math.log10(Math.max(f, 1e-9)) - lo)/(hi - lo))*(H - pt - pb)};
+}
+function solFlDesenha(){
+  const cv = document.getElementById('solflcv'); if(!cv) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.max(120, cv.clientWidth || 300), H = 52;
+  if(cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  if(!SOLF.pronto) return;
+  const E = solFlEscala(W, H), mono = '8px "Share Tech Mono", monospace';
+  g.font = mono;
+  /* as faixas: A (1e-8) B C M X (1e-4) e X10, linhas finas com a letra na margem direita */
+  ['A', 'B', 'C', 'M', 'X'].forEach((L, i)=>{
+    const e = -8 + i; if(e < E.lo - 0.01 || e > E.hi + 0.01) return;
+    const y = Math.round(E.Y(Math.pow(10, e))) + .5;
+    g.strokeStyle = 'rgba(125,196,255,.10)'; g.lineWidth = 1; g.beginPath(); g.moveTo(E.pl, y); g.lineTo(W - E.pr, y); g.stroke();
+    const yt = E.Y(Math.pow(10, e + 0.5)); if(yt > E.pt - 2 && yt < H - E.pb + 2){ g.fillStyle = solFlCor(L, 0.7); g.textAlign = 'left'; g.fillText(L, W - E.pr + 4, yt + 3); }
+  });
+  /* as horas UTC de 6 em 6 */
+  g.fillStyle = 'rgba(159,184,212,.62)'; g.textAlign = 'center';
+  const P = 6*3600e3;
+  for(let h = Math.ceil(E.t0/P)*P; h <= E.agora; h += P){ const x = E.X(h); g.fillRect(Math.round(x), H - E.pb - 2, 1, 3); g.fillText(solFlHora(h).slice(0, 2) + 'h', x, H - 2); }
+  /* a curva */
+  g.strokeStyle = '#7dc4ff'; g.lineWidth = 1.2; g.beginPath(); let on = false;
+  SOLF.curva.forEach(p=>{ if(p[0] < E.t0) return; const x = E.X(p[0]), y = E.Y(p[1]); if(!on){ g.moveTo(x, y); on = true; } else g.lineTo(x, y); });
+  g.stroke();
+  /* as explosões: um ponto no pico; a classe escrita nas 4 maiores */
+  const l = solFl24(), top = l.slice().sort((a, b)=>b.fluxo - a.fluxo).slice(0, 4);
+  l.forEach(f=>{ const x = E.X(f.pico), y = E.Y(f.fluxo || 1e-7); g.fillStyle = solFlCor(f.classe, 0.95); g.beginPath(); g.arc(x, y, 2.4, 0, Math.PI*2); g.fill(); });
+  g.textAlign = 'center';
+  top.forEach(f=>{ const x = Math.min(W - E.pr - 10, Math.max(E.pl + 10, E.X(f.pico))), y = E.Y(f.fluxo || 1e-7); g.fillStyle = solFlCor(f.classe, 0.9); g.fillText(f.classe, x, Math.max(8, y - 5)); });
+  /* o cursor: a hora do relógio, se ela cai dentro das últimas 24 h */
+  const tc = (typeof SIMT !== 'undefined') ? SIMT.data : Date.now();
+  if(tc >= E.t0 && tc <= E.agora + 60e3){ const x = Math.round(Math.min(W - E.pr, E.X(tc))) + .5; g.strokeStyle = 'rgba(255,180,84,.85)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, E.pt - 6); g.lineTo(x, H - E.pb); g.stroke(); }
+}
+function solFlIr(f){
+  if(!f || !isFinite(f.pico)) return;
+  if(SIMT.vel === 'real'){ SIMT.vel = 'seg'; store.set('carto:vel', 'seg'); }
+  SIMT.data = f.pico; SIMT.pausado = false;
+  if(typeof simClockUI === 'function') simClockUI();
+  solFlDesenha();
+  showHint(t('NO PICO DA EXPLOSÃO {c} · {d} UTC').replace('{c}', f.classe).replace('{d}', solFlDia(f.pico)));
+  anlEvento('explosao', {classe:f.classe});
+}
+function solFlMonta(){
+  const ln = document.getElementById('solflln'); if(!ln) return;
+  const pinta = ()=>{
+    const l2 = document.getElementById('solflln'); if(!l2) return;
+    l2.textContent = solFlLinha();
+    solFlDesenha();
+    const ch = document.getElementById('solflchips');
+    if(ch){
+      const bs = SOLF.pronto ? solFlBotoes() : [];
+      ch.innerHTML = bs.map(f=>'<button class="mbadge' + (/^[MX]/.test(f.classe) ? ' on' : '') + '" data-fl="' + f.pico + '" data-tip="' + esc(t('Levar o relógio ao pico desta explosão')) + '">' + esc(f.classe) + ' · ' + solFlHora(f.pico) + '</button>').join('');
+      ch.querySelectorAll('[data-fl]').forEach(b=>b.addEventListener('click', ()=>solFlIr(SOLF.lista.find(f=>f.pico === +b.dataset.fl))));
+    }
+  };
+  pinta();
+  if(!SOLF.pronto || Date.now() - SOLF.quando > 10*60e3) solFlCarrega().then(pinta);
+  const cv = document.getElementById('solflcv');
+  if(cv && !cv.__fl){
+    cv.__fl = 1;
+    cv.addEventListener('click', ev=>{
+      if(!SOLF.pronto) return;
+      const r = cv.getBoundingClientRect(), x = ev.clientX - r.left, E = solFlEscala(r.width, r.height), raio = matchMedia('(pointer: coarse)').matches ? 22 : 12;
+      let best = null, bd = 1e9; solFl24().forEach(f=>{ const d = Math.abs(E.X(f.pico) - x); if(d < bd){ bd = d; best = f; } });
+      if(best && bd <= raio) solFlIr(best);
+    });
+  }
+}
+/* r324 · O AVISO DE CLIMA ESPACIAL: no fim do carregamento, se o Sol está agitado AGORA (tempestade geomagnética G1 ou
+   mais, de radiação S1 ou mais, ou uma explosão M ou X em andamento), um aviso pequeno no topo com ▸ VER O SOL, que
+   leva ao card do Sol (a linha AGORA, as explosões do dia, o radar). As escalas vêm do noaa-scales.json do SWPC (1 KB,
+   a chave 0 é a medida de agora) e a classe de raios X do xray-flares-latest (o mesmo do r322). Os dois pedidos saem
+   junto com o loading. Aparece uma vez por situação e por dia (carto:solalerta), nunca por cima de um tutorial, do
+   modo foto, de um modal ou do modo aula; some sozinho em 16 s. ?clima=teste mostra um aviso de mentira para ver o
+   desenho (com a marca TESTE) */
+const SOLA = {esc:null, pronto:false, itens:null, tm:null, tent:0, teste:false};
+function solAlertaCarrega(){
+  try{ SOLA.teste = new URLSearchParams(location.search).get('clima') === 'teste'; }catch(e){}
+  return Promise.all([
+    buscaComPrazo('https://services.swpc.noaa.gov/products/noaa-scales.json', 12000).then(r=>r.json()).catch(()=>null),
+    solXCarrega()
+  ]).then(([e])=>{ SOLA.esc = e; SOLA.pronto = true; });
+}
+function solEscalaNome(n){ return [t('MENOR'), t('MODERADA'), t('FORTE'), t('SEVERA'), t('EXTREMA')][Math.max(0, Math.min(4, n - 1))]; }
+function solAlertaItens(){
+  if(SOLA.teste) return [{k:'teste', tit:t('TEMPESTADE GEOMAGNÉTICA') + ' G3 (' + solEscalaNome(3) + ')', sub:t('AURORAS POSSÍVEIS LONGE DOS POLOS')}];
+  const e = (SOLA.esc && SOLA.esc['0']) || {};
+  const n = k=>{ const v = parseInt(e[k] && e[k].Scale, 10); return isFinite(v) ? v : 0; };
+  const G = n('G'), S = n('S'), xr = (SOLX.pronto && SOLX.agora) ? SOLX.agora.classe : '';
+  const it = [];
+  if(G >= 1) it.push({k:'G' + G, tit:t('TEMPESTADE GEOMAGNÉTICA') + ' G' + G + ' (' + solEscalaNome(G) + ')', sub:G >= 3 ? t('AURORAS POSSÍVEIS LONGE DOS POLOS') : t('AURORAS POSSÍVEIS EM LATITUDES ALTAS')});
+  if(/^[MX]/.test(xr)) it.push({k:'X' + xr[0], tit:t('EXPLOSÃO SOLAR AGORA') + ' · ' + t('CLASSE') + ' ' + xr, sub:t('RAIOS X MEDIDOS PELO GOES NESTE MINUTO')});
+  if(S >= 1) it.push({k:'S' + S, tit:t('TEMPESTADE DE RADIAÇÃO') + ' S' + S + ' (' + solEscalaNome(S) + ')', sub:t('PRÓTONS RÁPIDOS DO SOL CHEGANDO À TERRA')});
+  return it;
+}
+function solAlertaBloqueado(){
+  const b = document.body.classList;
+  if(b.contains('photo') || b.contains('aula') || b.contains('preparando')) return true;
+  if(!$('#boot').classList.contains('off')) return true;
+  if($('#tut').classList.contains('on')) return true;
+  if(document.querySelector('#help.on,#mission.on,#finder.on,#cmp.on,#habpop.on,#evtpop.on,#satpop.on,#tourpop.on,#novopop.on,#localpop.on')) return true;
+  return typeof TOUR !== 'undefined' && TOUR.on;
+}
+function solAlertaTenta(){
+  if(!SOLA.pronto){ if(SOLA.tent++ < 30) setTimeout(solAlertaTenta, 1500); return; }
+  const it = solAlertaItens(); if(!it.length) return;
+  const dia = new Date().toISOString().slice(0, 10), chave = dia + ':' + it.map(x=>x.k).join(',');
+  if(!SOLA.teste && store.get('carto:solalerta', '') === chave) return;
+  if(solAlertaBloqueado()){ if(SOLA.tent++ < 60) setTimeout(solAlertaTenta, 2500); return; }
+  if(!SOLA.teste) store.set('carto:solalerta', chave);
+  const el = $('#solalerta');
+  $('#solalertat').textContent = it[0].tit;
+  $('#solalertas').textContent = it.map((x, i)=>i ? x.tit : x.sub).join(' · ') + ' · NOAA' + (SOLA.teste ? ' · ' + t('AVISO DE TESTE: OS DADOS NÃO SÃO DE AGORA') : '');
+  el.dataset.k = it.map(x=>x.k).join(',');
+  el.classList.add('on');
+  clearTimeout(SOLA.tm); SOLA.tm = setTimeout(solAlertaFecha, 16000);
+}
+function solAlertaFecha(){ clearTimeout(SOLA.tm); $('#solalerta').classList.remove('on'); }
+function solAlertaVer(){
+  const k = $('#solalerta').dataset.k || '';
+  solAlertaFecha();
+  anlEvento('clima', {nivel:k});
+  solVerCard();
+}
+/* o card do Sol, de onde estiver: no mapa do Sol abre a ficha; de outra cena, volta ao Sistema Solar e abre */
+function solVerCard(){
+  if(ST.mapCard && ST.mapCard.id === 'sol') return;
+  if(ACT && ACT.kind === 'system' && ST.sys === 'sol'){ ACTION('focus', 'sol'); return; }
+  if(ACT && ACT.kind === 'focus' && ST.body === 'sol') return;
+  gotoSystem('sol');
+  setTimeout(()=>{ if(ACT && ACT.kind === 'system' && ST.sys === 'sol' && !(ST.mapCard && ST.mapCard.id === 'sol')) ACTION('focus', 'sol'); }, 1300);
+}
 function solXNivel(cls){ const c = String(cls || '')[0]; return c === 'X' ? t('EXPLOSÃO FORTE') : c === 'M' ? t('EXPLOSÃO MÉDIA') : c === 'C' ? t('ATIVO') : t('CALMO'); }
 function solXAlerta(){ return !!(SOLX.pronto && SOLX.agora && /^[MX]/.test(SOLX.agora.classe)); }
 function solAgoraLinha(){
@@ -8285,6 +8488,7 @@ function solRadarDesenha(){
 }
 function solCicloMonta(){
   const ln = document.getElementById('solcicloln'); if(!ln) return;
+  solFlMonta();   /* r324 · as explosões das últimas 24 h */
   solXCarrega().then(()=>{ const li = document.getElementById('liveinfo'); if(li && document.getElementById('solcicloln')){ li.textContent = solAgoraLinha(); li.classList.toggle('alerta', solXAlerta()); } });   /* r322 */
   ln.textContent = solCicloLinha();
   const rl = document.getElementById('solradarln');
@@ -14393,12 +14597,16 @@ function fadeSwap(text, fn){
       try{ console.error('fadeSwap: ' + (e && e.message), e); RLOG.push('swap-erro ' + (e && e.message)); }catch(_){}
       try{ if(ACT && ACT.kind){ ST.level = ACT.kind; if(ACT.kind !== 'focus') ST.body = null; uiSync(); showHint(t('A CENA NÃO ABRIU E O MAPA FICOU ONDE ESTAVA')); } }catch(_){}
     }
-    finally{ setTimeout(()=>f.classList.remove('on'), 140); }
+    finally{ prepDepois(()=>setTimeout(()=>f.classList.remove('on'), 140)); }   /* r324 · com programa novo compilando, o fader espera a cena nova ficar pronta */
   }, 330);
 }
 function swapScene(built, continuo){
   if(TRANSITO){ if(TRANSITO.novo && TRANSITO.novo !== built && TRANSITO.novo !== ACT) disposeScene(TRANSITO.novo); TRANSITO = null; }   /* r291 · a viagem interplanetar não sobrevive à troca */
-  disposeScene(ACT); ACT = built; setCam(ACT.cam);
+  /* r324 · a cena velha só é descartada DEPOIS da guarda olhar a nova: enquanto os materiais dela vivem, os programas
+     iguais da cena nova são reaproveitados do cache do three e só o que é novo de verdade vai compilar no fundo */
+  const velha = ACT; ACT = built;
+  prepCaptura(true);
+  disposeScene(velha); setCam(ACT.cam);
   if(!continuo) CAM.pivot.set(0, 0, 0);   /* pivô limpo em toda troca sem emenda */
   CAMTW = null; DIVE = null; FADEIN = null;
   trajLimpar();
@@ -15623,7 +15831,7 @@ function habPasso(){
     w.rotation.y += 0.004;
     if(w.material.uniforms && w.material.uniforms.uL) w.material.uniforms.uL.value.set(lx, 0.25, lz).normalize();
   }
-  if(HAB.rnd && HAB.scene) HAB.rnd.render(HAB.scene, HAB.cam);
+  if(HAB.rnd && HAB.scene && guardaPronta(HAB.rnd, [[HAB.scene, HAB.cam]])) HAB.rnd.render(HAB.scene, HAB.cam);   /* r324 */
   requestAnimationFrame(habPasso);
 }
 function abrirHab(idBase, grupo){
@@ -15699,7 +15907,7 @@ function cmp3dPasso(){
     w.rotation.y += 0.004;
     if(w.material.uniforms && w.material.uniforms.uL) w.material.uniforms.uL.value.set(lx, 0.25, lz).normalize();
   }
-  if(CMP3.rnd && CMP3.scene) CMP3.rnd.render(CMP3.scene, CMP3.cam);
+  if(CMP3.rnd && CMP3.scene && guardaPronta(CMP3.rnd, [[CMP3.scene, CMP3.cam]])) CMP3.rnd.render(CMP3.scene, CMP3.cam);   /* r324 */
   requestAnimationFrame(cmp3dPasso);
 }
 const _flrV = new THREE.Vector3();
@@ -15715,6 +15923,16 @@ function flareSol(){
   el.style.top = (50 - (_flrV.y/n)*58) + '%';
   el.style.opacity = (0.35 + 0.4*Math.min(1, _flrV.z*1.5)).toFixed(2);
 }
+(function flareImagem(){
+  try{
+    const el = document.getElementById('solflare'); if(!el) return;
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const x = ctx2dCPU(c), g = x.createRadialGradient(128, 128, 0, 128, 128, 181);   /* 181 = o raio do 'circle' do CSS (até o canto) */
+    g.addColorStop(0, 'rgba(255,216,150,.28)'); g.addColorStop(0.4, 'rgba(255,180,90,.09)'); g.addColorStop(0.66, 'rgba(255,180,90,0)'); g.addColorStop(1, 'rgba(255,180,90,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+    el.style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  }catch(e){}
+})();
 let CAMSV = 0;
 function salvaCam(now){
   if(now - CAMSV < 1200 || !ACT || DIVE || TRAJ) return;
@@ -18042,7 +18260,7 @@ function cardRender(){
   }
   /* r320 · o ciclo solar: a linha e o gráfico entram antes dos números rápidos do Sol */
   if(cur.b && cur.b.id === 'sol'){
-    h = h.replace('<div class="qgrid">', '<div id="solciclo"><div id="solcicloln"></div><canvas id="solciclocv"></canvas><div id="solradarln"></div><canvas id="solradarcv"></canvas></div><div class="qgrid">');
+    h = h.replace('<div class="qgrid">', '<div id="solciclo"><div id="solflln"></div><canvas id="solflcv" data-tip="' + esc(t('Toque numa explosão para levar o relógio ao pico dela')) + '"></canvas><div id="solflchips" class="badges"></div><div id="solcicloln"></div><canvas id="solciclocv"></canvas><div id="solradarln"></div><canvas id="solradarcv"></canvas></div><div class="qgrid">');
   }
   const pb = $('#panelbody');
   pb.innerHTML = h; pb.scrollTop = 0;
@@ -18591,6 +18809,7 @@ function rayHit(x, y){
 }
 function pick(x, y){
   if(document.body.classList.contains('photo')) return;
+  if(PREP.hold) return;   /* r324 · com o quadro congelado, a tela ainda mostra a cena velha */
   if(typeof LOCAL !== 'undefined' && LOCAL.sel){ localEscolheNoMapa(x, y); return; }   /* r287 · escolhendo o lugar do céu */
   let ud = rayHit(x, y);
   if(!ud && ACT && ACT.pickables.length){
@@ -18862,12 +19081,16 @@ head.addEventListener('pointerup', e=>{
 });
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r323';
+const BUILD = 'r324';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
    pendente, o laço não desenha (senão o primeiro quadro compilaria tudo de uma vez, calado) */
 const BOOTCOMP = {fila:[], i:0, pendente:false, ms:0, par:false, pular:false, n:0};
+/* r324 · A GUARDA DE COMPILAÇÃO depois do boot (ver prepPasso): on liga quando o boot termina de compilar; itens são os
+   programas em compilação no fundo; mats os materiais que esperam por eles; feitos os que já passaram por aqui; ocultos os
+   objetos fora do desenho enquanto o programa deles não fica pronto; hold congela o quadro (troca de cena) */
+const PREP = {on:false, itens:[], mats:new Set(), feitos:new WeakSet(), ocultos:[], hold:false, t0:0, tIni:0, depois:[], n:0, vezes:0, fundo:[], tFundo:0, aquecido:false};
 const CRECT = {left:0, top:0, width:1, height:1};
 function resize(){
   const r = canvas.getBoundingClientRect();
@@ -19353,6 +19576,7 @@ function simClockUI(){
   if(SIMT.vel==='real' || SIMT.vel==='seg' || SIMT.vel==='hora') txt += ' · ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
   el.textContent = txt;
   luaNoRelogio();   /* r284 */
+  if(SOLF.pronto && document.getElementById('solflcv')) solFlDesenha();   /* r324 · o cursor do gráfico de raios X segue o relógio */
   const pp = $('#simpp'); if(pp) pp.textContent = SIMT.pausado ? '▶' : '⏸';
   if(typeof liveSync === 'function') liveSync();
 }
@@ -19500,6 +19724,7 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'13 DEZ 2026', l:'Entrar pela primeira vez num sistema ou num planeta (Sírius, o primeiro foco num planeta, o planetário) ainda podia congelar o navegador por até meio segundo enquanto os gráficos novos compilavam; agora isso também corre em segundo plano.'},
   {d:'12 DEZ 2026', l:'Na primeira abertura (e de novo depois de cada atualização do Chrome) o navegador inteiro congelava alguns segundos enquanto o mapa preparava os gráficos, a ponto de não dar para trocar de aba nem fechar; agora essa preparação corre em segundo plano durante o carregamento, que também ficou mais curto. No celular, os botões do topo não aparecem mais por cima da tela de carregamento.'},
   {d:'20 OUT 2026', l:'No celular apareciam dois ♪ (o liga e desliga de poucas horas atrás saiu; o ♪ da trilha ficou fixo no topo), o ◈ do menu ⋯ saía com o ícone no canto do botão, e os ‹ › passaram para a linha de baixo dos botões do topo.'},
   {d:'20 OUT 2026', l:'No celular, o ✕ do planetário ficava fora da tela, a legenda LINHA e OBJETO do filtro ficava embaixo do ✕ e a barra da linha do tempo cobria o relógio e o aviso do marco.'},
@@ -19514,6 +19739,10 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r324', d:'13 DEZ 2026', t:'AS EXPLOSÕES DO DIA E O AVISO DE TEMPESTADE SOLAR', ls:[
+    'O card do Sol ganhou o gráfico de raios X das últimas 24 h medido pelo satélite GOES, com cada explosão marcada no pico e a classe dela (B, C, M ou X). Tocar numa explosão, no gráfico ou nos botões embaixo, leva o relógio ao instante do pico.',
+    'Quando o Sol está agitado agora (tempestade geomagnética, tempestade de radiação ou uma explosão M ou X em andamento), um aviso aparece no fim do carregamento com o botão para ver o Sol.'],
+   ver:()=>{ if(typeof solVerCard === 'function') solVerCard(); }},
   {b:'r322', d:'20 OUT 2026', t:'A FICHA DE CADA MANCHA E OS RAIOS X AO VIVO', ls:[
     'Toque numa mancha do Sol (na cena de foco e agora também no Sol da escala 1:1) e abre a ficha da região ativa: posição, área em Terras, número de manchas, as classes e as explosões do dia, com o botão para ver a imagem do SDO de agora.',
     'A linha AGORA do card do Sol mostra a classe de raios X do momento (B, C, M ou X) e a última explosão medida pelo GOES; numa classe M ou X ela pulsa em âmbar.'],
@@ -19799,6 +20028,10 @@ $('#dp_eventos').addEventListener('click', ()=>{
   if(!matchMedia('(pointer: coarse)').matches) $('#evtq').focus();
 });
 $('#evtpopx').addEventListener('click', ()=>$('#evtpop').classList.remove('on'));
+$('#solalertax').addEventListener('click', solAlertaFecha);   /* r324 */
+$('#solalertaver').addEventListener('click', solAlertaVer);
+$('#solalerta').addEventListener('pointerenter', ()=>clearTimeout(SOLA.tm));
+$('#solalerta').addEventListener('pointerleave', ()=>{ clearTimeout(SOLA.tm); SOLA.tm = setTimeout(solAlertaFecha, 8000); });
 $('#satpopx').addEventListener('click', ()=>$('#satpop').classList.remove('on'));   /* r280 */
 /* r300 · o painel de novidades: abre pelo botão do manual, e o ▸ VER leva à feature */
 $('#novopopx').addEventListener('click', ()=>$('#novopop').classList.remove('on'));
@@ -20438,14 +20671,20 @@ function bootNext(){
    crus, compilados em paralelo; (3) a tela de loading pergunta COMPLETION_STATUS_KHR, que não bloqueia;
    (4) no fim o three monta os programas de verdade e cada um acha o binário pronto no cache do Chrome
    (medido: 2 ms em vez de 2,3 s). Sem a extensão, o caminho do r320 continua valendo */
-const PRECOMP = {ext:undefined};
-function precompExt(){
+const PRECOMP = {ext:undefined, outros:new WeakMap()};
+/* r324 · rnd opcional: o planetário, a bancada e o comparar têm renderizador (e contexto) próprio */
+function precompExt(rnd){
+  if(rnd && rnd !== renderer){
+    if(!PRECOMP.outros.has(rnd)){ let e = null; try{ e = rnd.getContext().getExtension('KHR_parallel_shader_compile') || null; }catch(_){} PRECOMP.outros.set(rnd, e); }
+    return PRECOMP.outros.get(rnd);
+  }
   if(PRECOMP.ext === undefined){ try{ PRECOMP.ext = renderer.getContext().getExtension('KHR_parallel_shader_compile') || null; }catch(e){ PRECOMP.ext = null; } }
   return PRECOMP.ext;
 }
 /* cenas = [[cena, câmera, nome padrão]]; nomeDe(material) dá o nome do corpo para a narração */
-function precompCaptura(cenas, nomeDe){
-  const gl = renderer.getContext();
+function precompCaptura(cenas, nomeDe, rnd){
+  rnd = rnd || renderer;
+  const gl = rnd.getContext();
   const mats = new Set();
   for(const [sc] of cenas) if(sc) sc.traverse(o=>{ const m = o.material; if(!m) return; (Array.isArray(m) ? m : [m]).forEach(x=>{ if(x) mats.add(x); }); });
   let atual = null, padrao = '';
@@ -20469,22 +20708,27 @@ function precompCaptura(cenas, nomeDe){
     },
     getProgramParameter(p, q){ if(p && p.__cap) return q === gl.LINK_STATUS ? true : 0; return gpp.call(gl, p, q); }
   };
-  const dbg = renderer.debug.checkShaderErrors;
-  renderer.debug.checkShaderErrors = false;
+  const dbg = rnd.debug.checkShaderErrors;
+  rnd.debug.checkShaderErrors = false;
   for(const k in W) gl[k] = W[k];
-  try{ for(const [sc, cam, nome] of cenas){ if(!sc) continue; padrao = nome; renderer.compile(sc, cam); } }
+  try{ for(const [sc, cam, nome] of cenas){ if(!sc) continue; padrao = nome; rnd.compile(sc, cam); } }
   finally{
     for(const k in W) delete gl[k];
-    renderer.debug.checkShaderErrors = dbg;
-    mats.forEach(m=>{ delete m.onBuild; try{ m.dispose(); }catch(e){} });   /* o three solta os programas de mentira; o material segue inteiro e remonta no próximo uso */
+    rnd.debug.checkShaderErrors = dbg;
+    /* o three solta os programas de mentira; o material segue inteiro e remonta no próximo uso. r324 · só os que
+       ficaram com programa de mentira: numa cena viva, quem achou um programa de verdade no cache do three fica com ele */
+    const falsos = new Set();
+    mats.forEach(m=>{ delete m.onBuild; const cp = rnd.properties.get(m).currentProgram; if(cp && cp.program && cp.program.__cap) falsos.add(m); });
+    falsos.forEach(m=>{ try{ m.dispose(); }catch(e){} });
+    progs.falsos = falsos;
   }
   return progs;
 }
 /* em duas etapas: primeiro só COMPILA (a tradução do shader vai para os fios de fundo); o link espera os
    dois shaders ficarem prontos, senão o próprio linkProgram aguarda a tradução no fio principal (medido:
    254 ms de navegador preso no disparo dos 20 programas) */
-function precompDispara(progs){
-  const gl = renderer.getContext();
+function precompDispara(progs, rnd){
+  const gl = (rnd || renderer).getContext();
   return progs.map(pr=>{
     const v = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(v, pr.vs); gl.compileShader(v);
     const f = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(f, pr.fs); gl.compileShader(f);
@@ -20493,8 +20737,8 @@ function precompDispara(progs){
 }
 /* linka quem já compilou, fecha os que terminaram (a consulta do LINK_STATUS depois de pronto não espera e é
    ela que grava no cache) e devolve quantos faltam */
-function precompAnda(itens){
-  const gl = renderer.getContext(), ext = precompExt();
+function precompAnda(itens, rnd){
+  const gl = (rnd || renderer).getContext(), ext = precompExt(rnd);
   let falta = 0;
   for(const it of itens){
     if(it.feito) continue;
@@ -20512,7 +20756,147 @@ function precompAnda(itens){
   }
   return falta;
 }
+/* r324 · A GUARDA DE COMPILAÇÃO DEPOIS DO BOOT. O boot compila no fundo o que a primeira cena usa, mas cada cena
+   nova pode trazer um programa que o navegador nunca viu: entrar em Sírius pedia a névoa (o modo haze do PLANET_FRAG,
+   que o Sistema Solar não tem) e o navegador inteiro parava 0,6 s, como no boot antigo. A guarda é o mesmo trio do boot
+   (precompCaptura/precompDispara/precompAnda) aplicado a qualquer hora: a cada quadro ela procura material que ainda
+   não tem programa (prepNovos: uma consulta ao WeakMap do three por material, sem GL nenhum) e, achando, captura a
+   cena com o compile desligado. Os programas que já existem no cache do three são reaproveitados na hora; só os novos
+   de verdade vão compilar nos fios de fundo. Enquanto isso, o objeto novo fica FORA DO DESENHO (camadas do three:
+   layers.mask 0, o objeto e só ele; os filhos seguem) e entra quando o programa fica pronto. Na TROCA DE CENA (e quando
+   um objeto que já estava na tela troca de pele) o quadro CONGELA em vez disso (PREP.hold): o laço não desenha nem
+   avança, o canvas mostra o último quadro, o fader espera, e na volta os relógios das animações são empurrados pelo
+   tempo da espera (adiaRelogios), então o mergulho continua de onde parou. Sem a extensão nada disso roda */
+function prepCompilado(m){ const cp = renderer.properties.get(m).currentProgram; return !!(cp && !(cp.program && cp.program.__cap)); }
+function prepOculta(o){ if(o.__prepMask === undefined){ o.__prepMask = o.layers.mask; o.layers.mask = 0; PREP.ocultos.push(o); } }
+/* os materiais sem programa nas duas cenas do quadro; de carona marca quem já foi desenhado (__prepVisto) e tira do
+   desenho o objeto novo que apareceu usando um material que ainda está compilando */
+function prepNovos(){
+  const out = [];
+  const um = (o, m)=>{
+    if(PREP.feitos.has(m)) return;
+    if(PREP.mats.has(m)){ if(!PREP.hold) prepOculta(o); return; }
+    if(prepCompilado(m)){ if(!o.__prepVisto) o.__prepVisto = 1; return; }
+    out.push(m);
+  };
+  const ve = sc=>{ if(sc) sc.traverse(o=>{ const m = o.material; if(!m) return; if(Array.isArray(m)){ for(const x of m) if(x) um(o, x); } else um(o, m); }); };
+  ve(ACT.scene); ve(ACT.sceneCeu);
+  return out;
+}
+function prepCaptura(hold){
+  if(!PREP.on || !ACT || !ACT.scene || !precompExt()) return false;
+  let novos;
+  try{ novos = prepNovos(); }catch(e){ return false; }
+  if(!novos.length) return false;
+  const tA = performance.now();
+  let progs;
+  try{ progs = precompCaptura([[ACT.scene, camera, ''], [ACT.sceneCeu, camCeu, '']], ()=>''); }
+  catch(e){ novos.forEach(m=>PREP.feitos.add(m)); RLOG.push('prep-erro ' + (e && e.message)); return false; }
+  const falsos = progs.falsos || new Set();
+  novos.forEach(m=>{ if(!falsos.has(m)) PREP.feitos.add(m); });   /* acharam um programa de verdade no cache do three */
+  if(!falsos.size) return false;
+  let visto = false;
+  const espera = [];
+  const ve = sc=>{ if(sc) sc.traverse(o=>{ const m = o.material; if(!m) return; if(Array.isArray(m) ? m.some(x=>falsos.has(x)) : falsos.has(m)){ espera.push(o); if(o.__prepVisto) visto = true; } }); };
+  ve(ACT.scene); ve(ACT.sceneCeu);
+  falsos.forEach(m=>PREP.mats.add(m));
+  if(!PREP.itens.length) PREP.tIni = tA;
+  PREP.itens.push(...precompDispara(progs));
+  PREP.vezes++;
+  if(hold || visto){ if(!PREP.hold){ PREP.hold = true; PREP.t0 = tA; document.body.classList.add('preparando'); } }
+  else espera.forEach(prepOculta);
+  RLOG.push('prep ' + (hold ? 'cena' : (visto ? 'pele' : 'novos')) + ' ' + progs.length);
+  return true;
+}
+/* a cada quadro: anda a compilação de fundo e, quando acaba, devolve os objetos ao desenho e solta o quadro congelado */
+function prepPasso(){
+  if(!PREP.on) return;
+  if(PREP.fundo.length && (precompAnda(PREP.fundo) === 0 || performance.now() - PREP.tFundo > 20000)){
+    RLOG.push('prep aquecido ' + PREP.fundo.length + ' · ' + Math.round(performance.now() - PREP.tFundo) + 'ms'); PREP.fundo = [];
+  }
+  if(PREP.itens.length){
+    const falta = precompAnda(PREP.itens);
+    const venceu = performance.now() - PREP.tIni > 15000;   /* rede de segurança: se a extensão não responder, o three compila do jeito antigo */
+    if(falta > 0 && !venceu){ if(!PREP.hold) prepCaptura(false); return; }
+    if(venceu) RLOG.push('prep-desistiu');
+    PREP.mats.forEach(m=>PREP.feitos.add(m)); PREP.mats.clear();
+    PREP.ocultos.forEach(o=>{ if(o.__prepMask !== undefined){ o.layers.mask = o.__prepMask; delete o.__prepMask; } });
+    PREP.ocultos = [];
+    PREP.n += PREP.itens.length; PREP.itens = [];
+    PREP.ms = performance.now() - PREP.tIni;
+    RLOG.push('prep ok ' + Math.round(PREP.ms) + 'ms' + (PREP.hold ? ' congelado' : ''));
+    if(PREP.hold){ PREP.hold = false; adiaRelogios(performance.now() - PREP.t0); document.body.classList.remove('preparando'); }
+    const fs = PREP.depois; PREP.depois = [];
+    fs.forEach(f=>{ try{ f(); }catch(e){} });
+  }
+  if(!PREP.hold) prepCaptura(false);
+}
+function prepDepois(fn){ if(PREP.hold) PREP.depois.push(fn); else fn(); }
+/* r324 · O AQUECIMENTO: uns segundos depois do loading, com o mapa parado, os corpos de amostra de cada visual que a
+   primeira cena não tem (a névoa das anãs brancas e dos mundos quentes, o gás, a estrela, as nuvens, a atmosfera, os
+   anéis) passam pela captura numa cena que nunca é desenhada. Só o que o three ainda não tem compila, nos fios de
+   fundo, e fica no cache do navegador: a primeira entrada em Sírius cai de ~0,6 s de quadro parado para um piscar */
+function prepAquece(){
+  if(!PREP.on || PREP.aquecido || !precompExt() || PREP.hold || PREP.itens.length) return;
+  if(document.visibilityState === 'hidden'){ setTimeout(prepAquece, 3000); return; }
+  PREP.aquecido = true;
+  const cena = new THREE.Scene(), falta = new Set(['P0', 'P1', 'P2', 'P4', 'P5', 'star', 'c', 'a', 'r']);
+  const n0 = ANIM_MATS.length;
+  try{
+    for(const b of Object.values(ALLBODIES)){
+      if(!falta.size) break;
+      const v = b.visual;
+      if(!v || !v.mode || b.id === 'lua' || v.terreal || v.lights) continue;
+      const ch = [v.mode === 'star' ? 'star' : 'P' + ((MODEMAP[v.mode] !== undefined) ? MODEMAP[v.mode] : 0)];
+      if(v.clouds) ch.push('c'); if(v.atmo) ch.push('a'); if(v.rings) ch.push('r');
+      if(!ch.some(k=>falta.has(k))) continue;
+      ch.forEach(k=>falta.delete(k));
+      cena.add(makeBodyGroup(b, 1, 8).group);
+    }
+  }catch(e){}
+  ANIM_MATS.splice(n0);   /* a cena de amostra nunca anima */
+  let progs = [];
+  try{ progs = precompCaptura([[cena, camera, '']], ()=>''); }catch(e){ progs = []; }
+  cena.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material) try{ o.material.dispose(); }catch(e){} });
+  if(progs.length){ PREP.fundo.push(...precompDispara(progs)); PREP.tFundo = performance.now(); }
+  RLOG.push('prep amostra ' + progs.length);
+}
+/* r324 · a mesma guarda para quem tem renderizador próprio (planetário, bancada, comparar): antes de desenhar, se há
+   material sem programa, os programas novos compilam no fundo e o desenho espera (o canvas segura o último quadro, ou
+   fica vazio no primeiro). Devolve true quando pode desenhar */
+function guardaPronta(rnd, cenas){
+  if(!rnd || !precompExt(rnd)) return true;
+  const g = rnd.__guarda || (rnd.__guarda = {itens:[], feitos:new WeakSet(), t0:0});
+  if(g.itens.length){
+    if(precompAnda(g.itens, rnd) > 0 && performance.now() - g.t0 < 15000) return false;
+    g.itens = [];
+  }
+  let novo = false;
+  const props = rnd.properties;
+  for(const [sc] of cenas) if(sc) sc.traverse(o=>{ if(novo) return; const m = o.material; if(!m) return; (Array.isArray(m) ? m : [m]).forEach(x=>{ if(x && !g.feitos.has(x) && !props.get(x).currentProgram) novo = true; }); });
+  if(!novo) return true;
+  let progs = [];
+  try{ progs = precompCaptura(cenas, ()=>'', rnd); }catch(e){ return true; }
+  for(const [sc] of cenas) if(sc) sc.traverse(o=>{ const m = o.material; if(m) (Array.isArray(m) ? m : [m]).forEach(x=>{ if(x) g.feitos.add(x); }); });
+  if(!progs.length) return true;
+  g.itens = precompDispara(progs, rnd); g.t0 = performance.now();
+  RLOG.push('prep proprio ' + progs.length);
+  return false;
+}
+/* as animações contam pelo relógio da página: depois de um quadro congelado elas continuam de onde pararam */
+function adiaRelogios(d){
+  const soma = o=>{ if(o && typeof o.t0 === 'number') o.t0 += d; };
+  try{ soma(CAMTW); }catch(e){}
+  try{ soma(DIVE); }catch(e){}
+  try{ soma(FADEIN); }catch(e){}
+  try{ soma(TRANSITO); }catch(e){}
+  try{ soma(VOOCEU); }catch(e){}
+  try{ soma(SELFX); }catch(e){}
+  try{ if(TRAJ){ soma(TRAJ); if(typeof TRAJ.ln === 'number') TRAJ.ln += d; } }catch(e){}
+  try{ if(TOUR.on) soma(TOUR); }catch(e){}
+}
 function bootCompilaFim(d){
+  PREP.on = true;   /* r324 · daqui em diante a guarda cuida dos programas novos */
   if(BOOTCOMP.fimFeito) return;
   BOOTCOMP.fimFeito = true;
   BOOTCOMP.pendente = false;
@@ -20551,6 +20935,7 @@ function precompInicia(){
     RLOG.push('crono compile ' + Math.round(BOOTCOMP.ms) + 'ms · paralelo ' + itens.length + ' programas · montagem ' + Math.round(performance.now() - t1) + 'ms');
     BOOTCOMP.pronto = true;
     BOOTCOMP.pendente = false;   /* o laço já desenha, atrás do loading */
+    PREP.on = true;   /* r324 · e a guarda já vigia o que aparecer depois */
     if(BOOTCOMP.aoPronto){ const f = BOOTCOMP.aoPronto; BOOTCOMP.aoPronto = null; f(); }
   };
   laco();
@@ -20589,7 +20974,10 @@ function endBoot(){
      navegador): o toque adianta a compilação e o loading sai assim que ela termina */
   if(BOOTCOMP.pendente && precompExt()){ BOOTCOMP.pular = true; bootCompila(); return; }
   BOOTCOMP.pendente = false;   /* r320 · tocar para pular: o que faltou compila no primeiro quadro, como antes */
+  PREP.on = true;
   $('#boot').classList.add('off');
+  setTimeout(prepAquece, 4000);   /* r324 */
+  setTimeout(solAlertaTenta, 1800);   /* r324 · o aviso de clima espacial, se o Sol estiver agitado */
   anlPagina();   /* r318 · a primeira página (se o boot já mandou pelo syncHash, não repete) */
   if(window.__bootErro) showHint(t('O LINK NÃO ABRIU E O MAPA CAIU EM CASA') + ' · ' + (window.__bootErro.message || ''));   /* r311 */
   else if(ST.level==='system') showHint(SYS[ST.sys].hint);
@@ -20597,6 +20985,7 @@ function endBoot(){
 $('#boot').addEventListener('pointerdown', endBoot);
 bootNext();
 if(BOOTCOMP.pendente) setTimeout(precompInicia, 0);   /* r323 · a compilação paralela começa junto com o console */
+setTimeout(()=>{ try{ solAlertaCarrega(); }catch(e){} }, 0);   /* r324 · o clima espacial de agora, para o aviso do fim do loading */
 
 let lastT = performance.now();
 let FPSC = 0, fpsT = performance.now();
@@ -20619,6 +21008,8 @@ function loop(){
     const c = $('#diagchip'); if(c && c.classList.contains('on')) c.textContent = txt;
     FPSC = 0; fpsT = now;
   }
+  /* r324 · quadro congelado enquanto a cena nova compila no fundo: nada anda, nada desenha, o canvas segura o último quadro */
+  if(PREP.hold){ prepPasso(); if(PREP.hold){ lastT = now; return; } }
   let dt = (now-lastT)/1000; lastT = now;
   dt = Math.min(dt, 0.05);
   const t = now/1000;
@@ -20790,7 +21181,8 @@ function loop(){
     /* as constelações acendem em qualquer cena que tenha céu profundo */
     if(ACT.ceuLinhas && ACT.kind === 'focus' && ACT.ceuLinhas.visible && ACT.ceuLinhas.material.opacity < 0.3)
       ACT.ceuLinhas.material.opacity = Math.min(0.3, ACT.ceuLinhas.material.opacity + 0.006);
-    if(!TAPADO && !BOOTCOMP.pendente){   /* r299 · nada a desenhar atrás de um modal opaco de tela cheia; r320 · nem antes de a fila de compilação do boot passar */
+    prepPasso();   /* r324 · a guarda: o que é novo neste quadro compila no fundo antes de ser desenhado */
+    if(!TAPADO && !BOOTCOMP.pendente && !PREP.hold){   /* r299 · nada a desenhar atrás de um modal opaco de tela cheia; r320 · nem antes de a fila de compilação do boot passar; r324 · nem com a cena nova compilando */
     if(ACT.sceneCeu){
       camCeu.position.copy(camera.position);
       camCeu.quaternion.copy(camera.quaternion);

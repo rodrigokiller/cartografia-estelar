@@ -8,9 +8,18 @@ Este arquivo passa a ser a fonte única dessa lista, que antes vivia solta no
 CLAUDE.md. Ele cresce a cada entrega, e o painel de novidades dentro do app vai
 ler o mesmo conteúdo, então marcar lá ou aqui dá no mesmo.
 
-Hoje: 302 testes pendentes (do r131 ao r323) e 4 decisões suas.
+Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ---
+
+## r324 · as trocas de cena sem travada, as explosões do dia e o aviso de tempestade solar
+
+- [ ] **Entrar sem travar.** Numa janela anônima (cache frio), depois do carregamento: entre em Sírius pela galáxia, depois numa nebulosa (Pilares da Criação), depois dê dois toques num planeta. Antes a primeira entrada em Sírius e o primeiro foco num planeta prendiam o navegador inteiro por meio segundo; agora, no pior caso, a cena nova espera um instante parada (com o navegador livre) e continua de onde estava.
+- [ ] **O planetário e a bancada.** Ainda na janela anônima: abra o planetário pelo card da Terra (antes travava meio segundo na primeira vez; agora o céu aparece um instante depois) e a bancada. A primeira abertura da bancada ainda pode dar um soluço curto (é o Chrome pintando o painel dela pela primeira vez, não o 3D); diga se incomoda.
+- [ ] **As explosões do dia.** Abra o card do Sol: logo abaixo da linha AGORA vem o gráfico dos raios X das últimas 24 h (faixas A B C M X à direita), com cada explosão marcada e as maiores com a classe escrita. Toque num dos botões embaixo (ex.: C3.4 · 21:09) ou no gráfico perto de um pico: o relógio vai ao instante do pico e o cursor âmbar do gráfico fica em cima dele, andando com o relógio.
+- [ ] **O aviso de tempestade (de teste).** Abra www.universatlas.com/?clima=teste: no fim do carregamento aparece no topo o aviso CLIMA ESPACIAL · AGORA com uma tempestade de mentira (marcada como TESTE), o ✕ no canto e ▸ VER O SOL, que abre o card do Sol. Ele some sozinho em 16 s. No celular ele fica logo abaixo dos botões do topo.
+- [ ] **O aviso de verdade.** Sem o ?clima=teste ele só aparece quando o Sol está agitado de fato (tempestade geomagnética G1 ou mais, de radiação, ou uma explosão M ou X acontecendo), uma vez por situação por dia. Se um dia ele aparecer sozinho, me mande um print.
+
 
 ## r323 · a primeira abertura que não trava o navegador
 

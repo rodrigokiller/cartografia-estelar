@@ -62,6 +62,7 @@ class CDP { constructor(url){ this.ws = new WebSocket(url); this.id = 0; this.pe
     await dorme(2500); await print('14b-1para1', '');
     await print('15-sol', "trocaEscala(); setTimeout(()=>ACTION('focus','sol'), 1200);");
     await dorme(6000); await print('15b-sol', '');
+    await print('16-aviso-clima', "if(typeof tutFecha === 'function') tutFecha(); SOLA.teste = true; SOLA.pronto = true; SOLA.tent = 0; solAlertaTenta();");   /* r324 · o aviso de clima espacial, forçado */
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.join(', ') + '\nerros: ' + erros + '\npasta: ' + SAIDA);
   }catch(e){ console.log('FALHA: ' + e.message); }
