@@ -739,6 +739,8 @@ ui: {
   'Laranja e mais fria que o Sol: as mais longevas da vizinhança':'Orange and cooler than the Sun: the longest-lived in the neighborhood',
   'Vermelha e fria: ou uma anã pequena, ou uma supergigante moribunda':'Red and cool: either a small dwarf or a dying supergiant',
   'TOQUE NUM NOME PARA IR · SEM DIGITAR, FICAM AS SUGESTÕES DE ONDE VOCÊ ESTÁ':'TAP A NAME TO GO · WITH NOTHING TYPED, YOU GET SUGGESTIONS FROM WHERE YOU ARE',
+  /* r326 · a correção dos satélites guardados */
+  'Os satélites ao vivo agora ficam guardados no navegador por duas horas: da segunda vez em diante a camada e as passagens da ISS no planetário abrem na hora, sem baixar tudo de novo.':'Live satellites are now kept in the browser for two hours: from the second time on, the layer and the ISS passes in the planetarium open instantly, without downloading everything again.',
   /* r325 · a novidade e as correções */
   '26 DEZ 2026':'DEC 26, 2026',
   'A LUA NO LUGAR CERTO E 122 PLANETAS NOVOS NO CENSO':'THE MOON IN THE RIGHT PLACE AND 122 NEW PLANETS IN THE CENSUS',

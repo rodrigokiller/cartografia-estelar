@@ -47,13 +47,14 @@ const dorme = ms=>new Promise(ok=>setTimeout(ok, ms));
 const URL0 = 'http://127.0.0.1:' + HPORTA + '/index.html?analise=log&utm_source=instagram&utm_medium=cpc&utm_campaign=teste&lang=pt#sistema=sol';
 (async ()=>{
   const perfil = path.join(require('os').tmpdir(), 'universatlas-sonda-anl-' + process.pid);
-  const proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=pt-BR', '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--user-data-dir=' + perfil, '--window-size=1000,760', 'about:blank'], {stdio:'ignore'});
+  const proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=pt-BR', '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1', '--user-data-dir=' + perfil, '--window-size=1000,760', 'about:blank'], {stdio:'ignore'});
   const t0 = Date.now(); let cdp = null; const falhas = [], hosts = new Set(); let saida = '';
   const ok = (cond, msg)=>{ if(!cond) falhas.push(msg); return cond; };
   try{
     const pg = await esperaJson(50);
     cdp = new CDP(pg.webSocketDebuggerUrl); await cdp.pronto;
     await cdp.send('Runtime.enable'); await cdp.send('Page.enable'); await cdp.send('Network.enable');
+    await require('./tlecache').liga(cdp).catch(()=>{});   /* r326: os satélites vêm da cópia em disco (tools/tlecache.js), nunca direto do CelesTrak */
     cdp.on('Network.requestWillBeSent', p=>{ try{ hosts.add(new URL(p.request.url).hostname); }catch(e){} });
     await cdp.send('Page.navigate', {url:URL0, referrer:'http://l.instagram.com/'});
     /* espera o boot fechar */

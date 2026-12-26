@@ -16,7 +16,7 @@ Feito por [Rodrigo Sanguanini](https://sanguanini.dev), com trilha sonora origin
 | --- | --- |
 | Integridade do catálogo e sintaxe de todos os blocos | `node tools/verifica.js` |
 | Os fluxos principais nos quatro modos (cênico, 1:1, link de corpo, inglês) | `node tools/fumacas.js` |
-| A bateria de regressão: 384 conferências de conteúdo, física, navegação, planetário, camadas ao vivo e inglês | `node tools/regressao.js` (ou `node tools/regressao.js fisica camadas` para algumas) |
+| A bateria de regressão: quase 400 conferências de conteúdo, física, navegação, planetário, camadas ao vivo e inglês | `node tools/regressao.js` (ou `node tools/regressao.js fisica camadas` para algumas) |
 | As posições do mapa contra o JPL Horizons, a ISS e as fontes de agora | `node tools/aovivo.js` |
 | As 30 fontes de dados ao vivo (NOAA, NASA, USGS, CelesTrak, Launch Library...): no ar, com CORS e com dado fresco | `node tools/fontes.js` |
 | As 26 missões e rotas (lançamento, pouso, sobrevoos) | `node tools/missoes.js` |
@@ -26,12 +26,14 @@ Feito por [Rodrigo Sanguanini](https://sanguanini.dev), com trilha sonora origin
 
 `tools/sonda.js` é a base de quase todas: abre o app num Chrome sem tela com GPU real e roda um trecho de JS dentro dele. `TESTES.md` lista o que ainda depende de um humano.
 
+As sondas nunca baixam os satélites direto do CelesTrak, que bloqueia por 2 horas o endereço que pede demais: elas dividem uma cópia em disco (`tools/tlecache.js`), renovada no máximo a cada 2 horas. `node tools/tlecache.js` mostra o estado da cópia.
+
 ## Dados que envelhecem
 
 | Arquivo | O que é | Como refazer |
 | --- | --- | --- |
 | `exo.js` | o censo de exoplanetas do NASA Exoplanet Archive | `node tools/exo.js` (os números antigos de cada estrela são preservados, porque estão em links) |
-| `tle_snapshot.js` | a fotografia dos satélites para quando o CelesTrak não responde | `node tools/tle.js` |
+| `tle_snapshot.js` | a fotografia dos satélites para quando o CelesTrak não responde | `node tools/tle.js` (usa a mesma cópia em disco das sondas) |
 | `efem/*.js` | as trajetórias das sondas e dos cometas, do JPL Horizons | `node tools/efem.js [ids]` e `node tools/efem.js --resumo` |
 | `texturas.js` | os mapas dos planetas (NASA, USGS) | `node tools/fototex.js` |
 

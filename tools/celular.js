@@ -24,7 +24,7 @@ class CDP { constructor(url){ this.ws = new WebSocket(url); this.id = 0; this.pe
   fecha(){ try{ this.ws.close(); }catch(e){} } }
 let codigo = 0;
 (async ()=>{
-  const proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--user-data-dir=' + perfil, '--window-size=' + W + ',' + H, 'about:blank'], {stdio:'ignore'});
+  const proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1', '--user-data-dir=' + perfil, '--window-size=' + W + ',' + H, 'about:blank'], {stdio:'ignore'});
   let cdp = null; const feitos = [], achados = [];
   const AUDITA = `(function(){
     var W = innerWidth, H = innerHeight, out = [];
@@ -44,6 +44,7 @@ let codigo = 0;
   try{
     const pg = await esperaJson(60);
     cdp = new CDP(pg.webSocketDebuggerUrl); await cdp.pronto;
+    await require('./tlecache').liga(cdp).catch(()=>{});   /* r326: os satélites vêm da cópia em disco (tools/tlecache.js), nunca direto do CelesTrak */
     await cdp.send('Runtime.enable'); await cdp.send('Page.enable');
     await cdp.send('Emulation.setDeviceMetricsOverride', {width:W, height:H, deviceScaleFactor:2, mobile:true, screenWidth:W, screenHeight:H});
     await cdp.send('Emulation.setTouchEmulationEnabled', {enabled:true, maxTouchPoints:5});

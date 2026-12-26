@@ -118,7 +118,8 @@ await tenta('r306', 'lançamentos', async ()=>{
   const fut = LANC.montados || [], prox = lancProximo(fut);
   ok('r306', 'a camada LANÇAMENTOS liga e põe um cone em cada base', LANC.lista.length >= 5 && LANC.picks.length === fut.length && fut.length > 0, LANC.lista.length + ' lançamentos · ' + LANC.picks.length + ' cones');
   ok('r325', 'o próximo lançamento ainda não subiu (ou subiu há menos de 20 minutos) e tem foguete, base e coordenadas', prox && prox.net > Date.now() - 1200000 && prox.net < Date.now() + 60*86400000 && !!prox.foguete && isFinite(prox.lat) && isFinite(prox.lon), prox ? prox.foguete + ' · ' + new Date(prox.net).toISOString().slice(0, 16) + ' UTC · ' + lancContagem(prox.net) : '');
-  ok('r325', 'o rótulo na Terra é o desse próximo, com a contagem regressiva', LANC.lbl && LANC.lblId === prox.i && LANC.lbl.el.textContent.indexOf(prox.foguete.toUpperCase()) === 0 && /T-/.test(LANC.lbl.el.textContent), LANC.lbl ? LANC.lbl.el.textContent : 'sem rótulo');
+  /* T- antes da decolagem; T+ só nos 20 minutos de folga em que o rótulo segura o foguete que acabou de subir (pego ao vivo em 26 DEZ 2026, com um Falcon 9 a T+2 min) */
+  ok('r325', 'o rótulo na Terra é o desse próximo, com a contagem regressiva', LANC.lbl && LANC.lblId === prox.i && LANC.lbl.el.textContent.indexOf(prox.foguete.toUpperCase()) === 0 && (/T-/.test(LANC.lbl.el.textContent) ? prox.net > Date.now() - 60000 : /T\+/.test(LANC.lbl.el.textContent) && prox.net < Date.now() + 60000), LANC.lbl ? LANC.lbl.el.textContent : 'sem rótulo');
   ACTION('lanc', prox.i); await dorme(500);
   const bts = [...document.querySelectorAll('#panel [data-acao]')];
   ok('r306', 'a ficha do lançamento abre com IR AO T-0 e VER A BASE', ST.mapCard && ST.mapCard.type === 'lanc' && bts.length === 2, bts.map(b=>b.textContent.trim()).join(' | '));
@@ -156,6 +157,24 @@ await tenta('r283', 'satélites', async ()=>{
   { let n = 0; for(const s of SATV.sats) if(satVivoAlfa(s) > 0.5) n++; ok('r280', 'a 3 milhões de km quase todos os satélites desbotaram (ficam só os de órbita muito alta)', n < 20, n + ' visíveis de ' + SATV.sats.length); }
   FILTROBJ.satelite = false; filtSync(); aplicaObjetos(); applySel(); await dorme(700);
   ok('r290', 'desligar os satélites desmonta a nuvem', !SATV.pontos || !SATV.pontos.parent);
+  /* r326 · a carga guardada: dentro de 2 h o app não volta ao CelesTrak (que bloqueia quem baixa demais) */
+  { const daRede = SATV.fonte === 'CELESTRAK', gd = satVivoGuardado();
+    if(daRede) ok('r326', 'a carga do CelesTrak fica guardada no navegador', !!gd && gd.fresco, gd ? 'guardada há ' + Math.round((Date.now() - gd.t)/1000) + ' s' : 'nada guardado');
+    else R.notas.push('satélites: a sonda rodou com a ' + SATV.fonte + ' (o CelesTrak recusou ou as ferramentas estão na espera de 2 h)');
+    const base = (gd && gd.g) || (typeof TLE_SNAPSHOT !== 'undefined' ? TLE_SNAPSHOT.grupos : null), f0 = window.fetch; let pedidos = 0;
+    if(base){
+      window.fetch = function(u){ if(/celestrak/.test(String((u && u.url) || u))) pedidos++; return f0.apply(this, arguments); };
+      try{
+        store.set('carto:tle', JSON.stringify({t:Date.now() - 3600000, g:base}));
+        SATV.pronto = false; await satVivoCarrega();
+        ok('r326', 'com a carga guardada há 1 hora, abrir os satélites de novo não pede nada ao CelesTrak', pedidos === 0 && SATV.pronto && SATV.fonte === 'CELESTRAK' && SATV.sats.length >= 250, pedidos + ' pedidos · ' + SATV.sats.length + ' satélites · ' + SATV.fonte);
+        store.set('carto:tle', JSON.stringify({t:Date.now() - 3*3600000, g:base}));
+        pedidos = 0; SATV.pronto = false; await satVivoCarrega();
+        ok('r326', 'com a carga guardada há 3 horas, o app pede os seis grupos de novo', pedidos === 6 && SATV.pronto && SATV.sats.length >= 250, pedidos + ' pedidos · ' + SATV.sats.length + ' satélites · ' + SATV.fonte);
+        store.set('carto:tle', JSON.stringify({t:Date.now() + 86400000, g:base}));
+        ok('r326', 'carga com data no futuro ou incompleta não vale', satVivoGuardado() === null && (store.set('carto:tle', JSON.stringify({t:Date.now(), g:{stations:base.stations}})), satVivoGuardado() === null));
+      } finally { window.fetch = f0; try{ localStorage.removeItem('carto:tle'); }catch(e){} }
+    } }
 });
 
 /* 7 · o censo dos exoplanetas */

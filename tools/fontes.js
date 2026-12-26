@@ -5,6 +5,7 @@
    atualizar não quebra o app (cada módulo tem reserva e aviso), mas a camada some calada: este é o alarme.
    Uso: node tools/fontes.js            (tabela; sai com código 1 se alguma fonte essencial falhar)
         node tools/fontes.js --json     (a mesma tabela em JSON, para outra ferramenta ler)                      */
+const TLE = require('./tlecache');
 const ORIGEM = 'https://www.universatlas.com';
 const AGORA = Date.now(), H = 3600e3, D = 24*H;
 const idade = ms=>{ if(!isFinite(ms)) return '?'; const d = AGORA - ms; if(d < 0) return 'em ' + Math.round(-d/H) + ' h'; return d < 2*H ? Math.round(d/60e3) + ' min' : d < 3*D ? Math.round(d/H) + ' h' : Math.round(d/D) + ' d'; };
@@ -25,7 +26,9 @@ const FONTES = [
   {n:'radar de 27 dias', u:SW + 'text/27-day-outlook.txt', uso:'card do Sol · radar', teto:24*9, texto:1, le:(j, s)=>{ const m = s.match(/:Issued: (\d{4}) (\w{3}) (\d+)/); return {t:m ? Date.parse(m[3] + ' ' + m[2] + ' ' + m[1] + ' 12:00 UTC') : NaN, nota:(s.match(/^\d{4} \w{3} \d\d /gm) || []).length + ' dias'}; }},
   {n:'aurora (OVATION)', u:SW + 'json/ovation_aurora_latest.json', uso:'camada AURORA', teto:2, le:j=>({t:Date.parse(utc(j['Observation Time'])), nota:(j.coordinates || []).length + ' pontos'})},
   {n:'índice Kp', u:SW + 'json/planetary_k_index_1m.json', uso:'aurora e card do Sol', teto:1, le:j=>({t:maisNovo(j.slice(-10), x=>utc(x.time_tag)), nota:'Kp ' + j[j.length - 1].kp_index + ' (' + j[j.length - 1].estimated_kp + ')'})},
-  ...['stations', 'visual', 'gps-ops', 'galileo', 'glo-ops', 'science'].map(g=>({n:'satélites · ' + g, u:'https://celestrak.org/NORAD/elements/gp.php?GROUP=' + g + '&FORMAT=tle', uso:'camada SATÉLITES', teto:24*5, texto:1, le:(j, s)=>{
+  /* r326: os seis grupos do CelesTrak vêm da cópia em disco das ferramentas (tools/tlecache.js): a fonte só muda de
+     2 em 2 h e bloqueia por 2 h quem baixa mais do que isso; aqui a rede é tocada no máximo uma vez a cada 2 h */
+  ...TLE.GRUPOS.map(g=>({n:'satélites · ' + g, tle:g, u:'https://celestrak.org/NORAD/elements/gp.php?GROUP=' + g + '&FORMAT=tle', uso:'camada SATÉLITES', teto:24*5, texto:1, le:(j, s)=>{
     const ls = s.split('\n').filter(l=>/^1 /.test(l)); let m = -Infinity;
     for(const l of ls){ const yy = +l.slice(18, 20), dd = +l.slice(20, 32); const t = Date.UTC(2000 + yy, 0, 1) + (dd - 1)*D; if(t > m) m = t; }
     return {t:m, nota:ls.length + ' satélites'}; }})),
@@ -46,6 +49,18 @@ const FONTES = [
 async function confere(f){
   const r = {n:f.n, uso:f.uso, ok:false, cors:'', kb:0, ms:0, idade:'', nota:'', aviso:''};
   const t0 = Date.now();
+  if(f.tle){
+    const e = await (confere.tle || (confere.tle = TLE.garante())), hm = ms=>new Date(ms).toTimeString().slice(0, 5);
+    const recusa = e.erro ? 'o CelesTrak recusou às ' + hm(e.tent) + ' (' + e.erro + '); as ferramentas só pedem de novo depois das ' + hm(e.proxima) : '';
+    if(!e.g){ r.aviso = recusa || 'sem cópia'; r.nota = 'o app usa a fotografia tle_snapshot.js'; return r; }
+    const s = e.g[f.tle], d = f.le(null, s);
+    r.kb = Math.round(s.length/102.4)/10; r.cors = e.cors; r.idade = idade(d.t);
+    r.nota = d.nota + ' · ' + (e.origem === 'rede' ? 'baixado agora' : 'cópia das ' + hm(e.t));
+    if(e.origem === 'velho'){ r.aviso = recusa; return r; }
+    if(!e.cors){ r.aviso = 'SEM o cabeçalho de CORS: o navegador recusa'; return r; }
+    if(AGORA - d.t > f.teto*H){ r.aviso = 'DADO VELHO: ' + r.idade; r.velho = true; }
+    r.ok = true; return r;
+  }
   try{
     const ac = new AbortController(), tm = setTimeout(()=>ac.abort(), 40000);
     const res = await fetch(f.u, {headers:{Origin:ORIGEM, 'User-Agent':'Mozilla/5.0 (fontes.js)'}, signal:ac.signal});

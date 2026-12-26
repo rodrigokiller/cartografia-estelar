@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r325**, o que entrou nesta rodada (12 itens).
+1. **r326 e r325**, o que entrou nesta rodada (14 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 384 conferências em 8 sondas (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 387 conferências em 8 sondas (384 no r325, mais as dos satélites guardados do r326) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -18,6 +18,13 @@ O que a bateria anotou sem ser falha:
 - Apophis em 13 ABR 2029 21:46 UTC fica a 150.184 km do centro da Terra no mapa (o real: 38.000 km; o mapa usa a órbita de 2026, sem o puxão da Terra)
 - fichas das figuras do céu: 25 de 25 seguem em português no /en (decisão conhecida desde o r260)
 - marcos das linhas do tempo: 184 rótulos ou falas em português no /en (item da lista de espera) · viking1: Dez meses de viagem numa transferência de Hohmann: a rota é a || viking1: 20 de julho de 1976: a primeira foto da superfície de Marte.
+
+---
+
+## r326 · os satélites guardados por duas horas
+
+- [ ] **Os satélites da segunda vez.** No filtro ≋, ligue SATÉLITES (objeto) e chegue perto da Terra; recarregue a página (F5): os satélites voltam na hora, sem esperar a rede (ficam guardados por 2 horas no navegador). O mesmo vale para o botão ISS do planetário.
+- [ ] **O bloqueio de 26 DEZ, só na sua rede.** A minha bateria de testes abriu o app tantas vezes que o CelesTrak (a fonte dos satélites) bloqueou o endereço da sua casa por 2 horas, até umas 21h40. Enquanto durar, o aviso ao ligar os satélites diz FOTOGRAFIA DE 2026-12-26 no lugar de CELESTRAK; as posições continuam certas, porque as órbitas valem por dias. Depois volta a dizer CELESTRAK sozinho. As ferramentas agora usam uma cópia em disco e não repetem isso.
 
 ---
 

@@ -89,6 +89,7 @@ async function mede(rotulo, B){
   const alvo = await abre(url);
   if(!alvo || !alvo.webSocketDebuggerUrl) throw new Error('a aba do app nao abriu');
   const A = new CDP(alvo.webSocketDebuggerUrl); await A.pronto;
+  require('./tlecache').liga(A).catch(()=>{});   /* r326: os satélites vêm da cópia em disco (tools/tlecache.js), nunca direto do CelesTrak */
   const t0 = Date.now(); let origem = 0, pronta = 0;
   while(Date.now() - t0 < 180000){
     const r = await Promise.race([A.eval('JSON.stringify({o: performance.timeOrigin, off: !!(document.getElementById("boot") && document.getElementById("boot").classList.contains("off")), t: performance.now()})').catch(()=>null), dorme(4000).then(()=>null)]);
@@ -125,7 +126,7 @@ let proc = null;
   const perfil = path.join(os.tmpdir(), 'universatlas-sonda-trava-' + process.pid);
   let falhou = false;
   try{
-    proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA,
+    proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1',
       '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
       '--user-data-dir=' + perfil, '--window-size=1000,760', 'file:///' + outra.replace(/\\/g, '/')], {stdio:'ignore'});
     let pg = null;
