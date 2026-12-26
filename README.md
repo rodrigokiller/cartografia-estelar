@@ -1,24 +1,42 @@
-# Cartografia Estelar
+# UNIVERSATLAS (Cartografia Estelar)
 
-Mapa estelar 3D interativo (171 corpos, 47 sistemas, 8 galáxias) em HTML único + Three.js, sem build.
+Mapa estelar 3D interativo (252 corpos, 57 sistemas, 7 galáxias, e um censo de 6.460 exoplanetas) em HTML único + Three.js, sem build.
 Feito por [Rodrigo Sanguanini](https://sanguanini.dev), com trilha sonora original de 14 faixas.
 
-**No ar:** https://rodrigokiller.github.io/cartografia-estelar/
+**No ar:** https://www.universatlas.com
 
 **Rodar local:** abra `index.html` no navegador (a pasta `audio/` precisa estar junto para a trilha; sem ela, toca a música generativa).
-**Publicar:** `git push` na branch `main`. O GitHub Pages serve a pasta inteira, sem build step.
-**Visitas:** o site publicado conta visitas de forma anônima pelo Umami Cloud (sem cookie, sem dado pessoal, só em www.universatlas.com; nada roda em file:// ou localhost). Para não contar o seu navegador, abra o mapa com `?nao-contar=1`; para ver no console o que seria enviado, `?analise=log`. `node tools/sonda_analise.js` confere tudo isso.
-**Verificar os dados:** `node tools/verifica.js` confere a integridade do catálogo antes de publicar.
-**Medir a travada da primeira visita:** `node tools/trava.js "sistema=sol" pt-BR` abre o app com o cache de shaders frio e mede, por uma segunda aba, quanto o processo de GPU do Chrome fica preso (o que o visitante sente como o navegador inteiro congelado); `TRAVA_QUENTE=1` mede a segunda visita junto e `TRAVA_HTML=<arquivo>` mede outro build para comparar. `TRAVA_ACAO="gotoSystem('sirius');;gotoFocus('terra')"` mede, depois do carregamento, a janela de cada ação (uma troca de cena, abrir o planetário).
-
-**O Sol de hoje:** `node tools/sonda.js "sistema=sol" tools/sonda_sol.js pt-BR 120` confere o gráfico de raios X do card do Sol, os botões que levam o relógio ao pico e o aviso de clima espacial (forçado no modo de teste).
+**Publicar:** `git push` na branch `main`. O workflow `.github/workflows/dockstation.yml` avisa a DockStation (dockstation.app), que busca o commit e troca a versão no ar, atrás do Cloudflare. Não há build step.
+**Visitas:** o site publicado conta visitas de forma anônima pelo Umami Cloud (sem cookie, sem dado pessoal, só em www.universatlas.com; nada roda em file:// ou localhost). Para não contar o seu navegador, abra o mapa com `?nao-contar=1`; para ver no console o que seria enviado, `?analise=log`. `node tools/sonda_analise.js` confere tudo isso. O painel da DockStation mostra, à parte, as visitas somadas dos logs do servidor.
 **Continuar com IA:** abra a pasta no VS Code com Claude Code. O `CLAUDE.md` carrega todo o contexto do projeto.
 
-**Modo ao vivo:** na Terra e na Lua, o botão LIVE ao lado do nome mostra o mapa real, a rotação da hora atual e a fase da Lua de agora. Não pede nenhuma permissão.
+## Antes de publicar
+
+| O que confere | Comando |
+| --- | --- |
+| Integridade do catálogo e sintaxe de todos os blocos | `node tools/verifica.js` |
+| Os fluxos principais nos quatro modos (cênico, 1:1, link de corpo, inglês) | `node tools/fumacas.js` |
+| A bateria de regressão: 384 conferências de conteúdo, física, navegação, planetário, camadas ao vivo e inglês | `node tools/regressao.js` (ou `node tools/regressao.js fisica camadas` para algumas) |
+| As posições do mapa contra o JPL Horizons, a ISS e as fontes de agora | `node tools/aovivo.js` |
+| As 30 fontes de dados ao vivo (NOAA, NASA, USGS, CelesTrak, Launch Library...): no ar, com CORS e com dado fresco | `node tools/fontes.js` |
+| As 26 missões e rotas (lançamento, pouso, sobrevoos) | `node tools/missoes.js` |
+| O layout do celular: 32 telas com print e conferência de botão fora da tela e de ✕ coberto | `node tools/celular.js <pasta>` (`CEL_W=320 CEL_H=640` para outra tela, `CEL_PRIMEIRA=1` com os tutoriais da primeira vez) |
+| A travada da primeira visita (cache de shaders frio) | `node tools/trava.js "sistema=sol" pt-BR` |
+| O Sol de hoje (raios X, explosões, aviso de clima espacial) | `node tools/sonda.js "sistema=sol" tools/sonda_sol.js pt-BR 120` |
+
+`tools/sonda.js` é a base de quase todas: abre o app num Chrome sem tela com GPU real e roda um trecho de JS dentro dele. `TESTES.md` lista o que ainda depende de um humano.
+
+## Dados que envelhecem
+
+| Arquivo | O que é | Como refazer |
+| --- | --- | --- |
+| `exo.js` | o censo de exoplanetas do NASA Exoplanet Archive | `node tools/exo.js` (os números antigos de cada estrela são preservados, porque estão em links) |
+| `tle_snapshot.js` | a fotografia dos satélites para quando o CelesTrak não responde | `node tools/tle.js` |
+| `efem/*.js` | as trajetórias das sondas e dos cometas, do JPL Horizons | `node tools/efem.js [ids]` e `node tools/efem.js --resumo` |
+| `texturas.js` | os mapas dos planetas (NASA, USGS) | `node tools/fototex.js` |
 
 ## Controles
-Arraste para girar, pinça ou scroll para aproximar. Toque em um corpo para catalogar, toque de novo para entrar. Afaste o zoom para subir de escala (Corpo, Sistema, Galáxia, Universo).
+Arraste para girar, pinça ou scroll para aproximar. Toque em um corpo para catalogar, toque de novo para entrar. O botão ao lado da marca alterna o MAPA CÊNICO e a ESCALA 1:1; no 1:1 o zoom é contínuo, do chão de um planeta até as galáxias vizinhas.
 
-Teclado: `/` busca · `?` manual · `M` registro de bordo · `T` modo tour · setas trocam de corpo · `P` modo foto · `ESC` volta um nível.
-No celular, os mesmos recursos estão nos botões: ⌕ busca, ◈ registro de bordo e ⋯ abre o resto (trilha, foto, tela cheia, manual).
-
+Teclado: `/` ou `S` busca · `?` manual · `M` registro de bordo · `T` modo tour · setas trocam de corpo · `P` modo foto · `ESC` volta um nível.
+No celular, os mesmos recursos estão nos botões: ▤ registro de bordo, ⌕ busca, ♪ trilha e ⋯ abre o resto (data, foto, camadas, tela cheia, manual, configurações).

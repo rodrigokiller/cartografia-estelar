@@ -1,0 +1,88 @@
+//@ hash=sistema=sol
+//@ lang=en-US
+//@ tempo=200
+/* O INGLÊS: o app aberto num navegador em inglês, varrido atrás de português que sobrou. As fichas dos 252 corpos,
+   os cards dos sistemas e das galáxias, o manual, as novidades, as correções, os eventos, as rotas do tour, o
+   registro e todo painel aberto de verdade. O detector conta palavras que só existem em português; nome próprio
+   com acento não acusa sozinho. O que a casa já sabe que está em português (as fichas das figuras do céu e os
+   marcos das linhas do tempo) entra como nota com a contagem, não como falha. */
+const FORTE = /(^|[^A-Za-zÀ-ÿ])(não|uma|dos|das|pela|pelo|são|está|também|você|então|já|até|após|ainda|onde|muito|foi|primeira|primeiro|planeta|estrela|lua|anos|dias|maior|mais|quando|entre|para|com|que|num|numa|aqui|agora|depois|porque|isso|ao|nos|nas|em|do|da|os|um)(?=$|[^A-Za-zÀ-ÿ0-9])/gi;
+const SUFIXO = /[A-Za-zÀ-ÿ]{3,}(ção|ções|ões|ão|dade|dades|ância|ência|ível|ável|mente|ário|ários|ória|eiro|eira)(?=$|[^A-Za-zÀ-ÿ])/i;
+const UNICA = /(^|[^A-Za-zÀ-ÿ.])(não|você|também|então|já|até|após|ainda|onde|muito|foi|quando|num|numa|aqui|daqui|depois|porque|isso|pela|pelo|dos|das|uma|neste|nesta|sistema|sistemas|visitado|visitados|corpo|corpos|ligado|desligado|voltar|entrar|fechar|abrir|buscar|escolher|hoje|amanhã|ontem|mês|todos|todas|nenhum|galáxia|galáxias|mapa|céu|cênico|órbita|órbitas|distância|diâmetro|gravidade|período|velocidade|satélite|satélites|missões|sondas|cometas|asteroides|cinturão|cinturões|anões|naves|foguetes|linha|linhas|objetos|camadas|trilha|faixa|música|efeitos|idioma|registro|bordo|patente|conquistas|rotas|paradas|próximo|próxima|relógio|semana|segundos|minutos|horas|eventos|chuvas|lançamentos|planeta|planetas|estrela|estrelas|lua|luas|anos|dias|maior|menor|primeira|primeiro|está|estão|visão|tela|aviso|nome|lugar|olhar|norte|sul|leste|oeste|noite|altura|rumo|vezes|vez|maiores|grande|pequeno|perto|longe|dentro|fora|acima|abaixo|sobre|sem|cada|seu|sua|ele|ela|esse|essa|este|esta)(?=$|[^A-Za-zÀ-ÿ0-9])/i;
+const NOMES = /#[a-z]+=[a-z0-9_~.,-]+|LANGUAGE · IDIOMA|Cartografia Estelar, Vol\. I|Rodrigo Sanguanini|São Paulo|Fortaleza|João|Maranhão|Tritão|Japão|Plutão|Sebastião|Abraão|Simão|Camões|Magalhães|necessariamente/gi;
+/* português? duas palavras fortes, ou uma forte num texto curto que não tem nenhuma palavra comum do inglês */
+const EN = /\b(the|of|and|to|in|is|it|was|for|on|with|as|at|by|from|this|that|are|its|an|or|be|has|not|you|your|one|two|first|when|where|than|after|before|into|out|up|no|all|see|go|open|close)\b/i;
+const ptq = s0=>{ if(typeof s0 !== 'string' || s0.length < 3) return false; const s = s0.replace(NOMES, ''); if(UNICA.test(s)) return true; if(SUFIXO.test(s) && !/\b(ratio|radio|scenario|eira)\b/i.test(s.match(SUFIXO)[0])) return true; const m = s.match(FORTE); const n = m ? m.length : 0; if(n >= 2) return true; if(n === 1 && !EN.test(s) && /[a-zà-ÿ]{3,} [a-zà-ÿ]{2,}/i.test(s)) return true; return false; };
+const amostra = (l, n)=>l.slice(0, n || 4).map(x=>String(x).replace(/\s+/g, ' ').slice(0, 70)).join(' || ');
+ok('geral', 'num navegador em inglês o app abre em inglês sem pedir', typeof LANG !== 'undefined' && LANG === 'en' && !!I18N && document.documentElement.lang.indexOf('en') === 0, 'LANG ' + LANG + ' · html lang ' + document.documentElement.lang);
+
+/* 1 · as fichas dos corpos */
+{ const ruins = [], porCampo = {}; let n = 0;
+  for(const id in ALLBODIES){ const b = ALLBODIES[id]; if(b.exo) continue; n++;
+    const campos = {name:[b.name], desig:[b.desig], kind:[b.kind], quick:(b.quick || []).map(q=>q.join(' : ')), sections:(b.sections || []).reduce((a, s)=>a.concat([s.t], (s.rows || []).map(r=>[].concat(r).join(' : '))), []), facts:b.facts || [], fict:[b.fict], hint:[b.hint]};
+    for(const k in campos){ const pt = campos[k].filter(ptq); if(pt.length){ porCampo[k] = (porCampo[k] || 0) + 1; ruins.push(id + '.' + k + ': ' + pt[0]); } } }
+  ok('r248', 'as fichas dos ' + n + ' corpos do atlas estão em inglês (nome, tipo, dados, seções, curiosidades, ficção)', ruins.length === 0, ruins.length ? ruins.length + ' campos em português · ' + JSON.stringify(porCampo) + ' · ' + amostra(ruins, 5) : 'nenhum campo em português'); }
+{ const ruins = []; for(const k in SYS){ const s = SYS[k]; if(s.exo) continue; const c = s.card || {}; const tx = [s.name, s.hint, c.kind, c.desig].concat((c.quick || []).map(q=>q.join(' : ')), c.facts || [], [c.fict], (c.sections || []).reduce((a, x)=>a.concat([x.t], (x.rows || []).map(r=>[].concat(r).join(' : '))), [])); const pt = tx.filter(ptq); if(pt.length) ruins.push(k + ': ' + pt[0]); }
+  ok('r248', 'os cards e os avisos dos ' + Object.keys(SYS).filter(k=>!SYS[k].exo).length + ' sistemas estão em inglês', ruins.length === 0, ruins.length ? ruins.length + ' sistemas · ' + amostra(ruins, 5) : ''); }
+{ const ruins = []; for(const g of GALAXIES){ const c = g.card || {}; const tx = [g.name, c.kind, c.desig].concat((c.quick || []).map(q=>q.join(' : ')), c.facts || [], [c.fict], (c.sections || []).reduce((a, x)=>a.concat([x.t], (x.rows || []).map(r=>[].concat(r).join(' : '))), [])); const pt = tx.filter(ptq); if(pt.length) ruins.push(g.id + ': ' + pt[0]); }
+  ok('r248', 'os cards das ' + GALAXIES.length + ' galáxias estão em inglês', ruins.length === 0, amostra(ruins, 5)); }
+{ const tudo = JSON.stringify([ALLBODIES.terra.quick, ALLBODIES.terra.sections]); const m = tudo.match(/12[.,]7\d\d km/); ok('r233', 'os números das fichas estão no formato inglês (o diâmetro da Terra com vírgula de milhar)', !!m && /12,7\d\d km/.test(m[0]), m ? m[0] : 'sem diâmetro na ficha'); }
+
+/* 2 · novidades, correções e manual */
+{ const tit = NOVIDADES.filter(n=>ptq(t(n.t))), ls = []; NOVIDADES.forEach(n=>n.ls.forEach(l=>{ if(t(l) === l && ptq(l)) ls.push(n.b + ': ' + l); }));
+  ok('r300', 'as ' + NOVIDADES.length + ' novidades têm título e texto em inglês', tit.length === 0 && ls.length === 0, (tit.length + ls.length) ? tit.length + ' títulos e ' + ls.length + ' linhas sem chave · ' + amostra(tit.map(n=>n.b + ' ' + n.t).concat(ls), 4) : '');
+  const cor = CORRECOES.filter(c=>t(c.l) === c.l && ptq(c.l)), dat = [...new Set(NOVIDADES.map(n=>n.d).concat(CORRECOES.map(c=>c.d)))].filter(d=>/FEV|ABR|MAI|AGO|SET|OUT|DEZ/.test(t(d)));
+  ok('r313', 'as ' + CORRECOES.length + ' correções têm texto em inglês', cor.length === 0, cor.length ? cor.length + ' sem chave · ' + amostra(cor.map(c=>c.d + ' ' + c.l), 3) : '');
+  ok('r300', 'as datas das novidades e das correções saem com o mês em inglês', dat.length === 0, dat.join(', ')); }
+{ document.getElementById('btnhelp').click(); await dorme(300);
+  const ps = [...document.querySelectorAll('#helpcard p, #helpcard li, #helpcard h3, #helpcard button')].map(e=>e.textContent.trim()).filter(Boolean), pt = ps.filter(ptq);
+  ok('r309', 'o manual abre com os ' + ps.length + ' parágrafos em inglês', ps.length >= 15 && pt.length === 0, pt.length ? pt.length + ' em português · ' + amostra(pt, 3) : '');
+  document.getElementById('helpx').click(); await dorme(200); }
+
+/* 3 · os painéis, abertos de verdade e lidos da tela */
+const FAIXAS = new Set((typeof PLAYLIST !== 'undefined' ? PLAYLIST : []).map(x=>String(x.title || '').toUpperCase()));
+const lePainel = sel=>{ const raiz = document.querySelector(sel); if(!raiz) return ['[' + sel + ' não existe]']; const out = [], w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT); let nd; while((nd = w.nextNode())){ const s = nd.nodeValue.trim(); if(s.length > 2 && nd.parentElement && !/^(SCRIPT|STYLE)$/.test(nd.parentElement.tagName) && !nd.parentElement.closest('[hidden]')) out.push(s); }
+  raiz.querySelectorAll('[title],[data-tip],[placeholder],[aria-label]').forEach(e=>e.closest('[hidden]') ||['title', 'data-tip', 'placeholder', 'aria-label'].forEach(a=>{ const v = e.getAttribute(a); if(v) out.push(v); })); return out; };
+const painel = async (ref, nome, abre, sel, fecha)=>{ try{ await abre(); await dorme(350); const tx = lePainel(sel), pt = [...new Set(tx.filter(ptq))].filter(s=>!FAIXAS.has(s)); ok(ref, nome + ' em inglês (' + tx.length + ' textos lidos)', tx.length > 0 && pt.length === 0, pt.length ? pt.length + ' em português · ' + amostra(pt, 9) : ''); }catch(e){ ok(ref, nome + ' [exceção]', false, e.message); } try{ if(fecha) await fecha(); else fechaTudo(); }catch(e){} await dorme(150); };
+await painel('r232', 'a barra do topo, o rastro e o canto do relógio', async ()=>{}, '#topbar, #topright', async ()=>{});
+ok('r232', 'o botão de modo e o rastro falam inglês', /SCENIC MAP|1:1 SCALE/.test(document.getElementById('modebtn').textContent) && /SOLAR SYSTEM/.test(document.getElementById('crumbs') ? document.getElementById('crumbs').textContent : document.getElementById('topbar').textContent), document.getElementById('modebtn').textContent.trim());
+await painel('r232', 'as configurações', async ()=>document.getElementById('btncfg').click(), '#cfgpop');
+await painel('r232', 'o filtro de camadas', async ()=>document.getElementById('btnfilt').click(), '#filtpop');
+await painel('r232', 'o seletor de data', async ()=>document.getElementById('simgo').click(), '#datepop');
+await painel('r290', 'a lista de eventos do céu (com as chuvas, os eclipses e as estações)', async ()=>{ document.getElementById('simgo').click(); await dorme(150); document.getElementById('dp_eventos').click(); await dorme(200); EVTF.tempo = 'todos'; evtRender(); }, '#evtpop');
+await painel('r232', 'o registro de bordo', async ()=>missOpen(), '#mission');
+await painel('r307', 'a aba de conquistas do registro', async ()=>{ missOpen(); await dorme(200); const c = [...document.querySelectorAll('#mission .chip, #mission button')].find(b=>/ACHIEVEMENTS|⬡/.test(b.textContent)); if(c) c.click(); }, '#mission');
+await painel('r232', 'a busca com as sugestões', async ()=>findOpen(), '#finder');
+await painel('r232', 'a caixinha de rotas do tour', async ()=>tourToggle(), '#tourpop');
+await painel('r232', 'a bancada', async ()=>abrirHab('terra'), '#habpop', async ()=>document.getElementById('habpopx').click());
+await painel('r232', 'o comparar Terra e Lua', async ()=>openCompare(ALLBODIES.terra, ALLBODIES.lua), '#cmp');
+await painel('r300', 'o painel de novidades', async ()=>novoAbre(), '#novopop');
+await painel('r232', 'a trilha sonora', async ()=>document.getElementById('btnsnd').click(), '#player');
+await painel('r232', 'a ficha da Terra aberta no card', async ()=>{ ACTION('focus', 'terra'); await dorme(300); document.querySelectorAll('#panel .fold, #panel .mk').forEach(e=>{ try{ e.click(); }catch(x){} }); }, '#panel', async ()=>fecharFicha());
+await painel('r322', 'a ficha do Sol com o ciclo, as explosões e o radar', async ()=>{ ACTION('focus', 'sol'); await ate(()=>/CYCLE|X-RAY/i.test(document.getElementById('panel').textContent), 12000); }, '#panel', async ()=>fecharFicha());
+
+await painel('r325', 'a ficha de uma estrela do céu (Algol), que é montada do catálogo', async ()=>{ ACTION('estrela', 'algol'); await dorme(450); }, '#panel', async ()=>fecharFicha());
+await painel('r325', 'a ficha de uma estrela que é sistema do atlas (Aldebaran)', async ()=>{ ACTION('estrela', 'aldeb'); await dorme(450); }, '#panel', async ()=>fecharFicha());
+for(const fk of ['heliopausa', 'zonahab', 'gelo', 'zodiaco', 'centro']) await painel('r325', 'a ficha da fronteira ' + fk, async ()=>{ ST.mapCard = {type:'fronteira', id:fk, act:'fronteira'}; uiSync(); await dorme(300); }, '#panel', async ()=>{ ST.mapCard = null; uiSync(); });
+/* 4 · o tour, as conquistas e as tabelas de texto */
+{ const ruins = []; for(const k in ROTAS){ const r = ROTAS[k]; const lista = Array.isArray(r) ? r : (r.paradas || r.rota || []); const nome = Array.isArray(r) ? '' : (r.nome || r.t || ''); if(nome && ptq(t(nome))) ruins.push(k + ' (nome): ' + nome);
+    for(const p of lista){ let s = ''; try{ s = tourNarra(p) || ''; }catch(e){} if(ptq(s)) ruins.push(k + ': ' + s); } }
+  ok('r242', 'as falas das ' + Object.keys(ROTAS).length + ' rotas do tour saem em inglês', ruins.length === 0, ruins.length ? ruins.length + ' falas · ' + amostra(ruins, 4) : ''); }
+{ const ruins = Object.keys(CONQ_DESC).filter(k=>ptq(t(CONQ_DESC[k]))); ok('r307', 'as descrições das ' + Object.keys(CONQ_DESC).length + ' conquistas têm inglês', ruins.length === 0, amostra(ruins.map(k=>k + ': ' + CONQ_DESC[k]), 4)); }
+{ const ruins = PATENTES.map(p=>p.n || p.nome || p[1] || p).filter(x=>typeof x === 'string' && ptq(t(x))); ok('r307', 'as patentes têm inglês', ruins.length === 0, amostra(ruins, 4)); }
+{ const ruins = []; for(const k in FRONTEIRAS){ const f = FRONTEIRAS[k]; const tx = [f.name, f.kind, f.desig].concat((f.quick || []).map(q=>q.join(' : ')), f.facts || [], [f.fict], (f.sections || []).reduce((a, x)=>a.concat([x.t], (x.rows || []).map(r=>[].concat(r).join(' : '))), [])).filter(ptq); if(tx.length) ruins.push(k + ' (' + tx.length + ')'); }
+  if(ruins.length) R.notas.push('fichas de fronteira ainda em português no /en: ' + ruins.join(', ')); else ok('r232', 'as fichas das fronteiras (heliopausa, zona habitável, linha de gelo, eclíptica) estão em inglês', true); }
+{ let n = 0, pt = 0; for(const k in CEU_FICHA){ n++; const f = CEU_FICHA[k]; if([f.kind].concat(f.facts || []).some(ptq)) pt++; }
+  R.notas.push('fichas das figuras do céu: ' + pt + ' de ' + n + ' seguem em português no /en (decisão conhecida desde o r260)'); }
+{ let n = 0, pt = 0; const ex = []; for(const id in ALLBODIES){ const b = ALLBODIES[id]; for(const m of (b.marcos || [])){ if(m[2]){ n++; if(ptq(t(m[2]))){ pt++; if(ex.length < 2) ex.push(id + ': ' + m[2]); } } if(ptq(t(String(m[1])))) pt++; } }
+  R.notas.push('marcos das linhas do tempo: ' + pt + ' rótulos ou falas em português no /en (item da lista de espera) · ' + amostra(ex, 2)); }
+
+/* 5 · o planetário em inglês */
+await tenta('r308', 'planetário em inglês', async ()=>{
+  localAbrirPara('terra', true); await ate(()=>LOCAL.on, 8000); await dorme(900);
+  const tx = lePainel('#localpop').filter(s=>!/^[A-ZÀ-Ý .'-]{3,}$/.test(s) || !LOCAL_CIDADES.some(c=>c[0].toUpperCase() === s.toUpperCase())), pt = tx.filter(ptq);
+  ok('r308', 'o planetário (título, botões, linha de estado, rótulos do céu) está em inglês', /PLANETARIUM/.test(document.getElementById('localtit').textContent) && pt.length === 0, pt.length ? pt.length + ' em português · ' + amostra(pt, 4) : document.getElementById('localtit').textContent);
+  document.getElementById('localnoite').click(); await ate(()=>document.getElementById('localcard').classList.contains('on'), 5000); await dorme(2500);
+  { const t2 = lePainel('#localcard'), p2 = t2.filter(ptq); ok('r303', 'o card ESTA NOITE (TONIGHT) está em inglês', t2.length > 3 && p2.length === 0, p2.length ? amostra(p2, 4) : t2.length + ' textos'); }
+  localFecha();
+});

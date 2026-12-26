@@ -22,9 +22,25 @@ class CDP { constructor(url){ this.ws = new WebSocket(url); this.id = 0; this.pe
   send(method, params){ const id = ++this.id; return new Promise((ok, erro)=>{ this.pend.set(id, {ok, erro}); this.ws.send(JSON.stringify({id, method, params:params || {}})); }); }
   async eval(expr){ const r = await this.send('Runtime.evaluate', {expression:expr, returnByValue:true, awaitPromise:true}); if(r.exceptionDetails) throw new Error('JS: ' + (r.exceptionDetails.exception && r.exceptionDetails.exception.description || r.exceptionDetails.text)); return r.result.value; }
   fecha(){ try{ this.ws.close(); }catch(e){} } }
+let codigo = 0;
 (async ()=>{
   const proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--user-data-dir=' + perfil, '--window-size=' + W + ',' + H, 'about:blank'], {stdio:'ignore'});
-  let cdp = null; const feitos = [];
+  let cdp = null; const feitos = [], achados = [];
+  const AUDITA = `(function(){
+    var W = innerWidth, H = innerHeight, out = [];
+    var nome = function(e){ if(!e) return '?'; return (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '')) + ((e.textContent || '').trim() ? ' "' + (e.textContent || '').trim().slice(0, 18) + '"' : ''); };
+    var vis = function(e){ var r = e.getBoundingClientRect(); if(r.width < 1 || r.height < 1) return false; for(var p = e; p && p.nodeType === 1; p = p.parentElement){ var s = getComputedStyle(p); if(s.display === 'none' || s.visibility === 'hidden' || +s.opacity < 0.05) return false; } return true; };
+    var rola = function(e){ for(var p = e.parentElement; p; p = p.parentElement){ var s = getComputedStyle(p); if(/(auto|scroll)/.test(s.overflowY + ' ' + s.overflowX) && (p.scrollHeight > p.clientHeight + 2 || p.scrollWidth > p.clientWidth + 2)) return true; } return false; };
+    if(document.documentElement.scrollWidth > W + 1) out.push('a página rola de lado (' + document.documentElement.scrollWidth + ' px)');
+    var els = Array.prototype.slice.call(document.querySelectorAll('button, a[href], input, select, .mbadge, .xbtn')).filter(vis);
+    els.forEach(function(e){ if(e.closest('#labels') || rola(e)) return; var r = e.getBoundingClientRect(); if(r.right > W + 2 || r.left < -2 || r.bottom > H + 2 || r.top < -2) out.push('fora da tela: ' + nome(e) + ' [' + Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ']'); });
+    var xs = Array.prototype.slice.call(document.querySelectorAll('.fpx, #cardx2, #localx, #helpx, #missx, #cmpx, #findx, #habpopx, #evtpopx, #novopopx, #playerx, .tphead button, #solalerta .fpx')).filter(vis);
+    xs.forEach(function(x){ var r = x.getBoundingClientRect(), topo = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2);
+      if(!(r.left >= 0 && r.right <= W + 1 && r.top >= 0 && r.bottom <= H + 1)) out.push('✕ fora da tela: ' + nome(x));
+      else if(topo !== x && !x.contains(topo)){ var P = '#help,#cmp,#mission,#finder,#habpop,#evtpop,#satpop,#tourpop,#novopop,#datepop,#cfgpop,#filtpop,#velpop,#player,#localpop,#panel', pa = topo ? topo.closest(P) : null, pb = x.closest(P); if(!(pa && pa !== pb)) out.push('✕ coberto por ' + nome(topo) + ': ' + nome(x)); }
+      if(Math.min(r.width, r.height) < 27.5) out.push('✕ pequeno para o dedo (' + Math.round(r.width) + 'x' + Math.round(r.height) + '): ' + nome(x)); });
+    return JSON.stringify(out.filter(function(v, i, a){ return a.indexOf(v) === i; }).slice(0, 10));
+  })()`;
   try{
     const pg = await esperaJson(60);
     cdp = new CDP(pg.webSocketDebuggerUrl); await cdp.pronto;
@@ -36,14 +52,22 @@ class CDP { constructor(url){ this.ws = new WebSocket(url); this.id = 0; this.pe
     const t0 = Date.now(); let pronto = false;
     while(Date.now() - t0 < 180000){ pronto = await cdp.eval(`(function(){ try{ return typeof ACT !== 'undefined' && !!ACT && !!ACT.scene && document.getElementById('boot').classList.contains('off'); }catch(e){ return false; } })()`).catch(()=>false); if(pronto) break; await dorme(400); }
     if(!pronto) throw new Error('o boot nao fechou');
-    await cdp.eval(`(function(){ ['boasvindas','cmpcard','ceulocal','registro','linhadotempo','satvivo','ceuhoje','subsis','sensores','isspass','ladrilhos'].forEach(k=>TUT.v.add(k)); if(typeof tutFecha === 'function') try{ tutFecha(); }catch(e){} return document.body.className; })()`).then(c=>console.log('body: ' + c));
+    await cdp.eval(`(function(){ (${process.env.CEL_PRIMEIRA ? "['boasvindas']" : "['boasvindas','cmpcard','ceulocal','registro','linhadotempo','lt_intro','satvivo','ceuhoje','subsis','sensores','isspass','ladrilhos','busca','comparar']"}).forEach(k=>TUT.v.add(k)); if(typeof tutFecha === 'function') try{ tutFecha(); }catch(e){} return document.body.className; })()`).then(c=>console.log('body: ' + c));
     async function print(nome, prep){
       try{ if(prep) await cdp.eval('(function(){ try{ ' + prep + ' }catch(e){ return "erro: " + e.message; } return "ok"; })()').then(r=>{ if(r !== 'ok') console.log(nome + ': ' + r); }); }catch(e){ console.log(nome + ': ' + e.message); }
       await dorme(1400);
       const sh = await cdp.send('Page.captureScreenshot', {format:'png'});
       fs.writeFileSync(path.join(SAIDA, nome + '.png'), Buffer.from(sh.data, 'base64'));
       feitos.push(nome);
+      /* r325 · A CONFERÊNCIA DO LAYOUT, além do print: a página não pode rolar de lado, nenhum botão visível pode ficar
+         fora da tela (salvo dentro de uma área que rola) e o ✕ de todo painel aberto tem que estar na tela, por cima
+         de tudo e com pelo menos 28 px para o dedo. Foi assim que o ✕ do planetário ficou sem saída no r299 */
+      try{
+        const r = JSON.parse(await cdp.eval(AUDITA));
+        if(r.length){ achados.push({nome, r}); console.log('  ' + nome + ': ' + r.join(' | ')); }
+      }catch(e){ console.log('  ' + nome + ': a conferência falhou · ' + e.message); }
     }
+    const FECHA = "['help','cmp','mission','finder','habpop','evtpop','satpop','tourpop','novopop','datepop','cfgpop','filtpop','velpop','player'].forEach(function(id){ var e = document.getElementById(id); if(e) e.classList.remove('on'); }); if(typeof HAB !== 'undefined') HAB.rodando = false; if(typeof LOCAL !== 'undefined' && LOCAL.on) localFecha(); if(typeof moreClose === 'function') moreClose();";
     await print('1-casa', '');
     await print('2-menu', "document.getElementById('btnmore').click();");
     await print('3-card-terra', "if(typeof moreClose === 'function') moreClose(); ACTION('focus','terra');");
@@ -63,10 +87,26 @@ class CDP { constructor(url){ this.ws = new WebSocket(url); this.id = 0; this.pe
     await print('15-sol', "trocaEscala(); setTimeout(()=>ACTION('focus','sol'), 1200);");
     await dorme(6000); await print('15b-sol', '');
     await print('16-aviso-clima', "if(typeof tutFecha === 'function') tutFecha(); SOLA.teste = true; SOLA.pronto = true; SOLA.tent = 0; solAlertaTenta();");   /* r324 · o aviso de clima espacial, forçado */
+    /* r325 · mais nove telas que só eram vistas à mão */
+    await print('17-comparar', "var x = document.querySelector('#solalerta .fpx'); if(x) x.click(); " + FECHA + " fecharFicha(); openCompare(ALLBODIES.terra, ALLBODIES.lua);");
+    await print('18-bancada', FECHA + " abrirHab('terra');");
+    await print('19-novidades', FECHA + " novoAbre();");
+    await print('20-rotas', FECHA + " tourToggle();");
+    await print('21-satelites', FECHA + " satCfgAbre();");
+    await print('22-planetario-noite', FECHA + " localAbre(-23.55,-46.63); setTimeout(function(){ document.getElementById('localnoite').click(); }, 500);");
+    await dorme(2500); await print('22b-planetario-noite', '');
+    await print('23-planetario-lua', FECHA + " localAbrirPara('lua', true);");
+    await print('24-ficha-saturno', FECHA + " ACTION('focus','saturno');");
+    await print('25-foco-terra', "fecharFicha(); gotoFocus('terra');");
+    await dorme(3500); await print('25b-foco-terra', '');
+    await print('26-tour', "tourStart ? tourStart('solar') : 0;");
+    await dorme(2500); await print('26b-tour', '');
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
-    console.log('prints: ' + feitos.join(', ') + '\nerros: ' + erros + '\npasta: ' + SAIDA);
+    console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
+    codigo = achados.length ? 1 : 0;
   }catch(e){ console.log('FALHA: ' + e.message); }
   if(cdp) cdp.fecha(); proc.kill();
   await dorme(800);
   try{ fs.rmSync(perfil, {recursive:true, force:true}); }catch(e){}
+  process.exitCode = codigo;
 })();

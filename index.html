@@ -106,7 +106,7 @@ body.touch #topright{z-index:76}
    por cima do ✕ do planetário (z 26, 100vw por 100dvh no toque) e cobria 28 dos
    30px do botão. Como no celular não existe ESC, o painel ficava SEM SAÍDA.
    Vale para os nove modais, e some junto com eles. */
-body.touch:has(#localpop.on,#mission.on,#finder.on,#cmp.on,#help.on,#habpop.on,#evtpop.on,#satpop.on,#tourpop.on) #topright{visibility:hidden;pointer-events:none}
+body.touch:has(#localpop.on,#mission.on,#finder.on,#cmp.on,#help.on,#habpop.on,#evtpop.on,#satpop.on,#tourpop.on,#novopop.on) #topright{visibility:hidden;pointer-events:none}
 body.touch:has(#boot:not(.off)) #topright{visibility:hidden;pointer-events:none}   /* r323 · no toque o topo fica por cima de tudo (z 76) e aparecia sobre a tela de carregamento, clicável antes de o mapa existir */
 /* no desktop tudo fica numa linha só (display:contents), na ordem original */
 #morebtns{display:contents}
@@ -261,6 +261,7 @@ body.preparando #labels{visibility:hidden}   /* r324 · quadro congelado: os ró
   font-family:var(--mono);font-size:9px;line-height:1;cursor:pointer;padding:0}
 #tourpop .tphead button:hover,#novopop .tphead button:hover{color:var(--amber);border-color:var(--amber)}
 #tourpoplista{display:flex;flex-direction:column;gap:6px}
+#tourpoplista > *{flex:0 0 auto}   /* r325 · a lista rola por dentro (com o celular deitado só cabiam 6 das 10 rotas e as outras ficavam cortadas, sem alcance) */
 .tprota{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;
   gap:1px 10px;text-align:left;background:rgba(63,140,255,.05);border:1px solid var(--line2);
   padding:9px 12px;cursor:pointer;transition:border-color .15s, background .15s}
@@ -417,7 +418,7 @@ body.touch #localcard .lc-alvo button{padding:7px 10px;font-size:9px}
 #localmapagrande .tpn{font-family:var(--mono);font-size:8.5px;letter-spacing:1.2px;color:var(--dim2)}
 body.touch #localcard{left:8px;right:8px;width:auto;bottom:8px;max-height:45%}
 body.touch #localinfo{display:none}
-body.touch #localpop{width:100vw;height:100dvh;padding:8px;clip-path:none}
+body.touch #localpop{width:100vw;height:100dvh;padding:8px;clip-path:none;background:#050a15}   /* r325 · tela cheia e opaco: o topo do mapa (marca, rastro, status) vazava por trás do título e dos botões */
 body.touch #localpop::before,body.touch #localpop::after{display:none}   /* r290 · sem chanfro, sem as diagonais */
 body.touch #localbussola{width:60px;height:60px} body.touch #localmapa{width:120px} body.touch #localmapacv{width:120px;height:60px}
 #satpop .tphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;
@@ -895,7 +896,7 @@ body.touch #modebtn::before{left:7px;width:5px;height:5px;margin-top:-2.5px}
 #tutdebug,#dbgtoast,#dbgpromo,#dbgconq{margin-left:8px;background:none;border:1px dashed var(--line2);color:var(--dim2);
   font-family:var(--mono);font-size:7.5px;letter-spacing:1.5px;padding:2px 6px;cursor:pointer;opacity:.6}
 #tutdebug:hover,#dbgtoast:hover,#dbgpromo:hover,#dbgconq:hover{color:var(--amber);border-color:var(--amber);opacity:1}
-body.touch #tut{top:60px;bottom:auto}
+body.touch #tut{top:60px;bottom:auto;background:rgba(6,11,22,.97)}   /* r325 · no toque o balão cai em cima do cabeçalho dos painéis: quase opaco, para o texto de baixo não vazar */
 body.emtraj #tut{bottom:216px;top:auto}
 
 body.touch.emtraj #panel{opacity:0;visibility:hidden;pointer-events:none}
@@ -975,6 +976,7 @@ body.touch #trajclock{bottom:16px}
     border-left:none;border-right:none;border-bottom:none;border-radius:14px 14px 0 0}
   #misscard::before,#misscard::after{display:none}
   #misshead{padding:14px 16px 10px}
+  .missrank .ct{white-space:normal;line-height:1.75;letter-spacing:1.5px}   /* r325 · a 390 px a linha dos contadores passava da tela e o atalho das CONQUISTAS ficava fora dela */
   #missq{padding:13px 16px}
   #missqx{margin-right:10px;width:30px;height:30px}
   #misstools{padding:10px 16px;flex-wrap:nowrap}
@@ -1209,6 +1211,8 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
   #crumbs{font-size:8.5px;letter-spacing:.9px}
   #statuspod{font-size:8px;letter-spacing:1.1px;gap:6px}
   .chev{width:26px;height:26px;font-size:11px} #chevL{right:106px} #chevR{right:74px}
+  /* r325 · a 320 px a barra do tour passava da tela e o ✕ de encerrar ficava fora dela */
+  #tourbar .trow{gap:6px} body.touch #tourbar button{width:28px;height:28px} #tourrota{max-width:30%;font-size:8px;letter-spacing:.8px;padding:5px 3px} #tourbar .tct{display:none}
 }
 </style>
 </head>
@@ -1321,7 +1325,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
   <div id="tip"></div>
   <div id="tourpop">
     <div class="tphead"><span>▸ ROTAS DO TOUR</span><button id="tourpopx">✕</button></div>
-    <div id="tourpoplista"></div>
+    <div id="tourpoplista" class="popscroll"></div>
     <div class="tpn">Sente e assista: a nave navega sozinha, sem cortes. Qualquer toque na cena devolve o controle. Rota concluída rende a conquista EXP-01.</div>
   </div>
   <div id="habpop">
@@ -1564,7 +1568,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <button class="fpx" id="findx" title="Fechar">✕</button>
       <input id="findin" type="text" placeholder="BUSCAR CORPO, SISTEMA OU GALÁXIA…" autocomplete="off" spellcheck="false">
       <ul id="findlist"></ul>
-      <div id="findhint">↑↓ NAVEGA · ENTER TRAVA ROTA · ESC FECHA</div>
+      <div id="findhint"><span class="kb">↑↓ NAVEGA · ENTER TRAVA ROTA · ESC FECHA</span><span class="touchonly">TOQUE NUM NOME PARA IR · SEM DIGITAR, FICAM AS SUGESTÕES DE ONDE VOCÊ ESTÁ</span></div>
     </div>
   </div>
 
@@ -3934,14 +3938,14 @@ PLANETS.push(
   comet:true, orbita:{peri:18.5, afel:28.5, pos:0.85, incl:0.12},
   sys:{orbit:23, size:0.26, speed:2.0, angle:2.4},
   traj:{de:2015, ate:2028},
-  marcos:[[2015,'PERIÉLIO COM A ROSETTA AO LADO'],[2016,'ADEUS, ROSETTA'],[2022,'AFÉLIO'],[2028,'PRÓXIMO PERIÉLIO']],
-  quick:[['NÚCLEO','4,3 × 4,1 km, dois lobos'],['PERÍODO','6,45 anos'],['DISTÂNCIA','1,24-5,68 UA'],['VISITA','Rosetta, 2014-2016'],['POUSO','Philae, 12/11/2014'],['PRÓXIMO PERIÉLIO','2028']],
+  marcos:[['2015-08-13 02:03','PERIÉLIO COM A ROSETTA AO LADO','A sonda acompanha o cometa no ponto mais perto do Sol: jatos de gás e poeira por todo lado.'],['2016-09-30 11:19','ADEUS, ROSETTA','A sonda pousa de propósito no cometa e desliga: está lá até hoje.'],['2018-09-22','AFÉLIO','Perto da órbita de Júpiter, que em novembro de 2018 entorta o plano do cometa e adianta a volta seguinte.'],['2021-11-02','PERIÉLIO SEM VISITA','Dez dias depois ele passa a 63 milhões de km da Terra, a menor distância desde 1982.'],['2025-01-20','AFÉLIO'],['2028-04-09 14:00','PRÓXIMO PERIÉLIO']],
+  quick:[['NÚCLEO','4,3 × 4,1 km, dois lobos'],['PERÍODO','6,43 anos'],['DISTÂNCIA','1,21-5,71 UA'],['VISITA','Rosetta, 2014-2016'],['POUSO','Philae, 12/11/2014'],['PRÓXIMO PERIÉLIO','9 de abril de 2028']],
   visual:{mode:'rocky', c1:'#5a5248', c2:'#7a7266', c3:'#3a342c', scale:6.5, seed:67.0, crater:0.9},
   sections:[
     {t:'A MISSÃO ROSETTA', rows:[['10 anos de viagem','A sonda europeia perseguiu o cometa por uma década antes de alcançá-lo em 2014'],['O pouso','O módulo Philae quicou DUAS vezes e parou de lado numa fenda, mas trabalhou'],['Dois anos juntos','A Rosetta orbitou o cometa durante o periélio inteiro, vendo os jatos acordarem'],['O fim','Em 2016 ela desceu de vez e ficou lá: está pousada no cometa até hoje']]},
     {t:'O PATINHO', rows:[['A forma','Dois lobos colados: ou dois cometas que se encontraram, ou um só que se ergueu'],['O canto','O magnetômetro captou oscilações que viraram o famoso "canto" do 67P'],['Água diferente','A água dele não bate com a dos oceanos: nossa água talvez não venha de cometas assim']]}
   ],
-  facts:['O Philae quicou duas vezes no pouso e ainda assim mandou ciência de dentro de uma fenda.','A Rosetta está pousada nele até hoje, dando a volta no Sol a cada 6,45 anos.','O "canto" do cometa, oscilações magnéticas convertidas em som, virou hit no YouTube.'],
+  facts:['O Philae quicou duas vezes no pouso e ainda assim mandou ciência de dentro de uma fenda.','A Rosetta está pousada nele até hoje, dando a volta no Sol a cada 6,43 anos.','O "canto" do cometa, oscilações magnéticas convertidas em som, virou hit no YouTube.'],
   fict:'A forma de patinho de borracha e o canto misterioso fizeram do 67P o cometa mais querido da internet.', moons:[]},
  {id:'halebopp', name:'HALE-BOPP', desig:'C/1995 O1 · COMETA DE LONGO PERÍODO', kind:'O Grande Cometa de 1997', hab:0, gbar:0.0001, pop:'0',
   quick:[['NÚCLEO','~60 km, um gigante'],['PERÍODO','~2.530 anos'],['PERIÉLIO','1 ABR 1997'],['DESCOBERTA','23 JUL 1995'],['A OLHO NU','18 meses, recorde'],['AFÉLIO','~370 UA']],
@@ -6121,7 +6125,7 @@ const ESCALA_REAL_EL = {   /* [peri UA, afel UA, data do periélio real quando c
   jupiter:[4.951, 5.457, Date.UTC(2023,0,21)], saturno:[9.041, 10.124, Date.UTC(2032,10,24)],
   urano:[18.286, 20.096, Date.UTC(2050,7,4)], netuno:[29.81, 30.33],
   halebopp:[0.914, 370],
-  plutao:[29.7, 49.3], eris:[38.2, 97.6], sedna:[76.2, 1012], halley:[0.586, 35.1], p67:[1.24, 5.68], swift:[0.9595, 51.2], encke:[0.3386, 4.10], tempeltuttle:[0.9764, 19.70], wirtanen:[1.0554, 5.130], giacobini:[1.0134, 5.987], tuttle:[1.0273, 10.373], ponsbrooks:[0.7809, 33.589], thatcher:[0.9207, 110.44], parker:[0.04587, 0.7311]};
+  plutao:[29.7, 49.3], eris:[38.2, 97.6], sedna:[76.2, 1012], halley:[0.586, 35.1], p67:[1.2126, 5.7054], swift:[0.9595, 51.2], encke:[0.3386, 4.10], tempeltuttle:[0.9764, 19.70], wirtanen:[1.0554, 5.130], giacobini:[1.0134, 5.987], tuttle:[1.0273, 10.373], ponsbrooks:[0.7809, 33.589], thatcher:[0.9207, 110.44], parker:[0.04587, 0.7311]};
 /* distância real de cada lua ao centro do corpo, em km (semi-eixo maior) */
 const ESCALA_REAL_LUAS = {
   lua:384400, fobos:9376, deimos:23463,
@@ -6580,6 +6584,7 @@ const FRONTEIRAS = {
     facts:['Vênus está quase na borda da zona habitável e mesmo assim tem 460 graus na superfície.','Europa e Encélado estão muito fora da faixa e têm oceanos de água líquida por aquecimento de maré.','A faixa se afasta com o tempo: o Sol esquenta, e daqui a 1 bilhão de anos a Terra fica do lado de dentro dela.'],
     fict:null}};
 if(I18N) for(const k in FRONTEIRAS){ const f = FRONTEIRAS[k]; if(f.name) f.name = t(f.name); if(f.desig) f.desig = tpal(f.desig); }   /* r232 */
+if(I18N && window.DADOS_EN && window.DADOS_EN.__front) for(const k in window.DADOS_EN.__front){ if(FRONTEIRAS[k]) Object.assign(FRONTEIRAS[k], window.DADOS_EN.__front[k]); }   /* r325 · as cinco fichas em inglês */
 const CEU_NOME = {
   sirius:'SÍRIUS', canopus:'CANOPUS', rigilkent:'RIGIL KENTAURUS', arcturus:'ARCTURUS',
   vegaceu:'VEGA', capella:'CAPELA', rigel:'RIGEL', procyon:'PRÓCION', achernar:'ACHERNAR',
@@ -6625,12 +6630,17 @@ const CEU_NOME = {
   zetaoph:'ZETA OPHIUCHI', sabik:'SABIK', kappaoph:'KAPPA OPHIUCHI', lambdaoph:'LAMBDA OPHIUCHI',
   epseri:'EPSILON ERIDANI', tauceti:'TAU CETI', epsind:'EPSILON INDI',
   '61cyg':'61 CYGNI', lacaille:'LACAILLE 9352', barnardceu:'ESTRELA DE BARNARD'};
+/* r325 · UMA tabela só para "esta estrela do céu é este sistema do atlas". Eram três cópias escritas à mão (a ficha da
+   estrela, o voo da busca e o ENTRAR do sistema) e as três traziam aldebaran:'aldebaran', quando a estrela do
+   catálogo se chama aldeb: Aldebaran era a única das onze sem ENTRAR na ficha do céu e sem voo até o sistema */
+const CEU_SISTEMA = {sirius:'sirius', vegaceu:'vega', rigilkent:'alphacen', betelg:'betelgeuse', antares:'antares', rigel:'rigel', aldeb:'aldebaran', polaris:'polaris', procyon:'procyon', altair:'altair', deneb:'deneb'};
+const SISTEMA_CEU = {}; for(const k in CEU_SISTEMA) SISTEMA_CEU[CEU_SISTEMA[k]] = k;
 /* o que cada classe espectral quer dizer, em português de gente */
 const CLASSE_CEU = {
   O:['azul-violeta', 'Gigante azul, das mais quentes e raras do céu: acima de 30 mil graus'],
   B:['azul', 'Azul e quente, entre 10 e 30 mil graus, vida curta e fim explosivo'],
   A:['branca', 'Branca, com uns 8 a 10 mil graus: a classe de Sírius e Vega'],
-  F:['branco-amarelada', 'Amarelo-esbranquiada, um pouco mais quente que o Sol'],
+  F:['branco-amarelada', 'Amarelo-esbranquiçada, um pouco mais quente que o Sol'],
   G:['amarela', 'Amarela, a mesma classe do nosso Sol, com uns 5.500 graus'],
   K:['alaranjada', 'Laranja e mais fria que o Sol: as mais longevas da vizinhança'],
   M:['vermelha', 'Vermelha e fria: ou uma anã pequena, ou uma supergigante moribunda']};
@@ -7139,6 +7149,16 @@ function localRotMundo(m, ms){
      A primeira versão usava -(z × y) na segunda linha, que é x de novo: a matriz tinha duas linhas iguais e a Terra
      caía 10 graus ABAIXO do horizonte vista do centro do lado visível da Lua (pego pela sonda de física do r308) */
   return {P:[no[0], no[1], no[2], pb[0], pb[1], pb[2], zb[0], zb[1], zb[2]], W:W*D2R};
+}
+/* r325 · a orientação do equador de um mundo (LOCAL_MUNDOS: polo a0/d0 da IAU) como quaternion de MUNDO da cena: o x
+   local é o nó Q do equador do corpo sobre o equador da Terra, o y local é o polo. Equatorial -> eclíptica J2000
+   (giro de -23,44 graus em x) -> cena (x_ecl, z_ecl, -y_ecl). Com o giro W em y por cima, o meridiano zero cai no lugar */
+function quatIAU(m){
+  const a0 = m.a0*D2R, d0 = m.d0*D2R, e = 23.4392911*D2R, ce = Math.cos(e), se = Math.sin(e);
+  const cena = (x, y, z)=>new THREE.Vector3(x, -y*se + z*ce, -(y*ce + z*se));
+  const X = cena(-Math.sin(a0), Math.cos(a0), 0).normalize(), Y = cena(Math.cos(d0)*Math.cos(a0), Math.cos(d0)*Math.sin(a0), Math.sin(d0)).normalize();
+  const Z = new THREE.Vector3().crossVectors(X, Y).normalize();
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
 }
 function localCalcMundo(ms, lat, lon){
   const mundo = LOCAL.mundo || 'terra';
@@ -8344,7 +8364,7 @@ function solVerCard(){
   if(ACT && ACT.kind === 'system' && ST.sys === 'sol'){ ACTION('focus', 'sol'); return; }
   if(ACT && ACT.kind === 'focus' && ST.body === 'sol') return;
   gotoSystem('sol');
-  setTimeout(()=>{ if(ACT && ACT.kind === 'system' && ST.sys === 'sol' && !(ST.mapCard && ST.mapCard.id === 'sol')) ACTION('focus', 'sol'); }, 1300);
+  quandoCena(()=>ACT && ACT.kind === 'system' && ST.sys === 'sol', ()=>setTimeout(()=>{ if(ACT && ACT.kind === 'system' && ST.sys === 'sol' && !(ST.mapCard && ST.mapCard.id === 'sol')) ACTION('focus', 'sol'); }, 700));
 }
 function solXNivel(cls){ const c = String(cls || '')[0]; return c === 'X' ? t('EXPLOSÃO FORTE') : c === 'M' ? t('EXPLOSÃO MÉDIA') : c === 'C' ? t('ATIVO') : t('CALMO'); }
 function solXAlerta(){ return !!(SOLX.pronto && SOLX.agora && /^[MX]/.test(SOLX.agora.classe)); }
@@ -8623,6 +8643,14 @@ function lancDesmonta(){
   LANC.grupo = null; LANC.picks = []; LANC.lbl = null; LANC.act = null;
   if(ST.mapCard && ST.mapCard.type === 'lanc'){ ST.mapCard = null; uiSync(); }
 }
+/* r325 · o PRÓXIMO é o primeiro que ainda não subiu (com 20 minutos de folga depois do T-0, para a subida ficar com
+   o nome); só sem nenhum pela frente vale o mais recente. Antes o rótulo ficava no que tinha a hora mais antiga da
+   lista, e a lista guarda um dia para trás: um foguete que subiu de manhã passava o dia como "o próximo", em T+14 h */
+function lancProximo(lista){
+  const fut = lista.filter(q=>q.net > SIMT.data - 1200000);
+  if(fut.length) return fut.reduce((a, b)=>(b.net < a.net ? b : a));
+  return lista.length ? lista.reduce((a, b)=>(b.net > a.net ? b : a)) : null;
+}
 function lancMonta(){
   const mesh = satVivoTerra(); if(!mesh) return false;
   const KM = ESCR_UA/149597870, R = 6371*KM*1.004;
@@ -8637,15 +8665,15 @@ function lancMonta(){
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(x, y, z));   /* o cone em pé sobre a base */
     m.userData = {act:'lanc', id:q.i, r:KM*300};
     g.add(m); LANC.picks.push(m); ACT.pickables.push(m);
-    if(!prox || q.net < prox.net) prox = q;
   }
+  prox = lancProximo(futuros); LANC.montados = futuros;
   g.visible = !LOCAL.sel;
   mesh.add(g);
   LANC.grupo = g; LANC.act = ACT;
   if(prox){
-    const anc = LANC.picks[futuros.indexOf(prox)];
-    const L = {el:makeLabel(prox.foguete.toUpperCase() + ' · ' + lancContagem(prox.net), 'faint mini', ()=>ACTION('lanc', prox.i)), mini:true, lid:'lanc_' + prox.i, lidPai:'terra', escrMr:0.0005,
-      get:v=>{ anc.getWorldPosition(v); v.y += Math.max(0.00003, CAM.dist*0.012); }};
+    LANC.lblK = futuros.indexOf(prox);
+    const L = {el:makeLabel(prox.foguete.toUpperCase() + ' · ' + lancContagem(prox.net), 'faint mini', ()=>ACTION('lanc', LANC.lblId)), mini:true, lid:'lanc', lidPai:'terra', escrMr:0.0005,
+      get:v=>{ const anc = LANC.picks[LANC.lblK]; if(!anc) return; anc.getWorldPosition(v); v.y += Math.max(0.00003, CAM.dist*0.012); }};
     ACT.labels.push(L); LANC.lbl = L; LANC.lblId = prox.i;
   }
   return true;
@@ -8658,6 +8686,7 @@ function lancTick(){
   LANC.q++;
   if(LANC.q % 30 === 0){
     /* a contagem viva: no rótulo do próximo e na linha AGORA da ficha aberta */
+    if(LANC.lbl && LANC.montados){ const px = lancProximo(LANC.montados); if(px && px.i !== LANC.lblId){ LANC.lblId = px.i; LANC.lblK = LANC.montados.indexOf(px); } }   /* r325 · o relógio andou: o nome passa para o seguinte */
     if(LANC.lbl && LANC.lbl.el && LANC.lblId !== undefined){ const q = LANC.lista[LANC.lblId]; if(q) LANC.lbl.el.textContent = q.foguete.toUpperCase() + ' · ' + lancContagem(q.net); }
     if(ST.mapCard && ST.mapCard.type === 'lanc'){ const el = document.getElementById('liveinfo'), q = LANC.lista[ST.mapCard.id]; if(el && q) el.textContent = lancLinha(q); }
   }
@@ -8671,7 +8700,7 @@ function lancIrAoT0(q){
   if(typeof feito === 'function') feito('lancamento');   /* r307 */
 }
 function lancVerBase(q){
-  const anc = LANC.picks[LANC.lista.filter(x=>x.net > SIMT.data - 86400000).indexOf(q)];
+  const anc = LANC.picks[(LANC.montados || []).indexOf(q)];   /* r325 · a lista que foi MONTADA: refazer o filtro com o relógio andado trocava a base */
   const pk = acharPick('terra'); if(!anc || !pk) return;
   const c = new THREE.Vector3(), p = new THREE.Vector3(); pk.getWorldPosition(c); anc.getWorldPosition(p);
   const d = p.sub(c).normalize();
@@ -8712,14 +8741,16 @@ function exoCarrega(){
   /* r313 · a carga mora no exoGarante (o ENTRAR por link também precisa dela) */
   exoGarante().then(()=>{
     EXO.carregando = false;
-    showHint(t('EXOPLANETAS') + ' · ' + EXO.dados.p.length + ' ' + t('planetas em') + ' ' + EXO.dados.h.length + ' ' + t('estrelas · NASA Exoplanet Archive'));
+    showHint(t('EXOPLANETAS') + ' · ' + EXO.dados.p.length + ' ' + t('planetas em') + ' ' + EXO.dados.h.filter(x=>x[4] > 0).length + ' ' + t('estrelas · NASA Exoplanet Archive'));
     if($('#evtpop').classList.contains('on')) evtRender();
   }).catch(e=>{ EXO.carregando = false; showHint(t('EXOPLANETAS: NÃO CARREGOU') + ' · ' + e.message); });
 }
-function exoDesmonta(){
+function exoDesmonta(manter){
   for(const k of ['pts', 'ptsT']){ const o = EXO[k]; if(o){ if(o.parent) o.parent.remove(o); o.geometry.dispose(); o.material.dispose(); } EXO[k] = null; }
   EXO.act = null;
-  if(ST.mapCard && ST.mapCard.type === 'exo'){ ST.mapCard = null; uiSync(); }
+  /* r325 · "manter" é a remontagem do próprio tique: achar uma estrela do censo pela busca com a camada desligada
+     abria a ficha e, no quadro seguinte, a montagem da camada a fechava */
+  if(!manter && ST.mapCard && ST.mapCard.type === 'exo'){ ST.mapCard = null; uiSync(); }
 }
 function exoMonta(){
   if(!ACT || !ACT.sceneCeu || !EXO.pronto) return false;
@@ -8733,15 +8764,16 @@ function exoMonta(){
     m.frustumCulled = false; m.userData.idx = idx; m.renderOrder = -2;
     ACT.sceneCeu.add(m); return m;
   };
-  EXO.pts = mk(x=>!x[5], 0x8fb8ff, QLOW ? 3.4 : 3.0);
-  EXO.ptsT = mk(x=>!!x[5], 0x7fe8a8, QLOW ? 4.6 : 4.2);
+  /* r325 · estrela com zero planetas é a que saiu do arquivo (planeta desmentido): o número dela fica reservado no exo.js para os links antigos não mudarem de dono, mas ela não é desenhada, clicada nem achada na busca */
+  EXO.pts = mk(x=>!x[5] && x[4] > 0, 0x8fb8ff, QLOW ? 3.4 : 3.0);
+  EXO.ptsT = mk(x=>!!x[5] && x[4] > 0, 0x7fe8a8, QLOW ? 4.6 : 4.2);
   EXO.act = ACT;
   return true;
 }
 function exoTick(){
   if(!EXO.pronto){ if(!EXO.carregando && !EXO.erro) exoCarrega(); return; }
   if(!(ACT && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && ACT.sceneCeu)){ if(EXO.pts) exoDesmonta(); return; }
-  if(EXO.act !== ACT || !EXO.pts){ exoDesmonta(); if(!exoMonta()) return; }
+  if(EXO.act !== ACT || !EXO.pts){ exoDesmonta(true); if(!exoMonta()) return; }
   /* acende quando o zoom sai da vizinhança do Sol e apaga na escala do universo */
   const dLy = CAM.dist/(LY_UA*ESCR_UA);
   const op = Math.max(0, Math.min(1, (dLy - 8)/60))*Math.max(0, Math.min(1, (400000 - dLy)/200000));
@@ -8755,7 +8787,7 @@ function exoPickPx(x, y, R){
   let best = -1, bd = 1e9;
   camCeu.position.copy(camera.position); camCeu.quaternion.copy(camera.quaternion); camCeu.fov = camera.fov; camCeu.aspect = camera.aspect; camCeu.updateProjectionMatrix(); camCeu.updateMatrixWorld();
   for(let i = 0; i < H.length; i++){
-    const s = H[i]; _exoV.copy(dirCeu(s[1], s[2])).normalize().multiplyScalar(s[3]*UNAL).project(camCeu);
+    const s = H[i]; if(!s[4]) continue; _exoV.copy(dirCeu(s[1], s[2])).normalize().multiplyScalar(s[3]*UNAL).project(camCeu);
     if(_exoV.z > 1) continue;
     const px = (_exoV.x + 1)/2*W + CRECT.left, py = (1 - _exoV.y)/2*Hh + CRECT.top;
     const d = Math.hypot(px - x, py - y); if(d < bd){ bd = d; best = i; }
@@ -8957,11 +8989,11 @@ const ESCALA_REAL_NODO = {
   plutao:[17.140, 110.304, 113.765],
   parker:[3.395, 76.649, 68.456],   /* r315 · a Parker ganhou o plano real (JPL Horizons, elementos osculadores de 1 JUN 2025) */
   eris:[43.9, 36.0, 151.0], sedna:[11.9, 145.0, 311.0],
-  halebopp:[89.43, 282.47, 130.59], halley:[162.2, 59.1, 112.0], p67:[7.04, 50.1, 12.8], swift:[113.45, 139.38, 153.0], encke:[11.38, 334.14, 187.18], tempeltuttle:[162.49, 235.27, 172.50], wirtanen:[11.75, 82.16, 356.34], giacobini:[32.00, 195.40, 172.81], tuttle:[54.98, 270.34, 207.51], ponsbrooks:[74.19, 255.86, 198.99], thatcher:[79.77, 31.87, 213.45]};
+  halebopp:[89.43, 282.47, 130.59], halley:[162.2, 59.1, 112.0], p67:[3.866, 36.283, 22.242], swift:[113.45, 139.38, 153.0], encke:[11.38, 334.14, 187.18], tempeltuttle:[162.49, 235.27, 172.50], wirtanen:[11.75, 82.16, 356.34], giacobini:[32.00, 195.40, 172.81], tuttle:[54.98, 270.34, 207.51], ponsbrooks:[74.19, 255.86, 198.99], thatcher:[79.77, 31.87, 213.45]};
 const ESCALA_REAL_T = {mercurio:0.2408467, venus:0.6151973, terra:1.0000174,
   marte:1.8808476, jupiter:11.862615, saturno:29.447498, urano:84.016846,
   netuno:164.79132, plutao:247.92065, eris:561.2, sedna:12676,
-  halebopp:2533, halley:75.84, p67:6.434, swift:133.28, encke:3.307, tempeltuttle:33.24, wirtanen:5.439, giacobini:6.549, tuttle:13.610, ponsbrooks:71.25, thatcher:415.0, parker:0.24214};
+  halebopp:2533, halley:75.84, p67:6.4333, swift:133.28, encke:3.307, tempeltuttle:33.24, wirtanen:5.439, giacobini:6.549, tuttle:13.610, ponsbrooks:71.25, thatcher:415.0, parker:0.24214};
 const ESCALA_REAL_ANC = {
   mercurio:{ma:174.794, ep:946728000000}, venus:{ma:50.447, ep:946728000000},
   terra:{ma:357.517, ep:946728000000}, marte:{ma:19.412, ep:946728000000},
@@ -8970,7 +9002,7 @@ const ESCALA_REAL_ANC = {
   plutao:{ma:14.862, ep:946728000000},
   eris:{ma:212, ep:Date.UTC(2026,5,9)}, sedna:{ma:358.6, ep:Date.UTC(2026,5,9)},
   /* cometas: a âncora é a PASSAGEM PELO PERIÉLIO (ma=0 na data), do SBDB */
-  halebopp:{ma:0, ep:Date.UTC(1997,3,1,3,16)}, halley:{ma:0, ep:Date.UTC(1986,1,9,11,22)}, p67:{ma:0, ep:Date.UTC(2015,7,13,2,8)}, swift:{ma:0, ep:Date.UTC(1992,11,12)}, encke:{ma:0, ep:Date.UTC(2023,9,22,7)}, tempeltuttle:{ma:0, ep:Date.UTC(1998,1,28,2)}, wirtanen:{ma:0, ep:Date.UTC(2018,11,12,22,21)}, giacobini:{ma:0, ep:Date.UTC(2018,8,10,6,23)}, tuttle:{ma:0, ep:Date.UTC(2008,0,27,0,26)}, ponsbrooks:{ma:0, ep:Date.UTC(2024,3,21,15,9)}, thatcher:{ma:0, ep:Date.UTC(1861,5,3,21)}, parker:{ma:0, ep:Date.UTC(2025,5,19,9,8)}};
+  halebopp:{ma:0, ep:Date.UTC(1997,3,1,3,16)}, halley:{ma:0, ep:Date.UTC(1986,1,9,11,22)}, p67:{ma:0, ep:Date.UTC(2028,3,9,14,1)}   /* r325 · o periélio de 9 ABR 2028, da solução do JPL de 26 DEZ 2026 (e 0,6494, q 1,2126, i 3,866, nó 36,283, w 22,242): a órbita de 2015 (i 7,04, nó 50,1) deixou de valer quando o cometa passou por Júpiter em 2018, e o mapa o punha 8 por cento longe demais */, swift:{ma:0, ep:Date.UTC(1992,11,12)}, encke:{ma:0, ep:Date.UTC(2023,9,22,7)}, tempeltuttle:{ma:0, ep:Date.UTC(1998,1,28,2)}, wirtanen:{ma:0, ep:Date.UTC(2018,11,12,22,21)}, giacobini:{ma:0, ep:Date.UTC(2018,8,10,6,23)}, tuttle:{ma:0, ep:Date.UTC(2008,0,27,0,26)}, ponsbrooks:{ma:0, ep:Date.UTC(2024,3,21,15,9)}, thatcher:{ma:0, ep:Date.UTC(1861,5,3,21)}, parker:{ma:0, ep:Date.UTC(2025,5,19,9,8)}};
 /* dia sideral de cada planeta em dias terrestres (negativo = retrógrado) */
 const ESCALA_REAL_DIA = {sol:25.38, mercurio:58.65, venus:-243.0, terra:0.997, marte:1.026,   /* r321 · o Sol: 25,38 d sideral no equador (sem a entrada ele girava uma vez por dia no foco) */
   jupiter:0.414, saturno:0.444, urano:-0.718, netuno:0.671};
@@ -9423,15 +9455,30 @@ function buildSystem(sysId, spin0){
       bg.group.quaternion.copy(qH.invert().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -23.4392911*Math.PI/180)));
       bg.group.userData.eqJ2000 = true;
     }
+    /* r325 · MARTE NO EIXO E NO MERIDIANO DE VERDADE. Marte ainda era virado para o Sol pela busca do r165
+       (apontarSubsolar: zera o giro, mede para onde a longitude aponta e corrige), que com o eixo deitado 25 graus
+       acerta só o azimute: medido na malha em 26 DEZ 2026, o Sol a pino caía 4,1 graus longe do relógio marciano.
+       Agora é como a Terra do r316: o grupo recebe a orientação do equador de Marte (o polo da IAU, ascensão reta
+       317,68143 e declinação 52,88650, levado do equador da Terra para a eclíptica da cena) e o giro em volta
+       dele é o ângulo W do meridiano zero (176,630 + 350,891982443297 graus por dia), os mesmos números com que
+       o planetário de Marte já girava o céu (LOCAL_MUNDOS.marte). O dia e a noite saem sozinhos, no lugar certo */
+    if(p.id === 'marte' && sysId === 'sol' && aoVivoP && typeof LOCAL_MUNDOS !== 'undefined' && LOCAL_MUNDOS.marte){
+      const qH = new THREE.Quaternion(); holder.getWorldQuaternion(qH);
+      bg.group.quaternion.copy(qH.invert().multiply(quatIAU(LOCAL_MUNDOS.marte)));
+      bg.group.userData.iau = LOCAL_MUNDOS.marte;
+    }
     if(escrAtivo && (p.sonda || p.satelite || p.foguete || p.nave)) navesAng.push({g:bg.group, base:p.sys.size*2.6});
     fadeObjs[p.id] = bg.group;   /* encolhe no mergulho, menos o corpo visado */
     /* r165 · com o mapa de verdade na cara do planeta o giro deixa de ser
        decorativo: a longitude que está debaixo do Sol tem que ser a de agora.
        O spinner escrevia spinAcc por cima e jogava tudo para um lugar
        qualquer, e era esse o bug que ele viu comparando com o NASA Eyes */
+    /* r325 · o else volta para o if DELE: o r301 pôs a linha das peles no meio, e o giro decorativo passou a depender de
+       o corpo ter ladrilho e não de girar pelo Sol (no cênico a Terra e Marte ganhavam um spinner que o laço desfazia
+       a cada quadro). A regra do r78 de novo: nunca inserir código entre um if e o seu else */
     if(aoVivoP) liveGiro.push({mesh:bg.mesh, grupo:bg.group, id:p.id});
-    if(escrAtivo && bg.mesh && typeof LADR_CORPOS !== 'undefined' && LADR_CORPOS[p.id]) peles.push({id:p.id, mesh:bg.mesh});   /* r301 · o id: Marte tem relógio próprio no lonSubsolar */
     else { bg.mesh.rotation.y = spinAcc; spinners.push({obj:bg.mesh, spd:0.25, id:p.id}); }
+    if(escrAtivo && bg.mesh && typeof LADR_CORPOS !== 'undefined' && LADR_CORPOS[p.id]) peles.push({id:p.id, mesh:bg.mesh});   /* r301 · o id: Marte tem relógio próprio no lonSubsolar */
     let cometFx = null;
     if(p.comet){
       const mkTail = (sx, sy, op)=>{
@@ -9532,7 +9579,13 @@ function buildSystem(sysId, spin0){
         const qOrb = (m.quick || []).find(q=>/ÓRBITA/.test(q[0]));
         const mDias = qOrb ? diasDaOrbita(qOrb[1]) : 0;
         /* lua retrógrada (Tritão): período NEGATIVO, a mini orbita ao contrário */
-        orbiters.push({holder:mh, spd:1.5 + (mi%3)*0.5, orb:0,
+        /* r325 · a Lua não gira mais pelo período médio: quem a põe no lugar, a cada quadro, é a efeméride (luaPoe) */
+        const ehLua = !!(luaFix && luaFix.mh === mh);
+        /* r325 · a face de sempre para a Terra: a longitude 0 da Lua (o meio do lado visível) fica no x local da malha, e a
+           malha nascia com o x apontando para FORA: medido, a Terra ficava sobre a longitude 180, ou seja, o mapa mostrava
+           o lado oculto para nós (e os ladrilhos do LRO vinham de costas) */
+        if(ehLua) mg2.mesh.rotation.y = Math.PI;
+        if(!ehLua) orbiters.push({holder:mh, spd:1.5 + (mi%3)*0.5, orb:0,
           tDias:mDias * (m.retro ? -1 : 1)});
         /* anel de órbita da lua, bem apagado, e registro no filtro de objetos:
            esconder o planeta esconde as luas junto (são filhas do holder dele) */
@@ -9546,6 +9599,7 @@ function buildSystem(sysId, spin0){
         holder.add(anelLua);
         if(elip) elip.extras.push(anelLua);
         selReg.orbits.push({id:m.id, mat:anelLua.material, obj:anelLua, cls:'lua', c:LINHA.lua.cor, o:LINHA.lua.op});
+        if(ehLua){ luaFix.grp = mg2.group; luaFix.pk = mpk; luaFix.anel = anelLua; luaFix.mr = mr; luaFix.real = !!(escrAtivo && ESCALA_REAL_LUAS.lua); }
         const mgp = mg2.group;
         labels.push({el:makeLabel(m.name, 'faint mini', ()=>ACTION('focus', m.id)),
           /* r158: o piso fixo de 0.001 deixava o nome da Lua boiando bem
@@ -9776,17 +9830,49 @@ function buildSystem(sysId, spin0){
   avancarAnos((SIMT.data - SIM_HOJE)/MS_ANO);
   /* a Lua nasce na FASE real: o mesmo ângulo em relação ao Sol que a cena de
      foco usa, então entrar na Terra não teleporta a Lua de lugar */
-  if(luaFix){
-    const pT = luaFix.mh.getWorldPosition(new THREE.Vector3());
-    const sunAz = Math.atan2(-pT.z, -pT.x);
-    /* r156 · BUG DE MEIA VOLTA: na lua NOVA (ang 0) ela fica ENTRE a Terra e o
-       Sol, e na CHEIA (ang pi) do lado oposto. O código somava um pi a mais,
-       então na cheia a Lua ia parar do lado do Sol. Ele pegou comparando com
-       o eclipse lunar de 28 AGO 2026, que exige Sol, Terra e Lua nessa ordem */
-    const alvoLua = sunAz + faseDaLua().ang;
-    /* rotation.y gira +x para -z: o ângulo de mundo é o negativo da soma */
-    luaFix.mh.rotation.y = -alvoLua - luaFix.holder.rotation.y;
+  /* r325 · A LUA NO LUGAR DE VERDADE. A conta antiga (r102, r156) punha a Lua pelo ângulo da FASE somado ao rumo do
+     Sol e desfazia o giro do pai lendo holder.rotation.y, e dali em diante ela andava pelo período médio. Medido contra
+     o JPL Horizons em 26 DEZ 2026 (tools/aovivo.js): 51 graus fora. Eram dois erros somados, e os dois sumiam na Lua
+     cheia (por isso o teste do eclipse de 28 AGO passou): (1) o sinal da elongação estava espelhado (na cena o ângulo de
+     mundo é MENOS a longitude da eclíptica, r132: a minguante ia para o lado da crescente); (2) o pai da Lua no 1:1 é
+     orientado por QUATERNION (a cadeia de nós da órbita da Terra), e rotation.y lido dele é a decomposição de Euler,
+     que para ângulos acima de 90 graus devolve o suplemento com x e z em 180 (a lição do r179). Agora nada é
+     reconstruído: a cada quadro a direção geocêntrica da Lua sai da efeméride (localLua, Meeus cap. 47: longitude,
+     LATITUDE e DISTÂNCIA), vai para o espaço do pai pela inversa do quaternion de mundo dele, e o eixo x do suporte
+     da Lua aponta para lá (a mesma face segue virada para a Terra, como antes). No 1:1 a distância é a da data
+     (perigeu 356 mil km, apogeu 407 mil); no cênico, a desenhada. O anel da órbita acompanha: a elipse média
+     (a 384.400 km, e 0,0549) no plano inclinado 5,145 graus, com o nó e o perigeu da data (Meeus cap. 47), então
+     a Lua anda em cima da linha e os eclipses só acontecem onde o anel cruza o plano da Terra */
+  const _luV = new THREE.Vector3(), _luU = new THREE.Vector3(), _luZ = new THREE.Vector3(), _luM = new THREE.Matrix4(), _luQ = new THREE.Quaternion();
+  let luaAnelMs = -1e18, luaMsViagem = null;
+  /* da eclíptica da data para a J2000 das órbitas: a precessão geral, 50,29 segundos de arco por ano */
+  const luaPrec = ms=>0.00024381*((ms - 946728000000)/MS_ANO);
+  function luaPoe(ms){
+    if(!luaFix || !luaFix.grp || typeof localLua !== 'function') return;
+    const L = localLua(ms), lam = L.lam - luaPrec(ms), cb = Math.cos(L.beta);
+    luaFix.holder.getWorldQuaternion(_luQ).invert();
+    _luV.set(cb*Math.cos(lam), Math.sin(L.beta), -cb*Math.sin(lam)).applyQuaternion(_luQ).normalize();
+    _luU.set(0, 1, 0); _luZ.crossVectors(_luV, _luU).normalize(); _luU.crossVectors(_luZ, _luV).normalize();
+    luaFix.mh.quaternion.setFromRotationMatrix(_luM.makeBasis(_luV, _luU, _luZ));
+    const un = luaFix.real ? ESCR_UA/149597870 : luaFix.mr/384400;   /* unidades de cena por km */
+    if(luaFix.real){ const d = L.r*un; luaFix.grp.position.x = d; luaFix.pk.position.x = d; }
+    /* o anel: refeito quando a data anda mais de um dia (o nó dá a volta em 18,6 anos, o perigeu em 8,85) */
+    if(Math.abs(ms - luaAnelMs) > 86400000 && luaFix.anel){
+      luaAnelMs = ms;
+      const T = (ms/86400000 + 2440587.5 - 2451545)/36525, pr = luaPrec(ms);
+      const no = (125.0445479 - 1934.1362891*T)*Math.PI/180 - pr, peri = (83.3532465 + 4069.0137287*T)*Math.PI/180 - pr, w = peri - no;
+      const inc = 5.145*Math.PI/180, a = 384400, e = luaFix.real ? 0.0549 : 0, at = luaFix.anel.geometry.attributes.position, n = at.count;
+      const cO = Math.cos(no), sO = Math.sin(no), ci = Math.cos(inc), si = Math.sin(inc);
+      for(let k = 0; k < n; k++){
+        const nu = k/n*Math.PI*2, r = a*(1 - e*e)/(1 + e*Math.cos(nu))*un, u = nu + w, cu = Math.cos(u), su = Math.sin(u);
+        const xe = r*(cO*cu - sO*su*ci), ye = r*(sO*cu + cO*su*ci), ze = r*su*si;
+        _luZ.set(xe, ze, -ye).applyQuaternion(_luQ);
+        at.setXYZ(k, _luZ.x, _luZ.y, _luZ.z);
+      }
+      at.needsUpdate = true; luaFix.anel.geometry.computeBoundingSphere();
+    }
   }
+  luaPoe(SIMT.data);
   let simPrev = SIMT.data;
   /* zona habitável: o anel verde tênue onde água líquida é possível */
   let hzRing = null, hzLbl = null;
@@ -10471,8 +10557,10 @@ function buildSystem(sysId, spin0){
       }
       const msV = SIMT.data + anos*MS_ANO;
       for(const f of fugasReais){ if(TRAJ && TRAJ.id === f.id && TRAJ.fase !== 'volta') continue; posFuga(f, msV); }
+      luaMsViagem = msV;   /* r325 · a Lua acompanha a data da viagem */
     },
     tempoLivre:()=>{
+      luaMsViagem = null;
       for(const o of orbiters){ if(o.base != null){ o.holder.rotation.y = o.base; o.base = null; } }
       for(const e of elipticos){ if(e.base != null){ e.th = e.base; e.base = null; elipAvanca(e, 0); } }
       for(const f of fugasReais) posFuga(f, SIMT.data);
@@ -10497,6 +10585,7 @@ function buildSystem(sysId, spin0){
         /* luas com período real já avançam dentro de avancarAnos(danos) */
         for(const o of orbiters) if(!o.orb && !o.tDias) o.holder.rotation.y += o.spd*dt*0.05;
       }
+      luaPoe(luaMsViagem !== null && TRAJ ? luaMsViagem : SIMT.data);   /* r325 · a Lua pela efeméride, depois de os pais andarem */
       /* zoom fundo: as linhas de órbita se apagam e o mapa vira, na prática,
          o sistema planetário (a seleção é restaurada ao afastar; applySel
          também zera o registro para não guardar opacidade velha) */
@@ -10747,6 +10836,7 @@ function buildSystem(sysId, spin0){
           apontarLon(lv.mesh, -80.6 - 360*(TRAJ.ano1 - TRAJ.ano0)*TRAJ.prog, TRAJ.lancAz);
         } else
         if(lv.grupo.userData.eqJ2000) lv.mesh.rotation.set(0, localGMST(SIMT.data + ((typeof TRAJ !== 'undefined' && TRAJ && TRAJ.spinMs) ? TRAJ.spinMs : 0))*Math.PI/180, 0);   /* r316 · o tempo sideral */
+        else if(lv.grupo.userData.iau){ const mI = lv.grupo.userData.iau, dI = SIMT.data/86400000 + 2440587.5 - 2451545; lv.mesh.rotation.set(0, (((mI.w0 + mI.w1*dI) % 360) + 360) % 360*Math.PI/180, 0); }   /* r325 · o meridiano zero da IAU */
         else apontarSubsolar(lv.mesh, Math.atan2(-_lzA.z, -_lzA.x), SIMT.data + ((typeof TRAJ !== 'undefined' && TRAJ && TRAJ.spinMs) ? TRAJ.spinMs : 0), lv.id);
       }
       /* rastro elíptico acompanha o relógio (e a linha do tempo) */
@@ -14585,6 +14675,19 @@ function fadeInStep(now){
   if(k >= 1){ FADEIN = null; if(ACT) ACT._acesa = true; }
 }
 
+/* r325 · "DEPOIS QUE A CENA ESTIVER DE PÉ". A troca com cortina só monta a cena nova 330 ms depois do pedido (e, com
+   gráficos novos compilando, mais ainda): um setTimeout de tempo fixo menor que isso olhava a cena VELHA e o passo
+   seguinte se perdia calado. Era o caso da troca do cênico para o 1:1 estando na galáxia (250 ms: o voo de volta ao
+   nível da galáxia nunca saía, e o mapa abria em casa). Quem precisa agir na cena nova espera por ela */
+function quandoCena(pronta, fn, prazo){
+  const t0q = performance.now();
+  const olha = ()=>{
+    let okq = false; try{ okq = !!pronta() && !PREP.hold; }catch(e){}
+    if(okq){ fn(); return; }
+    if(performance.now() - t0q < (prazo || 9000)) setTimeout(olha, 90);
+  };
+  setTimeout(olha, 90);
+}
 function fadeSwap(text, fn){
   AUDIO.sfx('warp');
   const f = $('#fader');
@@ -14844,10 +14947,26 @@ function ladrData(){
   const d = new Date(Math.min(SIMT.data, hoje0 - 1));
   return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
 }
-function ladrUrl(L, col, row, data, cfg){
+/* r325 · A CAMADA DO DIA TEM TRÊS SATÉLITES. O instrumento é o mesmo (VIIRS) em três satélites, e o motor só
+   conhecia o mais velho, o Suomi NPP. Em 3 NOV 2026 o GIBS parou de publicar a camada dele (medido em 26 DEZ por
+   tools/fontes.js: 200 até 2 NOV 2026, 404 dali em diante) e o tapete caiu calado na reserva: desde então a Terra de
+   perto mostrava o Blue Marble fixo de 2004, e não a foto de ontem. Agora a data escolhe a ordem: até 2 NOV 2026 o
+   Suomi NPP primeiro (existe desde 24 NOV 2015) e o NOAA-20 de reserva (desde 5 JAN 2018); depois disso o NOAA-20 e o
+   NOAA-21. Ladrilho que falha ou vem preto num satélite tenta o seguinte (as faixas sem dado de cada um caem em
+   lugares diferentes) e só então vale o Blue Marble. Uma camada que falha seis vezes seguidas num dia, sem acertar
+   nenhuma, descansa naquele dia: se outro satélite sair do ar, a reserva assume sem dobrar os pedidos */
+const LADR_SNPP_FIM = Date.UTC(2026, 10, 2, 23, 59, 59), LADR_N20_INI = Date.UTC(2018, 0, 5);
+const LADR_RUIM = new Map();   /* 'camada|data' -> falhas seguidas (negativo = já acertou uma vez, nunca descansa) */
+function ladrCamadas(data){
+  if(!data) return [];
+  const ms = Date.parse(data + 'T12:00:00Z');
+  const ordem = ms > LADR_SNPP_FIM ? ['VIIRS_NOAA20', 'VIIRS_NOAA21'] : (ms >= LADR_N20_INI ? ['VIIRS_SNPP', 'VIIRS_NOAA20'] : ['VIIRS_SNPP']);
+  return ordem.filter(c=>(LADR_RUIM.get(c + '|' + data) || 0) < 6);
+}
+function ladrUrl(L, col, row, data, cfg, camada){
   cfg = cfg || ladrCfg();
   if(cfg.trek) return LADR_TREK + cfg.trek + '/1.0.0/default/default028mm/' + L + '/' + row + '/' + col + '.jpg';
-  return data ? (LADR_URL + 'VIIRS_SNPP_CorrectedReflectance_TrueColor/default/' + data + '/250m/' + L + '/' + row + '/' + col + '.jpg')
+  return data ? (LADR_URL + (camada || 'VIIRS_NOAA20') + '_CorrectedReflectance_TrueColor/default/' + data + '/250m/' + L + '/' + row + '/' + col + '.jpg')
               : (LADR_URL + 'BlueMarble_NextGeneration/default/2004-08-01/500m/' + Math.min(L, 7) + '/' + row + '/' + col + '.jpg');
 }
 /* r301 · qual corpo recebe o tapete agora. Manda o que está travado na ficha;
@@ -14931,16 +15050,17 @@ function ladrPede(q, R, data){
   if(c) return;                    /* pendente ou falhou: nada a fazer agora */
   if(LADR.emVoo >= 6) return;      /* a proxima passada pede */
   LADR.cache.set(ck, {pendente:true, t:performance.now()}); LADR.emVoo++;
-  const carrega = (url, sub, senao)=>{
+  const carrega = (url, sub, senao, ok, falha, de)=>{
     const ld = new THREE.TextureLoader(); ld.setCrossOrigin('anonymous');
     ld.load(url, tex=>{
-      /* ladrilho PRETO (noite polar, buraco da passagem, dia incompleto)? vale o Blue Marble no lugar */
+      if(ok) ok();
+      /* ladrilho PRETO (noite polar, buraco da passagem, dia incompleto)? vale o seguinte da fila (outro satélite, depois o Blue Marble) */
       if(senao && ladrVazio(tex.image)){ tex.dispose(); senao(); return; }
       tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true;
-      LADR.emVoo--; LADR.cache.set(ck, {tex, sub, t:performance.now()}); ladrPoda();
+      LADR.emVoo--; LADR.cache.set(ck, {tex, sub, de:de || 'fixo', t:performance.now()}); ladrPoda();
       /* r301 · o crédito é por corpo: o GIBS e o Trek pedem reconhecimento em separado */
       if(LADR.cred !== LADR.corpo){ LADR.cred = LADR.corpo; showHint(t(ladrCfg().credito)); }
-    }, undefined, ()=>{ if(senao) senao(); else { LADR.emVoo--; LADR.cache.set(ck, {falhou:true, t:performance.now()}); } });
+    }, undefined, ()=>{ if(falha) falha(); if(senao) senao(); else { LADR.emVoo--; LADR.cache.set(ck, {falhou:true, t:performance.now()}); } });
   };
   /* a camada do dia; falhou? o Blue Marble fixo (o nivel 8 usa o pai do nivel 7 com sub-retangulo) */
   const bm = ()=>{
@@ -14951,7 +15071,18 @@ function ladrPede(q, R, data){
   /* r301 · o Trek é mosaico fixo: não tem camada do dia, não tem ladrilho preto
      e não tem reserva. Falhou, fica marcado como falhou e pronto. */
   if(ladrCfg().trek) carrega(ladrUrl(q.L, q.col, q.row, null), null, null);
-  else if(data !== 'bm') carrega(ladrUrl(q.L, q.col, q.row, data), null, bm);
+  else if(data !== 'bm'){
+    /* r325 · a fila dos satélites daquele dia, e o Blue Marble no fim */
+    const fila = ladrCamadas(data);
+    const tenta = i=>{
+      if(i >= fila.length){ bm(); return; }
+      const kc = fila[i] + '|' + data;
+      carrega(ladrUrl(q.L, q.col, q.row, data, null, fila[i]), null, ()=>tenta(i + 1),
+        ()=>LADR_RUIM.set(kc, -1),
+        ()=>{ const n = LADR_RUIM.get(kc) || 0; if(n >= 0) LADR_RUIM.set(kc, n + 1); }, fila[i]);
+    };
+    tenta(0);
+  }
   else bm();
 }
 function ladrTick(){
@@ -15465,7 +15596,14 @@ function vistaCamera(V){
   /* r312 · pacote torto (dist 0 ou negativa, NaN) não põe a câmera dentro do pivô: cada campo só entra se for finito e válido */
   if(isFinite(V.yaw)) CAM.yaw = V.yaw;
   if(isFinite(V.pitch)) CAM.pitch = V.pitch;
-  if(isFinite(V.dist) && V.dist > 0) CAM.dist = Math.min(CAM.max || V.dist, Math.max(CAM.min || 0, V.dist));
+  /* r325 · o piso é o do CORPO da vista, não o da cena: o r312 prendia a distância entre CAM.min e CAM.max, e no mapa
+     1:1 o CAM.min sem corpo travado é de 14 unidades (quase 1 UA). Toda vista de perto (a Terra com os satélites, os
+     anéis de Saturno) voltava a milhões de km do corpo, com o giro certo e a distância errada */
+  if(isFinite(V.dist) && V.dist > 0){
+    let piso = CAM.min || 0;
+    if(ACT && ACT.kind === 'system' && ACT.escr){ const pkV = (V.corpo && typeof acharPick === 'function') ? acharPick(V.corpo) : null; piso = pkV ? (pkV.userData.r || 0.0002)*1.02 : Math.min(piso, 0.02); }
+    CAM.dist = Math.min(CAM.max || V.dist, Math.max(piso, V.dist));
+  }
   if(V.piv && V.piv.length === 3 && V.piv.every(x=>isFinite(x))) CAM.pivot.set(V.piv[0], V.piv[1], V.piv[2]);
   if(V.corpo && ALLBODIES[V.corpo]){
     ST.mapCard = {type:'body', id:V.corpo, act:'focus', entrou:1, t:performance.now()};
@@ -15763,7 +15901,7 @@ function habMonta(){
       + '<div class="hnm">' + esc(b.name) + '</div>'
       + '<div class="hsub">' + esc(dia) + esc(vezesT) + '</div>'
       + '<div class="hbarra"><i style="width:' + Math.max(2, Math.min(100, b.hab|0)) + '%"></i></div>'
-      + '<div class="hsub">HABITABILIDADE ' + (b.hab|0) + '</div></div>';
+      + '<div class="hsub">' + t('HABITABILIDADE') + ' ' + (b.hab|0) + '</div></div>';
   }).join('');
   const hi = document.getElementById('habinfo');
   hi.innerHTML = info;
@@ -15795,7 +15933,7 @@ function habChips(){
     return b ? '<button data-hab="' + id + '"' + (HAB.sel.indexOf(id) >= 0 ? ' class="on"' : '') + '>' + esc(b.name) + '</button>' : '';
   };
   document.getElementById('habchips').innerHTML =
-    '<button data-habesc="1"' + (HAB.escala ? ' class="on"' : '') + '>TAMANHO EM ESCALA</button>'
+    '<button data-habesc="1"' + (HAB.escala ? ' class="on"' : '') + '>' + t('TAMANHO EM ESCALA') + '</button>'
     + HAB.sel.map(chip).join('') + resto.map(chip).join('');
 }
 /* r208 · o clique no globo: raycast no canvas da bancada abre a ficha do
@@ -16068,15 +16206,14 @@ function up(){
     if(DE11 && DE11.sis === ST.sys && ESCR.on && ST.sys !== 'sol'){
       const volta = DE11; DE11 = null;
       gotoSystem('sol', 'DE VOLTA AO MAPA 1:1');
-      setTimeout(()=>{
-        if(!(ACT && ACT.kind === 'system' && ACT.escr)) return;
+      quandoCena(()=>ACT && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol', ()=>{
         CAMTW = null; ZOOM = null;
         CAM.pivot.copy(volta.alvo);
         CAM.dist = volta.dist*2.4;
         /* estacionado longe: o ESC continua trazendo para casa */
         VOOLONGE = {nome:(SYS[volta.sis] ? SYS[volta.sis].name : ''), ly:Math.round(volta.alvo.length()/(LY_UA*ESCR_UA))};
         applyCam();
-      }, 420);
+      });
       return;
     }
     gotoGalaxy((SYS[ST.sys] && SYS[ST.sys].gal) || 'vialactea', null, false, ST.sys);
@@ -16257,7 +16394,7 @@ function enterTarget(act, id){
        para a cena cênica: VOA até lá no mesmo mapa (o voo da busca do r143)
        e entra emendado; o zoom out depois DEVOLVE ao mapa (bug dele) */
     if(ACT && ACT.kind==='system' && ACT.escr && ACT.sceneCeu){
-      const ceuId = {sirius:'sirius', vega:'vegaceu', alphacen:'rigilkent', betelgeuse:'betelg', antares:'antares', rigel:'rigel', aldebaran:'aldebaran', polaris:'polaris', procyon:'procyon', altair:'altair', deneb:'deneb'}[id];
+      const ceuId = SISTEMA_CEU[id];
       if(ceuId){ voarAteEstrela(ceuId); return; }
       const alvoS = ACT.ceuAlvos && ACT.ceuAlvos[id];
       if(alvoS){ voarAteAncora(id, alvoS); return; }
@@ -16505,13 +16642,20 @@ function fovSync(){
   const s = larguraDaTela();
   el.textContent = s ? (t('CAMPO DE VISÃO') + ' · ' + s) : t('SAT LINK 08 · DESTINO');
 }
+const LOCNUM = (typeof LANG !== 'undefined' && LANG === 'en') ? 'en-US' : 'pt-BR';   /* r325 · o comparar fala o número do idioma */
 function fmtRatio(r){
-  if(r < 1000) return (r<10 ? dec1(r) : Math.round(r).toLocaleString('pt-BR')) + '×';
+  if(r < 1000) return (r<10 ? dec1(r) : Math.round(r).toLocaleString(LOCNUM)) + '×';
   const e = Math.floor(Math.log10(r));
   return dec1(r/Math.pow(10,e)) + '×10^' + e;
 }
 /* "caberia N vezes": concordância certa, e o "de" só entra com milhão/bilhão/trilhão */
 function fmtVezes(n){
+  if(LOCNUM === 'en-US'){   /* r325 */
+    if(n < 10)  return dec1(n) + (n < 2 ? ' time' : ' times');
+    if(n < 1e4) return Math.round(n).toLocaleString(LOCNUM) + ' times';
+    if(n < 1e6) return Math.round(n/1e3).toLocaleString(LOCNUM) + ' thousand times';
+    for(const [d, nm] of [[1e12,'trillion'],[1e9,'billion'],[1e6,'million']]){ if(n >= d){ const v = n/d; return (v<10 ? dec1(v) : Math.round(v).toLocaleString(LOCNUM)) + ' ' + nm + ' times'; } }
+  }
   if(n < 2)     return dec1(n) + ' vez';
   if(n < 10)    return dec1(n) + ' vezes';
   if(n < 1e4)   return Math.round(n).toLocaleString('pt-BR') + ' vezes';
@@ -16530,9 +16674,9 @@ function hexOf(c, fb){
   return fb;
 }
 function cmpLabel(b){
-  if(!CMP.a) return '◫ COMPARAR ESTE CORPO';
-  if(CMP.a.name===b.name) return '✕ CANCELAR COMPARAÇÃO';
-  return '◫ COMPARAR VS ' + esc(CMP.a.name);
+  if(!CMP.a) return t('◫ COMPARAR ESTE CORPO');
+  if(CMP.a.name===b.name) return t('✕ CANCELAR COMPARAÇÃO');
+  return t('◫ COMPARAR VS ') + esc(CMP.a.name);
 }
 /* para naves e corpos pequenos: traduz metros em coisas do dia a dia */
 const COTIDIANO = [[1.75,'uma pessoa'],[12,'um ônibus'],[30,'um prédio de dez andares'],
@@ -16544,9 +16688,9 @@ function cotidianoDe(km){
   let ref = COTIDIANO[0];
   for(const r of COTIDIANO) if(Math.abs(Math.log(m/r[0])) < Math.abs(Math.log(m/ref[0]))) ref = r;
   const raz = m/ref[0];
-  if(raz >= 0.85 && raz <= 1.2) return 'praticamente o tamanho de ' + ref[1];
-  if(raz > 1.2 && raz <= 30) return 'como ' + Math.round(raz) + '× ' + ref[1];
-  return 'na casa de ' + ref[1];
+  if(raz >= 0.85 && raz <= 1.2) return t('praticamente o tamanho de ') + t(ref[1]);
+  if(raz > 1.2 && raz <= 30) return t('como ') + Math.round(raz) + '× ' + t(ref[1]);
+  return t('na casa de ') + t(ref[1]);
 }
 function openCompare(A, B){
   feito('comparar');
@@ -16566,7 +16710,7 @@ function openCompare(A, B){
     /* r203 · o visual virou a BANCADA 3D (pedido dele: 'eu gostei tanto'):
        os dois corpos girando em escala real, com a inclinação do eixo e o
        terminador varrendo; a razão em texto continua logo abaixo */
-    viz = '<div id="cmp3dwrap"><button id="cmp3dmax" title="Ampliar a visualização">⛶</button><canvas id="cmp3d"></canvas>'
+    viz = '<div id="cmp3dwrap"><button id="cmp3dmax" title="' + t('Ampliar a visualização') + '">⛶</button><canvas id="cmp3d"></canvas>'
         + '<div class="cmp3dnm"><span>' + esc(A.name) + '</span><span>' + esc(B.name) + '</span></div></div>';
     setTimeout(()=>{ if(typeof cmp3dMonta === 'function') cmp3dMonta(A, B, dA.km, dB.km); }, 40);
     const vezes = Math.pow(ratio, 3);
@@ -16581,9 +16725,9 @@ function openCompare(A, B){
     viz += '<div class="cmpscale">∅ '+esc(dA.raw)+' · ∅ '+esc(dB.raw)+'</div>'
         +  '<div class="cmpscale big">'
         +  ((ratio < 1.02)
-             ? 'Os dois são praticamente do mesmo tamanho'
-             : '<b>'+esc(grande.name)+'</b> é <b>'+fmtRatio(ratio)+'</b> maior em diâmetro · <b>'
-               + esc(pequeno.name)+'</b> caberia <b>'+fmtVezes(vezes)+'</b> lá dentro')
+             ? t('Os dois são praticamente do mesmo tamanho')
+             : '<b>'+esc(grande.name)+'</b>'+t(' é ')+'<b>'+fmtRatio(ratio)+'</b>'+t(' maior em diâmetro · ')+'<b>'
+               + esc(pequeno.name)+'</b>'+t(' caberia ')+'<b>'+fmtVezes(vezes)+'</b>'+t(' lá dentro'))
         +  '</div>';
   }
   let grav = '';
@@ -16601,7 +16745,7 @@ function openCompare(A, B){
   const get = (b,k)=>{ const f = (b.quick||[]).find(q=>q[0]===k); return f ? f[1] : '·'; };
   let rows = '';
   if(A.hab!=null || B.hab!=null)
-    rows += '<tr><td class="a">'+(A.hab==null?'·':A.hab+' / 100')+'</td><td class="k">HABITABILIDADE</td><td class="b">'+(B.hab==null?'·':B.hab+' / 100')+'</td></tr>';
+    rows += '<tr><td class="a">'+(A.hab==null?'·':A.hab+' / 100')+'</td><td class="k">'+t('HABITABILIDADE')+'</td><td class="b">'+(B.hab==null?'·':B.hab+' / 100')+'</td></tr>';
   for(const k of keys)
     rows += '<tr><td class="a">'+esc(get(A,k))+'</td><td class="k">'+esc(k)+'</td><td class="b">'+esc(get(B,k))+'</td></tr>';
   $('#cmpbody').innerHTML =
@@ -16932,7 +17076,7 @@ function missRender(){
         + '<span class="msub">'+(quando ? t('CONCLUÍDA EM ')+quando : esc(CONQ_DESC[k]||''))+'</span></span>'
         + '</li>';
     }).join('');
-    $('#missfootcnt').textContent = FEITO.size + ' DE ' + Object.keys(MISS_ROT).length + ' CONQUISTAS · CADA UMA VALE 2 CORPOS NA CARREIRA';
+    $('#missfootcnt').textContent = FEITO.size + t(' DE ') + Object.keys(MISS_ROT).length + t(' CONQUISTAS · CADA UMA VALE 2 CORPOS NA CARREIRA');
     $('#misschips').querySelectorAll('.mchip').forEach(c=>c.classList.toggle('on', c.dataset.k===MISS.filtro));
     return;
   }
@@ -17022,10 +17166,10 @@ function missRender(){
       + (b.hab==null ? '<span class="mhab">·</span>'
                      : '<span class="mhab'+(b.hab>=50?' hi':'')+'">'+b.hab+'<i><b style="width:'+b.hab+'%"></b></i></span>')
       + (temLinhaDoTempo(b) ? '<button class="mcmp" data-vt="'+b.id+'" title="'+t('Ver a linha do tempo')+'">≋</button>' : '')
-      + '<button class="mcmp'+(CMP.a && CMP.a.name===b.name ? ' arm' : '')+'" data-cmp="'+b.id+'" title="Comparar">◫</button>'
+      + '<button class="mcmp'+(CMP.a && CMP.a.name===b.name ? ' arm' : '')+'" data-cmp="'+b.id+'" title="'+t('Comparar')+'">◫</button>'
       + '</li>';
-  }).join('') : '<li id="missempty">'+(q ? 'NADA ENCONTRADO PARA ESSA BUSCA' : 'NENHUM CORPO NESTE FILTRO')+'</li>';
-  $('#missfootcnt').textContent = lista.length + (lista.length===1 ? ' CORPO LISTADO' : ' CORPOS LISTADOS');
+  }).join('') : '<li id="missempty">'+t(q ? 'NADA ENCONTRADO PARA ESSA BUSCA' : 'NENHUM CORPO NESTE FILTRO')+'</li>';
+  $('#missfootcnt').textContent = lista.length + t(lista.length===1 ? ' CORPO LISTADO' : ' CORPOS LISTADOS');
   $('#misschips').querySelectorAll('.mchip').forEach(c=>c.classList.toggle('on', c.dataset.k===MISS.filtro));
 }
 function missOpen(){
@@ -17218,7 +17362,7 @@ function tourNome(p){
   if(p.corpo) return (ALLBODIES[p.corpo]||{}).name || p.corpo;
   if(p.sis)   return (SYS[p.sis]||{}).name || p.sis;
   if(p.gal)   return (GALAXIES.find(g=>g.id===p.gal)||{}).name || p.gal;
-  return 'UNIVERSO OBSERVÁVEL';
+  return t('UNIVERSO OBSERVÁVEL');
 }
 function tourIr(p){
   const g = TOUR.gen;   /* r293 · os timers desta parada só valem enquanto ela é a parada atual */
@@ -17624,7 +17768,7 @@ function tourPopAbre(){
     const r = ROTAS[k];
     const min = Math.max(1, Math.round(r.lista.reduce((a,x)=>a+(x.ms||0), 0)/60000));
     return '<button class="tprota'+(ROTAS_OK.has(k)?' feita':'')+'" data-rotasel="'+k+'">'
-      + '<span class="tpnm">'+esc(r.nome)+'</span>'
+      + '<span class="tpnm">'+esc(t(r.nome))+'</span>'
       + '<span class="tpsub">'+r.lista.length+t(' PARADAS · ~')+min+t(' MIN')+(ROTAS_OK.has(k)?t(' · ✓ CONCLUÍDA'):'')+'</span>'
       + '<span class="tpgo">▸</span>'
       + '</button>';
@@ -17701,7 +17845,7 @@ function voarAteEstrela(idCeu){
   if(!e) return;
   const nome = CEU_NOME[idCeu] || idCeu.toUpperCase();
   const ly = CEU_LY[idCeu] || 900;
-  const sis = {sirius:'sirius', vegaceu:'vega', rigilkent:'alphacen', betelg:'betelgeuse', antares:'antares', rigel:'rigel', aldebaran:'aldebaran', polaris:'polaris', procyon:'procyon', altair:'altair', deneb:'deneb'}[idCeu];
+  const sis = CEU_SISTEMA[idCeu];
   /* fora da escala 1:1 o céu é cenográfico: aí a busca só abre a ficha
      (ou entra no sistema, quando ele existe no atlas) */
   if(!(ACT && ACT.kind === 'system' && ACT.escr && ACT.sceneCeu)){
@@ -17775,7 +17919,8 @@ function findOpen(){
   $('#finder').classList.add('on');
   const i = $('#findin'); i.value = ''; findRender('');
   i.focus(); setTimeout(()=>i.focus(), 30);   /* r293 · o foco síncrono, dentro do gesto, é o que sobe o teclado no iPhone */
-  tutInicia('busca', [{tx:'<b>BUSCA:</b> qualquer corpo do catálogo, sistemas e galáxias. Sem digitar nada, ficam as sugestões de onde você está e dos seus visitados.'}]);
+  /* r325 · no toque o balão do tutorial encaixa no topo, em cima do próprio campo de busca e do ✕: a primeira busca no celular abria com o campo tapado. Lá a dica mora no rodapé da caixa */
+  if(!document.body.classList.contains('touch')) tutInicia('busca', [{tx:'<b>BUSCA:</b> qualquer corpo do catálogo, sistemas e galáxias. Sem digitar nada, ficam as sugestões de onde você está e dos seus visitados.'}]);
 }
 function findClose(){ const f = $('#finder'); if(f.classList.contains('on') && findRes.length === 0 && $('#findin').value.trim()) anlEvento('busca', {achou:'nao'}); f.classList.remove('on'); $('#findin').blur(); }
 /* a lista inicial da busca ajuda: últimos visitados e o sistema onde você está */
@@ -17824,11 +17969,11 @@ function findRender(q){
     for(const s of SATV.sats){ if(findRes.length >= cap) break; if(norm(s.nome).includes(q)) findRes.push({name:s.nome, sub:t('SATÉLITE AO VIVO') + ' · ' + t(SATV_GRUPO_NOME[s.grupo] || s.grupo), go:()=>satVivoIr(s.i)}); }
   /* r310 · as estrelas com planetas confirmados entram na busca quando o censo está carregado */
   if(q && typeof EXO !== 'undefined' && EXO.pronto && findRes.length < cap)
-    EXO.dados.h.forEach((s, i)=>{ if(findRes.length >= cap) return; if(norm(s[0]).includes(q) && !findRes.some(r=>norm(r.name) === norm(s[0]))) findRes.push({name:s[0], sub:t('EXOPLANETAS') + ' · ' + s[4] + ' ' + t(s[4] === 1 ? 'planeta' : 'planetas') + ' · ' + Math.round(s[3]) + ' al', go:()=>exoIr(i)}); });
+    EXO.dados.h.forEach((s, i)=>{ if(findRes.length >= cap || !s[4]) return; if(norm(s[0]).includes(q) && !findRes.some(r=>norm(r.name) === norm(s[0]))) findRes.push({name:s[0], sub:t('EXOPLANETAS') + ' · ' + s[4] + ' ' + t(s[4] === 1 ? 'planeta' : 'planetas') + ' · ' + Math.round(s[3]) + ' al', go:()=>exoIr(i)}); });
   findSel = 0;
   $('#findlist').innerHTML = findRes.map((r,i)=>
-    '<li class="'+(i===0?'sel':'')+'" data-i="'+i+'">'+esc(r.name)+'<small>'+esc(r.sub)+'</small></li>'
-  ).join('') || '<li><small>SEM RESULTADOS NO CATÁLOGO</small></li>';
+    '<li class="'+(i===0?'sel':'')+'" data-i="'+i+'">'+esc(r.name)+'<small>'+esc(t(r.sub))+'</small></li>'
+  ).join('') || '<li><small>'+t('SEM RESULTADOS NO CATÁLOGO')+'</small></li>';
   $('#findlist').scrollTop = 0;
 }
 function paintSel(){ $('#findlist').querySelectorAll('li').forEach((li,i)=>{ li.classList.toggle('sel', i===findSel); if(i===findSel && li.scrollIntoView) li.scrollIntoView({block:'nearest'}); }); }   /* r293 · a seta desce a lista junto */
@@ -17939,24 +18084,28 @@ function fichaEstrela(id){
   const nome = CEU_NOME[id] || id.toUpperCase();
   const ly = CEU_LY[id] || 900;
   const cl = CLASSE_CEU[e[5]] || ['', ''];
-  const sis = {sirius:'sirius', vegaceu:'vega', rigilkent:'alphacen', betelg:'betelgeuse', antares:'antares', rigel:'rigel', aldebaran:'aldebaran', polaris:'polaris', procyon:'procyon', altair:'altair', deneb:'deneb'}[id];
+  const sis = CEU_SISTEMA[id];
   const constel = (window.__ceuDe && window.__ceuDe[id]) || null;
-  const anoLuz = Math.round(2026 - ly);
-  const quando = anoLuz > 1900 ? ('em ' + anoLuz) : (anoLuz > 0 ? ('no ano ' + anoLuz) : (Math.round(-anoLuz) + ' anos antes de Cristo'));
-  const q = [['DISTÂNCIA', (ly < 100 ? ly.toFixed(1).replace('.', ',') : Math.round(ly).toLocaleString('pt-BR')) + ' anos-luz'],
-    ['BRILHO', 'magnitude ' + String(e[4]).replace('.', ',')],
-    ['CLASSE', e[5] + ' · ' + cl[0]]];
+  /* r325 · o ano da luz sai do ano de HOJE (era 2026 cravado), e a ficha inteira passa pelo tradutor: no inglês as
+     128 estrelas clicáveis do céu abriam com os valores e as frases em português */
+  const anoLuz = Math.round(new Date().getUTCFullYear() - ly);
+  const loc = (typeof LANG !== 'undefined' && LANG === 'en') ? 'en-US' : 'pt-BR';
+  const quando = anoLuz > 1900 ? (t('A luz que chega agora saiu de lá em ') + anoLuz) : (anoLuz > 0 ? (t('A luz que chega agora saiu de lá no ano ') + anoLuz) : (t('A luz que chega agora saiu de lá ') + Math.round(-anoLuz).toLocaleString(loc) + t(' anos antes de Cristo')));
+  const dec = x=>loc === 'en-US' ? String(x) : String(x).replace('.', ',');
+  const q = [['DISTÂNCIA', (ly < 100 ? dec(ly.toFixed(1)) : Math.round(ly).toLocaleString(loc)) + t(' anos-luz')],
+    ['BRILHO', 'magnitude ' + dec(e[4])],
+    ['CLASSE', e[5] + ' · ' + t(cl[0])]];
   if(constel) q.push(['CONSTELAÇÃO', constel]);
-  q.push(['A OLHO NU', e[4] < 6 ? 'sim' : 'não']);
-  if(sis) q.push(['NO ATLAS', 'sistema visítável']);
-  return {name:nome, desig:'ESTRELA · CLASSE ' + e[5], kind:cl[1], hab:null, _sis:sis,
+  q.push(['A OLHO NU', t(e[4] < 6 ? 'sim' : 'não')]);
+  if(sis) q.push(['NO ATLAS', t('sistema visitável')]);
+  return {name:nome, desig:t('ESTRELA · CLASSE ') + e[5], kind:t(cl[1]), hab:null, _sis:sis,
     quick:q,
     sections:[{t:'O QUE A LUZ CONTA', rows:[
-      ['A viagem', 'A luz que chega agora saiu de lá ' + quando],
-      ['A distância', 'Voando como a Voyager 1, seriam ' + Math.round(ly*17700).toLocaleString('pt-BR') + ' anos de viagem'],
-      ['A cor', 'Classe ' + e[5] + ': ' + cl[1].toLowerCase()]
-    ].concat(constel ? [['O desenho', 'Faz parte de ' + constel + ', mas as estrelas do desenho não são vizinhas entre si']] : [])}],
-    facts:[sis ? 'Este sistema tem ficha completa no atlas: use o botão de entrar.' : 'A figura da constelação só existe vista da Terra: de outro lugar do espaço, esse desenho não aparece.'],
+      [t('A viagem'), quando],
+      [t('A distância'), t('Voando como a Voyager 1, seriam ') + Math.round(ly*17700).toLocaleString(loc) + t(' anos de viagem')],
+      [t('A cor'), t('Classe ') + e[5] + ': ' + t(cl[1]).toLowerCase()]
+    ].concat(constel ? [[t('O desenho'), t('Faz parte de ') + constel + t(', mas as estrelas do desenho não são vizinhas entre si')]] : [])}],
+    facts:[t(sis ? 'Este sistema tem ficha completa no atlas: use o botão de entrar.' : 'A figura da constelação só existe vista da Terra: de outro lugar do espaço, esse desenho não aparece.')],
     fict:null};
 }
 function currentEntity(){
@@ -19081,7 +19230,7 @@ head.addEventListener('pointerup', e=>{
 });
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r324';
+const BUILD = 'r325';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -19267,7 +19416,7 @@ window.addEventListener('hashchange', ()=>{
   const trajH = hh1.indexOf('&traj=1') >= 0;   /* r312 · o link de missão colado numa aba aberta inicia a linha do tempo (era descartado) */
   /* r291 · o link muda de escala: reconstrói o mapa (trocaEscala) e reaplica o alvo depois; só marcar a flag deixava
      um foco 1:1 em cima do mapa cênico */
-  if(querReal !== !!ESCR.on && !/^(v|planetario)=/.test(hh1) && ACT && ACT.kind === 'system' && ST.sys === 'sol' && typeof trocaEscala === 'function'){   /* r312 · o #v= carrega o modo no pacote e reconstrói a cena sozinho (sem a ida e volta pelo trocaEscala) */
+  if(querReal !== !!ESCR.on && !/^(v|planetario|bancada)=/.test(hh1) && ACT && ACT.kind === 'system' && ST.sys === 'sol' && typeof trocaEscala === 'function'){   /* r312 · o #v= carrega o modo no pacote e reconstrói a cena sozinho (sem a ida e volta pelo trocaEscala) */
     const alvoH = location.hash; trocaEscala();
     setTimeout(()=>{ if(location.hash !== alvoH) location.hash = alvoH; }, 900);
     return;
@@ -19294,6 +19443,12 @@ window.addEventListener('hashchange', ()=>{
     setTimeout(()=>vistaCamera(V), 260);
   }
   else if((k==='sistema' || k==='corpo') && /^exo_\d+/.test(String(v)) && !SYS[v] && !ALLBODIES[v]){ exoAbreLink(k, v); }   /* r313 · link de sistema do censo colado numa aba aberta */
+  else if(k==='bancada'){
+    /* r325 · o link da bancada colado numa aba JÁ ABERTA: só o boot o entendia (achado pela regressão: o hashchange
+       conhecia a vista e o planetário, e este ficava mudo). A bancada abre por cima de onde a pessoa estiver */
+    const idsB = String(v || '').split(',').filter(x=>ALLBODIES[x]).slice(0, 12);
+    if(idsB.length){ HAB.grupo = 'perso'; HAB.sel = idsB.slice(); HAB.linkSel = idsB.join(','); abrirHab(); }
+  }
   else if(k==='planetario'){
     /* r312 · o link do planetário colado numa aba aberta: abre por cima do mapa de casa */
     const emCasa = ACT && ACT.kind==='system' && ST.sys==='sol';
@@ -19724,6 +19879,13 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'26 DEZ 2026', l:'A Terra de perto em ladrilhos voltou a mostrar a foto de satélite de ontem: o satélite que a NASA usava parou de publicar em novembro e o mapa tinha caído, sem avisar, numa imagem fixa de 2004. Agora a foto vem dos dois satélites que estão no ar.'},
+  {d:'26 DEZ 2026', l:'No mapa 1:1 a Lua aparecia a até 50 graus do lugar verdadeiro e mostrava o lado oculto para a Terra; em Marte, o lado do dia estava 4 graus fora.'},
+  {d:'26 DEZ 2026', l:'O link ⧉ de uma vista de perto de um planeta abria a milhões de quilômetros dele, e o link de uma bancada colado numa aba já aberta não fazia nada.'},
+  {d:'26 DEZ 2026', l:'Aldebaran era a única estrela famosa do céu sem o ENTRAR para o sistema dela; trocar do mapa cênico para o 1:1 estando na galáxia voltava para casa; e achar pela busca uma estrela do censo de exoplanetas, com a camada desligada, abria a ficha e fechava na hora.'},
+  {d:'26 DEZ 2026', l:'O nome do próximo lançamento, na Terra, ficava num foguete que já tinha subido.'},
+  {d:'26 DEZ 2026', l:'No celular: o ✕ das novidades ficava embaixo dos botões do topo, a primeira busca abria com o tutorial em cima do campo de digitar, a linha de contadores do registro passava da tela, a barra do tour passava da tela nos aparelhos estreitos e, com o celular deitado, só 6 das 10 rotas do tour eram alcançáveis.'},
+  {d:'26 DEZ 2026', l:'Em inglês, a comparação de dois corpos, a bancada, os nomes das rotas, as sugestões da busca e as fichas das estrelas e das fronteiras do céu (heliopausa, eclíptica, centro da galáxia, linha de gelo, zona habitável) ainda apareciam em português.'},
   {d:'13 DEZ 2026', l:'Entrar pela primeira vez num sistema ou num planeta (Sírius, o primeiro foco num planeta, o planetário) ainda podia congelar o navegador por até meio segundo enquanto os gráficos novos compilavam; agora isso também corre em segundo plano.'},
   {d:'12 DEZ 2026', l:'Na primeira abertura (e de novo depois de cada atualização do Chrome) o navegador inteiro congelava alguns segundos enquanto o mapa preparava os gráficos, a ponto de não dar para trocar de aba nem fechar; agora essa preparação corre em segundo plano durante o carregamento, que também ficou mais curto. No celular, os botões do topo não aparecem mais por cima da tela de carregamento.'},
   {d:'20 OUT 2026', l:'No celular apareciam dois ♪ (o liga e desliga de poucas horas atrás saiu; o ♪ da trilha ficou fixo no topo), o ◈ do menu ⋯ saía com o ícone no canto do botão, e os ‹ › passaram para a linha de baixo dos botões do topo.'},
@@ -19739,6 +19901,11 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r325', d:'26 DEZ 2026', t:'A LUA NO LUGAR CERTO E 122 PLANETAS NOVOS NO CENSO', ls:[
+    'No mapa 1:1 a Lua agora segue a efeméride de verdade: está onde a NASA diz que ela está (conferido contra o JPL com menos de um centésimo de grau), na distância real, que varia do perigeu ao apogeu, com a órbita inclinada 5 graus e a face de sempre voltada para a Terra. Marte passou a girar pelo relógio marciano certo, com o dia e a noite no lugar.',
+    'O censo dos exoplanetas foi atualizado: 6.460 planetas confirmados em 4.849 estrelas, 122 a mais que em setembro. Todos continuam com ENTRAR, e os links antigos de cada sistema seguem valendo.',
+    'A rota da Parker Solar Probe agora vai até 2030, e o cometa 67P ganhou a órbita atual, com o próximo periélio em 9 de abril de 2028.'],
+   ver:()=>{ if(typeof irAoCorpo === 'function') irAoCorpo('lua'); }},
   {b:'r324', d:'13 DEZ 2026', t:'AS EXPLOSÕES DO DIA E O AVISO DE TEMPESTADE SOLAR', ls:[
     'O card do Sol ganhou o gráfico de raios X das últimas 24 h medido pelo satélite GOES, com cada explosão marcada no pico e a classe dela (B, C, M ou X). Tocar numa explosão, no gráfico ou nos botões embaixo, leva o relógio ao instante do pico.',
     'Quando o Sol está agitado agora (tempestade geomagnética, tempestade de radiação ou uma explosão M ou X em andamento), um aviso aparece no fim do carregamento com o botão para ver o Sol.'],
@@ -19920,7 +20087,7 @@ const EVENTOS = [
   {t:'OPOSIÇÃO DE MARTE · o melhor Marte do céu', d:'2027-02-19T12:00:00Z', g:'planetas', ap:1},
   {t:'OPOSIÇÃO DE MARTE', d:'2029-03-25T12:00:00Z', g:'planetas', ap:1},
   {t:'OPOSIÇÃO DE JÚPITER', d:'2027-02-11T12:00:00Z', g:'planetas', ap:1},
-  {t:'PERIÉLIO DO 67P · a cauda cresce', d:'2028-07-10T12:00:00Z', g:'cometa', ap:1},
+  {t:'PERIÉLIO DO 67P · a cauda cresce', d:'2028-04-09T14:00:00Z', g:'cometa'},
   {t:'PERIÉLIO DO HALLEY · a volta dele', d:'2061-07-28T12:00:00Z', g:'cometa', ap:1},
   {t:'SEDNA NO PERIÉLIO · a visita de 11 mil anos', d:'2076-07-01T12:00:00Z', g:'marco', ap:1},
   {t:'PLUTÃO CRUZA A ÓRBITA DE NETUNO', d:'2227-01-01T12:00:00Z', g:'marco', ap:1}
@@ -20252,9 +20419,7 @@ function trocaEscala(){
   if(ESCR.on && (vinhaDe === 'galaxy' || vinhaDe === 'universe')){
     /* cênico galáxia/universo -> o mesmo lugar no mapa único */
     gotoSystem('sol');
-    setTimeout(()=>{
-      if(ACT && ACT.kind === 'system' && ACT.escr) voarNivel(vinhaDe === 'universe' ? 'universo' : 'galaxia');
-    }, 250);
+    quandoCena(()=>ACT && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol', ()=>voarNivel(vinhaDe === 'universe' ? 'universo' : 'galaxia'));
     showHint('ESCALA 1:1 · O MESMO LUGAR, AGORA NUM MAPA SÓ');
     return;
   }
@@ -20628,7 +20793,7 @@ for(const par of [['cfgpop', '.fpx'], ['filtpop', '.fpx'], ['habpop', '.tphead']
   for(const ch of [...el.childNodes]) if(!(ch.nodeType === 1 && ch.matches(par[1]))) w.appendChild(ch);
   el.appendChild(w);
 }
-$('#tourrota').innerHTML = Object.keys(ROTAS).map(k=>'<option value="' + k + '">' + esc(ROTAS[k].nome) + '</option>').join('');   /* r293 · corrida, céu e chuvas faltavam no seletor da barra */
+$('#tourrota').innerHTML = Object.keys(ROTAS).map(k=>'<option value="' + k + '">' + esc(t(ROTAS[k].nome)) + '</option>').join('');   /* r293 · corrida, céu e chuvas faltavam no seletor da barra */
 $('#tourrota').addEventListener('change', e=>tourRota(e.target.value));
 tourRota(store.get('carto:rota','completo'), true);
 $('#photoexit').addEventListener('click', e=>{ e.stopPropagation(); togglePhoto(); });

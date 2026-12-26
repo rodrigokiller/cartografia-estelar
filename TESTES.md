@@ -1,18 +1,147 @@
 # TESTES · o que falta você conferir
 
-A lista acumulada de tudo que eu entreguei e você ainda não testou, do build mais
-novo para o mais velho. Marque com [x] o que já conferiu, ou me diga em qual build
-você parou e eu corto o resto de uma vez.
+A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
+primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-Este arquivo passa a ser a fonte única dessa lista, que antes vivia solta no
-CLAUDE.md. Ele cresce a cada entrega, e o painel de novidades dentro do app vai
-ler o mesmo conteúdo, então marcar lá ou aqui dá no mesmo.
+1. **r325**, o que entrou nesta rodada (12 itens).
+2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
+3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
-Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
+Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
+
+A bateria desta rodada: 384 conferências em 8 sondas (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+
+O que a bateria anotou sem ser falha:
+
+- próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
+- linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+- Apophis em 13 ABR 2029 21:46 UTC fica a 150.184 km do centro da Terra no mapa (o real: 38.000 km; o mapa usa a órbita de 2026, sem o puxão da Terra)
+- fichas das figuras do céu: 25 de 25 seguem em português no /en (decisão conhecida desde o r260)
+- marcos das linhas do tempo: 184 rótulos ou falas em português no /en (item da lista de espera) · viking1: Dez meses de viagem numa transferência de Hohmann: a rota é a || viking1: 20 de julho de 1976: a primeira foto da superfície de Marte.
 
 ---
 
+## r325 · a rodada de conferência: a Lua no lugar, o censo atualizado e os consertos que as sondas acharam
+
+- [ ] **A Lua no lugar.** ESCALA 1:1, toque na Terra e afaste até a Lua aparecer: ela está onde está de verdade hoje (compare com o NASA Eyes), a órbita desenhada é inclinada 5 graus e levemente oval, e chegando perto dela a face voltada para a Terra é a de sempre (os mares). Antes ela aparecia a até 50 graus do lugar.
+- [ ] **A foto de ontem na Terra.** ⚙︎ EXTRAS, ligue SUPERFÍCIE EM LADRILHOS, vá ao 1:1, ENTRAR na Terra e aproxime: a pele vira a foto de satélite de ontem, com as nuvens de ontem. Desde 3 de novembro ela estava mostrando, sem avisar, uma imagem fixa de 2004. Mude a data para um dia de 2024 e a foto troca.
+- [ ] **O censo novo.** ≋ CAMADAS, EXOPLANETAS CONFIRMADOS, no 1:1 afaste a 300 anos-luz: o aviso diz 6.460 planetas em 4.849 estrelas (eram 6.338 em 4.747).
+- [ ] **Aldebaran.** No 1:1 com as constelações ligadas, toque em ALDEBARAN (o olho do Touro): a ficha agora tem ENTRAR, e a busca por ALDEBARAN voa e entra no sistema dela; o zoom out devolve ao mapa.
+- [ ] **O link de uma vista de perto.** Chegue perto de Saturno no 1:1, gire, toque no ⧉ da ficha e cole o link numa aba nova: tem que abrir colado em Saturno, no mesmo giro (antes abria a milhões de km).
+- [ ] **O mesmo lugar ao trocar de modo.** No MAPA CÊNICO suba até a galáxia e toque no botão de modo: o 1:1 abre já no zoom da galáxia (antes abria em casa).
+- [ ] **O próximo lançamento.** ≋ CAMADAS, LANÇAMENTOS, no 1:1 perto da Terra: o nome que aparece é o do próximo foguete que ainda vai subir, com a contagem em T menos.
+- [ ] **O celular.** No seu aparelho: abra as novidades pelo ? (o ✕ aparece e fecha), faça a primeira busca numa aba anônima (o campo de digitar fica livre, a dica está no rodapé da caixa), abra o registro ▤ (a linha dos contadores quebra em duas e o atalho das CONQUISTAS aparece), e com o celular deitado abra as rotas do tour (a lista rola até a décima).
+- [ ] **O inglês.** Abra www.universatlas.com/en: compare a Terra com a Lua (a frase e os números em inglês), abra a bancada, as rotas do tour, a busca sem digitar, e toque numa estrela do céu e na HELIOPAUSA no 1:1. Ficam em português, de propósito por enquanto, as fichas das 25 constelações e as falas dos marcos das linhas do tempo.
+- [ ] **O painel de novidades.** ? e depois ✦ O QUE MUDOU: a entrada r325 no topo com o ▸ VER levando à Lua, e as sete correções de 26 DEZ no fim.
+- [ ] **As visitas no servidor novo.** Eu não consigo ler: o painel da DockStation pede o seu login e o comando `dockstation` não tem leitura de visitas. Abra dockstation.app, projeto UniversAtlas, e veja as visitas por dia (os logs do servidor desde 16 DEZ) e o Umami. Se quiser que eu ligue também o coletor da própria DockStation (`/_ds/v1.js`, que o servidor já serve), me diga.
+- [ ] **O tempo do carregamento na sua máquina.** Com o cache frio, medi hoje 9,5 a 10 s de carregamento, com uma travada só, de 1 s, no primeiro instante; em outubro eram 5,6 s na mesma medição, e o r324 publicado mede igual ao r325. Não sei se é a carga da máquina hoje ou o Chrome que mudou: numa janela anônima, quanto demora aí?
+
+---
+
+## SÓ VOCÊ · 73 itens que nenhuma sonda julga
+
+Cada linha traz o build de origem; o texto inteiro do item está na parte 3, no build indicado.
+
+### Comparar com o mundo de fora, contas com login e a sua máquina (17)
+
+- [ ] r324 · Entrar sem travar. Numa janela anônima (cache frio), depois do carregamento: entre em Sírius pela galáxia, depois numa nebulosa (Pilares da Criação), depois dê dois toques num planeta. Antes a primeira entrada em Sírius e o primeiro foco num planeta prendiam o navegador inteiro por meio segundo;...
+- [ ] r324 · O planetário e a bancada. Ainda na janela anônima: abra o planetário pelo card da Terra (antes travava meio segundo na primeira vez; agora o céu aparece um instante depois) e a bancada. A primeira abertura da bancada ainda pode dar um soluço curto (é o Chrome pintando o painel dela pela primeira...
+- [ ] r324 · O aviso de verdade. Sem o ?clima=teste ele só aparece quando o Sol está agitado de fato (tempestade geomagnética G1 ou mais, de radiação, ou uma explosão M ou X acontecendo), uma vez por situação por dia. Se um dia ele aparecer sozinho, me mande um print.
+- [ ] r323 · A primeira abertura. A travada só aparece com o cache do Chrome frio, então o jeito de ver é numa janela anônima (Ctrl+Shift+N) ou logo depois de o Chrome se atualizar: abra www.universatlas.com e, durante o carregamento, troque de aba, mexa em outra janela e passe o mouse no ✕ da aba. Antes o...
+- [ ] r323 · O topo no carregamento. No seu PC (que o Chrome trata como tela de toque) e no celular, os botões do topo (▤ ⌕ ♪ ⋯) não aparecem mais por cima da tela de carregamento; surgem quando o mapa abre. O logo do Saturno azul deve estar igual (agora é uma imagem, não um desenho vetorial).
+- [ ] r319 · O travamento da primeira vez. No seu PC, feche o Chrome, apague a pasta ShaderCache dentro de AppData/Local/Google/Chrome/User Data (ou espere a próxima atualização do Chrome) e abra o mapa: a tela de carregamento deve fechar em uns 6 a 8 segundos em vez de 50, com as linhas do console andando....
+- [ ] r318 · O painel do Umami. Depois de colar o Website ID e publicar: abra www.universatlas.com numa aba anônima com ?utm_source=teste&utm_medium=cpc, entre em Marte, abra o planetário e a bancada, busque algo, use ENTRAR: em um minuto o painel mostra a visita, as páginas /sistema/sol, /corpo/marte,...
+- [ ] r316 · O mapa cênico preciso. No MAPA CÊNICO cada planeta agora está no ângulo real da data e anda no período real (Júpiter leva 12 anos, não 2): compare a disposição com o 1:1 ou com o NASA Eyes; só as distâncias continuam desenhadas.
+- [ ] r311 · O site abre de novo. universatlas.com no seu navegador de sempre (o que ficava preso no loading com o erro do cadCinco): tem que abrir no último lugar guardado. E abrir direto um link de corpo, universatlas.com/#corpo=terra e universatlas.com/#corpo=marte&escala=real, nos dois modos. Desde o r307...
+- [ ] r306 · Sem chave e com cache. Os dados vêm da Launch Library 2 (The Space Devs), que limita quem não tem conta a poucos pedidos por hora: a resposta fica guardada 6 horas no seu navegador. Se aparecer LANÇAMENTOS: NÃO CARREGOU, é isso.
+- [ ] r305 · O ⧉ no canto da ficha. Enquadre alguma coisa (o eclipse, a ISS passando, a Apollo no meio da rota), toque no ⧉ ao lado do ✕ e cole o link numa aba anônima: a pessoa cai exatamente no que você estava vendo, com a mesma câmera, a mesma data, as mesmas camadas e o mesmo lugar do planetário.
+- [ ] r296 · PLANETÁRIO · botão ISS no cabeçalho: a lista das passagens visíveis da ISS e da Tiangong nos próximos 5 dias do lugar escolhido; ▶ VER ESTA PASSAGEM leva o relógio ao ponto alto e vira o olhar; a estação cruza o céu como um ponto âmbar (cinza na sombra da Terra), tocar nela abre a ficha; conferir...
+- [ ] r247 · midia/universatlas-20s.mp4: o vídeo de 20 s gerado pelo app (mapa cênico de cima e o zoom da Terra à Via Láctea); dizer se serve para postar ou o que mudar no roteiro.
+- [ ] r232 · IDIOMA: ⚙︎ configurações · IDIOMA · LANGUAGE: o mapa recarrega em inglês no mesmo lugar (HUD, rastro, card, tutorial, registro; as fichas ainda em português); www.universatlas.com/en abre direto em inglês e o link colado no WhatsApp mostra o cartão em inglês (og_en.jpg).
+- [ ] r231 · missão cênica: se a Lua ou a nave aparecerem PRETAS de novo, mandar print e o caminho (mapa ou foco, FOTO ligada ou não): em headless as duas estão acesas nos dois palcos; e node tools/missoes.js agora audita o cênico também.
+- [ ] r230 · o link do site tem um cartão novo: o mapa cênico visto de cima com o wordmark (cole o link no WhatsApp; o antigo está guardado em og_old.jpg).
+- [ ] r165 · O LADO CERTO: ligue o LIVE na Terra e compare com o NASA Eyes: quem está pegando sol agora é a América, e o planeta gira com o relógio (acelere o tempo e veja).
+
+### No celular de verdade: o layout eu conferi por máquina em 390x844, 320x640 e deitado, falta o aparelho na mão (37)
+
+- [ ] r324 · O aviso de tempestade (de teste). Abra www.universatlas.com/?clima=teste: no fim do carregamento aparece no topo o aviso CLIMA ESPACIAL · AGORA com uma tempestade de mentira (marcada como TESTE), o ✕ no canto e ▸ VER O SOL, que abre o card do Sol. Ele some sozinho em 16 s. No celular ele fica logo...
+- [ ] r322 · O celular de novo. No topo ▤ ⌕ ♪ ⋯, e o ♪ abre a trilha (o liga e desliga saiu). No menu ⋯ o ◈ com o ícone no centro. Os ‹ › (no 1:1 e nas luas do foco) agora ficam na linha de baixo dos botões do topo, deslocados para a esquerda: abrir o ⋯ não os cobre.
+- [ ] r322 · A faixa de 320 px. Se o seu celular (ou a janela do PC) ficar com 320 px ou menos de largura, a marca, o botão de modo e os botões encolhem um passo e nada quebra a linha do topo; abaixo de 300 o botão MAPA CÊNICO quebra em duas linhas e fica por isso (é raro: iPhone SE antigo e tela dividida).
+- [ ] r320 · O ciclo solar. Card do Sol (toque no Sol no mapa): abaixo dos botões, a linha CICLO 25 · ANO 7 · DESCENDO DO MÁXIMO DE OUT 2024 · MANCHAS HOJE n · F10,7 n e o gráfico de 2009 a 2030 (os dois picos 24 e 25, a previsão tracejada até 2030 e o HOJE em âmbar). Na ficha, a seção O CICLO SOLAR. Em inglês...
+- [ ] r320 · O ♪ no celular. (Refeito no r322 a seu pedido:) no topo, entre a busca e o ⋯, o ♪ de sempre abre a trilha sonora, e não há mais o liga e desliga. A linha dos gestos no manual (?) cita o ♪.
+- [ ] r320 · O celular arrumado. O menu ⋯ na ordem « » ◈ ♪ ⌗ ≋ ⛶ ? ⚙ com o chanfro e as diagonais da casa (o canto do primeiro e do último botão não é mais mordido); no filtro ≋ a legenda LINHA e OBJETO fica abaixo do ✕; no planetário os botões quebram em duas linhas e o ✕ fica no canto (a 390 px ele caía fora...
+- [ ] r318 · Nada muda no app. Abra o site publicado, navegue como sempre, no computador e no celular: nenhum botão novo, nenhum aviso de cookie, nada mais lento. No manual (?), no fim, a linha de privacidade em português e, no /en, em inglês.
+- [ ] r317 · Selecionar e soltar fora. No computador, abra a busca (⌕), digite algo, selecione o texto com o mouse e solte o botão fora da caixa, no fundo escuro: a busca continua aberta com o texto. O mesmo no registro de bordo (▤, o campo de busca dele), no manual (?) e no comparar (⚖). Apertar no fundo e...
+- [ ] r316 · A vista de dentro. Com qualquer linha do tempo rodando, o ◉ da barra põe a câmera dentro da nave olhando para a frente: arraste para olhar em volta, roda ou pinça para abrir e fechar o campo, ESC (ou o ◉ de novo) sai. Teste no celular também.
+- [ ] r316 · O peso. O boot baixa efem/resumo.js (105 KB, as linhas das sondas no mapa) e cada linha do tempo baixa o arquivo dela quando abre (Apollo 11 com 34 KB, SLIM com 200 KB). No celular, diga se alguma demorou.
+- [ ] r312 · O ✕ em todo painel. Manual (?), música (♪), velocidade (»), busca (/), comparar (⚖) e registro de bordo (▤) ganharam o ✕ no canto superior direito, no estilo do ✕ do card; engrenagem, filtro e data já tinham e ficaram na mesma medida (18 px, 30 no celular). Cada um fecha pelo ✕.
+- [ ] r310 · A ficha. Toque num ponto (no celular o alvo é 40 por cento maior): distância, quantos planetas, tipo espectral, primeira descoberta, método, e a seção OS PLANETAS com raio (ou massa), período, temperatura, ano e método de cada um. Nas 18 estrelas que já são sistemas do atlas (TRAPPIST-1,...
+- [ ] r310 · O peso. O catálogo (exo.js, 490 KB) só desce quando a camada liga, uma vez por sessão, com um aviso de crédito. No celular, ligar e afastar até 300 al: dizer se pesou.
+- [ ] r309 · Abra o ? e leia. Quinze parágrafos, um por feature viva: os dois mapas e o botão de modo, as camadas ao vivo, o planetário (com NOITE, ISS, ⛶, e no celular APONTAR e GPS), comparar e bancada, o registro e as conquistas, o relógio com os eventos e a fase da Lua, a linha do tempo, a trava de centro,...
+- [ ] r309 · No celular a linha de atalhos de teclado some e entra a de gestos (toque longo, dois dedos, ⋯, puxar a ficha). Confira que ela aparece no seu.
+- [ ] r299 · O ✕ do planetário no celular. Abra o card da Terra, ◎ ABRIR O PLANETÁRIO, e feche pelo ✕. Antes a barra ⌕ ▤ ⋯ ficava por cima dele e cobria 28 dos 30 px: no celular não havia saída nenhuma (não existe ESC lá). Vale também para registro, busca, comparar, manual, bancada, eventos, satélites e a...
+- [ ] r299 · A primeira visita ficou uns 70 por cento mais leve. Abra o site num celular no 4G com o cache limpo. As fotos da NASA (1,43 MB comprimidos) não descem mais para quem está no modo DESENHO, que é o padrão desde o r172. Quem liga o botão FOTO baixa na hora, com o aviso BAIXANDO AS FOTOS DA NASA...
+- [ ] r299 · A pinça voltou no celular. O user-scalable=no saiu do viewport: agora dá para ampliar com dois dedos o texto de 8,5 px da ficha e dos popovers. A pinça da câmera no mapa não mudou, ela nunca dependeu disso.
+- [ ] r299 · A caixinha de rotas (tecla T) em celular deitado. Ela agora rola por dentro e o cabeçalho com o ✕ fica fixo. Antes as 10 rotas davam 645 px de conteúdo e o ✕ saía da tela, sem clique-fora para fechar.
+- [ ] r299 · Os botões do relógio, do seletor de data e da barra do tour no celular ficaram de 30 px (eram uns 14x10). Confira se a linha do relógio não quebrou em duas no seu aparelho.
+- [ ] null · Testar r296, r297 e r298 no celular de verdade. São as três entregas mais recentes e a auditoria de 81 agentes não achou NADA nelas, o que quer dizer que ninguém olhou, não que estão certas. O código dos sensores só roda no aparelho: passagens da ISS, APONTAR, GPS e a faixa da Via Láctea.
+- [ ] r297 · PLANETÁRIO no celular: botão APONTAR (pede permissão): apontar a parte de trás do celular para a Lua ou uma estrela e ver o nome; se a bússola errar, arrastar de lado corrige; girar o celular de lado (paisagem) e dizer se o céu rola junto certo; botão GPS (pede permissão): o lugar vai para a sua...
+- [ ] r295 · ⚙︎ EXTRAS · TERRA EM LADRILHOS DA NASA (experimental): ligar, ir ao 1:1, ENTRAR na Terra e aproximar até quase encostar (uns 130 km): a pele vira a foto de satélite de ontem, com as nuvens; mudar a data do relógio para outro dia (desde NOV 2015) troca a foto; no celular, dizer se pesou.
+- [ ] r293 · a terceira lapidada: no céu de um lugar o chão é opaco (nada aparece através dele) e as estrelas ficam visíveis de dia; a rota A CORRIDA DA LUA no 1:1 roda as missões; o ⚖ comparar não vaza contexto WebGL; no /en a bancada e o comparar leem os tamanhos; as configurações e o filtro rolam por dentro...
+- [ ] r289 · no card: o compartilhar virou o ícone ⇪ ao lado do ✕; no CÉU DE UM LUGAR: 5 mil estrelas reais de noite, os nomes das constelações, tocar num astro abre o card ali dentro, o chão de dia com a grade, ⛶ abre o mapa grande com a busca de lugares (ex.: Lisboa, Mauna Kea), pinça no celular.
+- [ ] r276 · satélites no celular, de novo: os nomes só nos que estão na frente da Terra, acompanhando o arrasto e sem sumir com a ficha aberta; tocar num pontinho não solta mais a Terra (era o 'seleciona o Sol'); o seletor de data no celular agora abre no topo.
+- [ ] r272 · satélites ao vivo (celular e desktop): de longe só pontinhos; chegando perto a ISS, a Tiangong e o Hubble viram o desenho do tamanho do pontinho; tocar num pontinho abre a ficha; os 5 mais perto do centro da tela ganham nome; o James Webb parou de dar a volta em minutos (fica em L2, 180 dias).
+- [ ] r261 · no 1:1, ligar SATÉLITES AO VIVO NA TERRA no filtro ≋ e chegar perto da Terra: uns 310 satélites de verdade (ISS, Tiangong, Hubble com nome, GPS, Galileo, GLONASS) girando com o relógio; acelerar o relógio para ver a ISS dar a volta em 90 min; conferir se pesou no celular.
+- [ ] r246 · card de qualquer corpo: ⇪ COMPARTILHAR gera a imagem do cartão (no celular abre a folha de compartilhar; no computador baixa o PNG).
+- [ ] r239 · num navegador em inglês (ou celular em inglês), abrir universatlas.com sem nada: já entra em inglês; no seu, em português, nada muda. E o Sistema Solar inteiro (sondas, ISS, cometas, cinturões) está em inglês no /en.
+- [ ] r221 · tutorial no celular: o menu ⋯ fica por cima do balão, e os passos do voltar e do filtro DEMONSTRAM o caminho (a caixa pisca no ⋯, abriu, pisca no botão); o marcador da galáxia agora diz SISTEMA SOLAR.
+- [ ] r202 · na bancada: busque e adicione qualquer corpo do atlas, e ARRASTE os chips para reordenar os globos (funciona no toque também).
+- [ ] r180 · entre no CENTRO DA GALÁXIA (1:1) ou no marcador do sgra (cênico): o buraco negro agora é uma sombra com o disco assimétrico da foto do EHT, e S2, S38 e S62 orbitam em volta. Andrômeda tem ENTRAR na ficha do céu. No celular, os alvos do céu ficaram mais fáceis de acertar.
+- [ ] r179 · os EIXOS: no cênico e no 1:1, a Terra roda inclinada 23,4 graus, Marte 25, Urano deitado; acelere o relógio no foco e o giro acontece em volta do eixo torto.
+- [ ] r176 · no zoom galáctico: clique em ANDRÔMEDA ou numa NUVEM DE MAGALHÃES (ficha + a câmera centraliza), clique no CENTRO DA GALÁXIA e use ENTRAR (o sistema do Sagittarius A* com a estrela S2 é navegoável), e feche o card do SISTEMA SOLAR no ✕ para ver a Via Láctea de cima. 47 Tucanae e Ômega Centauri...
+- [ ] r172 · no celular, arraste começando em cima de um NOME: o mapa gira normalmente, e o toque parado no nome continua abrindo a ficha.
+- [ ] r162 · O ZOOM: no 1:1, gire a roda longe de casa: o passo agora cresce com a distância (até 4x), e colado num planeta continua fininho para enquadrar. Vale para a roda, os botões, a pinça e as teclas + e -.
+
+### Gosto e decisão (19)
+
+- [ ] r321 · As manchas no Sol. ENTRAR no Sol (dois toques): as regiões ativas de hoje aparecem como manchas escuras com penumbra no disco, no lado voltado para você na entrada (o lado que a Terra vê), com o aviso N REGIÕES COM MANCHAS NO DISCO HOJE. Compare com a imagem do dia em spaceweather.com ou no SDO da...
+- [ ] r316 · As missões da Lua de verdade. Card da Terra, APOLLO 11, ≋ LINHA DO TEMPO (nos dois modos): a nave sobe da Flórida, dá uma volta e meia na Terra no MESMO sentido do lançamento, sai para a Lua, entra em órbita RETRÓGRADA (de leste para oeste), o ponto âmbar EAGLE desce e pousa no Mar da Tranquilidade...
+- [ ] r316 · O cênico perto da Lua. No MAPA CÊNICO a distância à Lua é comprimida como a da Terra: as voltas de 100 km aparecem em volta da Lua desenhada e a órbita distante da Artemis I cabe na tela. Diga se ficou legível ou se a região da Lua está apertada ou inchada demais.
+- [ ] r316 · Do foco para o mapa. No MAPA CÊNICO, ENTRAR na Terra e tocar no ≋ de uma missão lunar: agora a missão sobe para o mapa do sistema e roda lá (o palco dentro do foco usava a Lua simbólica e não cabia a rota real). Diga se sente falta do palco antigo.
+- [ ] r313 · ENTRAR numa estrela do censo. No 1:1 com EXOPLANETAS ligada, afaste a uns 300 al, toque num ponto que NÃO seja sistema do atlas (ex.: busque kepler-442, ou koi-351, o Kepler-90 de 8 planetas) e use ENTRAR: a câmera voa até a estrela e o sistema aparece montado na hora, com a estrela na cor do tipo...
+- [ ] r313 · A cara dos planetas. Kepler-442 b (super-Terra temperada, cara de Terra com continentes aleatórios, habitabilidade 45), KOI-351 (do rochoso de lava ao gigante morno), um Júpiter quente (WASP-12 é do atlas; tente HAT-P-7 ou TrES-4): rochoso, mini-Netuno e gigante devem se distinguir à primeira...
+- [ ] r313 · CORREÇÕES no painel de novidades. ? e O QUE MUDOU NESTA VERSÃO: no fim da lista, discreta, a seção CORREÇÕES com uma linha por conserto (sem número de build), em português (e em inglês no /en). Diga se é assim que você imaginava e se as linhas estão no tom certo.
+- [ ] r310 · Os verdes. 42 estrelas têm um mundo temperado (raio menor que 1,8 Terras e temperatura de equilíbrio entre 180 e 320 K, um filtro e não uma promessa): ficam maiores e verdes. TRAPPIST-1, Kepler-442, LHS 1140 e TOI-700 estão entre elas. Diga se o verde destaca o bastante ou demais.
+- [ ] r310 · A poluição. Os pontos são aditivos sobre o céu do 1:1, junto com a faixa da Via Láctea (r298) e os 27 marcadores antigos dos sistemas do atlas, que continuam. Dizer se ficou carregado demais ou se os pontos comuns estão fracos demais (0,55).
+- [ ] r308 · O céu preto ao meio-dia. Na Lua não tem ar: o céu é preto com o Sol a 59° de altura, sem crepúsculo e sem névoa no horizonte. As estrelas continuam lá de dia. Diga se o chão cinza convence.
+- [ ] r307 · A conta de 35 conquistas vale 70 pontos de bônus na carreira (cada uma segue valendo 2). Me diga se você acha que subiu rápido demais ou devagar demais depois de brincar um pouco.
+- [ ] r306 · O horário ainda está em UTC na ficha (o fuso só existe dentro do planetário). Me diga se quer a hora de Brasília ali.
+- [ ] r305 · O que NÃO viaja, de propósito: os seus filtros de linha e de objeto, que são preferência pessoal de quem recebe. Viajam só as seis camadas que fazem a vista ser o que é: satélites, terremotos, ladrilhos, aurora, constelações e nomes das estrelas. Me diga se você quer mais alguma junto.
+- [ ] r300 · Uma linha por entrega daqui para a frente. A partir de agora toda entrega acrescenta a linha dela na tabela NOVIDADES, como já incrementa o BUILD. Se você achar o texto comprido ou curto demais, me diga o tom que eu calibro.
+- [ ] r299 · A galáxia SOMBRERO também estava duplicada no universo, com duas fichas que se contradiziam (31 e 29,3 milhões de anos-luz). Ficou a boa. EFEITO COLATERAL A CONFERIR: o desenho procedural do REDEMOINHO mudou um pouco, porque ele andou uma casa na lista das galáxias. Diga se ficou melhor ou pior.
+- [ ] r298 · A FAIXA DA VIA LÁCTEA: no planetário de noite (ex.: São Paulo às 22h, olhando para o oeste) a faixa difusa passando por Sagitário e Escorpião com o bojo e a fenda escura; no mapa do Sol (cênico e 1:1) o mesmo brilho no céu, sumindo ao afastar de casa; dizer se fica, se está forte ou fraca demais.
+- [ ] r294 · card da Terra: ◎ ABRIR O PLANETÁRIO (o nome novo): o chão virou paisagem, sem grade, com os morros no horizonte e o chão em perspectiva; olhar para baixo, para o horizonte e para cima de dia, ao pôr do sol e de noite; os nomes de dia estão escuros com halo claro; dizer se o chão convence.
+- [ ] r292 · céu de um lugar de dia: o chão virou um piso de planetário (horizonte fino, meridianos e anéis de largura constante, névoa no horizonte); dizer se agora ficou bom ou o que falta.
+- [ ] r250 · midia/universatlas-20s.mp4 (e o -vertical): o vídeo v2 com a Terra grande de dia, a Via Láctea de cima e a Apollo 11 saindo da Flórida no fim; dizer o que mudar.
+
+---
+
+## DECISÕES QUE SÓ VOCÊ PODE TOMAR
+
+Não são testes: são escolhas que travam trabalho meu até você responder.
+
+- [ ] **Licença do repositório.** O repo é público e carrega 89 MB de música autoral sua, mais dados de NASA, USGS, CelesTrak e Yale BSC5, e não tem arquivo LICENSE. Código e álbum podem ter licenças diferentes (por exemplo MIT no código e "todos os direitos reservados" na música).
+- [ ] **Terceiro idioma.** Se espanhol entra algum dia, vale generalizar a arquitetura ANTES (1 build, enquanto o custo é refatorar dois pontos). Se nunca entra, eu paro de pagar esse imposto em toda entrega. Custo medido por idioma depois da generalização: 13.023 strings.
+- [ ] **A oitava galáxia.** O Sombrero duplicado saiu e ficamos com 7. Quer que eu ponha uma galáxia de verdade no lugar (M81 ou M82, as duas da Ursa Maior, vizinhas e fotogênicas) para voltar a 8, ou fica em 7?
+- [ ] **Testar r296, r297 e r298 no celular de verdade.** São as três entregas mais recentes e a auditoria de 81 agentes não achou NADA nelas, o que quer dizer que ninguém olhou, não que estão certas. O código dos sensores só roda no aparelho: passagens da ISS, APONTAR, GPS e a faixa da Via Láctea.
+
+---
+
+# A LISTA ANTIGA POR BUILD
+
 ## r324 · as trocas de cena sem travada, as explosões do dia e o aviso de tempestade solar
+
+> SONDA · 26 DEZ 2026 · 2 conferências verdes: tools/trava.js com cache frio: entrar em Sírius, focar a Terra e abrir o planetário prendem a GPU por 18 a 63 ms; tools/sonda_sol.js: o gráfico de raios X, os botões das explosões, o toque no gráfico e o aviso forçado, sem erro.
 
 - [ ] **Entrar sem travar.** Numa janela anônima (cache frio), depois do carregamento: entre em Sírius pela galáxia, depois numa nebulosa (Pilares da Criação), depois dê dois toques num planeta. Antes a primeira entrada em Sírius e o primeiro foco num planeta prendiam o navegador inteiro por meio segundo; agora, no pior caso, a cena nova espera um instante parada (com o navegador livre) e continua de onde estava.
 - [ ] **O planetário e a bancada.** Ainda na janela anônima: abra o planetário pelo card da Terra (antes travava meio segundo na primeira vez; agora o céu aparece um instante depois) e a bancada. A primeira abertura da bancada ainda pode dar um soluço curto (é o Chrome pintando o painel dela pela primeira vez, não o 3D); diga se incomoda.
@@ -20,14 +149,17 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 - [ ] **O aviso de tempestade (de teste).** Abra www.universatlas.com/?clima=teste: no fim do carregamento aparece no topo o aviso CLIMA ESPACIAL · AGORA com uma tempestade de mentira (marcada como TESTE), o ✕ no canto e ▸ VER O SOL, que abre o card do Sol. Ele some sozinho em 16 s. No celular ele fica logo abaixo dos botões do topo.
 - [ ] **O aviso de verdade.** Sem o ?clima=teste ele só aparece quando o Sol está agitado de fato (tempestade geomagnética G1 ou mais, de radiação, ou uma explosão M ou X acontecendo), uma vez por situação por dia. Se um dia ele aparecer sozinho, me mande um print.
 
-
 ## r323 · a primeira abertura que não trava o navegador
+
+> SONDA · 26 DEZ 2026 · 1 conferência verde: tools/trava.js com cache frio: uma travada só, de cerca de 1 s, no primeiro instante, e nenhuma consulta esperando o link de um programa.
 
 - [ ] **A primeira abertura.** A travada só aparece com o cache do Chrome frio, então o jeito de ver é numa janela anônima (Ctrl+Shift+N) ou logo depois de o Chrome se atualizar: abra www.universatlas.com e, durante o carregamento, troque de aba, mexa em outra janela e passe o mouse no ✕ da aba. Antes o navegador inteiro parava uns segundos; agora pode haver um soluço curto bem no começo (o Chrome pintando a página pela primeira vez) e o resto anda. A linha COMPILANDO continua contando os corpos, só que mais rápido.
 - [ ] **Tocar para pular.** Ainda no carregamento, toque (ou clique) na tela: se os gráficos ainda estiverem compilando, o carregamento espera terminar e sai sozinho em seguida, sem travar o mapa no primeiro quadro.
 - [ ] **O topo no carregamento.** No seu PC (que o Chrome trata como tela de toque) e no celular, os botões do topo (▤ ⌕ ♪ ⋯) não aparecem mais por cima da tela de carregamento; surgem quando o mapa abre. O logo do Saturno azul deve estar igual (agora é uma imagem, não um desenho vetorial).
 
 ## r322 · a ficha de cada mancha, os raios X ao vivo e o celular de novo
+
+> SONDA · 26 DEZ 2026 · 4 conferências verdes: card do Sol: linha AGORA, explosões, ciclo e radar; manchas de hoje no Sol do mapa, do lado voltado para a Terra; a ficha do Sol com o ciclo, as explosões e o radar em inglês (75 textos lidos); tools/celular.js: 32 telas sem botão fora da tela e sem ✕ coberto em 390x844, 320x640 e 844x390.
 
 - [ ] **A ficha da região.** ENTRAR no Sol e tocar numa mancha: abre a ficha REGIÃO ATIVA n com posição, área (em milionésimos e em Terras), manchas, classe McIntosh e magnética explicadas, e as explosões do dia; o botão VER A IMAGEM DO SDO AGORA abre a foto do continuum numa aba nova. O ✕ devolve o Sol. No 1:1 as manchas também estão no Sol do mapa (ENTRAR no Sol voa até ele), do lado voltado para a Terra, e tocáveis.
 - [ ] **Os raios X ao vivo.** Card do Sol: a linha AGORA existe sempre e começa com RAIOS X B7.6 (CALMO) · ÚLTIMA EXPLOSÃO C1.4 18:36 UTC (quando a aurora está carregada, o Kp vem depois). Se o Sol der uma classe M ou X, a linha fica âmbar e pulsa.
@@ -42,6 +174,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ## r320 · o ciclo solar, o ♪ do celular e a tela de carregamento que conta
 
+> SONDA · 26 DEZ 2026 · 2 conferências verdes: Sol tem a seção O CICLO SOLAR; tools/celular.js: o menu ⋯, o filtro, o planetário e a linha do tempo sem nada fora da tela.
+
 - [ ] **O ciclo solar.** Card do Sol (toque no Sol no mapa): abaixo dos botões, a linha CICLO 25 · ANO 7 · DESCENDO DO MÁXIMO DE OUT 2024 · MANCHAS HOJE n · F10,7 n e o gráfico de 2009 a 2030 (os dois picos 24 e 25, a previsão tracejada até 2030 e o HOJE em âmbar). Na ficha, a seção O CICLO SOLAR. Em inglês tudo em inglês. Diga se o gráfico está legível no celular.
 - [ ] **O ♪ no celular.** (Refeito no r322 a seu pedido:) no topo, entre a busca e o ⋯, o ♪ de sempre abre a trilha sonora, e não há mais o liga e desliga. A linha dos gestos no manual (?) cita o ♪.
 - [ ] **O celular arrumado.** O menu ⋯ na ordem « » ◈ ♪ ⌗ ≋ ⛶ ? ⚙ com o chanfro e as diagonais da casa (o canto do primeiro e do último botão não é mais mordido); no filtro ≋ a legenda LINHA e OBJETO fica abaixo do ✕; no planetário os botões quebram em duas linhas e o ✕ fica no canto (a 390 px ele caía fora da tela); na linha do tempo o relógio do canto some e o aviso do marco sobe da barra, quebrando linha em vez de passar dos dois lados.
@@ -49,18 +183,26 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ## r319 · a primeira abertura sem travar
 
+> SONDA · 26 DEZ 2026 · 1 conferência verde: tools/trava.js: os programas compilam em segundo plano, sem prender a outra aba.
+
 - [ ] **O travamento da primeira vez.** No seu PC, feche o Chrome, apague a pasta ShaderCache dentro de AppData/Local/Google/Chrome/User Data (ou espere a próxima atualização do Chrome) e abra o mapa: a tela de carregamento deve fechar em uns 6 a 8 segundos em vez de 50, com as linhas do console andando. Shift+D depois mostra a linha crono compile com o número. Os planetas, a Terra, Vênus e Titã devem estar exatamente como antes (o pixel é idêntico por medição, mas olhe).
 
 ## r318 · a contagem de visitas (Umami, para medir os anúncios)
+
+> SONDA · 26 DEZ 2026 · 2 conferências verdes: manual tem a linha de privacidade; tools/sonda_analise.js: 6 páginas virtuais e 14 eventos conferidos, o texto da busca não vaza, ?nao-contar=1 desliga, nada é pedido fora de www.universatlas.com.
 
 - [ ] **Nada muda no app.** Abra o site publicado, navegue como sempre, no computador e no celular: nenhum botão novo, nenhum aviso de cookie, nada mais lento. No manual (?), no fim, a linha de privacidade em português e, no /en, em inglês.
 - [ ] **O painel do Umami.** Depois de colar o Website ID e publicar: abra www.universatlas.com numa aba anônima com ?utm_source=teste&utm_medium=cpc, entre em Marte, abra o planetário e a bancada, busque algo, use ENTRAR: em um minuto o painel mostra a visita, as páginas /sistema/sol, /corpo/marte, /planetario/terra e /bancada, e os eventos (busca, entrar, planetario, comparar...) com as propriedades. Depois abra com ?nao-contar=1 e confira que a sua navegação não aparece mais.
 
 ## r317 · o modal que fechava sozinho
 
+> SONDA · 26 DEZ 2026 · 1 conferência verde: tools/sonda_fundo.js: os quatro modais nos quatro casos de arrastar e soltar, 16 de 16.
+
 - [ ] **Selecionar e soltar fora.** No computador, abra a busca (⌕), digite algo, selecione o texto com o mouse e solte o botão fora da caixa, no fundo escuro: a busca continua aberta com o texto. O mesmo no registro de bordo (▤, o campo de busca dele), no manual (?) e no comparar (⚖). Apertar no fundo e soltar dentro da caixa também não fecha mais; um clique normal no fundo continua fechando, e no celular um toque no fundo também.
 
 ## r316 · as missões da Lua de verdade, as rotas do JPL, a vista de dentro e o eixo da Terra (r314 e r315 saem juntos)
+
+> SONDA · 26 DEZ 2026 · 15 conferências verdes: Artemis II como voou (1 a 11 ABR 2026, 406.771 km); eventos das sondas: JUICE, Voyager 1 a um dia-luz e Clipper; todo marco de linha do tempo tem data legível; o resumo das rotas do JPL está carregado; Terra: o eixo aponta para o polo celeste; Terra: latitude do Sol a pino igual à declinação do Sol; solstício de dezembro: Sol a pino a 23,4° S; equinócio de setembro: Sol a pino no equador; cênico: cada planeta no ângulo real da data; cênico: Terra e Marte giram pelo relógio (não pelo giro decorativo); cênico: o eixo da Terra aponta para o polo celeste; filtro: uma linha por classe, com LINHA e OBJETO; ligar a LINHA com o objeto desligado liga os dois; desligar o OBJETO desliga a linha junto; tools/missoes.js: as 10 missões lunares (base, pouso, amerissagem, ninguém fura a Lua) e as 16 rotas do JPL (cada sobrevoo no planeta desenhado), nos dois modos.
 
 - [ ] **As missões da Lua de verdade.** Card da Terra, APOLLO 11, ≋ LINHA DO TEMPO (nos dois modos): a nave sobe da Flórida, dá uma volta e meia na Terra no MESMO sentido do lançamento, sai para a Lua, entra em órbita RETRÓGRADA (de leste para oeste), o ponto âmbar EAGLE desce e pousa no Mar da Tranquilidade às 20:17 UTC de 20 de julho, sobe, reencontra o comando, a volta começa atrás da Lua e a cápsula cai no Pacífico às 16:50 de 24 de julho. O relógio da barra mostra data e hora UTC, km/h e a distância à Terra (ou a altitude sobre a Lua quando perto dela). O desenho da rota gira junto com a Lua: as voltas na Lua viram um anel em volta dela e a ida e a volta desenham o oito dos diagramas da NASA; o foguete larga os estágios (a subida inteira em 13 minutos, depois só a cápsula). Diga se a viagem convence e se o ritmo (a subida e as manobras mais lentas, o cruzeiro mais rápido) está bom.
 - [ ] **As outras nove.** APOLLO 8 (as 10 voltas na Lua, o EARTHRISE e o GÊNESIS nos marcos), APOLLO 13 (a volta livre por trás da Lua a 254 km e a queima PC+2 que apressou a volta), APOLLO 17 (o pouso em Taurus-Littrow, o ponto CHALLENGER), LUNA 9 (a descida direta, sem órbita), LUNA 16 (pousa, decola na VERTICAL e cai no Cazaquistão), CHANG'E 4 (três semanas em órbita esperando o amanhecer e o pouso no lado oculto), SLIM (o laço de 1,4 milhão de km antes da Lua e o pouso de precisão), ARTEMIS I (a órbita retrógrada distante e o recorde de 432 mil km) e ARTEMIS II (o contorno a 6.545 km e o recorde de 406.771 km).
@@ -81,6 +223,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ## r313 · todo sistema do censo é navegável, e as correções no painel
 
+> SONDA · 26 DEZ 2026 · 10 conferências verdes: correções com data e linha, sem número de build no texto; o sistema de Kepler-90 (KOI-351) é montado na hora com 8 planetas; as órbitas desenhadas crescem para fora, com pelo menos 2,2 unidades entre vizinhas; Kepler-442 b nasce como mundo temperado com habitabilidade; os sistemas do censo não mexem nos totais do atlas; as 20 correções têm texto em inglês; a ficha de Kepler-442 no censo tem o botão ENTRAR; ENTRAR voa pelo mapa e chega no sistema montado na hora; o planeta do censo abre a cena de foco; o zoom out devolve ao mapa 1:1 estacionado a uns 1.200 anos-luz.
+
 - [ ] **ENTRAR numa estrela do censo.** No 1:1 com EXOPLANETAS ligada, afaste a uns 300 al, toque num ponto que NÃO seja sistema do atlas (ex.: busque kepler-442, ou koi-351, o Kepler-90 de 8 planetas) e use ENTRAR: a câmera voa até a estrela e o sistema aparece montado na hora, com a estrela na cor do tipo e os planetas em órbita. Diga se a montagem convence e se o voo fica igual ao das estrelas do atlas.
 - [ ] **A cara dos planetas.** Kepler-442 b (super-Terra temperada, cara de Terra com continentes aleatórios, habitabilidade 45), KOI-351 (do rochoso de lava ao gigante morno), um Júpiter quente (WASP-12 é do atlas; tente HAT-P-7 ou TrES-4): rochoso, mini-Netuno e gigante devem se distinguir à primeira vista. Diga se alguma classe ficou estranha.
 - [ ] **A ficha do planeta e da estrela.** RAIO, MASSA, PERÍODO, DISTÂNCIA DA ESTRELA (estimada), TEMP. DE EQUILÍBRIO e DESCOBERTA; a seção MEDIDO E ESTIMADO separa o que o arquivo mede do que eu estimo. A estrela traz TIPO (do arquivo, ou pela temperatura quando o arquivo não tem: é o caso de 3.070 hospedeiros do Kepler), RAIO, MASSA e TEMPERATURA medidos (só 301 estrelas ficam sem raio e 7 sem massa). Em inglês, tudo em inglês.
@@ -91,6 +235,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 ---
 
 ## r312 · o ✕ em todo painel, o planetário no foco e por link (a sua lista de 21 SET)
+
+> SONDA · 26 DEZ 2026 · 8 conferências verdes: nenhuma novidade fala de boot, lint ou sonda; card da Terra tem ◎ ABRIR O PLANETÁRIO; foco cênico da Terra tem o botão do planetário; doze painéis: cada um abre, tem o ✕ no canto direito e fecha por ele; link #corpo=apollo11&traj=1 colado numa aba aberta começa a linha do tempo; o botão chama ESTA NOITE; o link do céu (⧉) reabre no mesmo lugar e na mesma direção; tools/fumacas.js: a matriz de quatro aberturas (sistema e link de corpo, cênico e 1:1, português e inglês).
 
 - [ ] **Novidades.** ? e O QUE MUDOU NESTA VERSÃO: o ✕ está na ponta direita do cabeçalho (mesmo estilo do ✕ do card), o título ✦ NOVIDADES e o rodapé estão na fonte da casa (a mesma dos outros painéis), e a entrada do boot sumiu (a lista começa no r312 e no r310). O ✦ é um glifo (U+2726, como o ◎ e o ≋), não emoji: se ainda incomodar, sai. Em inglês (/en) a entrada do censo e a data SEP 21, 2026 aparecem traduzidas.
 - [ ] **O ✕ em todo painel.** Manual (?), música (♪), velocidade (»), busca (/), comparar (⚖) e registro de bordo (▤) ganharam o ✕ no canto superior direito, no estilo do ✕ do card; engrenagem, filtro e data já tinham e ficaram na mesma medida (18 px, 30 no celular). Cada um fecha pelo ✕.
@@ -104,6 +250,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ## r311 · o boot que não trava mais (o seu bug do loading)
 
+> SONDA · 26 DEZ 2026 · 1 conferência verde: tools/fumacas.js: abrir por link de corpo e o ENTRAR contando a visita, nos dois modos.
+
 - [ ] **O site abre de novo.** universatlas.com no seu navegador de sempre (o que ficava preso no loading com o erro do cadCinco): tem que abrir no último lugar guardado. E abrir direto um link de corpo, universatlas.com/#corpo=terra e universatlas.com/#corpo=marte&escala=real, nos dois modos. Desde o r307 (21 SET) esse caminho estourava; quem abria em #sistema=sol nunca viu.
 - [ ] **O ENTRAR conta a visita.** Entrar em qualquer planeta e abrir o registro ▤: a visita aparece, e depois da quinta do Sistema Solar a conquista CAD-05 dispara (era ela que faltava).
 - [ ] **A rede de segurança** (não dá para provocar sem quebrar o código, medido por sonda com a função apagada de propósito): um erro no link cai em casa com o aviso O LINK NÃO ABRIU E O MAPA CAIU EM CASA no rodapé e o loading termina.
@@ -111,6 +259,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 ---
 
 ## r310 · o censo dos exoplanetas
+
+> SONDA · 26 DEZ 2026 · 6 conferências verdes: camadas ao vivo no filtro: satélites, terremotos, aurora, lançamentos e exoplanetas; a camada EXOPLANETAS carrega o censo do NASA Exoplanet Archive; a 300 anos-luz as estrelas com planeta acendem no céu; a ficha da TRAPPIST-1 no censo tem 7 planetas e o ENTRAR do sistema do atlas; a TRAPPIST-1 está a 40 anos-luz no céu do mapa; desligar a camada tira os pontos do céu.
 
 - [ ] **Ligar a camada.** ≋ do topo, CAMADAS DO MAPA: EXOPLANETAS CONFIRMADOS (NASA EXOPLANET ARCHIVE). Nasce desligada; ligada no cênico ela avisa para ir ao 1:1. No 1:1, afaste até uns 50 anos-luz: os pontos azulados começam a acender e a 300 al o céu fica salpicado (4.747 estrelas na posição real). Em casa (menos de 8 al) ela some de propósito, e acima de 400 mil al também.
 - [ ] **Os verdes.** 42 estrelas têm um mundo temperado (raio menor que 1,8 Terras e temperatura de equilíbrio entre 180 e 320 K, um filtro e não uma promessa): ficam maiores e verdes. TRAPPIST-1, Kepler-442, LHS 1140 e TOI-700 estão entre elas. Diga se o verde destaca o bastante ou demais.
@@ -123,6 +273,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ## r309 · o manual reescrito
 
+> SONDA · 26 DEZ 2026 · 3 conferências verdes: manual cobre planetário, camadas, bancada, eventos, link, idioma e 1:1; manual não promete mais subir de escala no 1:1; o manual abre com os 28 parágrafos em inglês.
+
 - [ ] **Abra o ? e leia.** Quinze parágrafos, um por feature viva: os dois mapas e o botão de modo, as camadas ao vivo, o planetário (com NOITE, ISS, ⛶, e no celular APONTAR e GPS), comparar e bancada, o registro e as conquistas, o relógio com os eventos e a fase da Lua, a linha do tempo, a trava de centro, o modo foto, o tour e o modo aula, compartilhar (⇪ e ⧉) e as configurações com os ladrilhos e o idioma. Diga o que ficou longo, curto ou obscuro.
 - [ ] **O parágrafo falso saiu.** O antigo dizia para afastar o zoom até o limite e afastar de novo para subir de escala; no 1:1 isso não existe desde o r157. Agora explica os dois mapas e diz que no 1:1 é só continuar afastando.
 - [ ] **O ≋ tem dois sentidos** e o manual agora diz os dois: o do topo é CAMADAS DO MAPA, o de dentro do card é a LINHA DO TEMPO.
@@ -133,6 +285,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 ---
 
 ## r308 · o céu visto da Lua e de Marte
+
+> SONDA · 26 DEZ 2026 · 13 conferências verdes: card de Marte: ◎ O CÉU VISTO DE MARTE; planetário da Lua abre no último sítio; do Mar da Tranquilidade a Terra fica alta no céu (uns 64 graus); do centro do lado visível a Terra fica perto do zênite; do Von Kármán (lado oculto) a Terra nunca aparece; a Terra vista da Lua tem 1,8 a 2 graus de diâmetro; a fase da Terra vista de lá é o complemento da fase da Lua; nove sítios na Lua e nove em Marte; planetário de Marte abre em Jezero; de Marte o Sol tem o tamanho que a distância de hoje manda (0,53 grau dividido por 1.64 UA); a Terra entra na lista de planetas do céu de Marte; um sol marciano depois, o Sol na mesma altura; o planetário (título, botões, linha de estado, rótulos do céu) está em inglês.
 
 - [ ] **O botão.** Abra o card de MARTE ou da LUA (qualquer modo, no mapa do Sol): ◎ O CÉU VISTO DE MARTE / DA LUA. Abre direto no último sítio (Jezero e o Mar da Tranquilidade de fábrica); o ⛶ do mapa grande lista nove sítios em cada mundo, com o minimapa desenhado do próprio corpo.
 - [ ] **A TERRA NO CÉU DA LUA.** Do Mar da Tranquilidade ela está a 64° de altura, azul, com a fase ao contrário da Lua daqui (hoje a Lua está 75%, a Terra vista de lá 26%) e 1,8° de diâmetro, quase quatro Luas. Ela não nasce nem se põe: acelere o relógio a 1 s = 1 dia e veja o Sol passar enquanto ela fica. Vá ao VON KÁRMÁN (lado oculto) e ela some para sempre. Medido por sonda: 86° do centro do lado visível, -47° do lado oculto.
@@ -148,6 +302,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ## r307 · treze conquistas, cinco patentes e o registro honesto
 
+> SONDA · 26 DEZ 2026 · 9 conferências verdes: 36 conquistas, todas com descrição; 13 patentes, a última no total do catálogo; ONDE CHEGAMOS: 84 corpos, todos existem; promoção compara o degrau, não o nome; registro: chips de filtro (conquistas, sistemas, onde chegamos...); aba ⬡ CONQUISTAS lista as 36, cada uma com como fazer; a aba de conquistas do registro em inglês (105 textos lidos); as descrições das 36 conquistas têm inglês; as patentes têm inglês.
+
 - [ ] **As 13 conquistas novas** (registro de bordo ▤ · ⬡ CONQUISTAS): três de observatório (abrir o planetário, o NOITE, ver uma passagem da ISS), cinco das camadas ao vivo (travar num satélite, ficha de tremor, aurora, T-0 de um lançamento, chegar ao chão em ladrilhos), quatro de bancada e compartilhar (seis mundos, o cartão, o link da vista, a linha do tempo de uma sonda) e uma do céu (catalogar uma chuva). Cada uma diz como fazer. Faça uma e veja o selo.
 - [ ] **Os cinco degraus novos:** COMODORO (100), VICE-ALMIRANTE (135), ALMIRANTE DE ESQUADRA (170), GRÃO-ALMIRANTE (205) e GUARDIÃO DO CATÁLOGO (235). Os oito de baixo mantêm os nomes de sempre (ninguém é rebaixado); só três descrições mudaram porque tinham ficado falsas com o atlas crescendo.
 - [ ] **Os toasts não se engolem mais.** Faça duas conquistas seguidas (ou uma que promova): os avisos aparecem um depois do outro, 3 segundos cada. Medido por sonda: conquista, promoção, conquista, na ordem.
@@ -159,6 +315,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 ---
 
 ## r306 · os lançamentos de foguete ao vivo
+
+> SONDA · 26 DEZ 2026 · 5 conferências verdes: a camada LANÇAMENTOS liga e põe um cone em cada base; a ficha do lançamento abre com IR AO T-0 e VER A BASE; VER A BASE põe a câmera em cima da plataforma; IR AO T-0 leva o relógio a 30 segundos do lançamento; desligar os lançamentos tira os cones e os alvos.
 
 - [ ] **A camada.** Filtro ≋ · PRÓXIMOS LANÇAMENTOS DE FOGUETE, escala 1:1, chegue perto da Terra: cada base com lançamento marcado nos próximos dias vira um cone âmbar na superfície (Wenchang, Vandenberg, Cabo Canaveral, Kourou, Mahia...). O próximo ganha rótulo com a contagem regressiva andando.
 - [ ] **A ficha.** Toque num cone: foguete, quem lança, a missão, a órbita, o status e a precisão do horário. A linha AGORA mostra a contagem viva. Dois botões: **◈ IR AO T-0** leva o relógio a 30 s da decolagem, **◎ VER A BASE** põe a câmera em cima da plataforma (conferido por sonda: 0 grau de desvio).
@@ -172,6 +330,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ## r305 · o link que leva ao instante
 
+> SONDA · 26 DEZ 2026 · 4 conferências verdes: link da vista (⧉) devolve a câmera e o corpo; o pacote da vista cabe em 160 caracteres; colar o link devolve o corpo, o giro, a inclinação e a distância; a câmera volta presa em Saturno.
+
 - [ ] **O ⧉ no canto da ficha.** Enquadre alguma coisa (o eclipse, a ISS passando, a Apollo no meio da rota), toque no ⧉ ao lado do ✕ e cole o link numa aba anônima: a pessoa cai exatamente no que você estava vendo, com a mesma câmera, a mesma data, as mesmas camadas e o mesmo lugar do planetário.
 - [ ] **O link antigo não mudou.** O #corpo=, o #sistema= e o #galaxia= continuam curtos e legíveis como sempre. Este é um segundo formato, só para quando você quer o instante exato.
 - [ ] **Colar numa aba JÁ ABERTA** também funciona (era um buraco que a auditoria achou no #bancada=).
@@ -182,6 +342,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 ---
 
 ## r304 · a aurora ao vivo
+
+> SONDA · 26 DEZ 2026 · 6 conferências verdes: a camada AURORA liga, baixa a grade do NOAA e veste a Terra; o Kp de agora veio e está entre 0 e 9; a grade da aurora é de agora (menos de 90 minutos); o oval aceso fica nas latitudes altas, não nos trópicos; de perto a casca da aurora acende; desligar a aurora tira a casca.
 
 - [ ] **A camada.** Filtro ≋ · AURORA AO VIVO NA TERRA, escala 1:1, chegue perto da Terra e gire para o lado da NOITE: o oval verde aparece em volta do polo magnético. Nasce desligada, e só baixa os dados quando você liga (142 KB comprimidos).
 - [ ] **Só do lado escuro.** Gire para o lado do dia: ela some, como tem que ser. E de longe ela apaga sozinha, senão viraria um aro verde em volta de um grão.
@@ -194,6 +356,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 ---
 
 ## r303 · hoje à noite
+
+> SONDA · 26 DEZ 2026 · 7 conferências verdes: ESTA NOITE em São Paulo: acha a noite e os astros acima de 10 graus; no Polo Norte em junho não há noite; o fuso do lugar vem da previsão do tempo (São Paulo, UTC-3); a previsão de nuvem do lugar chegou; o card ESTA NOITE lista os astros com ▶ VER NO CÉU e a faixa de nuvem; ▶ VER NO CÉU leva o relógio ao melhor momento e vira o olhar; o card ESTA NOITE (TONIGHT) está em inglês.
 
 - [ ] **O botão NOITE no planetário.** Card da Terra, ◎ ABRIR O PLANETÁRIO, e o botão **NOITE** no cabeçalho: a lista do que vale a pena olhar deste lugar nas próximas horas, do mais alto no céu para o mais baixo, com a altura, o rumo e a hora de cada um.
 - [ ] **A dica de como achar.** Cada astro vem com uma linha honesta: Júpiter com o binóculo mostrando as luas de Galileu, Saturno com os anéis pedindo telescópio pequeno, Mercúrio baixo e no clarão do crepúsculo.
@@ -208,6 +372,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ## r302 · o relógio honesto e o tutorial destravado
 
+> SONDA · 26 DEZ 2026 · 5 conferências verdes: equinócio de setembro de 2026 em 23 SET 00:05 UTC; solstício de dezembro de 2027 em 22 DEZ 02:42 UTC; Lua: a fração iluminada do relógio bate com a geometria do mapa; cênico: a fase do relógio bate com a geometria do mapa; a fração iluminada do planetário é a mesma do relógio.
+
 - [ ] **A FASE DA LUA SE CONTRADIZIA NA MESMA TELA.** O balão do disquinho do relógio dizia uma coisa (mês sinódico médio, interpolação linear) e o planetário, dois cliques adiante, dizia outra (Meeus com 60 termos): até 9,2 pontos de iluminação de diferença, e o NOME da fase saía diferente em 10 por cento das horas do ano. Agora os dois usam a mesma conta. Confira passando o mouse no disquinho e abrindo o planetário na mesma data.
 - [ ] **A prova do eclipse.** Ponha o relógio em 12 AGO 2026 17:46 UTC (eclipse total do Sol): a Lua tem que estar em LUA NOVA com 0 por cento. E em 28 AGO 2026 04:13 (eclipse lunar): LUA CHEIA com 100 por cento. Medido: elongação de 0,07 e 179,94 graus. O modelo antigo dava 352,89 no primeiro.
 - [ ] **AS ESTAÇÕES ESTAVAM NO DIA ERRADO.** O relógio · ◈ · EVENTOS gerava as quatro estações com o dia escrito à mão no código, igual para todo ano. O equinócio de setembro de 2026 é dia **23 às 00:05 UTC**, não 22; o de 2027 também é dia 23; e o solstício de dezembro de 2027 é dia 22, não 21. Agora vem da série de Meeus e mostra a HORA (o aviso de data aproximada saiu das quatro).
@@ -218,6 +384,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 ---
 
 ## r301 · a Lua e Marte em ladrilhos, e o relógio de Marte
+
+> SONDA · 26 DEZ 2026 · 5 conferências verdes: Marte: Sol a pino na longitude do relógio marciano (Mars24); Marte: um sol (24 h 39 min 35 s) depois, o mesmo meridiano; Marte: um dia terrestre depois, 9,6° antes de fechar a volta; chegando perto de Lua entra o mosaico do NASA Trek; chegando perto de Marte entra o mosaico do NASA Trek.
 
 - [ ] **A Lua em detalhe.** ⚙︎ EXTRAS, ligue SUPERFÍCIE EM LADRILHOS, vá para a escala 1:1, entre na Lua e aproxime: a pele vira o mosaico LRO a 83 m por pixel. Procure Tycho (com os raios) e o Mar da Tranquilidade. Medido por sonda: os ladrilhos entram em 1,8 s, e o print mostra o lado oculto em detalhe, sem costura.
 - [ ] **Marte em detalhe.** O mesmo em Marte, com o mosaico Viking a 325 m por pixel: Valles Marineris, Olympus Mons, a bacia Hellas, a cratera Jezero.
@@ -230,6 +398,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ## r300 · o painel de novidades
 
+> SONDA · 26 DEZ 2026 · 5 conferências verdes: toda novidade tem build, data, título e linhas; ESC fecha as novidades antes do manual; as 34 novidades têm título e texto em inglês; as datas das novidades e das correções saem com o mês em inglês; o painel de novidades em inglês (190 textos lidos).
+
 - [ ] **O ponto âmbar no `?`.** Abra o app: uns segundos depois aparece um pontinho âmbar no canto do botão `?` e um aviso discreto passa uma vez. Ele só aparece quando tem build que você ainda não reconheceu, e apaga sozinho quando você abre o painel.
 - [ ] **O painel.** Abra o `?` e clique em **✦ O QUE MUDOU NESTA VERSÃO**: a lista das 14 entregas mais recentes, da mais nova para a mais velha, com as não vistas marcadas em âmbar. Medido por sonda: 14 itens, 12 marcados como novos para quem parou no r280.
 - [ ] **O ▸ VER leva à feature.** Cada entrada que tem destino ganha um botão: o do planetário abre o planetário, o das luas novas voa até Netuno, o dos satélites abre o filtro. É isso que faz o painel valer mais do que um texto.
@@ -241,6 +411,8 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 ---
 
 ## r299 · o pacote do celular e da primeira visita
+
+> SONDA · 26 DEZ 2026 · 7 conferências verdes: contadores: 252 corpos e 7 galáxias, sem duplicados; botão FOTO continua existindo nos oito corpos com mapa; ESC fecha primeiro o registro (por cima) e deixa as configurações; o segundo ESC fecha as configurações; o universo tem sete galáxias; fechar o planetário devolve o mapa; desligar os ladrilhos tira o tapete e solta as texturas.
 
 - [ ] **O ✕ do planetário no celular.** Abra o card da Terra, ◎ ABRIR O PLANETÁRIO, e feche pelo ✕. Antes a barra ⌕ ▤ ⋯ ficava por cima dele e cobria 28 dos 30 px: no celular não havia saída nenhuma (não existe ESC lá). Vale também para registro, busca, comparar, manual, bancada, eventos, satélites e a caixinha de rotas.
 - [ ] **O celular esquentando menos.** Deixe o planetário aberto por uns minutos no celular, que é o que o r297 pede ao mandar apontar o aparelho para o céu. O mapa atrás parou de ser desenhado: medido por sonda, de 119 quadros por segundo para ZERO enquanto o modal está aberto, com os satélites e os ladrilhos também em repouso. A câmera continua correndo, então fechar não dá salto.
@@ -256,88 +428,191 @@ Hoje: 307 testes pendentes (do r131 ao r324) e 4 decisões suas.
 
 ---
 
-## DECISÕES QUE SÓ VOCÊ PODE TOMAR
-
-Não são testes: são escolhas que travam trabalho meu até você responder.
-
-- [ ] **Licença do repositório.** O repo é público e carrega 89 MB de música autoral sua, mais dados de NASA, USGS, CelesTrak e Yale BSC5, e não tem arquivo LICENSE. Código e álbum podem ter licenças diferentes (por exemplo MIT no código e "todos os direitos reservados" na música).
-- [ ] **Terceiro idioma.** Se espanhol entra algum dia, vale generalizar a arquitetura ANTES (1 build, enquanto o custo é refatorar dois pontos). Se nunca entra, eu paro de pagar esse imposto em toda entrega. Custo medido por idioma depois da generalização: 13.023 strings.
-- [ ] **A oitava galáxia.** O Sombrero duplicado saiu e ficamos com 7. Quer que eu ponha uma galáxia de verdade no lugar (M81 ou M82, as duas da Ursa Maior, vizinhas e fotogênicas) para voltar a 8, ou fica em 7?
-- [ ] **Testar r296, r297 e r298 no celular de verdade.** São as três entregas mais recentes e a auditoria de 81 agentes não achou NADA nelas, o que quer dizer que ninguém olhou, não que estão certas. O código dos sensores só roda no aparelho: passagens da ISS, APONTAR, GPS e a faixa da Via Láctea.
-
----
-
 ## O acumulado, de r298 a r131
 
+> SONDA do r298 · 26 DEZ 2026 · 2 conferências verdes: cênico: a faixa da Via Láctea está no céu; a faixa da Via Láctea está no céu do planetário.
+
 - [ ] r298 · A FAIXA DA VIA LÁCTEA: no planetário de noite (ex.: São Paulo às 22h, olhando para o oeste) a faixa difusa passando por Sagitário e Escorpião com o bojo e a fenda escura; no mapa do Sol (cênico e 1:1) o mesmo brilho no céu, sumindo ao afastar de casa; dizer se fica, se está forte ou fraca demais.
+> SONDA do r297 · 26 DEZ 2026 · 1 conferência verde: cabeçalho: APONTAR, GPS, ESTA NOITE, ISS, HUD, data, ⧉ e ✕.
+
 - [ ] r297 · PLANETÁRIO no celular: botão APONTAR (pede permissão): apontar a parte de trás do celular para a Lua ou uma estrela e ver o nome; se a bússola errar, arrastar de lado corrige; girar o celular de lado (paisagem) e dizer se o céu rola junto certo; botão GPS (pede permissão): o lugar vai para a sua posição.
+> SONDA do r296 · 26 DEZ 2026 · 5 conferências verdes: o planetário carrega os satélites sozinho; há passagens visíveis da ISS em São Paulo nos próximos dias; a altura máxima da primeira passagem bate com a wheretheiss.at; a passagem acontece com o céu escuro e a estação ao Sol; o botão ISS lista as passagens com ▶ VER ESTA PASSAGEM.
+
 - [ ] r296 · PLANETÁRIO · botão ISS no cabeçalho: a lista das passagens visíveis da ISS e da Tiangong nos próximos 5 dias do lugar escolhido; ▶ VER ESTA PASSAGEM leva o relógio ao ponto alto e vira o olhar; a estação cruza o céu como um ponto âmbar (cinza na sombra da Terra), tocar nela abre a ficha; conferir com o Heavens-Above ou o app da NASA se os horários batem (UTC).
+> SONDA do r295 · 26 DEZ 2026 · 7 conferências verdes: o interruptor TERRA EM LADRILHOS liga pela linha das configurações; a pele da Terra vira o tapete de ladrilhos ao chegar perto; nenhum ladrilho preto fica na tela; a câmera olha o lado do dia e o ponto embaixo dela é conhecido; descendo a 400 km do chão o nível dos ladrilhos sobe; o plano de corte da câmera desce para não atravessar o chão; numa data do futuro entra o Blue Marble fixo.
+
 - [ ] r295 · ⚙︎ EXTRAS · TERRA EM LADRILHOS DA NASA (experimental): ligar, ir ao 1:1, ENTRAR na Terra e aproximar até quase encostar (uns 130 km): a pele vira a foto de satélite de ontem, com as nuvens; mudar a data do relógio para outro dia (desde NOV 2015) troca a foto; no celular, dizer se pesou.
 - [ ] r294 · card da Terra: ◎ ABRIR O PLANETÁRIO (o nome novo): o chão virou paisagem, sem grade, com os morros no horizonte e o chão em perspectiva; olhar para baixo, para o horizonte e para cima de dia, ao pôr do sol e de noite; os nomes de dia estão escuros com halo claro; dizer se o chão convence.
+> SONDA do r293 · 26 DEZ 2026 · 5 conferências verdes: todo corpo com tamanho medido tem diâmetro legível (comparar e bancada); parseDia: Terra; parseDia: Hipérion pega o eixo maior; parseDia: Haumea pega o eixo maior; comparar reaproveita o renderizador (não vaza contexto WebGL).
+
 - [ ] r293 · a terceira lapidada: no céu de um lugar o chão é opaco (nada aparece através dele) e as estrelas ficam visíveis de dia; a rota A CORRIDA DA LUA no 1:1 roda as missões; o ⚖ comparar não vaza contexto WebGL; no /en a bancada e o comparar leem os tamanhos; as configurações e o filtro rolam por dentro no celular com o ✕ fixo; alvos de toque maiores; ◂ ▸ do tour sem paradas fantasmas.
 - [ ] r292 · céu de um lugar de dia: o chão virou um piso de planetário (horizonte fino, meridianos e anéis de largura constante, névoa no horizonte); dizer se agora ficou bom ou o que falta.
+> SONDA do r291 · 26 DEZ 2026 · 3 conferências verdes: S fecha o registro e abre a busca; T fecha o registro e abre as rotas; fechar a bancada para o laço dela.
+
 - [ ] r291 · a segunda lapidada: sem vazamento de memória ao navegar (o céu profundo era recriado e nunca liberado), ?aula= volta a abrir, links com &escala=real trocam o modo de verdade, S e T fecham o registro antes de abrir, o seletor de data aparece por cima do céu de um lugar, e a busca/tour/régua/registro traduzidos por inteiro no /en.
+> SONDA do r290 · 26 DEZ 2026 · 7 conferências verdes: oposição de Júpiter em 11 FEV 2027; ESC fecha o manual; eclipse da Lua de 28 AGO 2026: a mesma classificação de qualquer lugar; eclipse da Lua de 31 DEZ 2028 é total; desligar os terremotos devolve os alvos de clique; desligar os satélites desmonta a nuvem; a lista de eventos do céu (com as chuvas, os eclipses e as estações) em inglês (257 textos lidos).
+
 - [ ] r290 · a varredura dos agentes: 27 consertos (ESC e o segundo toque fechando como o ✕, o marcador de sistema no céu galáctico, os popovers fechando no ESC, eventos em inglês, a oposição de Júpiter em 11 FEV 2027, o eclipse lunar igual de qualquer lugar, as estrelas do céu local com a precessão, sem vazamentos ao ligar e desligar os satélites).
+> SONDA do r289 · 26 DEZ 2026 · 5 conferências verdes: card: ⇪ e ⧉ no canto, ao lado do ✕; as 5.044 estrelas do catálogo de Yale entram no céu; rótulos clicáveis no céu (horizonte, astros, estrelas); o mapa grande acha Lisboa e muda o lugar; cidades e observatórios na busca do planetário.
+
 - [ ] r289 · no card: o compartilhar virou o ícone ⇪ ao lado do ✕; no CÉU DE UM LUGAR: 5 mil estrelas reais de noite, os nomes das constelações, tocar num astro abre o card ali dentro, o chão de dia com a grade, ⛶ abre o mapa grande com a busca de lugares (ex.: Lisboa, Mauna Kea), pinça no celular.
+> SONDA do r288 · 26 DEZ 2026 · 3 conferências verdes: Netuno: Náiade, Talassa e Despina (8 luas); Urano: Bianca, Créssida e Julieta (11 luas); Talassa conta a dança de esquiva com Náiade.
+
 - [ ] r288 · card de Netuno: NÁIADE, TALASSA (a dança de esquiva) e DESPINA; card de Urano: BIANCA, CRÉSSIDA e JULIETA (o enxame de Pórcia); no 1:1 as seis orbitam coladas nos anéis.
+> SONDA do r287 · 26 DEZ 2026 · 5 conferências verdes: eclipse total do Sol de 12 AGO 2026 17:46: Lua na frente do Sol; o planetário abre em São Paulo, com renderizador próprio; linha de informação: lugar, data, direção, dia ou noite, Lua; eclipse total de 12 AGO 2026 visto de Reykjavik: a Lua cobre o Sol; no mesmo instante, de São Paulo não há eclipse do Sol.
+
 - [ ] r287 · card da Terra: ◎ VER O CÉU DE UM LUGAR, tocar num ponto da Terra: o planetário desse lugar na data do relógio (arrastar gira, bússola, mapa clicável com zoom, HUD, ◈ data); testar o eclipse total de 12 AGO 2026 17:46 UTC vendo da Islândia ou da Espanha (a Lua cobre o Sol) e o lunar de 28 AGO 04:13; a Lua do relógio ficou neutra (norte para cima).
 - [ ] r286 · card da Terra (1:1): ◎ O CÉU DE HOJE: a Lua, os planetas (a leste = anoitecer, a oeste = madrugada) e os cometas perto do periélio; MIRAR põe a câmera na Terra olhando para o astro; tutorial na primeira vez; mude a data no relógio e reabra.
+> SONDA do r285 · 26 DEZ 2026 · 3 conferências verdes: Saturno: Jano, Epimeteu, Telesto e Calipso (16 luas); Saturno diz 274 confirmadas e 4 co-orbitais; Saturno desenha as 16 luas.
+
 - [ ] r285 · card de Saturno: JANO e EPIMETEU (o par que troca de órbita) e TELESTO e CALIPSO (as troianas de Tétis): 16 luas no mapa agora.
+> SONDA do r284 · 26 DEZ 2026 · 1 conferência verde: o disquinho da Lua no relógio diz a fase e o próximo eclipse.
+
 - [ ] r284 · canto do relógio: o disquinho da Lua com a fase de hoje (passe o mouse: fase, idade, próximo eclipse); tocar abre os eclipses; mude a data e veja a fase mudar.
+> SONDA do r283 · 26 DEZ 2026 · 2 conferências verdes: tocar num satélite perto da Terra só abre a ficha: a câmera fica na Terra; ENTRAR trava a câmera no satélite.
+
 - [ ] r283 · satélites (1:1): tocar num pontinho ou na ISS perto da Terra só abre a ficha (a câmera fica na Terra); ▶ ENTRAR · TRAVAR NO SATÉLITE voa e trava; o James Webb ficou do tamanho de um pontinho a qualquer zoom; travado no Webb, a Terra lá longe não mostra mais a nuvem de satélites.
+> SONDA do r282 · 26 DEZ 2026 · 1 conferência verde: Pons-Brooks e ATLAS G3 no Sistema Solar, com linha do tempo.
+
 - [ ] r282 · no mapa do Sol: PONS-BROOKS (o cometa do diabo de 2024, órbita em pé de 71 anos, linha do tempo 1954-2095 com a explosão dos chifres) e o ATLAS G3 (o de janeiro de 2025, visto de dia, desfeito na saída; no 1:1 a hipérbole raspa a 0,094 UA).
+> SONDA do r281 · 26 DEZ 2026 · 4 conferências verdes: Fobos tem a seção A MMX; Terra tem a seção AS CHUVAS DE METEOROS com as dez chuvas; evento MMX DECOLA PARA FOBOS; card da Terra: fileira AS CHUVAS DE METEOROS com os badges dos cometas pais.
+
 - [ ] r281 · card de Fobos: a seção A MMX (a sonda da JAXA que vai pousar lá e trazer amostra); relógio · EVENTOS: MMX DECOLA PARA FOBOS (OUT 2026); card da Terra: a fileira AS CHUVAS DE METEOROS (tocar num badge abre o cometa pai) e a seção com as dez chuvas.
+> SONDA do r280 · 26 DEZ 2026 · 3 conferências verdes: a 3 milhões de km quase todos os satélites desbotaram (ficam só os de órbita muito alta); fechar a ficha colado na Terra não joga a câmera no Sol; afastando além de 20 unidades o centro volta para o Sol.
+
 - [ ] r280 · satélites (1:1): afastando, eles somem por altitude (ISS a ~190 mil km, GPS a ~740 mil, MMS fica até 5 milhões); nada de nome no zoom de sistema; nomes sem piscar; ISS com zoom até o desenho; nome não aparece atrás da Terra; ≋ · CONFIGURAR OS SATÉLITES AO VIVO (grupos, cores, lixo); tutorial na primeira vez; fechar a ficha de perto não joga mais no Sol.
+> SONDA do r279 · 26 DEZ 2026 · 2 conferências verdes: Wirtanen, Giacobini-Zinner e Tuttle com ficha e linha do tempo; Dracônidas e Ursídeas nos eventos.
+
 - [ ] r279 · no mapa do Sol: os cometas WIRTANEN (o de Natal de 2018, alvo original da Rosetta), GIACOBINI-ZINNER (Dracônidas, o primeiro visitado por sonda) e TUTTLE (Ursídeas, núcleo duplo); fichas, linhas do tempo; no relógio, ◈ EVENTOS: DRACÔNIDAS 8 OUT e URSÍDEAS 22 DEZ.
+> SONDA do r278 · 26 DEZ 2026 · 1 conferência verde: Queta em Euríbates, Menécio em Pátroclo, Selam em Dinkinesh.
+
 - [ ] r278 · card de Euríbates: a lua QUETA; card de Pátroclo: MENÉCIO (ENTRAR mostra o par); no cinturão, DINKINESH com a lua dupla SELAM (a primeira parada da Lucy).
+> SONDA do r277 · 26 DEZ 2026 · 4 conferências verdes: fechar a ficha do tremor devolve a Terra; a ficha do satélite tem altitude, período, inclinação e operador; fechar a ficha do satélite devolve a Terra; o « do histórico volta ao corpo anterior voando no mesmo mapa.
+
 - [ ] r277 · satélites: pontos redondos; tocar num pontinho trava a câmera nele, mostra o nome e libera o zoom até o desenho; buscar um satélite (ex.: COSMOS, STARLINK, GPS) voa até ele; o ✕ devolve a Terra; os nomes não empilham; ficha com OPERADOR; « » andam entre os corpos do 1:1.
+> SONDA do r276 · 26 DEZ 2026 · 1 conferência verde: com a ficha do tremor aberta a câmera continua presa na Terra.
+
 - [ ] r276 · satélites no celular, de novo: os nomes só nos que estão na frente da Terra, acompanhando o arrasto e sem sumir com a ficha aberta; tocar num pontinho não solta mais a Terra (era o 'seleciona o Sol'); o seletor de data no celular agora abre no topo.
+> SONDA do r275 · 26 DEZ 2026 · 1 conferência verde: Éris tem Disnomia e a seção A PESAGEM.
+
 - [ ] r275 · card de Éris: a lua DISNOMIA (a balança que rebaixou Plutão) e a seção A PESAGEM.
+> SONDA do r274 · 26 DEZ 2026 · 2 conferências verdes: Troianos Euríbates, Heitor e Pátroclo, e a sonda Lucy; troianos: Euríbates e Heitor à frente de Júpiter, Pátroclo atrás.
+
 - [ ] r274 · no mapa do Sol: os troianos EURÍBATES e HEITOR (60 graus à frente de Júpiter) e PÁTROCLO (atrás), nos dois modos; card da Terra, SONDAS: a LUCY com a linha do tempo dos sobrevoos.
+> SONDA do r273 · 26 DEZ 2026 · 1 conferência verde: A Parker tem linha do tempo.
+
 - [ ] r273 · card da Parker: ≋ LINHA DO TEMPO percorre a elipse de 88 dias com os marcos dos mergulhos na coroa.
+> SONDA do r272 · 26 DEZ 2026 · 1 conferência verde: perto da Terra os satélites do centro da tela ganham nome (de 1 a 5).
+
 - [ ] r272 · satélites ao vivo (celular e desktop): de longe só pontinhos; chegando perto a ISS, a Tiangong e o Hubble viram o desenho do tamanho do pontinho; tocar num pontinho abre a ficha; os 5 mais perto do centro da tela ganham nome; o James Webb parou de dar a volta em minutos (fica em L2, 180 dias).
+> SONDA do r271 · 26 DEZ 2026 · 1 conferência verde: Hígia e Interamnia no cinturão.
+
 - [ ] r271 · no cinturão: HÍGIA (a quase-esfera candidata a planeta anão) e INTERAMNIA (a escura de 17 graus), com fichas e órbitas reais no 1:1.
+> SONDA do r270 · 26 DEZ 2026 · 2 conferências verdes: JUICE, Europa Clipper e Parker; Parker no mergulho de 24 DEZ 2024.
+
 - [ ] r270 · card da Terra, SONDAS: JUICE e EUROPA CLIPPER (o arco até a posição de hoje e a linha do tempo das catapultas) e a PARKER numa elipse de 88 dias raspando o Sol (no 1:1 a elipse de 0,046 a 0,73 UA).
+> SONDA do r269 · 26 DEZ 2026 · 1 conferência verde: ISS: seções OS MÓDULOS e A APOSENTADORIA.
+
 - [ ] r269 · card da ISS: as seções OS MÓDULOS (Zarya a Nauka) e A APOSENTADORIA (2030, o veículo da SpaceX, o ponto Nemo).
+> SONDA do r268 · 26 DEZ 2026 · 2 conferências verdes: Skylab, Mir e Tiangong; bancada AS ESTAÇÕES ESPACIAIS com as quatro.
+
 - [ ] r268 · card da Terra, satélites: SKYLAB e MIR (fichas históricas) e TIANGONG (ativa, e ao vivo com os satélites ligados); bancada: preset AS ESTAÇÕES ESPACIAIS com os quatro modelos.
+> SONDA do r267 · 26 DEZ 2026 · 1 conferência verde: Hyakutake e McNaught com linha do tempo.
+
 - [ ] r267 · no mapa do Sol: HYAKUTAKE (a cauda de 570 milhões de km, 1996) e McNAUGHT (visto de dia em 2007) com cauda, ficha e linha do tempo; no 1:1 os dois estão a 55 e 41 UA.
+> SONDA do r266 · 26 DEZ 2026 · 2 conferências verdes: Júpiter: Métis e Tebe, e a seção OS ANÉIS; os quatro gigantes têm a seção dos anéis.
+
 - [ ] r266 · card de Júpiter: MÉTIS e TEBE nas luas (as internas dos anéis) e a seção OS ANÉIS; os quatro gigantes têm a ficha dos anéis agora.
 - [ ] r265 · no MAPA CÊNICO também: ligar SATÉLITES (objeto) no filtro e olhar a Terra: a ISS, a Tiangong e o Hubble desenhados orbitando com a inclinação e o período reais (altitude comprimida, a ficha avisa 'estimada'); ligar SATÉLITES (linha) para as órbitas.
+> SONDA do r264 · 26 DEZ 2026 · 3 conferências verdes: ligar SATÉLITES no filtro traz os satélites de verdade; há um GPS na lista para o teste; a linha AGORA do satélite dá latitude, longitude, altitude e velocidade.
+
 - [ ] r264 · no 1:1, ligar SATÉLITES (objeto) no filtro ≋: os ~310 de verdade entram (o toggle antigo sumiu); a ISS e o Hubble aparecem com o modelo desenhado e o card de sempre com a linha AGORA; clicar em qualquer pontinho abre a ficha dele; ligar SATÉLITES (linha) desenha as órbitas dos próximos 90 min; ENTRAR na ISS voa até ela.
+> SONDA do r263 · 26 DEZ 2026 · 1 conferência verde: Netuno: Galateia e Larissa, e OS ANÉIS E OS ARCOS.
+
 - [ ] r263 · card de Netuno: GALATEIA (a pastora dos arcos) e LARISSA nas luas, e a seção OS ANÉIS E OS ARCOS.
+> SONDA do r262 · 26 DEZ 2026 · 4 conferências verdes: a camada TERREMOTOS liga e desenha um ponto por tremor; a lista bate com a do USGS agora (26 tremores, o maior M 5.5); o maior tremor está desenhado na latitude e longitude do catálogo; tocar num tremor abre a ficha dele.
+
 - [ ] r262 · no 1:1, ligar TERREMOTOS DAS ÚLTIMAS 24 H no filtro ≋ e chegar na Terra: os pontos na superfície (o maior com nome); clicar num deles abre a ficha do tremor.
 - [ ] r261 · no 1:1, ligar SATÉLITES AO VIVO NA TERRA no filtro ≋ e chegar perto da Terra: uns 310 satélites de verdade (ISS, Tiangong, Hubble com nome, GPS, Galileo, GLONASS) girando com o relógio; acelerar o relógio para ver a ISS dar a volta em 90 min; conferir se pesou no celular.
+> SONDA do r260 · 26 DEZ 2026 · 1 conferência verde: 25 figuras no céu, com os dois triângulos.
+
 - [ ] r260 · céu com constelações ligadas: os TRIÂNGULOS DE VERÃO (Vega, Altair, Deneb) e DE INVERNO (Sírius, Procíon, Betelgeuse) desenhados e clicáveis, com ficha; a conquista das figuras foi a 25.
+> SONDA do r259 · 26 DEZ 2026 · 1 conferência verde: Halley: linha do tempo desde 1682 e a seção AS PASSAGENS.
+
 - [ ] r259 · linha do tempo do HALLEY: começa em 1682 e passa por 1758, 1835 e 1910 com os marcos falando (Twain, o cianogênio); a ficha ganhou AS PASSAGENS com Bayeux e Giotto.
+> SONDA do r258 · 26 DEZ 2026 · 1 conferência verde: Saturno: Pan, Prometeu e Pandora.
+
 - [ ] r258 · card de Saturno: PAN (o ravióli da divisão de Encke), PROMETEU e PANDORA nas luas (12 no mapa agora) e a seção OS ANÉIS com a idade jovem e a chuva de anéis.
+> SONDA do r257 · 26 DEZ 2026 · 2 conferências verdes: Procyon (com a anã branca), Altair e Deneb; bancada AS ESTRELAS com dez degraus.
+
 - [ ] r257 · na galáxia e no céu do 1:1: PROCYON (com a anã branca orbitando), ALTAIR e DENEB com ENTRAR; bancada AS ESTRELAS agora com 10 degraus.
+> SONDA do r256 · 26 DEZ 2026 · 1 conferência verde: Urano: Puck, Cordélia e Ofélia.
+
 - [ ] r256 · card de Urano: PUCK, CORDÉLIA e OFÉLIA nas luas (no 1:1 as pastoras orbitam coladas no anel) e a seção OS ANÉIS com a descoberta de 1977.
+> SONDA do r255 · 26 DEZ 2026 · 2 conferências verdes: Faetonte e Thatcher; Gemínidas e Líridas catalogam o corpo pai.
+
 - [ ] r255 · no mapa do Sol: FAETONTE (a pedra das Gemínidas, a elipse de 0,14 a 2,4 UA cruzando a Terra) e o cometa THATCHER (Líridas, órbita em pé de 415 anos); nos EVENTOS, Gemínidas e Líridas agora catalogam o pai.
+> SONDA do r254 · 26 DEZ 2026 · 1 conferência verde: rota AS CHUVAS DE ESTRELAS com cinco paradas.
+
 - [ ] r254 · caixinha de rotas (T): AS CHUVAS DE ESTRELAS, cinco paradas pelos cometas das chuvas de meteoros, fechando na Terra.
+> SONDA do r253 · 26 DEZ 2026 · 2 conferências verdes: picos das chuvas de meteoros, dez por ano; eventos: chips de tipo, com CHUVAS DE METEOROS e LANÇAMENTOS.
+
 - [ ] r253 · relógio · ◈ · EVENTOS: chip CHUVAS DE METEOROS (Perseidas, Leônidas, Gemínidas...); escolher uma leva ao dia do pico e, no mapa do Sol, cataloga o cometa pai na ficha.
+> SONDA do r252 · 26 DEZ 2026 · 2 conferências verdes: HD 80606, WASP-76 e PSR J1719 como sistemas; HD 80606 b tem a órbita de cometa desenhada (elipse).
+
 - [ ] r252 · na galáxia: HD 80606 (o planeta de órbita de cometa, veja a elipse no mapa do sistema), WASP-76 (a chuva de ferro) e PSR J1719-1438 (o planeta de diamante); no 1:1 os três estão no céu na posição real.
 - [ ] r251 · Apollo 11 (cênico e 1:1): o foguete aponta o nariz para onde vai, no estacionamento e na saída (era ~33 graus torto por um giro decorativo do modelo mais o giro da Terra).
 - [ ] r250 · midia/universatlas-20s.mp4 (e o -vertical): o vídeo v2 com a Terra grande de dia, a Via Láctea de cima e a Apollo 11 saindo da Flórida no fim; dizer o que mudar.
+> SONDA do r249 · 26 DEZ 2026 · 1 conferência verde: Encke e Tempel-Tuttle.
+
 - [ ] r249 · no mapa do Sol (cênico e 1:1): os cometas ENCKE (órbita curta, 3,3 anos) e TEMPEL-TUTTLE (a inclinada ao contrário, 33 anos); abrir as fichas (Táuridas e Leônidas) e rodar as linhas do tempo.
+> SONDA do r248 · 26 DEZ 2026 · 3 conferências verdes: as fichas dos 252 corpos do atlas estão em inglês (nome, tipo, dados, seções, curiosidades, ficção); os cards e os avisos dos 57 sistemas estão em inglês; os cards das 7 galáxias estão em inglês.
+
 - [ ] r248 · abrir www.universatlas.com/en e visitar as Plêiades, a Nebulosa do Caranguejo, SN 1987A e a galáxia do Sombrero: fichas, hints e o card da galáxia em inglês (era o último lote em português).
 - [ ] r247 · midia/universatlas-20s.mp4: o vídeo de 20 s gerado pelo app (mapa cênico de cima e o zoom da Terra à Via Láctea); dizer se serve para postar ou o que mudar no roteiro.
+> SONDA do r246 · 26 DEZ 2026 · 1 conferência verde: o cartão-imagem de Saturno é gerado (PNG de 1080 por 1350).
+
 - [ ] r246 · card de qualquer corpo: ⇪ COMPARTILHAR gera a imagem do cartão (no celular abre a folha de compartilhar; no computador baixa o PNG).
 - [ ] r245 · em inglês, entrar em Vega, Fomalhaut, Cygnus X-1, Kepler-16, no pulsar Lich ou em K2-18: fichas e cards inteiros em inglês (só nebulosas e aglomerados seguem em português).
+> SONDA do r244 · 26 DEZ 2026 · 3 conferências verdes: Apophis com a passagem de 2029 na ficha; Apophis em 13 ABR 2029 21:46 UTC; Apophis em 13 ABR 2029: colado na Terra na escala do sistema (menos de 0,02 UA).
+
 - [ ] r244 · APOPHIS perto da órbita da Terra, com a ficha da passagem de 2029; no relógio, ◈ EVENTOS: o marco de 13 ABR 2029 leva o sistema ao instante da passagem.
+> SONDA do r243 · 26 DEZ 2026 · 2 conferências verdes: rota MUNDOS DE ÁGUA com nove oceanos e o fecho; bancada MUNDOS OCEÂNICOS com dez corpos.
+
 - [ ] r243 · tour MUNDOS DE ÁGUA: agora nove oceanos (Calisto, Mimas, Dione, Tritão e Ceres entraram); bancada: preset MUNDOS OCEÂNICOS.
+> SONDA do r242 · 26 DEZ 2026 · 1 conferência verde: as falas das 10 rotas do tour saem em inglês.
+
 - [ ] r242 · em inglês, entrar em TRAPPIST-1, Alpha Centauri, Sirius, Betelgeuse ou no centro da galáxia: fichas e o card do sistema inteiros em inglês (as nebulosas e os exóticos ainda em português).
+> SONDA do r241 · 26 DEZ 2026 · 1 conferência verde: Swift-Tuttle com linha do tempo.
+
 - [ ] r241 · o cometa SWIFT-TUTTLE (o pai das Perseidas) no mapa, com a elipse retrógrada de 133 anos e a linha do tempo 1992-2126.
+> SONDA do r240 · 26 DEZ 2026 · 1 conferência verde: Bennu e Ryugu com as missões de amostra.
+
 - [ ] r240 · no cinturão, BENNU e RYUGU (as pedras das amostras): fichas com a OSIRIS-REx e a Hayabusa2; no 1:1 as duas órbitas cruzam a vizinhança da Terra.
 - [ ] r239 · num navegador em inglês (ou celular em inglês), abrir universatlas.com sem nada: já entra em inglês; no seu, em português, nada muda. E o Sistema Solar inteiro (sondas, ISS, cometas, cinturões) está em inglês no /en.
 - [ ] r238 · em inglês (/en): as luas (Io, Titã, Encélado, as de Plutão...) e as missões (Apollo, Artemis, Luna, Chang'e, SLIM) agora com a ficha inteira em inglês; sondas, satélites, cometas e regiões ainda em português.
+> SONDA do r237 · 26 DEZ 2026 · 3 conferências verdes: 3I/ATLAS com linha do tempo; rota AS VIAJANTES passa pelo 3I/ATLAS e pelo Tsuchinshan; 3I/ATLAS no periélio de 29 OUT 2025.
+
 - [ ] r237 · no mapa, o 3I/ATLAS ao lado da ʻOumuamua, com ficha, cauda e a linha do tempo 2025-2027 (a passagem por Marte e o periélio nos marcos); no 1:1 ele dobra a 1,36 UA.
+> SONDA do r236 · 26 DEZ 2026 · 1 conferência verde: Plutão com as cinco luas.
+
 - [ ] r236 · card de Plutão: as cinco luas (Caronte, Estige, Nix, Cérbero, Hidra) com ficha; no 1:1 as quatro pequenas orbitam por fora de Caronte.
+> SONDA do r235 · 26 DEZ 2026 · 1 conferência verde: Tsuchinshan-ATLAS com linha do tempo.
+
 - [ ] r235 · no mapa, o TSUCHINSHAN-ATLAS (C/2023 A3) com cauda, ficha e linha do tempo 2023-2026 (o show de outubro de 2024 nos marcos); no 1:1 ele e a ʻOumuamua dobram no periélio real; parada nova na rota AS VIAJANTES.
+> SONDA do r234 · 26 DEZ 2026 · 1 conferência verde: Amalteia e Himalia em Júpiter, Proteu e Nereida em Netuno.
+
 - [ ] r234 · card de Júpiter: AMALTEIA e HIMALIA nas luas (6 principais); card de Netuno: PROTEU e NEREIDA (3 principais); no 1:1 a Nereida orbita longe e a Amalteia por dentro de Io.
+> SONDA do r233 · 26 DEZ 2026 · 1 conferência verde: os números das fichas estão no formato inglês (o diâmetro da Terra com vírgula de milhar).
+
 - [ ] r233 · em inglês (/en), abrir a ficha da Terra, de Saturno e do Sol: agora o conteúdo inteiro está em inglês (as luas e as missões ainda em português).
+> SONDA do r232 · 26 DEZ 2026 · 13 conferências verdes: a barra do topo, o rastro e o canto do relógio em inglês (10 textos lidos); o botão de modo e o rastro falam inglês; as configurações em inglês (26 textos lidos); o filtro de camadas em inglês (64 textos lidos); o seletor de data em inglês (11 textos lidos); o registro de bordo em inglês (826 textos lidos); a busca com as sugestões em inglês (28 textos lidos); a caixinha de rotas do tour em inglês (22 textos lidos); a bancada em inglês (30 textos lidos); o comparar Terra e Lua em inglês (44 textos lidos); a trilha sonora em inglês (22 textos lidos); a ficha da Terra aberta no card em inglês (193 textos lidos); as fichas das fronteiras (heliopausa, zona habitável, linha de gelo, eclíptica) estão em inglês.
+
 - [ ] r232 · IDIOMA: ⚙︎ configurações · IDIOMA · LANGUAGE: o mapa recarrega em inglês no mesmo lugar (HUD, rastro, card, tutorial, registro; as fichas ainda em português); www.universatlas.com/en abre direto em inglês e o link colado no WhatsApp mostra o cartão em inglês (og_en.jpg).
 - [ ] r231 · missão cênica: se a Lua ou a nave aparecerem PRETAS de novo, mandar print e o caminho (mapa ou foco, FOTO ligada ou não): em headless as duas estão acesas nos dois palcos; e node tools/missoes.js agora audita o cênico também.
 - [ ] r230 · o link do site tem um cartão novo: o mapa cênico visto de cima com o wordmark (cole o link no WhatsApp; o antigo está guardado em og_old.jpg).
+> SONDA do r229 · 26 DEZ 2026 · 1 conferência verde: Hipérion e Febe (retrógrada) em Saturno.
+
 - [ ] r229 · Saturno ganhou HIPÉRION (a esponja caótica) e FEBE (a retrógrada capturada que pinta Jápeto): 9 luas com ficha, e o card diz 274 confirmadas.
 - [ ] r228 · o tour no 1:1 é um voo só: as voltas ao sistema não trocam mais de cena, só recuam.
 - [ ] r227 · a Apollo agora DECOLA DA FLÓRIDA: a Terra gira ancorada no lançamento (Cabo Canaveral sob a rota no início).
@@ -347,25 +622,45 @@ Não são testes: são escolhas que travam trabalho meu até você responder.
 - [ ] r223 · os shaders compilam atrás da tela de loading: o primeiro F5 frio deve parar de congelar o mapa visível (as linhas crono do Shift+D agora incluem compile).
 - [ ] r222 · o popover de EVENTOS ganhou as diagonais do chanfro que faltavam.
 - [ ] r221 · tutorial no celular: o menu ⋯ fica por cima do balão, e os passos do voltar e do filtro DEMONSTRAM o caminho (a caixa pisca no ⋯, abriu, pisca no botão); o marcador da galáxia agora diz SISTEMA SOLAR.
+> SONDA do r220 · 26 DEZ 2026 · 1 conferência verde: Polaris é sistema navegável.
+
 - [ ] r220 · POLARIS entrou no atlas (com a história da precessão) e a escada AS ESTRELAS vai da anã branca Sirius B até Betelgeuse, em sete degraus.
+> SONDA do r219 · 26 DEZ 2026 · 1 conferência verde: bancada das estrelas fala em × SOL.
+
 - [ ] r219 · na bancada, as estrelas dizem N × SOL (Antares 680 × SOL, não 74 mil × Terra).
 - [ ] r218 · linha do tempo no 1:1: a câmera agora chega COLADA na Terra (~200 mil km) acompanhando a nave sair; zoom out livre para ver a rota inteira.
 - [ ] r217 · node tools/missoes.js audita as missões sozinho (lançamento, destino, nave, câmera).
+> SONDA do r216 · 26 DEZ 2026 · 4 conferências verdes: estacionado longe, o mapa lembra que está fora de casa; o centro não escorre de volta ao Sol enquanto se está lá; a chegada guarda de onde se veio; o zoom out devolve ao mapa 1:1, estacionado a 65 anos-luz, no lugar de Aldebaran.
+
 - [ ] r216 · no 1:1, ENTRAR numa estrela do céu VOA até ela no mesmo mapa, e o zoom out do sistema devolve ao mapa estacionado onde você estava (ESC traz para casa).
+> SONDA do r215 · 26 DEZ 2026 · 1 conferência verde: Aldebaran, Rigel e Antares.
+
 - [ ] r215 · ALDEBARAN, RIGEL e ANTARES entraram como sistemas navegáveis (cênico e 1:1 com ENTRAR pelo céu), e a bancada ganhou o preset AS ESTRELAS com a escada Sol → Betelgeuse.
 - [ ] r214 · o lançamento das sondas ganhou marcador âmbar na Terra da partida e o começo da rota aceso.
 - [ ] r213 · toda sonda agora é LANÇADA DA TERRA de verdade: a câmera chega no lançamento com a Terra ali (era o vazio de 2 por cento que você viu na Voyager 2).
 - [ ] r212 · missões no 1:1: o foguete ficou menor que a Terra (0,7x) e o zoom da chegada não é mais desfeito em nenhuma missão; auditoria de 7 missões com fins e lançamentos conferidos.
+> SONDA do r211 · 26 DEZ 2026 · 3 conferências verdes: bancadas prontas: todo corpo existe; bancadas LUAS DE JÚPITER e TRAPPIST-1; card de um corpo comum tem ◉ PÔR NA BANCADA.
+
 - [ ] r211 · bancada: scroll da casa, sem barrinha fantasma, respiro nas bordas, um botão só no registro, presets LUAS DE JÚPITER e TRAPPIST-1, e ◉ PÔR NA BANCADA em qualquer card.
+> SONDA do r210 · 26 DEZ 2026 · 1 conferência verde: bancada tem o ⧉ de copiar o link.
+
 - [ ] r210 · o botão ⧉ da bancada copia um link compartilhável (#bancada=terra,lua,saturno abre direto com esses mundos).
+> SONDA do r209 · 26 DEZ 2026 · 1 conferência verde: bancada das estações: modelos FORA DE ESCALA.
+
 - [ ] r209 · a busca da bancada aceita as naves: ISS, Hubble, Saturn V entram com os modelos 3D (fora de escala, avisado na legenda).
 - [ ] r208 · clique num globo da bancada: abre a ficha do corpo (e o ENTRAR viaja até ele).
 - [ ] r207 · bancada: abre centralizada de primeira, a escala segue a sua seleção (tire os gigantes e os pequenos crescem), MERCÚRIO não corta e o disco do Sgr A* cabe.
 - [ ] r206 · o anel de Saturno abriu de pôster na bancada (com a divisão de Cassini), e o de Urano aparece de perfil como deve.
+> SONDA do r205 · 26 DEZ 2026 · 2 conferências verdes: bancada: cada coluna diz quantas Terras cabem; bancada PERSONALIZADA tem busca para acrescentar corpos.
+
 - [ ] r205 · Saturno ganhou os ANÉIS na bancada e no comparar, cada coluna diz quantas Terras cabem, e o grupo PERSONALIZADO tem a busca para montar a sua bancada (fica salva).
 - [ ] r204 · bancada: os globos das pontas pararam de ficar ovais, desmarcar voltou, o trilho zera ao trocar de grupo, as legendas não empilham mais e o comparar cabe inteiro (com botão ⛶ de ampliar).
+> SONDA do r203 · 26 DEZ 2026 · 1 conferência verde: comparar mostra os dois globos e a razão em texto.
+
 - [ ] r203 · o ⚖ comparar dois corpos agora abre com os globos 3D girando em escala e inclinação reais, no lugar das bolinhas chapadas.
 - [ ] r202 · na bancada: busque e adicione qualquer corpo do atlas, e ARRASTE os chips para reordenar os globos (funciona no toque também).
+> SONDA do r201 · 26 DEZ 2026 · 1 conferência verde: bancada SISTEMA SOLAR: dez mundos, sem sobreposição.
+
 - [ ] r201 · a bancada cresceu: grupo SISTEMA SOLAR completo (10 corpos rolando de lado), sem sobreposição, com inclinação real dos eixos e o chanfro da casa.
 - [ ] r200 · o boot ganhou cronômetro (Shift+D, linhas crono) e a Lua desenhada não segura mais o carregamento: nasce procedural e troca de pele sozinha 1,4 s depois.
 - [ ] r199 · no cênico, ENTRAR num planeta meio sombra chega com ele meio sombra: a fase de iluminação atravessa a troca de cena.
@@ -379,22 +674,42 @@ Não são testes: são escolhas que travam trabalho meu até você responder.
 - [ ] r191 · no zoom galáctico, o card da VIA LÁCTEA tem ◎ VER A GALÁXIA DE CIMA e a fileira IR PARA (SISTEMA SOLAR primeiro, depois as galáxias famosas).
 - [ ] r190 · a Terra v2: as águas dentro da África e do Brasil sumiram, o Egito e o Saara desbotaram para areia e a margem da costa ganhou degradê mais longo.
 - [ ] r189 · a Lua desenhada perdeu o buraco preto do polo e a costura de crateras; o brilho em volta era o glow de seleção do cênico, mantido por decisão sua.
+> SONDA do r188 · 26 DEZ 2026 · 1 conferência verde: o endereço vira #corpo=marte&escala=real.
+
 - [ ] r188 · abra file:///...#corpo=terra&escala=real (ou marte, lua): agora cai no MAPA 1:1 voando até o corpo, e dali zoom out é só zoom, sem cenas trocando.
 - [ ] r187 · na bancada dos mundos habitáveis: os globos agora têm o TAMANHO relativo real (o chip TAMANHO EM ESCALA desliga se quiser) e o Sol da bancada gira: veja a noite varrer os mundos e as cidades da Terra acenderem.
 - [ ] r186 · a LUA desenhada agora é o mapa de verdade dela (mares, Tycho, Copérnico) em toda cena, não mais pedra procedural.
+> SONDA do r185 · 26 DEZ 2026 · 6 conferências verdes: o rastro acompanha o zoom: sistema, galáxia, universo; a 30 mil anos-luz o nível é galáxia e o rastro termina na Via Láctea; a 2 milhões de anos-luz o nível é universo e o "aqui" do rastro passa para UNIVERSO; o elo SISTEMA SOLAR traz de volta voando na mesma cena; do zoom galáctico do 1:1 para o cênico: cai na cena da galáxia; de volta ao 1:1: o mapa abre já no zoom da galáxia.
+
 - [ ] r185 · NO 1:1: afaste até a galáxia e olhe o rastro do topo mudar sozinho (UNIVERSO › VIA LÁCTEA › ...); clique nos elos: a câmera VOA na mesma cena, sem trocar de modo. E troque cênico/1:1 estando na galáxia: você cai no mesmo lugar do outro modo.
+> SONDA do r184 · 26 DEZ 2026 · 1 conferência verde: card da Terra tem ◉ MUNDOS HABITÁVEIS LADO A LADO.
+
 - [ ] r184 · no card da Terra (ou de qualquer mundo com cara de terra): ◉ MUNDOS HABITÁVEIS LADO A LADO abre a bancada com três globos girando e as barras de habitabilidade; os chips trocam os mundos.
 - [ ] r183 · entre em VÊNUS e em TITÃ no desenho: a bruma ganhou fluxo de verdade (faixas serpenteando, vórtice no polo), sem perder o estilo.
 - [ ] r182 · gire a Terra desenhada para a noite: as cidades acendem nos lugares certos (costa e metrópoles), sem piscar e sem luz no mar.
 - [ ] r181 · A TERRA COM OS CONTINENTES: olhe a Terra desenhada (cênico, ou 1:1 sem foto): África, Europa, as Américas e os Andes no lugar, no estilo v2 (plataforma, fundo do mar, neve). E Kepler-452b e os outros mundos habitáveis ganharam o mesmo visual, cada um com continentes aleatórios próprios (sem neve onde não há calota).
+> SONDA do r180 · 26 DEZ 2026 · 1 conferência verde: Sgr A* com S2, S38 e S62.
+
 - [ ] r180 · entre no CENTRO DA GALÁXIA (1:1) ou no marcador do sgra (cênico): o buraco negro agora é uma sombra com o disco assimétrico da foto do EHT, e S2, S38 e S62 orbitam em volta. Andrômeda tem ENTRAR na ficha do céu. No celular, os alvos do céu ficaram mais fáceis de acertar.
+> SONDA do r179 · 26 DEZ 2026 · 1 conferência verde: cênico: o eixo de Marte inclinado uns 25 graus.
+
 - [ ] r179 · os EIXOS: no cênico e no 1:1, a Terra roda inclinada 23,4 graus, Marte 25, Urano deitado; acelere o relógio no foco e o giro acontece em volta do eixo torto.
 - [ ] r178 · TERRA V2: olhe a Terra no cênico (e no 1:1 sem foto): costa recortada com penínsulas, plataforma rasa verde-água, oceano com fundo e serras nevadas. Se não gostar, é um revert só.
+> SONDA do r177 · 26 DEZ 2026 · 1 conferência verde: cênico: o céu real (estrelas e constelações) está na cena.
+
 - [ ] r177 · no MAPA CÊNICO do Sol, ligue CONSTELAÇÕES no filtro: o céu é o mesmo do 1:1 agora (Órion, Cruzeiro, as 166 estrelas reais, tudo clicável nos dois modos).
+> SONDA do r176 · 26 DEZ 2026 · 1 conferência verde: tocar em Andrômeda no céu abre a ficha da galáxia com ENTRAR.
+
 - [ ] r176 · no zoom galáctico: clique em ANDRÔMEDA ou numa NUVEM DE MAGALHÃES (ficha + a câmera centraliza), clique no CENTRO DA GALÁXIA e use ENTRAR (o sistema do Sagittarius A* com a estrela S2 é navegoável), e feche o card do SISTEMA SOLAR no ✕ para ver a Via Láctea de cima. 47 Tucanae e Ômega Centauri estão no halo. No celular, o ⋯ tem o ◈ de ir para uma data.
 - [ ] r175 · afaste até ver a Via Láctea: ela ganhou disco de luz, núcleo quente e nós azuis nos braços; o fundo de galáxias já aparece a 50 mil AL; SISTEMA SOLAR marca a nossa casa (clique para voltar); e os sistemas do atlas (TRAPPIST, Kepler-452, os Pilares) acendem na posição real conforme o zoom abraça cada um. Sedna e companhia não poluem mais o zoom galáctico.
+> SONDA do r174 · 26 DEZ 2026 · 3 conferências verdes: a seta › voa de Marte ao planeta seguinte sem trocar de cena; a seta ‹ volta a Marte; com uma lua na ficha a seta anda pelas luas do mesmo planeta (Io, depois Europa).
+
 - [ ] r174 · NO 1:1 as setas ‹ › voam de corpo em corpo sem trocar de cena (com lua na ficha, andam pelas luas). E ligue EFEITO LIGHTSPEED na engrenagem: segure um zoom fundo pela galáxia e os riscos de filme aparecem.
+> SONDA do r173 · 26 DEZ 2026 · 3 conferências verdes: eclipses no catálogo até 2029, todos com instante; eventos: buscar eclipse lista os eclipses futuros; escolher um evento leva o relógio ao instante dele.
+
 - [ ] r173 · EVENTOS: relógio · ◈ · ESCOLHER UM EVENTO DO CÉU: busque 'eclipse', filtre por tipo e por passado/futuro; escolher um leva o sistema para o INSTANTE exato (e as estações do ano estão lá, ano a ano).
+> SONDA do r172 · 26 DEZ 2026 · 2 conferências verdes: o endereço vira #corpo=marte; o ✕ fecha a ficha e o endereço volta a #sistema=sol.
+
 - [ ] r172 · no celular, arraste começando em cima de um NOME: o mapa gira normalmente, e o toque parado no nome continua abrindo a ficha.
 - [ ] r172 · clique num corpo e olhe o endereço: virou #corpo=<id> de novo, curto; F5 abre o corpo. Link antigo com &alvo= ainda funciona.
 - [ ] r172 · a foto agora é OPÇÃO (nasce tudo desenhado); o botão FOTO/DESENHO funciona também dentro do foco cênico. Com foto, a noite da Terra ficou limpa (era o véu azul do Black Marble) e a nuvem acompanha o terminador do chão.
@@ -411,6 +726,8 @@ Não são testes: são escolhas que travam trabalho meu até você responder.
 - [ ] r167 · AS FOTOS: abra o mapa e olhe a Terra, a Lua, Marte, Júpiter, Saturno, Vênus, Mercúrio, Urano e Netuno. Agora são os mapas de verdade da NASA, com nuvem e luzes de cidade na Terra. O botão do lado do nome alterna FOTO e DESENHO se quiser comparar.
 - [ ] r166 · RELEVO: ligue o LIVE e chegue perto da Terra, girando até o lado da noite. Perto do terminador as cordilheiras e o fundo do mar aparecem em relevo, e a nuvem faz sombra no chão. Vale para a Lua e Marte também: as crateras ficam fundas.
 - [ ] r166 · O LINK LEMBRA: clique num corpo e olhe o endereço, agora tem &alvo=. Dê F5 e você volta no mesmo corpo E no mesmo zoom (a câmera fica guardada à parte, para o link continuar legível de compartilhar).
+> SONDA do r165 · 26 DEZ 2026 · 2 conferências verdes: Terra: o Sol a pino sobre a longitude certa (dia e noite no lugar); cênico: Terra com o Sol a pino na longitude certa.
+
 - [ ] r165 · O LADO CERTO: ligue o LIVE na Terra e compare com o NASA Eyes: quem está pegando sol agora é a América, e o planeta gira com o relógio (acelere o tempo e veja).
 - [ ] r165 · o modo ao vivo estava QUEBRADO desde o r164 (uma linha de declaração sumiu na reescrita das nuvens). Se você tentou ligar e nada aconteceu, era isso.
 - [ ] r165 · a Terra ficou menos de desenho: mar mais fundo, sem aquele contorno azul em volta dos continentes, verde mais fechado e relevo mais fino.
@@ -425,16 +742,28 @@ Não são testes: são escolhas que travam trabalho meu até você responder.
 - [ ] r162 · entrar num corpo no 1:1 para mais longe (7,5 raios no lugar de 2,6): dá para ver o corpo inteiro com folga.
 - [ ] r162 · AS LUAS DE MARTE: no 1:1, entre em Marte e procure Fobos e Deimos. Eles eram desenhados com 59 por cento do raio do planeta e agora são os grãos que são de verdade. Mimas, Miranda e a própria Lua também encolheram para o tamanho certo.
 - [ ] r162 · o tour também anda no contínuo: no 1:1, a rota inteira vira um voo só, sem troca de cena.
+> SONDA do r161 · 26 DEZ 2026 · 3 conferências verdes: cênico: todo corpo tem dia e noite pelo lado do Sol; a Lua entra no foco com a mesma elongação do mapa; no foco o Sol ilumina de um rumo fixo no mundo.
+
 - [ ] r161 · A SOMBRA: no MODO CÊNICO, olhe os planetas no mapa: agora cada um tem dia e noite pelo lado do Sol (antes a luz seguia a câmera e nunca escurecia). Entre num planeta e gire: o terminador fica parado no lugar, e no SISTEMA PLANETÁRIO as luas passam por fases enquanto orbitam.
 - [ ] r161 · A LUA NO FOCO: entre na Terra (dois cliques, sem abrir o planetário): a Lua entra exatamente no mesmo lugar em que está no mapa, do lado oposto ao Sol hoje. Vale para as luas de todos os planetas.
 - [ ] r161 · modo AO VIVO da Terra de volta como TESTE: botão LIVE do lado do nome TERRA (na ficha e também no mapa 1:1), liga e desliga na hora.
 - [ ] r161 · abrir o SISTEMA PLANETÁRIO não dá mais o corte seco nem joga a Terra para a direita e de volta: é o inverso exato da animação de fechar.
+> SONDA do r160 · 26 DEZ 2026 · 3 conferências verdes: Ariel e Umbriel em Urano, Jápeto em Saturno; 51 luas no mapa, cada uma na distância real do planeta; as luas orbitam no sentido certo (Tritão e Febe ao contrário).
+
 - [ ] r160 · luas auditadas: Fobos e Deimos agora dão a volta em Marte no tempo real deles (7 h e 30 h: acelere o relógio no foco de Marte); Urano ganhou ARIEL e UMBRIEL, e JÁPETO finalmente aparece no mapa de Saturno.
+> SONDA do r157 · 26 DEZ 2026 · 4 conferências verdes: o segundo toque em Marte voa até ele dentro do mesmo mapa (nenhuma cena nova); a câmera fica presa em Marte, a uns 7,5 raios; de perto a esfera de Marte ganha a malha fina; o zoom para a 1,45 raio do centro (não entra no planeta).
+
 - [ ] r157 · O CONTÍNUO PARA DENTRO: no 1:1, clique duas vezes num planeta: a câmera VOA até ele sem trocar de cena, e o zoom continua livre até encostar (1,45 raios). O planeta ganha malha fina, nuvens e atmosfera sozinho quando você chega perto.
+> SONDA do r156 · 26 DEZ 2026 · 1 conferência verde: eclipse da Lua de 28 AGO 2026 04:13: Lua oposta ao Sol.
+
 - [ ] r156 · A LUA: no 1:1, veja a Terra hoje (28 AGO 2026, noite de eclipse): a Lua está do lado OPOSTO ao Sol, como nos outros apps.
+> SONDA do r153 · 26 DEZ 2026 · 1 conferência verde: o centro da galáxia a 26 mil anos-luz.
+
 - [ ] r153 · O CONTÍNUO INTEIRO: no 1:1, afaste sem parar. Passando de umas centenas de anos-luz a VIA LÁCTEA nasce em volta, com os braços espirais, e o Sol fica na borda de um deles, marcado como BRAÇO DE ÓRION · VOCÊ ESTÁ AQUI. O teto agora é 60 mil anos-luz.
 - [ ] r148 · A RÉGUA DO SEU DESENHO: no 1:1, vá dando zoom out sem parar: o disco de 1 UA acende do centro para fora, fica no ponto quando vira um círculo médio, e some enquanto o de 10 UA já está nascendo. Depois 100, depois 1.000.
 - [ ] r145 · O CORTE ACABOU: no 1:1, entrar na Terra (ou em qualquer planeta) mantendo o mesmo céu atrás, com as constelações no lugar.
+> SONDA do r143 · 26 DEZ 2026 · 3 conferências verdes: busca acha estrelas do céu e sistemas; buscar ALGOL voa até perto dela e abre a ficha; o ESC (voltar para casa) devolve o Sol ao centro.
+
 - [ ] r143 · O SONHO: no 1:1, aperte a busca e digite SIRIUS (ou VEGA, ALPHA CENTAURI, BETELGEUSE): a câmera vira e VOA até lá, com as constelações se desmanchando no caminho, e chega no sistema sem corte. Estrela sem sistema no atlas (ALGOL, DENEB): a viagem para lá e o ESC traz de volta.
 - [ ] r141 · O BUG QUE VOCÊ REPORTOU: no 1:1, abrir a linha do tempo de QUALQUER missão (Apollo 8 inclusive): a câmera agora mergulha e para na medida da rota, e não mais lá longe.
 
@@ -444,3 +773,4 @@ Não são testes: são escolhas que travam trabalho meu até você responder.
 
 Os testes de r109 a r130 (58 itens) foram entregues e fechados em 25 e
 26 AGO 2026. Ficam no CLAUDE.md como histórico.
+

@@ -81,9 +81,12 @@ A camada SATÉLITES AO VIVO NA TERRA usa dois terceiros, os dois sem chave:
 
 Com a opção TERRA EM LADRILHOS ligada, o mapa 1:1 busca, perto da Terra, os
 ladrilhos do serviço WMTS do NASA GIBS (Global Imagery Browse Services), parte
-do ESDIS: a camada `VIIRS_SNPP_CorrectedReflectance_TrueColor` (a foto do dia,
-250 m por pixel, desde 24 NOV 2015) e, quando ela não existe para a data, a
-`BlueMarble_NextGeneration` (500 m). Imagens de domínio público da NASA; o
+do ESDIS: as camadas `VIIRS_SNPP_CorrectedReflectance_TrueColor` (a foto do dia,
+250 m por pixel, de 24 NOV 2015 a 2 NOV 2026, quando o GIBS deixou de publicar o
+Suomi NPP), `VIIRS_NOAA20_CorrectedReflectance_TrueColor` (desde 5 JAN 2018) e
+`VIIRS_NOAA21_CorrectedReflectance_TrueColor` (o mesmo instrumento nos satélites
+mais novos; desde o r325 a data escolhe a ordem) e, quando nenhuma existe para a
+data, a `BlueMarble_NextGeneration` (500 m). Imagens de domínio público da NASA; o
 serviço pede reconhecimento: "We acknowledge the use of imagery provided by
 services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth
 Science Data and Information System (ESDIS)". Endereço base:

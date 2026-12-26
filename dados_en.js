@@ -938,12 +938,12 @@ eris: {
 },
 p67: {
   kind: 'Rosetta\'s rubber duck',
-  quick: [['NUCLEUS','4.3 × 4.1 km, two lobes'],['PERIOD','6.45 years'],['DISTANCE','1.24 to 5.68 AU'],['VISIT','Rosetta, 2014-2016'],['LANDING','Philae, 11/12/2014'],['NEXT PERIHELION','2028']],
+  quick: [['NUCLEUS','4.3 × 4.1 km, two lobes'],['PERIOD','6.43 years'],['DISTANCE','1.21 to 5.71 AU'],['VISIT','Rosetta, 2014-2016'],['LANDING','Philae, 11/12/2014'],['NEXT PERIHELION','April 9, 2028']],
   sections: [
     {t:'THE ROSETTA MISSION', rows:[['10 years of travel','The European probe chased the comet for a decade before catching it in 2014'],['The landing','The Philae lander bounced TWICE and stopped on its side in a crevice, but it worked'],['Two years together','Rosetta orbited the comet through the whole perihelion, watching the jets wake up'],['The end','In 2016 it descended for good and stayed: it is resting on the comet to this day']]},
     {t:'THE RUBBER DUCK', rows:[['The shape','Two lobes stuck together: either two comets that met, or one that was carved'],['The song','The magnetometer picked up oscillations that became the famous "song" of 67P'],['Different water','Its water does not match the oceans: our water may not come from comets like this']]}
   ],
-  facts: ['Philae bounced twice on landing and still sent back science from inside a crevice.', 'Rosetta is resting on it to this day, going around the Sun every 6.45 years.', 'The comet\'s "song", magnetic oscillations turned into sound, became a YouTube hit.'],
+  facts: ['Philae bounced twice on landing and still sent back science from inside a crevice.', 'Rosetta is resting on it to this day, going around the Sun every 6.43 years.', 'The comet\'s "song", magnetic oscillations turned into sound, became a YouTube hit.'],
   fict: 'The rubber-duck shape and the mysterious song made 67P the internet\'s favorite comet.'
 },
 halebopp: {
@@ -1448,6 +1448,7 @@ s38estrela: {
   fict: null
 },
 s62estrela: {
+  desig: 'S0-62 · THE FASTEST',
   kind: 'The fastest star known',
   quick: [['TYPE','~6 Suns'],['YEAR','~10 years'],['CLOSEST','~16 AU'],['SPEED','~8% of light'],['ANNOUNCED','2020'],['STATUS','awaiting confirmation']],
   sections: [
@@ -2770,7 +2771,8 @@ __sys: {
   vega: { hint: 'THE STAR OF "CONTACT", OWNER OF THE 1ST DUST DISK EVER SEEN', card: { desig: 'STAR SYSTEM · LYRA', kind: 'The standard star',
     quick: [['STAR','A0V blue-white'],['DISTANCE','25 ly'],['DISK','yes, the 1st discovered'],['PLANETS','1 candidate'],['ROTATION','12.5 h'],['FUTURE','North Star in 13,700 AD']],
     sections: [{t:'RECORD', rows:[['The ruler of the sky','It defined magnitude 0: every stellar brightness has been measured against it'],['The disk','IRAS (1983) found here the 1st debris belt beyond the Sun'],['JWST (2024)','Photographed the disk too smooth: maybe there are no giant planets']]}],
-    facts: ['The first star photographed (1850) and the first with a recorded spectrum.'] } },
+    facts: ['The first star photographed (1850) and the first with a recorded spectrum.'],
+    fict: 'Contact (Carl Sagan): the signal comes from here. · In Tanabata, she is the weaver Orihime.' } },
   fomalhaut: { hint: 'THE EYE OF SAURON: A RING OF DUST WITH A GHOST INSIDE', card: { desig: 'STAR SYSTEM · PISCIS AUSTRINUS', kind: 'The most photographed ring in the sky',
     quick: [['STAR','A3V, white and young'],['DISTANCE','25 ly'],['RINGS','3, seen by JWST'],['PLANETS','0 confirmed'],['AGE','440 million years'],['FAME','the 2008 photo']],
     sections: [{t:'RECORD', rows:[['The image','The dust ring with the blinded center became astronomy\'s "Eye of Sauron"'],['The ghost','Fomalhaut b was announced as a planet in 2008 and vanished in 2020'],['JWST','In 2023 it revealed three nested rings, a sign of planets we have not seen yet']]}],
@@ -2896,5 +2898,38 @@ __sys: {
       facts: ['Tap the star or a planet to see its data; tap again to enter.']
     }
   }
+},
+/* r325 · as fichas das fronteiras e das marcas do céu (heliopausa, eclíptica, centro da galáxia, linha de gelo, zona habitável) */
+__front: {
+  heliopausa: { desig: 'FRONTIER · ~120 AU', kind: 'Where the wind from the Sun stops blowing',
+    quick: [['DISTANCE','~120 AU from the Sun'],['WHAT IT IS','the end of the solar wind bubble'],['WHO CROSSED IT','Voyager 1 in 2012'],['THE SECOND','Voyager 2 in 2018'],['THICKNESS','~1 AU of transition'],['SHAPE','flattened, like the bow of a boat']],
+    sections: [
+      {t:'WHAT HAPPENS HERE', rows:[['The bubble','The Sun blows particles in every direction and carves a bubble in the gas of the galaxy'],['The limit','Here the pressure of the solar wind equals that of the interstellar medium, and it stops'],['Not the end','The gravity of the Sun goes on far beyond: the Oort Cloud reaches almost a light-year'],['The shape','It is not a sphere: the Sun moves through the galaxy and the bubble has a bow and a tail']]},
+      {t:'THE CROSSING', rows:[['2012','Voyager 1 recorded the drop in particles from the Sun and the rise in cosmic rays'],['2018','Voyager 2 crossed at another point and confirmed that the frontier is thin'],['The silence','Both keep transmitting from the outside, fainter every year'],['New Horizons','It is still inside, and should cross in the 2040s']]}],
+    facts: ['Voyager 1 crossed this frontier in 2012 and became the first human object in interstellar space.','It is not the end of the Solar System: the gravity of the Sun rules the Oort Cloud out to almost a light-year from here.','The bubble is not round: since the Sun travels through the galaxy, it has a bow in front and a tail behind.'] },
+  zodiaco: { desig: 'CIRCLE OF THE SKY · THE PLANE OF THE ORBIT', kind: 'The line along which the Sun and the planets walk',
+    quick: [['WHAT IT IS','the plane of the orbit of the Earth stretched out to the sky'],['IN THE SKY','a full circle, not a ring around the Sun'],['WHO WALKS ON IT','the Sun, the Moon and every planet'],['TILT','23.4 degrees from the equator'],['CROSSES','13 constellations, counting Ophiuchus'],['USEFUL FOR','finding planets in the sky: off the line, it is not a planet']],
+    sections: [
+      {t:'WHAT IT REALLY IS', rows:[['The definition','It is the plane in which the Earth orbits, projected on the sphere of the sky'],['Why the Sun follows it','Seen from in here, the Sun seems to walk along it one degree a day'],['Why the planets too','They all orbit in almost the same plane, so they always show up on this same line'],['The obliquity','It crosses the celestial equator at 23.4 degrees: that tilt is what makes the seasons']]},
+      {t:'THE CONSTELLATIONS IT CROSSES', rows:[['There are thirteen','The ecliptic runs through OPHIUCHUS between Scorpius and Sagittarius: the old list of twelve left it out'],['Different times','The Sun takes 44 days to cross Virgo and only 7 to cross Scorpius'],['The precession','The axis of the Earth wobbles in a cycle of 26 thousand years, and the sky has slipped almost one constellation since antiquity'],['The astronomical use','It is the ruler for finding planets, eclipses and occultations: everything happens close to it']]}],
+    facts: ['The ecliptic is a LINE IN THE SKY, not a ring around the Sun: it is the plane of our orbit stretched out to the stars.','It crosses thirteen constellations, and the Sun takes 44 days to cross Virgo against 7 days in Scorpius.','Every eclipse happens when the Moon crosses exactly this line: hence the name.'] },
+  centro: { desig: 'SAGITTARIUS A* · 26 THOUSAND LIGHT-YEARS', kind: 'The black hole around which everything here revolves',
+    quick: [['DISTANCE','~26,000 light-years'],['MASS','4.3 million Suns'],['SIZE','the horizon fits inside the orbit of Mercury'],['WHERE TO LOOK','at the spout of the Teapot of Sagittarius'],['THE LAP','the Sun takes ~230 million years'],['THE PHOTO','2022, the second in history']],
+    sections: [
+      {t:'WHAT LIES IN THIS DIRECTION', rows:[['Sagittarius A*','A black hole of 4.3 million solar masses, at the exact center of the Milky Way'],['The proof','Decades following stars that orbit an invisible point earned the 2020 Nobel Prize'],['The star S2','It completes a lap in 16 years and reaches 3 percent of the speed of light at its closest point'],['The dust','In visible light there is nothing to see: only in radio and infrared']]},
+      {t:'OUR LAP', rows:[['The trip','The Solar System orbits this center at 220 km per second'],['The galactic year','One lap takes about 230 million years'],['How many laps','The Sun has completed some 20 since it was born'],['The last time','On the previous lap, the dinosaurs had not even appeared around here']]}],
+    facts: ['In this direction, 26 thousand light-years away, lies the black hole of 4.3 million Suns around which the Solar System revolves.','The Sun takes 230 million years to complete a lap: on the previous one, the dinosaurs did not exist yet.','Following stars that orbit this invisible point earned the 2020 Nobel Prize in Physics.'] },
+  gelo: { desig: 'FRONTIER · ~2.7 AU', kind: 'Where water turned to ice and the giants were born',
+    quick: [['WHERE IT IS','~2.7 AU, inside the belt'],['WHAT IT SEPARATES','rocky worlds on one side, giants on the other'],['WHY','beyond it water becomes solid ice'],['THE EFFECT','far more material to gather'],['JUPITER','grew just past it'],['TODAY','the line is elsewhere: the Sun has changed']],
+    sections: [
+      {t:'THE LINE THAT SPLIT THE SYSTEM', rows:[['The idea','In the disk that formed the planets, up to a certain distance the heat of the Sun kept water as vapor'],['Beyond it','Water froze, and ice is plenty of solid material to stick onto a planet'],['The result','On this side four small rocky worlds were left; on the far side, four giants'],['The belt','It falls right in the middle of the asteroid belt, which is why there are dry rocks on one side and icy ones on the other']]},
+      {t:'WHAT THIS EXPLAINS', rows:[['The size of Jupiter','It was born just past the line, gathered ice and fattened until it pulled in gas'],['The water of the Earth','The Earth formed dry: its water probably came from outside, brought from beyond the line'],['Ceres','It sits on the frontier and has ice: a survivor of the split'],['In other systems','The same line explains where to find gas giants out there']]}],
+    facts: ['This is the line that explains why the four small planets stayed in here and the four giants out there.','The Earth probably formed dry: the water you drink came from bodies born beyond this frontier.','It runs right through the middle of the belt: that is why there are dry asteroids on one side and icy ones on the other.'] },
+  zonahab: { desig: 'BAND · 0.95 TO 1.67 AU', kind: 'The band where water can be liquid',
+    quick: [['IN THE SOLAR SYSTEM','0.95 to 1.67 AU'],['WHO IS INSIDE','the Earth, with room to spare'],['ON THE EDGE','Mars, on the cold side'],['OUTSIDE','Venus, too hot'],['THE NICKNAME','the Goldilocks zone'],['NO GUARANTEE','of life, it only allows liquid water']],
+    sections: [
+      {t:'WHAT IT IS', rows:[['The math','The distance at which the light of the star keeps water liquid on the surface'],['Goldilocks','Not too hot, not too cold: hence the nickname'],['It depends on the star','Around a red dwarf it sits very close in; around a giant, far out'],['It moves','The Sun heats up over time and the band drifts outward: in 1 billion years the Earth is left out']]},
+      {t:'THE COUNTEREXAMPLES', rows:[['Venus','It is almost on the inner edge and became a 460-degree furnace through the greenhouse effect'],['Mars','It is inside the band and still lost its atmosphere and its water'],['Enceladus and Europa','They are FAR outside and have liquid oceans, heated by tides'],['The lesson','Being in the band is not enough, and being outside it rules no one out']]}],
+    facts: ['Venus is almost on the edge of the habitable zone and still has 460 degrees at the surface.','Europa and Enceladus are far outside the band and have oceans of liquid water through tidal heating.','The band drifts outward over time: the Sun heats up, and 1 billion years from now the Earth will be on the hot side of it.'] }
 }
 };
