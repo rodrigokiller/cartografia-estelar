@@ -94,6 +94,18 @@ await tenta('r322', 'manchas no Sol do 1:1', async ()=>{
   const pT = P('terra').normalize();
   const frente = regs.filter(o=>o.getWorldPosition(new THREE.Vector3()).normalize().dot(pT) > 0).length;
   ok('r322', 'manchas de hoje no Sol do mapa, do lado voltado para a Terra', SOLR.pronto && regs.length === SOLR.regs.length && frente === regs.length, regs.length + ' manchas, ' + frente + ' na face da Terra (o SWPC lista ' + SOLR.regs.length + ')');
+  /* r328 · o desenho da mancha tem o tamanho dela na pele do Sol em qualquer zoom, e o toque só a pega quando é visível */
+  const man = ACT.scene.getObjectByName('manchas'), pen = man ? man.children.filter(o=>o.userData.regiao && !o.userData.act && o.renderOrder === 5) : [];
+  if(!pen.length){ R.notas.push('o Sol está sem manchas hoje: o tamanho e o toque das regiões ficaram sem conferir'); return; }
+  const v3 = ()=>new THREE.Vector3(), kpx = ()=>(CRECT.height/2)/Math.tan(camera.fov*Math.PI/360), g0 = {yaw:CAM.yaw, pitch:CAM.pitch, dist:CAM.dist, card:ST.mapCard};
+  const tela = p=>{ const q = p.clone().project(camera); return [(q.x + 1)/2*CRECT.width + CRECT.left, (1 - q.y)/2*CRECT.height + CRECT.top]; };
+  const vai = async d=>{ CAMTW = null; ZOOM = null; ST.mapCard = null; CAM.pivot.set(0, 0, 0); CAM.yaw = Math.atan2(pT.x, pT.z); CAM.pitch = Math.asin(pT.y); CAM.dist = d; await dorme(700); };
+  const mede = ()=>({esc:pen.map(o=>o.getWorldScale(v3()).x), px:pen.map(o=>o.geometry.parameters.radius/camera.position.distanceTo(o.getWorldPosition(v3()))*kpx()), toque:(()=>{ const t = tela(regs[0].getWorldPosition(v3())), h = rayHit(t[0], t[1]); return h ? h.act + ':' + h.id : 'nada'; })(), sol:Math.asin(Math.min(1, 0.0697/CAM.dist))*0 + 0.0697/CAM.dist*kpx()});
+  await vai(0.25); const a = mede(); await vai(3); const b = mede();
+  ok('r328', 'a penumbra desenhada tem o tamanho real em qualquer zoom (o laço dos alvos do 1:1 não a infla mais)', pen.length === regs.length && a.esc.concat(b.esc).every(s=>Math.abs(s - 1) < 1e-6), 'escala ' + a.esc.map(s=>s.toFixed(2)).join('/') + ' de perto e ' + b.esc.map(s=>s.toFixed(2)).join('/') + ' de longe');
+  ok('r328', 'afastando, a mancha encolhe na tela junto com o Sol', a.px.every((p, i)=>p > 2 && b.px[i] < p/8 && b.px[i] < 1.5), 'com o Sol a ' + Math.round(a.sol) + ' px de raio a penumbra tem ' + a.px.map(p=>p.toFixed(1)).join('/') + ' px; com o Sol a ' + Math.round(b.sol) + ' px, ' + b.px.map(p=>p.toFixed(2)).join('/') + ' px');
+  ok('r328', 'de perto o toque na mancha abre a região; com o Sol pequeno na tela, abre o Sol', /^regiao:/.test(a.toque) && b.toque === 'focus:sol', a.toque + ' · ' + b.toque);
+  CAMTW = null; ZOOM = null; ST.mapCard = g0.card; CAM.yaw = g0.yaw; CAM.pitch = g0.pitch; CAM.dist = g0.dist; await dorme(400);
 });
 
 /* 8 · os limites do zoom e os níveis */

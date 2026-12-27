@@ -800,8 +800,8 @@ h1.bodyname{font-family:var(--disp);font-weight:600;font-size:27px;letter-spacin
 .eyebrow #cardx2,.eyebrow #cardshare,.eyebrow #cardvista{background:none;border:1px solid var(--line2);color:var(--dim);font-family:var(--mono);
   font-size:9px;width:18px;height:18px;line-height:1;cursor:pointer;padding:0;margin-left:8px;flex:0 0 auto}
 .eyebrow #cardshare{font-size:11px;margin-left:auto}
-.icosh{width:12px;height:12px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}   /* r327 · o ícone de compartilhar em SVG */
-.icosh circle{fill:currentColor;stroke:none}
+.ico{width:1.05em;height:1.05em;display:block;margin:auto;fill:currentColor;pointer-events:none;flex:0 0 auto}   /* r328 · os ícones da casa (ICOS): 1 em, a cor do botão */
+.eyebrow #cardshare .ico{width:12px;height:12px}
 .eyebrow #cardvista{font-size:10px;margin-left:auto}   /* r305 · quando não há o compartilhar, é ele que empurra para a direita */
 .eyebrow #cardshare ~ #cardvista{margin-left:4px}   /* r289 · o compartilhar pequeno, ao lado do ✕ */
 .eyebrow #cardshare + #cardx2{margin-left:4px}
@@ -820,7 +820,7 @@ body.touch #datepop .dcol button{width:40px;height:30px;font-size:11px}
 body.touch #tourbar button{width:32px;height:32px;font-size:12px}
 body.touch .eyebrow #cardx2,body.touch .eyebrow #cardshare,body.touch .eyebrow #cardvista{width:30px;height:30px;font-size:13px}
 body.touch .eyebrow #cardshare{font-size:15px}
-body.touch .eyebrow #cardshare .icosh{width:16px;height:16px}
+body.touch .eyebrow #cardshare .ico{width:16px;height:16px}
 body.touch #novopop .tphead button,body.touch #tourpop .tphead button,body.touch #habpop .tphead button,body.touch #satpop .tphead button,body.touch #evtpop .tphead button,body.touch .fpx,body.touch #lmgx{width:30px;height:30px;font-size:12px}
 body.touch #localpop .lpbtns button{height:30px;min-width:30px;font-size:9.5px}
 body.touch #localcard .lc-eye button{width:28px;height:28px;font-size:11px}
@@ -1272,7 +1272,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
   </div>
 
   <div id="reguabar"><div class="rbline"><i></i><b></b><i></i></div><span id="rbtxt"></span></div>
-  <div id="simclock"><span id="simdata"></span><canvas id="simlua" width="28" height="28" data-tip=""></canvas><button id="simpp" data-tip="Pausar ou continuar o tempo">⏸</button><button id="simgo" data-tip="Ir para uma data">◈</button><button id="simlive" data-tip="Relógio travado no AGORA: clique para voltar ao vivo">● AO VIVO</button><button id="simvel" data-tip="Velocidade do tempo">»</button></div>
+  <div id="simclock"><span id="simdata"></span><canvas id="simlua" width="28" height="28" data-tip=""></canvas><button id="simpp" data-tip="Pausar ou continuar o tempo" data-ico="pausa"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button><button id="simgo" data-tip="Ir para uma data">◈</button><button id="simlive" data-tip="Relógio travado no AGORA: clique para voltar ao vivo">● AO VIVO</button><button id="simvel" data-tip="Velocidade do tempo">»</button></div>
 
   <button class="chev" id="chevL" title="Anterior">‹</button>
   <button class="chev" id="chevR" title="Próximo">›</button>
@@ -1297,7 +1297,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <span class="tnm" id="tournm"></span>
       <span class="tct" id="tourct"></span>
       <button id="tourprev2" title="Parada anterior">◂</button>
-      <button id="tourpausa2" title="Pausar e continuar">⏸</button>
+      <button id="tourpausa2" title="Pausar e continuar" data-ico="pausa"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
       <button id="tournext2" title="Próxima parada">▸</button>
       <button id="tourx" title="Encerrar e voltar">✕</button>
     </div>
@@ -1310,9 +1310,9 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
     <div class="pl-now">♪ TRANSMISSÃO DE BORDO</div>
     <div class="pl-title" id="pl_title">…</div>
     <div class="pl-ctl">
-      <button id="pl_prev" title="Anterior">⏮</button>
-      <button id="pl_play" title="Tocar/Pausar">⏸</button>
-      <button id="pl_next" title="Próxima">⏭</button>
+      <button id="pl_prev" title="Anterior" data-ico="anterior"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h1.7v10H2.5zM8.7 3v10L4.5 8zM13.5 3v10L9.2 8z"/></svg></button>
+      <button id="pl_play" title="Tocar/Pausar" data-ico="pausa"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+      <button id="pl_next" title="Próxima" data-ico="proxima"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 3h-1.7v10h1.7zM7.3 3v10l4.2-5zM2.5 3v10l4.3-5z"/></svg></button>
       <input type="range" id="pl_vol" min="0" max="100" value="50" title="Volume">
     </div>
     <ul class="pl-list" id="pl_list"></ul>
@@ -1323,7 +1323,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
     <div id="tuthead"><span>▸ TUTORIAL DE BORDO</span><span id="tutn"></span></div>
     <div id="tuttx"></div>
     <div id="tutcheck"></div>
-    <div class="trow"><button id="tutskip">PULAR</button><span class="tnav"><button id="tutpausa">⏸</button><button id="tutprev">◂ VOLTAR</button><button id="tutnext">PRÓXIMO ▸</button></span></div>
+    <div class="trow"><button id="tutskip">PULAR</button><span class="tnav"><button id="tutpausa" data-ico="pausa"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button><button id="tutprev">◂ VOLTAR</button><button id="tutnext">PRÓXIMO ▸</button></span></div>
   </div>
   <div id="tip"></div>
   <div id="tourpop">
@@ -1469,7 +1469,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
   <div id="vistadentro"><span>◉ VISTA DE DENTRO DA NAVE · ARRASTE PARA OLHAR EM VOLTA</span></div>
   <div id="trajclock">
     <div class="trow1">
-      <button id="trajplay" title="Pausar e continuar">⏸</button>
+      <button id="trajplay" title="Pausar e continuar" data-ico="pausa"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
       <div class="tcol">
         <div class="tbar" id="trajbar"><i id="trajfill"></i></div>
         <div class="tanos"><span id="trajano0"></span><span id="trajano1"></span></div>
@@ -1499,7 +1499,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
     <div id="helpcard"><button class="fpx" id="helpx" title="Fechar">✕</button><div class="cardscroll">
       <h2>MANUAL DO NAVEGADOR</h2>
       <button id="helpnovo">✦ O QUE MUDOU NESTA VERSÃO</button>
-      <p><b>Toque</b> em um corpo para catalogar. Toque de novo (ou use o botão ▶ do card) para entrar.</p>
+      <p><b>Toque</b> em um corpo para catalogar. Toque de novo (ou use o botão ► do card) para entrar.</p>
       <p><b>Arraste</b> para girar<span class="kb"> · <b>scroll</b> para aproximar</span><span class="touchonly"> · <b>pinça</b> para aproximar. Os botões <b>+ / −</b> também ajustam o zoom</span>.</p>
       <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até Andrômeda num zoom só. O botão no topo, ao lado do nome, alterna. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega.</p>
       <p><b>Botões ‹ ›</b> saltam entre planetas ou luas vizinhas<span class="kb">, assim como as setas do teclado</span>.</p>
@@ -1512,7 +1512,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <p><b>≋ Linha do tempo</b> (o ≋ dentro do card): sondas, cometas e visitantes seguem a trajetória real do JPL; as Apollo, as Luna e a Chang’e 4 refazem a viagem pela física, com os horários e os lugares dos relatórios oficiais, e Artemis I e II e a SLIM seguem a rota medida. Os planetas ficam na data certa, os marcos são clicáveis e a nave é acompanhada de perto. O <b>◉</b> da barra põe você dentro da nave: arraste para olhar em volta.</p>
       <p><b>Trava de centro:</b> selecionar um corpo no mapa faz a câmera orbitá-lo: dá para chegar perto de Saturno sem trocar de escala. ESC ou ✕ soltam.</p>
       <p><b>⌗ Modo foto:</b> esconde o painel inteiro para uma captura limpa<span class="touchonly">. Um toque longo na tela faz o mesmo</span><span class="kb"> (ou a tecla <b>P</b>)</span>.</p>
-      <p><b>▶ Tour:</b> dentro do registro de bordo<span class="kb"> (ou pela tecla <b>T</b>)</span>, o mapa se guia sozinho por uma rota comentada. Toque na cena para assumir o controle. Para projetar em sala, abra o endereço com <b>?aula=missoes</b> ou <b>?aula=ceu</b>: a rota começa sozinha, sem os botões de configuração.</p>
+      <p><b>► Tour:</b> dentro do registro de bordo<span class="kb"> (ou pela tecla <b>T</b>)</span>, o mapa se guia sozinho por uma rota comentada. Toque na cena para assumir o controle. Para projetar em sala, abra o endereço com <b>?aula=missoes</b> ou <b>?aula=ceu</b>: a rota começa sozinha, sem os botões de configuração.</p>
       <p><b>Compartilhe:</b> o endereço da página acompanha o objeto (#corpo=europa). No card, o botão de <b>compartilhar</b> (ao lado do ✕) gera um cartão-imagem do corpo e abre o compartilhar do aparelho, ou baixa a imagem onde ele não existe, e <b>⧉</b> copia o link da vista exata: câmera, data do relógio, camadas ligadas e o lugar do planetário viajam junto.</p>
       <p><b>⚙︎ Configurações:</b> música e efeitos, <b>IDIOMA</b> (português ou inglês), coordenadas reais no painel, e os extras: <b>superfície em ladrilhos da NASA</b> (chegando perto na escala 1:1, a Terra vira a foto de satélite de ontem, a Lua e Marte viram os mosaicos do NASA Trek) e o efeito lightspeed. Nos corpos com mapa, o botão <b>FOTO / DESENHO</b> do card troca a pele.</p>
       <p class="sub kb">ESC volta um nível · / ou S busca · M registro · T tour · P foto · + e − zoom · ? este manual</p>
@@ -1560,7 +1560,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <ul id="misslist"></ul>
       <div id="missfoot">
         <span class="cnt" id="missfootcnt"></span>
-        <button class="xbtn" id="misstour" title="O mapa se guia sozinho">▶ TOUR</button>
+        <button class="xbtn" id="misstour" title="O mapa se guia sozinho">► TOUR</button>
         <button class="xbtn" id="missclose">FECHAR</button>
       </div>
     </div>
@@ -1664,6 +1664,22 @@ const $ = s => document.querySelector(s);
 const isMobile = () => window.innerWidth < 900;
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+/* r328 · OS ÍCONES DA CASA. Símbolo que tem versão emoji no Unicode (pausar, tocar, anterior, próxima) é desenhado por
+   cada aparelho do jeito dele: no Android dele o pausar saía como um quadrado LARANJA no meio dos botões azuis, porque lá
+   não existe o sinal em fonte de texto e o sistema cai no emoji colorido. Pedido dele: 'mostrar os ícones do universatlas
+   mesmo e não de cada aparelho'. Então esses são SVG em currentColor (herdam a cor e o hover do botão), iguais em todo
+   lugar, e medem 1 em (acompanham o tamanho da letra do botão). O compartilhar é um só também (os três pontos ligados).
+   REGRA: botão novo só com ícone não usa caractere que tenha versão emoji; ou é sinal de texto puro, ou entra aqui */
+const ICOS = {
+  "pausa":"<path d=\"M4 3h3v10H4zM9 3h3v10H9z\"/>",
+  "tocar":"<path d=\"M4.6 2.7v10.6L13.2 8z\"/>",
+  "anterior":"<path d=\"M2.5 3h1.7v10H2.5zM8.7 3v10L4.5 8zM13.5 3v10L9.2 8z\"/>",
+  "proxima":"<path d=\"M13.5 3h-1.7v10h1.7zM7.3 3v10l4.2-5zM2.5 3v10l4.3-5z\"/>",
+  "compartilhar":"<path d=\"M4.3 8l7.4-4.4M4.3 8l7.4 4.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><circle cx=\"11.9\" cy=\"3.5\" r=\"2\"/><circle cx=\"4.1\" cy=\"8\" r=\"2\"/><circle cx=\"11.9\" cy=\"12.5\" r=\"2\"/>"
+};
+function ico(n){ return '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true">' + (ICOS[n] || '') + '</svg>'; }
+/* troca o ícone de um botão só quando ele muda (o relógio chama isto a cada 400 ms: reescrever sempre recriaria o desenho) */
+function icoPoe(el, n){ if(el && el.dataset.ico !== n){ el.dataset.ico = n; el.innerHTML = ico(n); } }
 const lerp = (a,b,t)=>a+(b-a)*t;
 const easeIO = t => t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
 
@@ -7380,7 +7396,7 @@ function localFicha(id, tipo){
   const quick = (b.quick || []).slice(0, 6);
   el.innerHTML = '<div class="popscroll"><div class="lc-eye"><span>' + esc(tpal(b.desig || '')) + '</span><button id="localcardx">✕</button></div><h3>' + esc(t(b.name || id)) + '</h3><div class="lc-kind">' + esc(t(b.kind || '')) + '</div>'
     + '<div class="lc-q">' + quick.map(q=>'<div><div class="k">' + esc(t(q[0])) + '</div><div class="v">' + esc(q[1]) + '</div></div>').join('') + '</div>'
-    + '<button class="lc-go" id="localcardgo">' + t('▶ ABRIR A FICHA NO MAPA') + '</button></div>';
+    + '<button class="lc-go" id="localcardgo">' + t('► ABRIR A FICHA NO MAPA') + '</button></div>';
   el.classList.add('on');
   document.getElementById('localcardx').addEventListener('click', localCardFecha);
   document.getElementById('localcardgo').addEventListener('click', ()=>{ localFecha(); ACTION(tipo === 'estrela' ? 'estrela' : (tipo === 'constel' ? 'constel' : 'focus'), id); });
@@ -7579,7 +7595,7 @@ function localPassagensCard(){
   for(const id in LOCAL_EST){
     const ps = localPassagens(LOCAL_EST[id], SIMT.data, LOCAL.lat, LOCAL.lon, 5);
     h += '<h3>' + (id === 'iss' ? 'ISS' : 'TIANGONG') + '</h3><div class="lc-kind">' + (ps.length ? t('PASSAGENS VISÍVEIS A OLHO NU: ACIMA DE 10°, DE NOITE, COM A ESTAÇÃO AO SOL') : t('NENHUMA PASSAGEM VISÍVEL NOS PRÓXIMOS 5 DIAS DESTE LUGAR')) + '</div>';
-    if(ps.length) h += '<div class="lc-q">' + ps.map(p=>{ const d = new Date(p.ini); return '<div><div class="k">' + d.getUTCDate() + ' ' + MESES_N[d.getUTCMonth()] + ' · ' + hhmm(p.ini) + localHoraSufixo() + '</div><div class="v">' + Math.round(p.max/D2R) + '° · ' + localRumo(p.azIni) + ' › ' + localRumo(p.azFim) + ' · ' + Math.max(1, Math.round((p.fim - p.ini)/60000)) + ' min</div><button class="lc-go" data-ver="' + p.msMax + '" data-est="' + id + '">' + t('▶ VER ESTA PASSAGEM') + '</button></div>'; }).join('') + '</div>';
+    if(ps.length) h += '<div class="lc-q">' + ps.map(p=>{ const d = new Date(p.ini); return '<div><div class="k">' + d.getUTCDate() + ' ' + MESES_N[d.getUTCMonth()] + ' · ' + hhmm(p.ini) + localHoraSufixo() + '</div><div class="v">' + Math.round(p.max/D2R) + '° · ' + localRumo(p.azIni) + ' › ' + localRumo(p.azFim) + ' · ' + Math.max(1, Math.round((p.fim - p.ini)/60000)) + ' min</div><button class="lc-go" data-ver="' + p.msMax + '" data-est="' + id + '">' + t('► VER ESTA PASSAGEM') + '</button></div>'; }).join('') + '</div>';
   }
   h += '<div class="lc-kind" style="margin-top:8px">' + t(LOCAL.tz === undefined ? 'Horários em UTC · dados: os TLE do CelesTrak, os mesmos dos satélites ao vivo' : 'Horários do lugar · dados: os TLE do CelesTrak, os mesmos dos satélites ao vivo') + '</div></div>';
   el.innerHTML = h; el.classList.add('on');
@@ -7719,7 +7735,7 @@ function localNoiteCard(){
         + '<span class="an">' + esc(a.nome) + '</span>'
         + '<span class="aq">' + Math.round(a.alt/D2R) + '° · ' + localRumo(a.az) + ' · ' + localHora(a.ms) + '</span>'
         + '<span class="ad">' + esc(t(LOCAL_DICA[a.id] || '')) + (extra ? ' · ' + extra : '') + '</span>'
-        + '<button data-noite="' + a.ms + '" data-az="' + (a.az/D2R).toFixed(2) + '" data-alt="' + (a.alt/D2R).toFixed(2) + '">' + t('▶ VER NO CÉU') + '</button>'
+        + '<button data-noite="' + a.ms + '" data-az="' + (a.az/D2R).toFixed(2) + '" data-alt="' + (a.alt/D2R).toFixed(2) + '">' + t('► VER NO CÉU') + '</button>'
         + '</div>';
     }
     /* as estações espaciais desta noite, pelo mesmo motor do r296 */
@@ -7733,7 +7749,7 @@ function localNoiteCard(){
         for(const p of passes.slice(0, 4))
           h += '<div class="lc-alvo"><span class="an">' + (p.est === 'iss' ? 'ISS' : 'TIANGONG') + '</span>'
             + '<span class="aq">' + Math.round(p.max/D2R) + '° · ' + localRumo(p.azIni) + ' › ' + localRumo(p.azFim) + ' · ' + localHora(p.ini) + '</span>'
-            + '<button data-noite="' + p.msMax + '" data-est="' + p.est + '">' + t('▶ VER ESTA PASSAGEM') + '</button></div>';
+            + '<button data-noite="' + p.msMax + '" data-est="' + p.est + '">' + t('► VER ESTA PASSAGEM') + '</button></div>';
       }
     }
   }
@@ -8074,7 +8090,7 @@ function sismosMonta(){
     const raio = KM*(180 + Math.max(0, q.mag - 2.5)*120);   /* 180 km na base, 600 km num M6 */
     const m = new THREE.Mesh(new THREE.SphereGeometry(raio, 10, 8), new THREE.MeshBasicMaterial({color:cor, transparent:true, opacity:0.85}));
     m.position.set(R*Math.cos(la)*Math.cos(lo), R*Math.sin(la), -R*Math.cos(la)*Math.sin(lo));
-    m.userData = {act:'sismo', id:q.i, r:raio};
+    m.userData = {act:'sismo', id:q.i, r:raio, teto:6371*KM*0.10};   /* r328 · no máximo um décimo do raio da Terra */
     g.add(m); SISM.picks.push(m); ACT.pickables.push(m);
     if(!maior || q.mag > maior.mag) maior = q;
   }
@@ -8445,14 +8461,22 @@ function solManchasMonta(mesh, R, frente){
     const g = new THREE.Group(); g.name = 'manchas';
     const matU = new THREE.MeshBasicMaterial({color:0x1c0c04, transparent:true, opacity:0.92, depthWrite:false});
     const matP = new THREE.MeshBasicMaterial({color:0x7a3a12, transparent:true, opacity:0.55, depthWrite:false});
+    const matK = new THREE.MeshBasicMaterial({visible:false});
     const z = new THREE.Vector3(0, 0, 1);
     SOLR.regs.forEach(r=>{
       const lat = r.lat*Math.PI/180, lon = (r.lonW + 13.2*dias)*Math.PI/180;
       const dir = new THREE.Vector3().addScaledVector(front, Math.cos(lat)*Math.cos(lon)).addScaledVector(right, Math.cos(lat)*Math.sin(lon)).addScaledVector(up, Math.sin(lat)).normalize();
       const ru = R*Math.max(0.014, Math.sqrt(2*r.area*1e-6)*0.75), rp = ru*2.1;
       const q = new THREE.Quaternion().setFromUnitVectors(z, dir);
-      const mp = new THREE.Mesh(new THREE.CircleGeometry(rp, 24), matP); mp.position.copy(dir).multiplyScalar(R*1.003); mp.quaternion.copy(q); mp.renderOrder = 5; mp.userData = {regiao:r.n, act:'regiao', id:r.n, r:rp};
-      if(Array.isArray(ACT.pickables)) ACT.pickables.push(mp);   /* r322 · a ficha ao toque */
+      const mp = new THREE.Mesh(new THREE.CircleGeometry(rp, 24), matP); mp.position.copy(dir).multiplyScalar(R*1.003); mp.quaternion.copy(q); mp.renderOrder = 5; mp.userData = {regiao:r.n};
+      /* r328 · o ALVO do toque é outro disco, invisível e mais largo (o dedo). Antes o alvo era a própria penumbra, e
+         o laço que faz os alvos do 1:1 RESPIRAREM com o zoom inflava o DESENHO junto: 1,6 vez de perto e, de longe,
+         sempre do mesmo tamanho na tela, com o Sol já do tamanho de um grão (o que ele viu: 'não somem no zoom out e
+         não se adequam ao tamanho'). fixo: o laço não mexe neste alvo; ele encolhe com o Sol */
+      const rk = Math.max(rp*1.6, R*0.09);
+      const mk = new THREE.Mesh(new THREE.CircleGeometry(rk, 16), matK); mk.position.copy(dir).multiplyScalar(R*1.005); mk.quaternion.copy(q); mk.userData = {regiao:r.n, act:'regiao', id:r.n, r:rk, fixo:true};
+      if(Array.isArray(ACT.pickables)) ACT.pickables.push(mk);   /* r322 · a ficha ao toque */
+      g.add(mk);
       const mu = new THREE.Mesh(new THREE.CircleGeometry(ru, 20), matU); mu.position.copy(dir).multiplyScalar(R*1.004); mu.quaternion.copy(q); mu.renderOrder = 6; mu.userData.regiao = r.n;
       g.add(mp); g.add(mu);
     });
@@ -8693,7 +8717,7 @@ function lancMonta(){
     const x = Math.cos(la)*Math.cos(lo), y = Math.sin(la), z = -Math.cos(la)*Math.sin(lo);
     m.position.set(x*R, y*R, z*R);
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(x, y, z));   /* o cone em pé sobre a base */
-    m.userData = {act:'lanc', id:q.i, r:KM*300};
+    m.userData = {act:'lanc', id:q.i, r:KM*300, teto:KM*480};   /* r328 · o cone não cresce com o zoom out */
     g.add(m); LANC.picks.push(m); ACT.pickables.push(m);
   }
   prox = lancProximo(futuros); LANC.montados = futuros;
@@ -8736,7 +8760,9 @@ function lancVerBase(q){
   const d = p.sub(c).normalize();
   CAMTW = null; ZOOM = null;
   CAM.yaw = Math.atan2(d.x, d.z); CAM.pitch = Math.asin(Math.max(-1, Math.min(1, d.y)));
-  CAM.dist = Math.max(CAM.min || 0, (pk.userData.r || 0.00064)*1.6);
+  /* r328 · sem o CAM.min: no 1:1 ele vale 14 unidades (1 UA) e o botão deixava a base no centro da tela com a Terra
+     do tamanho de um ponto (a mesma trava do link da vista, r325). A 1,6 raio do centro a base aparece de cima */
+  CAM.dist = (pk.userData.r || 0.00064)*1.6;
   applyCam();
   showHint(t('A BASE ESTÁ NO CENTRO DA TELA') + ' · ' + q.base.split(',')[0]);
 }
@@ -10751,7 +10777,12 @@ function buildSystem(sysId, spin0){
         for(const pk of pickables){
           const g0 = (pk.geometry && pk.geometry.parameters) ? pk.geometry.parameters.radius : 0;
           if(!g0) continue;
-          const alvoR = Math.max((pk.userData.r || 0)*1.6, CAM.dist*0.035);
+          /* r328 · fixo: alvo que não respira (o das manchas do Sol). teto: marca DESENHADA na pele de um corpo (tremor,
+             base de lançamento) respira só até uma fração do raio do corpo: sem o teto ela ficava do mesmo tamanho na
+             tela para sempre, maior que a Terra inteira no zoom out */
+          if(pk.userData.fixo) continue;
+          let alvoR = Math.max((pk.userData.r || 0)*1.6, CAM.dist*0.035);
+          if(pk.userData.teto) alvoR = Math.min(alvoR, Math.max(pk.userData.teto, g0));
           pk.scale.setScalar(alvoR/g0);
         }
       }
@@ -13883,7 +13914,7 @@ function trajStart(id){
   $('#trajano0').textContent = TRAJ.dias ? b.traj.d0 : (TRAJ.ano0 || '');
   $('#trajano1').textContent = TRAJ.dias ? b.traj.d1 : (TRAJ.ano0 ? TRAJ.ano1 : '');
   $('#trajfill').style.width = '0%';
-  $('#trajplay').textContent = '⏸';
+  icoPoe($('#trajplay'), 'pausa');
   $('#trajvel').textContent = '1×';
   $('#trajterra').style.display = (TRAJ && TRAJ.dias) ? '' : 'none';
   $('#trajclock').classList.add('on');
@@ -13995,7 +14026,7 @@ function trajStartEfem(id, b, o, E){
   $('#trajano0').textContent = dataCurta(ms0);
   $('#trajano1').textContent = dataCurta(ms1);
   $('#trajfill').style.width = '0%';
-  $('#trajplay').textContent = '⏸';
+  icoPoe($('#trajplay'), 'pausa');
   $('#trajvel').textContent = '1×';
   $('#trajterra').style.display = 'none';
   $('#trajclock').classList.add('on');
@@ -14074,7 +14105,7 @@ function trajStepEfem(now){
   if(isFinite(rUA)) txt += ' · ' + rUA.toFixed(rUA < 10 ? 2 : 1).replace('.', LANG === 'en' ? '.' : ',') + ' ' + t('UA');
   if(ms > Date.now() + 86400000) txt += ' · ' + t('PREVISTO');
   $('#trajtxt').textContent = txt;
-  if(TRAJ.prog >= 1 && !TRAJ.pausado){ TRAJ.pausado = true; $('#trajplay').textContent = '▶'; }
+  if(TRAJ.prog >= 1 && !TRAJ.pausado){ TRAJ.pausado = true; $('#trajplay').textContent = '►'; }
 }
 /* ================= r316 · AS MISSÕES LUNARES DE VERDADE =================
    efem/<id>.js no formato GEOCÊNTRICO (tools/lunar.js): g = a nave, m = a Lua (cadência fixa mdt), lm = o módulo
@@ -14299,7 +14330,7 @@ function trajStartGeo(id, b, o, G){
   $('#trajano0').textContent = dataCurta(ms0);
   $('#trajano1').textContent = dataCurta(ms1);
   $('#trajfill').style.width = '0%';
-  $('#trajplay').textContent = '⏸';
+  icoPoe($('#trajplay'), 'pausa');
   $('#trajvel').textContent = '1×';
   $('#trajterra').style.display = '';
   $('#trajclock').classList.add('on');
@@ -14417,7 +14448,7 @@ function trajStepGeo(now){
   const fmt = v=>Math.round(Math.max(0, v)).toLocaleString(LANG === 'en' ? 'en-US' : 'pt-BR');
   txt += ' · ' + (dL < 64000 ? (dL < 2 ? t('NA LUA') : fmt(dL) + ' ' + t('KM DA LUA')) : fmt(dT) + ' ' + t('KM DA TERRA'));
   $('#trajtxt').textContent = txt;
-  if(TRAJ.prog >= 1 && !TRAJ.pausado){ TRAJ.pausado = true; $('#trajplay').textContent = '▶'; }
+  if(TRAJ.prog >= 1 && !TRAJ.pausado){ TRAJ.pausado = true; $('#trajplay').textContent = '►'; }
 }
 function t2n(id){ return t((ALLBODIES[id] || {}).name || ''); }
 /* ponto do percurso em coordenadas do mundo, na fracao pedida */
@@ -14682,7 +14713,7 @@ function trajStep(now){
     if(TRAJ.kmh) txt += ' · ' + TRAJ.kmh;
     $('#trajtxt').textContent = txt;
   }
-  if(TRAJ.prog >= 1 && !TRAJ.pausado){ TRAJ.pausado = true; $('#trajplay').textContent = '▶'; }
+  if(TRAJ.prog >= 1 && !TRAJ.pausado){ TRAJ.pausado = true; $('#trajplay').textContent = '►'; }
 }
 
 let FADEIN = null;
@@ -14993,6 +15024,13 @@ function ladrCamadas(data){
   const ordem = ms > LADR_SNPP_FIM ? ['VIIRS_NOAA20', 'VIIRS_NOAA21'] : (ms >= LADR_N20_INI ? ['VIIRS_SNPP', 'VIIRS_NOAA20'] : ['VIIRS_SNPP']);
   return ordem.filter(c=>(LADR_RUIM.get(c + '|' + data) || 0) < 6);
 }
+/* r328 · a véspera de um dia, só quando ele é o mais recente que existe (ontem em UTC): em data antiga o buraco é
+   de verdade (noite polar, falha do satélite) e não se remenda com outro dia */
+function ladrVespera(data){
+  const ms = Date.parse(data + 'T00:00:00Z'), hoje0 = Math.floor(Date.now()/86400000)*86400000;
+  if(!isFinite(ms) || ms < hoje0 - 86400000) return null;
+  return new Date(ms - 86400000).toISOString().slice(0, 10);
+}
 function ladrUrl(L, col, row, data, cfg, camada){
   cfg = cfg || ladrCfg();
   if(cfg.trek) return LADR_TREK + cfg.trek + '/1.0.0/default/default028mm/' + L + '/' + row + '/' + col + '.jpg';
@@ -15063,8 +15101,10 @@ function ladrPatch(L, col, row, tex, R, sub){
 function ladrVazio(img){
   try{
     const cv = document.createElement('canvas'); cv.width = cv.height = 8; const g = cv.getContext('2d'); g.drawImage(img, 0, 0, 8, 8);
-    const d = g.getImageData(0, 0, 8, 8).data; let s = 0; for(let i = 0; i < d.length; i += 4) s += d[i] + d[i + 1] + d[i + 2];
-    return s/(64*3) < 10;
+    const d = g.getImageData(0, 0, 8, 8).data; let s = 0, furos = 0; for(let i = 0; i < d.length; i += 4){ const c = d[i] + d[i + 1] + d[i + 2]; s += c; if(c < 9) furos++; }
+    /* r328 · também o ladrilho com BURACO: um oitavo ou mais dele sem dado (a borda da faixa que o satélite ainda
+       não varreu, o dia que a NASA ainda está processando). O mar de dia nunca é preto puro; o sem-dado é */
+    return s/(64*3) < 10 || furos >= 8;
   }catch(e){ return false; }
 }
 function ladrPoda(teto0){
@@ -15103,13 +15143,18 @@ function ladrPede(q, R, data){
   if(ladrCfg().trek) carrega(ladrUrl(q.L, q.col, q.row, null), null, null);
   else if(data !== 'bm'){
     /* r325 · a fila dos satélites daquele dia, e o Blue Marble no fim */
-    const fila = ladrCamadas(data);
+    /* r328 · e, quando o dia pedido é o mais recente, a VÉSPERA dele antes do mosaico fixo: nas primeiras horas do dia
+       em UTC (a noite no Brasil) a foto de ontem ainda não está inteira no GIBS (medido em 27 DEZ 2026 às 00h20 UTC:
+       toda a faixa de 108 a 180 graus oeste com um terço do peso do dia anterior), e o pedaço que faltava caía no
+       Blue Marble de 2004, sem nuvem, ao lado da foto de verdade. A foto de anteontem emenda muito melhor */
+    const vesp = ladrVespera(data);
+    const fila = ladrCamadas(data).map(c=>({c, d:data})).concat(vesp ? ladrCamadas(vesp).map(c=>({c, d:vesp})) : []);
     const tenta = i=>{
       if(i >= fila.length){ bm(); return; }
-      const kc = fila[i] + '|' + data;
-      carrega(ladrUrl(q.L, q.col, q.row, data, null, fila[i]), null, ()=>tenta(i + 1),
+      const kc = fila[i].c + '|' + fila[i].d;
+      carrega(ladrUrl(q.L, q.col, q.row, fila[i].d, null, fila[i].c), null, ()=>tenta(i + 1),
         ()=>LADR_RUIM.set(kc, -1),
-        ()=>{ const n = LADR_RUIM.get(kc) || 0; if(n >= 0) LADR_RUIM.set(kc, n + 1); }, fila[i]);
+        ()=>{ const n = LADR_RUIM.get(kc) || 0; if(n >= 0) LADR_RUIM.set(kc, n + 1); }, fila[i].c + (fila[i].d !== data ? '@' + fila[i].d : ''));
     };
     tenta(0);
   }
@@ -15256,7 +15301,7 @@ const AUDIO = (function(){
     const tt = $('#pl_title'); if(tt) tt.textContent = it ? it.title : '…';
     const ls = $('#pl_list');
     if(ls) ls.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('cur', i===trk));
-    const pb = $('#pl_play'); if(pb) pb.textContent = (audioEl && !audioEl.paused && !muted) ? '⏸' : '▶';
+    const pb = $('#pl_play'); if(pb) icoPoe(pb, (audioEl && !audioEl.paused && !muted) ? 'pausa' : 'tocar');
     const mb = $('#pl_mute'); if(mb) mb.textContent = muted ? t('SOM: DESLIGADO') : t('SOM: LIGADO');
     const vs = $('#pl_vol'); if(vs) vs.value = Math.round(vol*100);
     syncBtn();
@@ -16802,7 +16847,7 @@ const CONQ_DESC = {visita:'Selecione um corpo e entre nele.', sondas:'No filtro 
   sondavisita:'Selecione uma sonda (Voyager, Pioneer...) e entre nela.',
   comparar:'Use o ◫ para comparar dois corpos em escala real.', tempo:'No ◈ do relógio, viaje para outra data.',
   apollo:'Abra a linha do tempo da Apollo 11 ou 13.', sistemacompleto:'Visite todos os corpos de um sistema.',
-  tourespacial:'Deixe o TOUR (tecla T, ou ▶ no registro) completar uma rota inteira.',
+  tourespacial:'Deixe o TOUR (tecla T, ou ► no registro) completar uma rota inteira.',
   rotastodas:'Complete todas as rotas oficiais da caixinha do tour.',
   tourfora:'Abra o card de um sistema fora da Via Láctea e rode o TOUR dele até o fim.',
   escalareal:'Ligue a ESCALA REAL na engrenagem, entre na Terra e depois afaste até o sistema inteiro virar um pontinho.',
@@ -16815,7 +16860,7 @@ const CONQ_DESC = {visita:'Selecione um corpo e entre nele.', sondas:'No filtro 
   museuinteiro:'Reviva as DEZ linhas do tempo lunares, da Luna 9 ao SLIM: o museu completo da corrida.',
   planetario:'No card da Terra, abra o ◎ PLANETÁRIO e veja o céu de um lugar.',
   noite:'No planetário, toque em NOITE: o que vale a pena olhar nas próximas horas.',
-  passagem:'No planetário, toque em ISS ou em NOITE e depois em ▶ VER uma passagem da estação.',
+  passagem:'No planetário, toque em ISS ou em NOITE e depois em ► VER uma passagem da estação.',
   satelite:'Ligue SATÉLITES no filtro ≋ (escala 1:1), toque num pontinho e em ENTRAR · TRAVAR.',
   tremor:'Ligue TERREMOTOS no filtro ≋ (escala 1:1) e toque num ponto na Terra.',
   aurora:'Ligue AURORA AO VIVO no filtro ≋ (escala 1:1) e chegue perto da Terra.',
@@ -17703,7 +17748,7 @@ function tourAvanca(){
 function tourPause(){
   if(!TOUR.on) return;
   TOUR.pausado = !TOUR.pausado;
-  const b = $('#tourpausa2'); if(b) b.textContent = TOUR.pausado ? '▶' : '⏸';
+  const b = $('#tourpausa2'); if(b) icoPoe(b, TOUR.pausado ? 'tocar' : 'pausa');
   if(TOUR.pausado){
     clearTimeout(TOUR.tm);
     TOUR.rest = Math.max(400, TOUR.ms - (performance.now() - TOUR.t0));
@@ -17740,9 +17785,9 @@ function tourStart(){
   TOUR.volta = {level:ST.level, sys:ST.sys, gal:ST.gal, body:ST.body};
   TOUR.on = true; TOUR.i = 0; TOUR.pausado = false;
   anlEvento('tour', {acao:'inicio', rota:String(TOUR.rota)});   /* r318 */
-  { const b = $('#tourpausa2'); if(b) b.textContent = '⏸'; }
+  { const b = $('#tourpausa2'); if(b) icoPoe(b, 'pausa'); }
   document.body.classList.add('tour');
-  const bt = $('#misstour'); if(bt) bt.textContent = '⏹ PARAR TOUR';
+  const bt = $('#misstour'); if(bt) bt.textContent = t('■ PARAR TOUR');
   showHint('TOUR INICIADO · TOQUE NA CENA PARA ASSUMIR O CONTROLE');
   tourPasso();
 }
@@ -17753,7 +17798,7 @@ function tourStop(quieto, voltar){
   if(typeof TRAJ !== 'undefined' && TRAJ && TRAJ.doTour) trajLimpar();   /* r293 · a missão que o tour abriu sai com ele */
   if(voltar) tourVoltar(TOUR.volta);
   document.body.classList.remove('tour');
-  const bt = $('#misstour'); if(bt) bt.textContent = '▶ TOUR';
+  const bt = $('#misstour'); if(bt) bt.textContent = '► TOUR';
   $('#tourprog').style.width = '0%';
   if(!quieto) showHint('TOUR ENCERRADO');
 }
@@ -18230,23 +18275,13 @@ function fecharFicha(){
     ? {type:'body', id:bFecha.satOf, act:'focus', t:performance.now()} : (paraTerra ? {type:'body', id:'terra', act:'focus', t:performance.now()} : (paraSol ? {type:'body', id:'sol', act:'focus', t:performance.now()} : null));
   uiSync(); syncHash();
 }
-/* r327 · o ícone de COMPARTILHAR de verdade (o ⇪ que estava ali é a seta do Caps Lock, pedido dele: 'não é o mesmo
-   que tem em outros apps'): os três pontos ligados, que é o compartilhar do Android, do Windows e da web; em iPhone,
-   iPad e Mac, a caixa com a seta para cima, que é o de lá. SVG em currentColor: herda a cor e o hover do botão.
-   É função (e não const) porque o card é desenhado no boot: uma const aqui embaixo cairia em TDZ */
-function icoCompartilhar(){
-  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent || '');
-  return '<svg class="icosh" viewBox="0 0 16 16" aria-hidden="true">' + (apple
-    ? '<path d="M5.4 6.4H3.6v7.8h8.8V6.4h-1.8M8 10.2V1.9M5.3 4.5 8 1.8l2.7 2.7"/>'
-    : '<path d="M4.3 8l7.4-4.4M4.3 8l7.4 4.4"/><circle cx="11.9" cy="3.5" r="2"/><circle cx="4.1" cy="8" r="2"/><circle cx="11.9" cy="12.5" r="2"/>') + '</svg>';
-}
 function cardRender(){
   const cur = currentEntity(), b = cur.b;
   const lockOn = ST.level==='focus';
   const shId = (b && b.id && b.visual && b.quick && !b.region && ALLBODIES[b.id]) ? b.id : null;   /* r289 · o cartão de compartilhar mora no ícone do eyebrow */
   $('#headmini').innerHTML =
     '<div class="eyebrow"><span>'+esc(b.desig||'')+'</span><span class="lock'+(lockOn?'':' off')+'">'+(lockOn?t('⬢ LINK TRAVADO'):t('MODO MAPA'))+'</span>'
-    +(shId ? '<button id="cardshare" data-shareid="'+shId+'" title="'+t('Compartilhar o cartão deste corpo')+'" aria-label="'+t('Compartilhar o cartão deste corpo')+'">'+icoCompartilhar()+'</button>' : '')
+    +(shId ? '<button id="cardshare" data-shareid="'+shId+'" title="'+t('Compartilhar o cartão deste corpo')+'" aria-label="'+t('Compartilhar o cartão deste corpo')+'">'+ico('compartilhar')+'</button>' : '')
     +'<button id="cardvista" title="'+t('Copiar o endereço desta vista exata: câmera, data e camadas')+'">⧉</button>'   /* r305 */
     +(ST.mapCard ? '<button id="cardx2" title="'+t('Fechar esta ficha')+'">✕</button>'
       : ((ACT && ACT.kind==='system' && ACT.escr && ACT.galCentro && CAM.dist/(LY_UA*ESCR_UA) > 20000)
@@ -18265,7 +18300,7 @@ function cardRender(){
 
   let h = '';
   /* ENTRAR agora mora no TOPO do card, como o Rodrigo pediu */
-  if(cur.type==='map' && cur.nav) h += '<button class="xbtn primary" id="navgo">'+(cur.navKind==='satlive' ? t('▶ ENTRAR · TRAVAR NO SATÉLITE') : (cur.navKind==='body'?t('▶ ENTRAR · TRAVAR LINK'):t('▶ ENTRAR · TRAVAR ROTA')))+'</button>';
+  if(cur.type==='map' && cur.nav) h += '<button class="xbtn primary" id="navgo">'+(cur.navKind==='satlive' ? t('► ENTRAR · TRAVAR NO SATÉLITE') : (cur.navKind==='body'?t('► ENTRAR · TRAVAR LINK'):t('► ENTRAR · TRAVAR ROTA')))+'</button>';
   { const bT = (cur.type==='body') ? cur.b : ((cur.navKind==='body' && ALLBODIES[cur.navId]) ? ALLBODIES[cur.navId] : null);
     if(bT && LOCAL_MUNDOS[bT.id] && ACT && (ACT.kind === 'system' || ACT.kind === 'focus') && ST.sys === 'sol') h += '<button class="xbtn" id="btnlocal" data-mundo="' + bT.id + '">'+t(bT.id === 'terra' ? (LOCAL.sel ? '✕ CANCELAR A ESCOLHA DO LUGAR' : '◎ ABRIR O PLANETÁRIO') : (bT.id === 'marte' ? '◎ O CÉU VISTO DE MARTE' : '◎ O CÉU VISTO DA LUA'))+'</button>'; }   /* r287; r308 · Marte e a Lua */
   { const bHab = (cur.type==='body') ? cur.b : ((cur.navKind==='body' && ALLBODIES[cur.navId]) ? ALLBODIES[cur.navId] : null);
@@ -18286,7 +18321,7 @@ function cardRender(){
        + '</div>';
   }
   { const sisTour = (cur.type==='map' && cur.navKind==='sys') ? cur.navId : (cur.sysd ? ST.sys : null);
-    if(sisTour && SYS[sisTour]) h += '<button class="xbtn" id="btntoursis" data-sistour="'+sisTour+'">▶ TOUR</button>'; }
+    if(sisTour && SYS[sisTour]) h += '<button class="xbtn" id="btntoursis" data-sistour="'+sisTour+'">► TOUR</button>'; }
 
   { const alvoVT = (cur.type==='body') ? b : ((cur.type==='map' && cur.navKind==='body') ? ALLBODIES[cur.navId] : null);
     if(alvoVT && temLinhaDoTempo(alvoVT) && !(ACT && ACT.kind==='system' && alvoVT._sys===ST.sys))
@@ -18971,6 +19006,31 @@ function dolly(f){
   ZOOM = {d1:clamp(alvo, minEf, CAM.max)};
   if(ZOOM.d1 > minEf + 1e-3) ZLIM.over = 0;
 }
+/* r328 · a marca desenhada na pele da Terra (tremor, base de lançamento) mais perto do toque: do lado de cá do
+   planeta, a menos de 20 px no dedo (9 no mouse) da borda dela, e só com a Terra grande o bastante para as marcas
+   se separarem (40 px de raio). Devolve o userData da marca ou null */
+function marcaPerto(x, y){
+  if(!ACT || ACT.kind !== 'system' || !ACT.escr) return null;
+  const grupos = [];
+  if(typeof SISM !== 'undefined' && SISM.grupo && SISM.grupo.visible && SISM.act === ACT) grupos.push(SISM.picks);
+  if(typeof LANC !== 'undefined' && LANC.grupo && LANC.grupo.visible && LANC.act === ACT) grupos.push(LANC.picks);
+  if(!grupos.length) return null;
+  const pT = acharPick('terra'); if(!pT) return null;
+  const c = pT.getWorldPosition(new THREE.Vector3()), dC = camera.position.distanceTo(c), k = (CRECT.height/2)/Math.tan(camera.fov*Math.PI/360);
+  const RT = 6371*ESCR_UA/149597870;
+  if(RT/dC*k < 40) return null;
+  const folga = matchMedia('(pointer: coarse)').matches ? 20 : 9, vc = camera.position.clone().sub(c).normalize(), v = new THREE.Vector3(), n = new THREE.Vector3();
+  let best = null, bd = 1e9;
+  for(const lista of grupos) for(const o of lista){
+    o.getWorldPosition(v); n.copy(v).sub(c).normalize();
+    if(n.dot(vc) < RT/dC + 0.02) continue;   /* atrás do horizonte visto da câmera */
+    const rPx = (o.geometry.parameters.radius || 0)*o.scale.x/camera.position.distanceTo(v)*k;
+    v.project(camera); if(v.z > 1) continue;
+    const d = Math.hypot((v.x*0.5 + 0.5)*CRECT.width + CRECT.left - x, (-v.y*0.5 + 0.5)*CRECT.height + CRECT.top - y) - rPx;
+    if(d < bd){ bd = d; best = o; }
+  }
+  return (best && bd <= folga) ? best.userData : null;
+}
 function rayHit(x, y){
   if(!ACT || !ACT.pickables.length) return null;
   const ndc = new THREE.Vector2(((x-CRECT.left)/CRECT.width)*2-1, -((y-CRECT.top)/CRECT.height)*2+1);
@@ -18987,7 +19047,13 @@ function rayHit(x, y){
   if(!hits.length) return null;
   /* o alvo da Terra é uma esfera de milhares de km que ENGOLE as órbitas baixas: quem
      clica em cima de um satélite quer o satélite, então o acerto vivo vence o planeta */
-  const h0 = hits.find(x=>x.object.userData.act === 'regiao') || hits.find(x=>x.object.userData.vivo && !x.object.isPoints) || hits.find(x=>x.object.userData.vivo) || hits[0];   /* r322 · a mancha vence o alvo do Sol que a engole */
+  /* r328 · a mancha só vence o Sol quando dá para VER a mancha: o alvo dela com 6 px de raio ou mais (o Sol com uns 70).
+     Com o Sol pequeno na tela, tocar nele abre o Sol, não uma região que ninguém enxerga */
+  const pxAlvo = h=>(h.object.userData.r || 0)/Math.max(1e-12, h.distance)*(CRECT.height/2)/Math.tan(camera.fov*Math.PI/360);
+  const h0 = hits.find(x=>x.object.userData.act === 'regiao' && pxAlvo(x) >= 6) || hits.find(x=>x.object.userData.vivo && !x.object.isPoints) || hits.find(x=>x.object.userData.vivo) || hits.find(x=>x.object.userData.act !== 'regiao') || hits[0];   /* r322 · a mancha vence o alvo do Sol que a engole */
+  /* r328 · os tremores e as bases de lançamento moram DENTRO do alvo da Terra, que vinha primeiro no raio: tocar num
+     ponto abria a Terra, e a ficha do tremor só existia pelo rótulo do maior. Agora a marca perto do toque vence */
+  if(h0.object.userData.act !== 'regiao' && !h0.object.userData.vivo){ const um = marcaPerto(x, y); if(um) return um; }
   if(h0.object.isPoints && h0.object.userData.pontos){
     /* o ponto de um famoso (ISS, Hubble) abre o card de sempre, não a ficha mínima */
     const sv = SATV.sats[h0.index], fv = sv && SATV_NOMES[sv.norad];
@@ -19270,7 +19336,7 @@ head.addEventListener('pointerup', e=>{
 });
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r327';
+const BUILD = 'r328';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -19644,7 +19710,7 @@ function tutMostra(){
   if(p.tempo && !TUT.pausaTour)
     TUT.timer = setTimeout(()=>{ TUT.i++; tutMostra(); }, p.tempo);
   const bp = $('#tutpausa');
-  if(bp) bp.textContent = TUT.pausaTour ? '▶' : '⏸';
+  if(bp) icoPoe(bp, TUT.pausaTour ? 'tocar' : 'pausa');
   if(cks.length && !releitura){
     nx.disabled = true;
     TUT.tick = setInterval(()=>{
@@ -19692,7 +19758,7 @@ $('#tutprev').addEventListener('click', ()=>{ if(TUT.i > 0){ TUT.i--; tutMostra(
 $('#tutskip').addEventListener('click', tutFecha);
 $('#tutpausa').addEventListener('click', ()=>{
   TUT.pausaTour = !TUT.pausaTour;
-  $('#tutpausa').textContent = TUT.pausaTour ? '▶' : '⏸';
+  icoPoe($('#tutpausa'), TUT.pausaTour ? 'tocar' : 'pausa');
   if(TUT.pausaTour && TUT.timer){ clearTimeout(TUT.timer); TUT.timer = null; }
   else if(!TUT.pausaTour && TUT.fila && TUT.fila[TUT.i] && TUT.fila[TUT.i].tempo)
     TUT.timer = setTimeout(()=>{ TUT.i++; tutMostra(); }, TUT.fila[TUT.i].tempo);
@@ -19772,7 +19838,7 @@ function simClockUI(){
   el.textContent = txt;
   luaNoRelogio();   /* r284 */
   if(SOLF.pronto && document.getElementById('solflcv')) solFlDesenha();   /* r324 · o cursor do gráfico de raios X segue o relógio */
-  const pp = $('#simpp'); if(pp) pp.textContent = SIMT.pausado ? '▶' : '⏸';
+  const pp = $('#simpp'); if(pp) icoPoe(pp, SIMT.pausado ? 'tocar' : 'pausa');
   if(typeof liveSync === 'function') liveSync();
 }
 /* r284 · A LUA NO RELÓGIO: o disco da fase na data simulada, como se vê do BRASIL (no hemisfério sul o lado
@@ -20272,12 +20338,12 @@ $('#localvista').addEventListener('click', ()=>{
 $('#localnoite').addEventListener('click', ()=>{
   if(LOCAL.mundo === 'terra') localNuvemBusca();
   localNoiteCard();
-  if(typeof tutInicia === 'function') tutInicia('noite', [{tx:'<b>HOJE À NOITE:</b> a lista do que vale a pena olhar deste lugar nas próximas horas, do mais alto no céu para o mais baixo. A barrinha mostra quanto o céu deve ficar limpo hora a hora (barra alta = mais limpo), e o <b>▶ VER NO CÉU</b> leva o relógio ao melhor momento e vira o olhar para o astro. Os horários são os do lugar, não os seus.'}]);
+  if(typeof tutInicia === 'function') tutInicia('noite', [{tx:'<b>HOJE À NOITE:</b> a lista do que vale a pena olhar deste lugar nas próximas horas, do mais alto no céu para o mais baixo. A barrinha mostra quanto o céu deve ficar limpo hora a hora (barra alta = mais limpo), e o <b>► VER NO CÉU</b> leva o relógio ao melhor momento e vira o olhar para o astro. Os horários são os do lugar, não os seus.'}]);
 });
 $('#localiss').addEventListener('click', ()=>{
   if(LOCAL.mundo && LOCAL.mundo !== 'terra'){ showHint(t('A ISS ORBITA A TERRA: AS PASSAGENS SÓ EXISTEM VISTAS DAQUI')); return; }
   localPassagensCard();
-  if(typeof tutInicia === 'function') tutInicia('isspass', [{tx:'<b>PASSAGENS:</b> a ISS e a Tiangong aparecem no céu deste lugar como um ponto âmbar quando estão ao Sol, cinza quando cruzam a sombra da Terra. A lista traz as passagens visíveis a olho nu dos próximos 5 dias; ▶ VER leva o relógio ao ponto alto de cada uma e vira o olhar para ela.'}]);
+  if(typeof tutInicia === 'function') tutInicia('isspass', [{tx:'<b>PASSAGENS:</b> a ISS e a Tiangong aparecem no céu deste lugar como um ponto âmbar quando estão ao Sol, cinza quando cruzam a sombra da Terra. A lista traz as passagens visíveis a olho nu dos próximos 5 dias; ► VER leva o relógio ao ponto alto de cada uma e vira o olhar para ela.'}]);
 });
 $('#localhud').addEventListener('click', ()=>{ LOCAL.hud = !LOCAL.hud; $('#localpop').classList.toggle('semhud', !LOCAL.hud); store.set('carto:localhud', LOCAL.hud ? '1' : '0'); });
 $('#localdata').addEventListener('click', ()=>{ $('#simgo').click(); });
@@ -20777,7 +20843,7 @@ $('#trajplay').addEventListener('click', ()=>{
   if(!TRAJ || TRAJ.fase!=='vai') return;
   if(TRAJ.prog >= 1) TRAJ.prog = 0;   /* replay do inicio */
   TRAJ.pausado = !TRAJ.pausado;
-  $('#trajplay').textContent = TRAJ.pausado ? '▶' : '⏸';
+  icoPoe($('#trajplay'), TRAJ.pausado ? 'tocar' : 'pausa');
 });
 $('#trajvel').addEventListener('click', ()=>{
   if(!TRAJ) return;
@@ -20818,14 +20884,14 @@ $('#tourpausa2').addEventListener('click', tourPause);
 $('#tourprev2').addEventListener('click', ()=>{
   if(!TOUR.on) return;
   clearTimeout(TOUR.tm);
-  TOUR.pausado = false; $('#tourpausa2').textContent = '⏸';
+  TOUR.pausado = false; icoPoe($('#tourpausa2'), 'pausa');
   TOUR.i = Math.max(0, TOUR.i - 1);
   tourPasso();
 });
 $('#tournext2').addEventListener('click', ()=>{
   if(!TOUR.on) return;
   clearTimeout(TOUR.tm);
-  TOUR.pausado = false; $('#tourpausa2').textContent = '⏸';
+  TOUR.pausado = false; icoPoe($('#tourpausa2'), 'pausa');
   tourAvanca();
 });
 /* r293 · os popovers com chanfro NÃO rolam eles mesmos (as diagonais iam junto com o conteúdo): o conteúdo entra num .popscroll */

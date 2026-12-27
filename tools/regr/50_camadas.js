@@ -19,8 +19,12 @@ const chega = async (id, raios)=>{
   await dorme(500);
 };
 const fontes = ()=>{ const o = {}; for(const [k, v] of LADR.cache){ if(v.tex && k.indexOf(LADR.data + '/') === 0) o[v.de] = (o[v.de] || 0) + 1; } return o; };
+const vivos = f=>Object.keys(f).filter(k=>/^VIIRS_NOAA2[01]/.test(k)).reduce((s, k)=>s + f[k], 0);   /* r328 · conta também os da véspera (VIIRS_NOAA20@data) */
 const txt = o=>Object.keys(o).map(k=>k + ' ' + o[k]).join(' · ') || 'nenhum ladrilho';
 const ent = ()=>{ const c = currentEntity(); return (c && c.b) || c || {}; };
+const tela = p=>{ const q = p.clone().project(camera); return [(q.x + 1)/2*CRECT.width + CRECT.left, (1 - q.y)/2*CRECT.height + CRECT.top]; };
+/* a câmera na vertical de um ponto da pele da Terra, a n raios do centro, com a Terra travada */
+const sobre = async (obj, raios)=>{ const c = centro('terra'), d = obj.getWorldPosition(new THREE.Vector3()).sub(c).normalize(); ST.mapCard = {type:'body', id:'terra', act:'focus', t:performance.now()}; CAMTW = null; ZOOM = null; CAM.pivot.copy(c); CAM.yaw = Math.atan2(d.x, d.z); CAM.pitch = Math.asin(Math.max(-1, Math.min(1, d.y))); CAM.dist = raioDe('terra')*raios; await dorme(700); };
 const relogio = async ms=>{ SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = ms; await dorme(300); };
 ok('geral', 'a cena é o mapa 1:1 do Sol com a Terra, a Lua e Marte prontos para o tapete', ACT.kind === 'system' && !!ACT.escr && ['terra', 'lua', 'marte'].every(pele), ACT.peles.map(x=>x.id).join(','));
 const T0 = Date.now();
@@ -33,12 +37,16 @@ await tenta('r295', 'ladrilhos da Terra', async ()=>{
   await chega('terra', 1.5);
   await ate(()=>LADR.grupo && LADR.grupo.children.length >= 4, 30000); await dorme(2500);
   const ontem = new Date(Math.floor(Date.now()/86400000)*86400000 - 1).toISOString().slice(0, 10);
-  const f = fontes(), nVivo = (f.VIIRS_NOAA20 || 0) + (f.VIIRS_NOAA21 || 0);
+  const f = fontes(), nVivo = vivos(f);
   ok('r295', 'a pele da Terra vira o tapete de ladrilhos ao chegar perto', LADR.corpo === 'terra' && LADR.grupo && LADR.grupo.children.length >= 4, (LADR.grupo ? LADR.grupo.children.length : 0) + ' pedaços no nível ' + LADR.nivel);
   ok('r325', 'o dia pedido é o de ontem em UTC (' + ontem + ')', LADR.data === ontem, LADR.data);
   ok('r325', 'a foto de ontem vem dos satélites que estão no ar (NOAA-20 ou NOAA-21), não do mosaico fixo de 2004', nVivo >= 3 && nVivo >= (f.fixo || 0), txt(f));
-  { let pretos = 0, n = 0; for(const [k, v] of LADR.cache){ if(v.tex && k.indexOf(LADR.data + '/') === 0){ n++; if(ladrVazio(v.tex.image)) pretos++; } }
-    ok('r295', 'nenhum ladrilho preto fica na tela', pretos === 0 && n > 0, pretos + ' pretos de ' + n); }
+  /* só os ladrilhos dos satélites podem vir pretos ou com buraco; o mosaico fixo é mar escuro de verdade (a régua antiga
+     contava o Pacífico do Blue Marble como preto: pego em 27 DEZ às 00h20 UTC, com a foto de ontem ainda incompleta) */
+  { let pretos = 0, n = 0; for(const [k, v] of LADR.cache){ if(v.tex && k.indexOf(LADR.data + '/') === 0){ n++; if(v.de !== 'fixo' && ladrVazio(v.tex.image)) pretos++; } }
+    ok('r295', 'nenhum ladrilho preto ou com buraco fica na tela', pretos === 0 && n > 0, pretos + ' ruins de ' + n); }
+  { const vesp = Object.keys(f).filter(k=>k.indexOf('@') > 0), nV = vesp.reduce((s, k)=>s + f[k], 0);
+    ok('r328', 'o que falta na foto de ontem vem da de anteontem antes do mosaico fixo de 2004', ladrVespera(LADR.data) === new Date(Date.parse(LADR.data + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10) && ladrVespera('2024-06-01') === null && vesp.every(k=>k.split('@')[1] === ladrVespera(LADR.data)), nV ? nV + ' ladrilhos da véspera (' + vesp.join(', ') + ')' : 'a foto de ontem está inteira nesta região: nenhum ladrilho da véspera foi preciso'); }
   ok('r295', 'a câmera olha o lado do dia e o ponto embaixo dela é conhecido', LADR.sub && isFinite(LADR.sub.lat) && Math.abs(LADR.sub.lat) <= 30, LADR.sub ? 'lat ' + LADR.sub.lat.toFixed(1) + ' lon ' + LADR.sub.lon.toFixed(1) + ' · altitude ' + Math.round(LADR.sub.alt/KM) + ' km' : 'sem ponto');
   await chega('terra', 1.06); await ate(()=>LADR.nivel >= 5 && LADR.grupo.children.length >= 4, 25000);
   ok('r295', 'descendo a 400 km do chão o nível dos ladrilhos sobe', LADR.nivel >= 5, 'nível ' + LADR.nivel + ' · ' + LADR.grupo.children.length + ' pedaços · altitude ' + Math.round(LADR.sub.alt/KM) + ' km');
@@ -88,6 +96,16 @@ await tenta('r262', 'terremotos', async ()=>{
     fecharFicha(); await dorme(300);
     ok('r277', 'fechar a ficha do tremor devolve a Terra', ST.mapCard && ST.mapCard.id === 'terra', ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha');
   } else R.notas.push('o USGS não respondeu à sonda: a comparação da lista ficou de fora');
+  /* r328 · o ponto do tremor é tocável de verdade, e não cresce para sempre no zoom out */
+  { const pk = SISM.picks[0], v3 = ()=>new THREE.Vector3(), RT = raioDe('terra');
+    await sobre(pk, 7.5);
+    { const t = tela(pk.getWorldPosition(v3())), h = rayHit(t[0], t[1]); ok('r328', 'tocar em cima de um tremor (a Terra a 7,5 raios) devolve o tremor, não a Terra', !!h && h.act === 'sismo', h ? h.act + ':' + h.id : 'nada'); }
+    await sobre(pk, 400);
+    { const fr = SISM.picks.map(o=>o.geometry.parameters.radius*o.getWorldScale(v3()).x/RT), mx = Math.max.apply(null, fr), fis = Math.max.apply(null, SISM.picks.map(o=>o.geometry.parameters.radius/RT));
+      const t = tela(pk.getWorldPosition(v3())), h = rayHit(t[0], t[1]);
+      ok('r328', 'no zoom out os pontos dos tremores param de crescer: no máximo um décimo do raio da Terra (ou o tamanho real, se for maior)', mx <= Math.max(0.1, fis) + 1e-6, 'o maior com ' + (mx*100).toFixed(1) + ' por cento do raio da Terra a 400 raios de distância');
+      ok('r328', 'com a Terra pequena na tela, tocar nela abre a Terra', !!h && h.act === 'focus' && h.id === 'terra', h ? h.act + ':' + h.id : 'nada'); }
+    await chega('terra', 5); }
   clica(linha('data-sismos')); await dorme(250);
   ok('r290', 'desligar os terremotos devolve os alvos de clique', !SISM.grupo && !ACT.pickables.some(o=>o.userData && o.userData.act === 'sismo'));
 });
@@ -126,6 +144,9 @@ await tenta('r306', 'lançamentos', async ()=>{
   clica(bts[1]); await dorme(500);
   { const anc = LANC.picks[fut.indexOf(prox)], c = centro('terra'), d = anc.getWorldPosition(new THREE.Vector3()).sub(c).normalize(), v = camera.position.clone().sub(c).normalize();
     ok('r306', 'VER A BASE põe a câmera em cima da plataforma', Math.acos(Math.min(1, d.dot(v)))/G < 1.5, (Math.acos(Math.min(1, d.dot(v)))/G).toFixed(2) + ' graus da vertical da base'); }
+  ok('r328', 'VER A BASE chega perto: a Terra enche a tela', CAM.dist < raioDe('terra')*2.5, 'câmera a ' + (CAM.dist/raioDe('terra')).toFixed(2) + ' raio do centro da Terra');
+  { const anc = LANC.picks[fut.indexOf(prox)], t = tela(anc.getWorldPosition(new THREE.Vector3())), h = rayHit(t[0], t[1]), fr = anc.geometry.parameters.radius*anc.getWorldScale(new THREE.Vector3()).x/raioDe('terra');
+    ok('r328', 'tocar no cone da base devolve o lançamento, e o cone tem tamanho fixo na pele da Terra', !!h && h.act === 'lanc' && fr < 0.08, (h ? h.act + ':' + h.id : 'nada') + ' · raio do cone ' + (fr*100).toFixed(1) + ' por cento do raio da Terra'); }
   clica(bts[0]); await dorme(400);
   ok('r306', 'IR AO T-0 leva o relógio a 30 segundos do lançamento', Math.abs(SIMT.data - (prox.net - 30000)) < 4000, new Date(SIMT.data).toISOString());
   fecharFicha(); await relogio(T0); SIMT.pausado = false; SIMT.vel = 'real';
