@@ -13,7 +13,9 @@ const digita = (id, txt)=>{ const e = document.getElementById(id); e.value = txt
 ACTION('focus', 'marte'); await dorme(450);
 ok('r155', 'um toque cataloga (ficha de Marte), não entra', ST.mapCard && ST.mapCard.id === 'marte' && ACT.kind === 'system' && ST.level === 'system');
 ok('r172', 'o endereço vira #corpo=marte', /^#corpo=marte\b/.test(location.hash), location.hash);
-ok('r75', 'a ficha tem ▶ ENTRAR, ✕, ⇪ e ⧉', !!document.getElementById('navgo') && !!document.getElementById('cardx2') && !!document.getElementById('cardshare') && !!document.querySelector('#cardvista, [id^=cardvista]'), [...document.querySelectorAll('#headmini button, #panel .eyebrow button')].map(b=>b.id).join(' '));
+ok('r75', 'a ficha tem ▶ ENTRAR, ✕, compartilhar e ⧉', !!document.getElementById('navgo') && !!document.getElementById('cardx2') && !!document.getElementById('cardshare') && !!document.querySelector('#cardvista, [id^=cardvista]'), [...document.querySelectorAll('#headmini button, #panel .eyebrow button')].map(b=>b.id).join(' '));
+{ const bs = document.getElementById('cardshare'), sv = bs && bs.querySelector('svg.icosh'), r = sv ? sv.getBoundingClientRect() : null, rb = bs ? bs.getBoundingClientRect() : null;
+  ok('r327', 'o compartilhar é o ícone desenhado (SVG centrado no botão), não a seta ⇪', !!sv && !/⇪/.test(bs.textContent) && r.width >= 10 && Math.abs((r.left + r.width/2) - (rb.left + rb.width/2)) < 1.2 && Math.abs((r.top + r.height/2) - (rb.top + rb.height/2)) < 1.2 && !!bs.getAttribute('aria-label'), sv ? Math.round(r.width) + ' px num botão de ' + Math.round(rb.width) + ' px · ' + sv.querySelectorAll('circle').length + ' pontos' : 'sem svg'); }
 fecharFicha(); await dorme(200); ACTION('focus', 'marte'); ACTION('focus', 'marte'); await dorme(500);
 ok('r155', 'dois avisos do mesmo gesto (menos de 340 ms) não contam como os dois passos', ACT.kind === 'system' && !DIVE && ST.mapCard && ST.mapCard.id === 'marte');
 clica(document.getElementById('cardx2')); await dorme(350);

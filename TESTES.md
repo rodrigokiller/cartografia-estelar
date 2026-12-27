@@ -3,7 +3,7 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r326 e r325**, o que entrou nesta rodada (14 itens).
+1. **r327, r326 e r325**, o que entrou nesta rodada (15 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
@@ -18,6 +18,12 @@ O que a bateria anotou sem ser falha:
 - Apophis em 13 ABR 2029 21:46 UTC fica a 150.184 km do centro da Terra no mapa (o real: 38.000 km; o mapa usa a órbita de 2026, sem o puxão da Terra)
 - fichas das figuras do céu: 25 de 25 seguem em português no /en (decisão conhecida desde o r260)
 - marcos das linhas do tempo: 184 rótulos ou falas em português no /en (item da lista de espera) · viking1: Dez meses de viagem numa transferência de Hohmann: a rota é a || viking1: 20 de julho de 1976: a primeira foto da superfície de Marte.
+
+---
+
+## r327 · o ícone de compartilhar
+
+- [ ] **O ícone de compartilhar.** Na ficha de qualquer corpo, ao lado do ✕: o botão agora tem o símbolo de compartilhar (três pontos ligados no Android e no PC, a caixa com a seta no iPhone e no Mac). Um toque abre o compartilhar do aparelho com o cartão do corpo; onde não existe, baixa a imagem.
 
 ---
 

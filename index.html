@@ -800,7 +800,9 @@ h1.bodyname{font-family:var(--disp);font-weight:600;font-size:27px;letter-spacin
 .eyebrow #cardx2,.eyebrow #cardshare,.eyebrow #cardvista{background:none;border:1px solid var(--line2);color:var(--dim);font-family:var(--mono);
   font-size:9px;width:18px;height:18px;line-height:1;cursor:pointer;padding:0;margin-left:8px;flex:0 0 auto}
 .eyebrow #cardshare{font-size:11px;margin-left:auto}
-.eyebrow #cardvista{font-size:10px;margin-left:auto}   /* r305 · quando não há ⇪, é ele que empurra para a direita */
+.icosh{width:12px;height:12px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}   /* r327 · o ícone de compartilhar em SVG */
+.icosh circle{fill:currentColor;stroke:none}
+.eyebrow #cardvista{font-size:10px;margin-left:auto}   /* r305 · quando não há o compartilhar, é ele que empurra para a direita */
 .eyebrow #cardshare ~ #cardvista{margin-left:4px}   /* r289 · o compartilhar pequeno, ao lado do ✕ */
 .eyebrow #cardshare + #cardx2{margin-left:4px}
 .eyebrow #cardx2:hover,.eyebrow #cardshare:hover,.eyebrow #cardvista:hover{color:var(--amber);border-color:var(--amber)}
@@ -818,6 +820,7 @@ body.touch #datepop .dcol button{width:40px;height:30px;font-size:11px}
 body.touch #tourbar button{width:32px;height:32px;font-size:12px}
 body.touch .eyebrow #cardx2,body.touch .eyebrow #cardshare,body.touch .eyebrow #cardvista{width:30px;height:30px;font-size:13px}
 body.touch .eyebrow #cardshare{font-size:15px}
+body.touch .eyebrow #cardshare .icosh{width:16px;height:16px}
 body.touch #novopop .tphead button,body.touch #tourpop .tphead button,body.touch #habpop .tphead button,body.touch #satpop .tphead button,body.touch #evtpop .tphead button,body.touch .fpx,body.touch #lmgx{width:30px;height:30px;font-size:12px}
 body.touch #localpop .lpbtns button{height:30px;min-width:30px;font-size:9.5px}
 body.touch #localcard .lc-eye button{width:28px;height:28px;font-size:11px}
@@ -1510,7 +1513,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <p><b>Trava de centro:</b> selecionar um corpo no mapa faz a câmera orbitá-lo: dá para chegar perto de Saturno sem trocar de escala. ESC ou ✕ soltam.</p>
       <p><b>⌗ Modo foto:</b> esconde o painel inteiro para uma captura limpa<span class="touchonly">. Um toque longo na tela faz o mesmo</span><span class="kb"> (ou a tecla <b>P</b>)</span>.</p>
       <p><b>▶ Tour:</b> dentro do registro de bordo<span class="kb"> (ou pela tecla <b>T</b>)</span>, o mapa se guia sozinho por uma rota comentada. Toque na cena para assumir o controle. Para projetar em sala, abra o endereço com <b>?aula=missoes</b> ou <b>?aula=ceu</b>: a rota começa sozinha, sem os botões de configuração.</p>
-      <p><b>Compartilhe:</b> o endereço da página acompanha o objeto (#corpo=europa). No card, <b>⇪</b> gera um cartão-imagem do corpo e <b>⧉</b> copia o link da vista exata: câmera, data do relógio, camadas ligadas e o lugar do planetário viajam junto.</p>
+      <p><b>Compartilhe:</b> o endereço da página acompanha o objeto (#corpo=europa). No card, o botão de <b>compartilhar</b> (ao lado do ✕) gera um cartão-imagem do corpo e abre o compartilhar do aparelho, ou baixa a imagem onde ele não existe, e <b>⧉</b> copia o link da vista exata: câmera, data do relógio, camadas ligadas e o lugar do planetário viajam junto.</p>
       <p><b>⚙︎ Configurações:</b> música e efeitos, <b>IDIOMA</b> (português ou inglês), coordenadas reais no painel, e os extras: <b>superfície em ladrilhos da NASA</b> (chegando perto na escala 1:1, a Terra vira a foto de satélite de ontem, a Lua e Marte viram os mosaicos do NASA Trek) e o efeito lightspeed. Nos corpos com mapa, o botão <b>FOTO / DESENHO</b> do card troca a pele.</p>
       <p class="sub kb">ESC volta um nível · / ou S busca · M registro · T tour · P foto · + e − zoom · ? este manual</p>
       <p class="sub touchonly">Toque longo: modo foto · dois dedos: zoom · ♪ abre a trilha sonora · ⋯ abre os botões extras · a ficha sobe puxando pela borda</p>
@@ -16819,7 +16822,7 @@ const CONQ_DESC = {visita:'Selecione um corpo e entre nele.', sondas:'No filtro 
   lancamento:'Ligue PRÓXIMOS LANÇAMENTOS no filtro ≋ e toque em ◈ IR AO T-0 na ficha de uma base.',
   ladrilhos:'Em ⚙︎ EXTRAS ligue SUPERFÍCIE EM LADRILHOS e desça até o chão da Terra, da Lua ou de Marte.',
   bancada6:'Abra a bancada (◉) e ponha seis mundos lado a lado.',
-  cartao:'No ⇪ da ficha de um corpo, gere o cartão de compartilhar.',
+  cartao:'No botão de compartilhar da ficha de um corpo, gere o cartão.',
   vista:'No ⧉ da ficha, copie o link da vista exata.',
   sondatempo:'Abra a ≋ LINHA DO TEMPO de uma sonda (Voyager, Cassini, Parker...).',
   chuva:'No relógio · ◈ · EVENTOS, chip CHUVAS DE METEOROS: escolha uma no mapa do Sol.',
@@ -18227,13 +18230,23 @@ function fecharFicha(){
     ? {type:'body', id:bFecha.satOf, act:'focus', t:performance.now()} : (paraTerra ? {type:'body', id:'terra', act:'focus', t:performance.now()} : (paraSol ? {type:'body', id:'sol', act:'focus', t:performance.now()} : null));
   uiSync(); syncHash();
 }
+/* r327 · o ícone de COMPARTILHAR de verdade (o ⇪ que estava ali é a seta do Caps Lock, pedido dele: 'não é o mesmo
+   que tem em outros apps'): os três pontos ligados, que é o compartilhar do Android, do Windows e da web; em iPhone,
+   iPad e Mac, a caixa com a seta para cima, que é o de lá. SVG em currentColor: herda a cor e o hover do botão.
+   É função (e não const) porque o card é desenhado no boot: uma const aqui embaixo cairia em TDZ */
+function icoCompartilhar(){
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent || '');
+  return '<svg class="icosh" viewBox="0 0 16 16" aria-hidden="true">' + (apple
+    ? '<path d="M5.4 6.4H3.6v7.8h8.8V6.4h-1.8M8 10.2V1.9M5.3 4.5 8 1.8l2.7 2.7"/>'
+    : '<path d="M4.3 8l7.4-4.4M4.3 8l7.4 4.4"/><circle cx="11.9" cy="3.5" r="2"/><circle cx="4.1" cy="8" r="2"/><circle cx="11.9" cy="12.5" r="2"/>') + '</svg>';
+}
 function cardRender(){
   const cur = currentEntity(), b = cur.b;
   const lockOn = ST.level==='focus';
   const shId = (b && b.id && b.visual && b.quick && !b.region && ALLBODIES[b.id]) ? b.id : null;   /* r289 · o cartão de compartilhar mora no ícone do eyebrow */
   $('#headmini').innerHTML =
     '<div class="eyebrow"><span>'+esc(b.desig||'')+'</span><span class="lock'+(lockOn?'':' off')+'">'+(lockOn?t('⬢ LINK TRAVADO'):t('MODO MAPA'))+'</span>'
-    +(shId ? '<button id="cardshare" data-shareid="'+shId+'" title="'+t('Compartilhar o cartão deste corpo')+'">⇪</button>' : '')
+    +(shId ? '<button id="cardshare" data-shareid="'+shId+'" title="'+t('Compartilhar o cartão deste corpo')+'" aria-label="'+t('Compartilhar o cartão deste corpo')+'">'+icoCompartilhar()+'</button>' : '')
     +'<button id="cardvista" title="'+t('Copiar o endereço desta vista exata: câmera, data e camadas')+'">⧉</button>'   /* r305 */
     +(ST.mapCard ? '<button id="cardx2" title="'+t('Fechar esta ficha')+'">✕</button>'
       : ((ACT && ACT.kind==='system' && ACT.escr && ACT.galCentro && CAM.dist/(LY_UA*ESCR_UA) > 20000)
@@ -18261,7 +18274,7 @@ function cardRender(){
     /* r211 · qualquer corpo com ficha vai para a bancada personalizada */
     else if(bHab && bHab.id && bHab.visual && bHab.quick && !bHab.region)
       h += '<button class="xbtn" id="btnhabadd" data-habid="' + bHab.id + '">'+t('◉ PÔR NA BANCADA')+'</button>';
-    /* r289 · o COMPARTILHAR virou o ícone ⇪ ao lado do ✕ do card (ele achou o botão grande demais) */ }
+    /* r289 · o COMPARTILHAR virou um ícone ao lado do ✕ do card (o desenho dele é o icoCompartilhar do r327) (ele achou o botão grande demais) */ }
   /* r191 · o card da VIA LÁCTEA no zoom galáctico: centralizar de cima e a
      fileira IR PARA, com o SISTEMA SOLAR primeiro (a volta rápida que ele
      pediu) e as galáxias famosas do atlas em seguida */
@@ -19257,7 +19270,7 @@ head.addEventListener('pointerup', e=>{
 });
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r326';
+const BUILD = 'r327';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -19906,6 +19919,7 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'26 DEZ 2026', l:'O botão de compartilhar da ficha ganhou o ícone de compartilhar de verdade (era uma seta para cima, que ninguém reconhecia).'},
   {d:'26 DEZ 2026', l:'Os satélites ao vivo agora ficam guardados no navegador por duas horas: da segunda vez em diante a camada e as passagens da ISS no planetário abrem na hora, sem baixar tudo de novo.'},
   {d:'26 DEZ 2026', l:'A Terra de perto em ladrilhos voltou a mostrar a foto de satélite de ontem: o satélite que a NASA usava parou de publicar em novembro e o mapa tinha caído, sem avisar, numa imagem fixa de 2004. Agora a foto vem dos dois satélites que estão no ar.'},
   {d:'26 DEZ 2026', l:'No mapa 1:1 a Lua aparecia a até 50 graus do lugar verdadeiro e mostrava o lado oculto para a Terra; em Marte, o lado do dia estava 4 graus fora.'},

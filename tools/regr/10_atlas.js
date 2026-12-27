@@ -155,7 +155,7 @@ await tenta('card', 'card da Terra', async ()=>{
   const p = document.getElementById('panelbody'), h = p.innerHTML;
   ok('r281', 'card da Terra: fileira AS CHUVAS DE METEOROS com os badges dos cometas pais', /CHUVAS DE METEOROS/.test(p.textContent) && ['swift', 'tuttle', 'giacobini', 'faetonte', 'halley'].every(i=>h.includes('data-go="' + i + '"')));
   ok('r126', 'card da Terra: missões separadas por era', /PROGRAMA LUNA/.test(p.textContent) && /ERA APOLLO/.test(p.textContent) && /NOVA CORRIDA/.test(p.textContent));
-  ok('r289', 'card: ⇪ e ⧉ no canto, ao lado do ✕', !!document.getElementById('cardshare') && !!document.querySelector('#headmini .cardx2, #cardx2, [data-x]'));
+  ok('r289', 'card: compartilhar e ⧉ no canto, ao lado do ✕', !!document.getElementById('cardshare') && !!document.querySelector('#headmini .cardx2, #cardx2, [data-x]'));
   ok('r312', 'card da Terra tem ◎ ABRIR O PLANETÁRIO', !!document.getElementById('btnlocal'), (document.getElementById('btnlocal') || {}).textContent);
   ok('r184', 'card da Terra tem ◉ MUNDOS HABITÁVEIS LADO A LADO', !!document.getElementById('btnhab'));
   fecharFicha(); await dorme(150);
