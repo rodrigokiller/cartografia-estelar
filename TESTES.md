@@ -3,18 +3,26 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r330 a r325**, o que entrou nesta rodada (33 itens).
+1. **r331 a r325**, o que entrou nesta rodada (36 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 451 conferências em 10 sondas (384 no r325; as outras entraram do r326 ao r330) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 472 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r331) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r331 · o toque só em quem tem o nome à vista
+
+- [ ] **O seu caso.** No 1:1, afaste o zoom até sobrarem só os nomes dos planetas e toque em cima da TERRA (no ponto, não no nome): abre a Terra, não a Lua. Repita em Marte e em Júpiter.
+- [ ] **De longe.** Afaste até o sistema inteiro caber na tela e toque perto do Sol: abre o Sol (os planetas de dentro estão sem nome ali), nunca um asteroide ou um vizinho.
+- [ ] **De perto continua valendo.** Chegue perto da Terra até o nome LUA aparecer: tocar na Lua abre a Lua, tocar na Terra abre a Terra.
 
 ---
 

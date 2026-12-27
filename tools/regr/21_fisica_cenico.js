@@ -67,3 +67,20 @@ await tenta('r161', 'foco da Terra', async ()=>{
   up(); await ate(()=>ACT.kind === 'system' && !DIVE, 9000); await dorme(500);
   ok('r38', 'sair do foco devolve o mapa do sistema', ACT.kind === 'system' && ST.level === 'system');
 });
+
+/* r331 · o toque no mapa cênico: luas e satélites com o nome descansando (zoom longe) não pegam toque */
+await tenta('r331', 'o toque no cênico', async ()=>{
+  const tela = o=>{ const v = new THREE.Vector3(); o.getWorldPosition(v); v.project(camera); return {x:(v.x*0.5 + 0.5)*CRECT.width + CRECT.left, y:(-v.y*0.5 + 0.5)*CRECT.height + CRECT.top, z:v.z}; };
+  const rotulo = id=>{ const pk = acharPick(id); if(!pk) return null; pickDorme(pk); return pk.lblDe; };
+  const comNome = id=>{ const L = rotulo(id); if(!L) return false; if(L._vis !== false) return true; if(L.off || L._dorme) return false; const v = new THREE.Vector3(); L.get(v); v.project(camera); return v.z > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1; };
+  for(const d of [48, 130]){
+    ZOOM = null; CAMTW = null; ST.mapCard = null; CAM.pivot.set(0, 0, 0); CAM.dist = d; CAM.pitch = 0.9; CAM.yaw = 0.65; await dorme(650); ACT.scene.updateMatrixWorld(true);
+    const semNome = []; let toques = 0;
+    for(const id of ['terra', 'marte', 'jupiter', 'saturno', 'urano', 'netuno']){
+      const p = tela(acharPick(id)); if(p.z > 1) continue;
+      for(const [dx, dy] of [[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7], [12, 5], [-12, 5], [5, -12]]){ const ud = rayHit(p.x + dx, p.y + dy); toques++; if(ud && ud.act === 'focus' && ALLBODIES[ud.id] && !comNome(ud.id)) semNome.push(id + '>' + ud.id); }
+    }
+    ok('r331', 'no cênico a ' + d + ' un, o toque nunca abre lua ou satélite sem nome na tela', semNome.length === 0 && toques >= 24, [...new Set(semNome)].slice(0, 6).join(' · ') || toques + ' toques');
+  }
+  ZOOM = null; CAM.dist = 48; await dorme(400);
+});

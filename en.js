@@ -751,6 +751,8 @@ ui: {
   '► ENTRAR':'► ENTER',
   /* r328 · o parar do tour */
   '■ PARAR TOUR':'■ STOP TOUR',
+  /* r331 · o toque só em quem tem o nome à vista */
+  'No mapa 1:1, tocar num planeta com o zoom afastado às vezes abria a lua dele, um vizinho ou um asteroide que nem estava com o nome na tela. Agora só responde ao toque quem está com o nome à vista, e a zona habitável desligada não abre mais a ficha no clique.':'On the 1:1 map, tapping a planet while zoomed out sometimes opened its moon, a neighbor or an asteroid whose name was not even on screen. Now only what has its name in view answers the tap, and the habitable zone, when switched off, no longer opens its card on a click.',
   /* r330 · as luas pelo JPL, os eixos, o Apophis de 2029 e o resto do inglês */
   '27 DEZ 2026':'DEC 27, 2026',
   'AS LUAS NO LUGAR DE VERDADE E O APOPHIS DE 2029':'THE MOONS WHERE THEY REALLY ARE AND APOPHIS IN 2029',

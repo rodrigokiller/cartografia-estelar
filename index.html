@@ -6050,11 +6050,12 @@ function updateLabels(){
   if(vf){ const kv = 1 - Math.min(1, Math.max(0, (dLy - 20)/200)); vf.visible = kv > 0.01; vf.material.opacity = vf.userData.op0*kv; }
   const foraDeCasa = dLy > 0.25;
   for(const L of ACT.labels){
+    L._dorme = false;   /* r331 · quem descansa pelo zoom também não pega toque (pickDorme) */
     if(L.off){ oculta(L); continue; }
     /* a estrela discreta só se apresenta quando você sai de casa */
     if(L.soLonge && !foraDeCasa){ oculta(L); continue; }
     /* o Sol só tem nome enquanto a casa dele é o assunto */
-    if(L.solLbl && dLy > 3000){ oculta(L); continue; }
+    if(L.solLbl && dLy > 3000){ L._dorme = true; oculta(L); continue; }
     /* r175 · SISTEMA SOLAR assume quando o SOL descansa, e descansa quando a
        galáxia vira mançha; os sistemas do atlas aparecem quando o zoom abraça
        a distância de cada um */
@@ -6072,14 +6073,14 @@ function updateLabels(){
       if(L.constelLbl && dLy > 0.35){ oculta(L); continue; }
       /* fora de casa somem os nomes de dentro do sistema, inclusive as
          cascas (heliopausa e Oort) que só fazem sentido de perto */
-      if(L.cinturao || L.zonaLonge || (L.escrOrb && L.escrOrb < 40000)){ oculta(L); continue; }
+      if(L.cinturao || L.zonaLonge || (L.escrOrb && L.escrOrb < 40000)){ L._dorme = true; oculta(L); continue; }
       /* r175 · rede de segurança: passando de 2 anos-luz, NENHUM nome de corpo
          do sistema sobrevive (Sedna aparecia no zoom galáctico, ele reportou) */
-      if(dLy > 2 && (L.lid || L.escrMr || L.escrOrb)){ oculta(L); continue; }
+      if(dLy > 2 && (L.lid || L.escrMr || L.escrOrb)){ L._dorme = true; oculta(L); continue; }
     }
     /* escala real: cada nome descansa quando a própria órbita fica pequena na
        tela, senão os internos se amontoam todos no centro no zoom aberto */
-    if(L.escrOrb && CAM.dist > L.escrOrb*20){ oculta(L); continue; }   /* x20: Mercúrio sumia cedo demais (calibrado por ele) */
+    if(L.escrOrb && CAM.dist > L.escrOrb*20){ L._dorme = true; oculta(L); continue; }   /* x20: Mercúrio sumia cedo demais (calibrado por ele) */
     /* zoom fundo na escala real: só o corpo travado e as luas dele mantêm o
        nome, o mapa vira sistema planetário só de aproximar (ideia do Rodrigo) */
     /* colado num planeta é justamente a hora de olhar o CÉU: estrelas e
@@ -6090,10 +6091,10 @@ function updateLabels(){
       const fica = (dono && L.lid && (L.lid === dono || L.lidPai === dono)) || L.sempre;
       if(!fica){ oculta(L); continue; }
     }
-    if(L.mini && longe){ oculta(L); continue; }
+    if(L.mini && longe){ L._dorme = true; oculta(L); continue; }
     /* escala real: a lua só tem nome quando a órbita dela ABRE na tela,
        senão os rótulos empilham em cima do nome do planeta */
-    if(L.escrMr && CAM.dist > L.escrMr*110){ oculta(L); continue; }   /* r227: 260 deixava as luas de Júpiter amontoadas a 1 UA */
+    if(L.escrMr && CAM.dist > L.escrMr*110){ L._dorme = true; oculta(L); continue; }   /* r227: 260 deixava as luas de Júpiter amontoadas a 1 UA */
     if(L.cinturao && FILTROBJ.cinturao === false){ oculta(L); continue; }
     L.get(tmpV);
     tmpV.project(camera);
@@ -9409,6 +9410,7 @@ function buildSystem(sysId, spin0){
      com o da galáxia (print dele a 1 milhão de anos-luz) */
   labels.push({el:makeLabel(S.star.name, '', ()=>ACTION('focus', S.star.id)), solLbl:escrAtivo,
     get:v=>v.set(0, starSizeEf + (escrAtivo ? Math.min(0.45, Math.max(starSizeEf*0.5, CAM.dist*0.012)) : 0.6), 0)});
+  starPick.lblDe = labels[labels.length - 1];   /* r331 */
 
   const orbiters = [];
   const selReg = {orbits:[], markers:[], belt:null};
@@ -9874,7 +9876,7 @@ function buildSystem(sysId, spin0){
       /* alvo invisível na região: é o que permite mergulhar para dentro do cinturão */
       const kpick = new THREE.Mesh(new THREE.SphereGeometry(1.8, 6, 6), new THREE.MeshBasicMaterial({visible:false}));
       kpick.position.set(Math.cos(kang)*kmid, 0.6, Math.sin(kang)*kmid);
-      kpick.userData = {act:'focus', id:'kuiper', r:0.9};
+      kpick.userData = {act:'focus', id:'kuiper', r:0.9}; kpick.lblDe = labels[labels.length - 1];   /* r331 */
       scene.add(kpick); pickables.push(kpick);
       /* a SETINHA AZUL saiu (ordem dele): era o ponteiro antigo do mapa
          cênico e, no 1:1, aparecia perto de Júpiter brigando com a casca
@@ -9887,7 +9889,7 @@ function buildSystem(sysId, spin0){
     if(ALLBODIES[beltId]){
       const bpick = new THREE.Mesh(new THREE.SphereGeometry(1.8, 6, 6), new THREE.MeshBasicMaterial({visible:false}));
       bpick.position.set(Math.cos(bang)*bmid, 0.4, Math.sin(bang)*bmid);
-      bpick.userData = {act:'focus', id:beltId, r:0.9, cinturao:true};
+      bpick.userData = {act:'focus', id:beltId, r:0.9, cinturao:true}; bpick.lblDe = labels[labels.length - 1];   /* r331 */
       scene.add(bpick); pickables.push(bpick);
     }
     scene.add(belt);
@@ -10192,7 +10194,7 @@ function buildSystem(sysId, spin0){
     if(sysId === 'sol'){
       const zpk = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.8, hzMid*0.05), 8, 8), new THREE.MeshBasicMaterial({visible:false}));
       zpk.position.set(Math.cos(hzAng)*hzMid, 0.5, Math.sin(hzAng)*hzMid);
-      zpk.userData = {act:'fronteira', id:'zonahab'};
+      zpk.userData = {act:'fronteira', id:'zonahab'}; zpk.lblDe = hzLbl;   /* r331 · com a camada desligada o alvo não vale */
       scene.add(zpk); pickables.push(zpk);
     }
   }
@@ -10211,7 +10213,7 @@ function buildSystem(sysId, spin0){
     hpG.setAttribute('position', new THREE.BufferAttribute(hpPos, 3));
     scene.add(fade(new THREE.Points(hpG, new THREE.PointsMaterial({color:0x6a9ac8, size:1.3,
       sizeAttenuation:false, transparent:true, opacity:0.4, depthWrite:false}))));
-    labels.push({el:makeLabel('HELIOPAUSA', 'faint zona', ()=>ACTION('fronteira', 'heliopausa')), escrOrb:1800,
+    var lblHelio; labels.push(lblHelio = {el:makeLabel('HELIOPAUSA', 'faint zona', ()=>ACTION('fronteira', 'heliopausa')), escrOrb:1800,
       get:v=>v.set(Math.cos(0.9)*1800, 120, Math.sin(0.9)*1800)});
     /* o ZODÍACO (r149): a faixa por onde o Sol caminha, desenhada no próprio
        plano da órbita da Terra, com as constelações que ele atravessa
@@ -10229,14 +10231,14 @@ function buildSystem(sysId, spin0){
         get:v=>v.set(Math.cos(5.5)*rg, 0.3, Math.sin(5.5)*rg)});
       const gpk = new THREE.Mesh(new THREE.SphereGeometry(1.6, 8, 8), new THREE.MeshBasicMaterial({visible:false}));
       gpk.position.set(Math.cos(5.5)*rg, 0.3, Math.sin(5.5)*rg);
-      gpk.userData = {act:'fronteira', id:'gelo'};
+      gpk.userData = {act:'fronteira', id:'gelo'}; gpk.lblDe = labels[labels.length - 1];   /* r331 */
       scene.add(gpk); pickables.push(gpk);
     }
     /* alvo de clique na própria casca, não só no nome */
     {
       const hpk = new THREE.Mesh(new THREE.SphereGeometry(90, 8, 8), new THREE.MeshBasicMaterial({visible:false}));
       hpk.position.set(Math.cos(0.9)*1800, 120, Math.sin(0.9)*1800);
-      hpk.userData = {act:'fronteira', id:'heliopausa'};
+      hpk.userData = {act:'fronteira', id:'heliopausa'}; hpk.lblDe = lblHelio || null;   /* r331 */
       scene.add(hpk); pickables.push(hpk);
     }
     /* a borda interna da NUVEM DE OORT: ~2.000 UA. No teto do zoom a câmera
@@ -19299,6 +19301,22 @@ function marcaPerto(x, y){
   }
   return (best && bd <= folga) ? best.userData : null;
 }
+/* r331 · QUEM NÃO TEM NOME NA TELA NÃO PEGA TOQUE (ele: 'aparece somente nome de planetas, por exemplo Terra, eu clico
+   mas seleciona a Lua'). No mapa 1:1 todo alvo respira com o zoom (r107: uns 32 px de raio na tela em qualquer
+   distância), inclusive o de quem está com o nome descansando: a Lua, a 8 px da Terra, tinha um alvo do tamanho do
+   da Terra, e vencia quem estivesse mais perto da câmera. Medido por sonda antes do conserto: com o sistema inteiro
+   na tela, tocar em Vênus abria o Sol, na Terra o Apophis, em Marte Vênus, no Sol Mercúrio; mais longe, quase todo
+   toque abria um asteroide sem nome. Agora o alvo cujo rótulo descansa pelo zoom (ou está desligado) não vale, no
+   raio e no acerto por pixel: o toque cai em quem tem o nome à vista (o planeta, e de longe o Sol) */
+function pickDorme(o){
+  let L = o.lblDe;
+  if(L === undefined){
+    let m = ACT._pkLbl;
+    if(!m){ m = ACT._pkLbl = new Map(); for(const x of (ACT.objs || [])) if(x.pick && x.lbl) m.set(x.pick, x.lbl); }
+    L = o.lblDe = m.get(o) || null;
+  }
+  return !!(L && (L._dorme || L.off));
+}
 function rayHit(x, y){
   if(!ACT || !ACT.pickables.length) return null;
   const ndc = new THREE.Vector2(((x-CRECT.left)/CRECT.width)*2-1, -((y-CRECT.top)/CRECT.height)*2+1);
@@ -19309,6 +19327,7 @@ function rayHit(x, y){
   const hits = raycaster.intersectObjects(ACT.pickables, false)
     .filter(h=>!h.object.userData.escondido && !(h.object.userData.cinturao && FILTROBJ.cinturao === false)
       && !(h.object.userData.ceuConstel && !CEUV.on)   /* r314 · constelação desligada não pega clique */
+      && !pickDorme(h.object)                            /* r331 · nem quem está com o nome descansando */
       && !(h.object.isPoints && h.object.userData.pontos && !(SATV.sats[h.index] && SATV.sats[h.index].alfa > 0.5))   /* r280 · pontinho desbotado não pega clique */
       && !(h.object.userData.sat && !(h.object.userData.sat.alfa > 0.5))
       && !(h.object.userData.vivo && (!(SATV.pontos && SATV.pontos.visible) || satVivoOculto(h.point))));   /* r290 · nem invisível, nem atrás da Terra */
@@ -19318,7 +19337,18 @@ function rayHit(x, y){
   /* r328 · a mancha só vence o Sol quando dá para VER a mancha: o alvo dela com 6 px de raio ou mais (o Sol com uns 70).
      Com o Sol pequeno na tela, tocar nele abre o Sol, não uma região que ninguém enxerga */
   const pxAlvo = h=>(h.object.userData.r || 0)/Math.max(1e-12, h.distance)*(CRECT.height/2)/Math.tan(camera.fov*Math.PI/360);
-  const h0 = hits.find(x=>x.object.userData.act === 'regiao' && pxAlvo(x) >= 6) || hits.find(x=>x.object.userData.vivo && !x.object.isPoints) || hits.find(x=>x.object.userData.vivo) || hits.find(x=>x.object.userData.act !== 'regiao') || hits[0];   /* r322 · a mancha vence o alvo do Sol que a engole */
+  /* r331 · alvos inflados se sobrepõem (a Lua a 8 px da Terra, cada uma com 32 px de alvo): entre os CORPOS que o raio
+     atravessa vence o de centro mais perto do toque na tela, não o primeiro na profundidade */
+  const hN = hits.find(x=>x.object.userData.act !== 'regiao');
+  let hC = hN;
+  if(hN && hN.object.userData.act === 'focus' && !hN.object.userData.vivo && !hN.object.isPoints){
+    const vC = new THREE.Vector3(); let bd = 1e9;
+    for(const h of hits){ const u = h.object.userData; if(u.act !== 'focus' || u.vivo || h.object.isPoints) continue;
+      h.object.getWorldPosition(vC).project(camera);
+      const d = Math.hypot((vC.x*0.5 + 0.5)*CRECT.width + CRECT.left - x, (-vC.y*0.5 + 0.5)*CRECT.height + CRECT.top - y);
+      if(d < bd){ bd = d; hC = h; } }
+  }
+  const h0 = hits.find(x=>x.object.userData.act === 'regiao' && pxAlvo(x) >= 6) || hits.find(x=>x.object.userData.vivo && !x.object.isPoints) || hits.find(x=>x.object.userData.vivo) || hC || hits[0];   /* r322 · a mancha vence o alvo do Sol que a engole */
   /* r328 · os tremores e as bases de lançamento moram DENTRO do alvo da Terra, que vinha primeiro no raio: tocar num
      ponto abria a Terra, e a ficha do tremor só existia pelo rótulo do maior. Agora a marca perto do toque vence */
   if(h0.object.userData.act !== 'regiao' && !h0.object.userData.vivo){ const um = marcaPerto(x, y); if(um) return um; }
@@ -19339,7 +19369,7 @@ function pick(x, y){
     const R = matchMedia('(pointer: coarse)').matches ? 34 : 18;
     const v = new THREE.Vector3(); let best = null, bd = 1e9;
     for(const o of ACT.pickables){
-      if(o.isPoints || o.userData.escondido || (o.userData.cinturao && FILTROBJ.cinturao === false) || (o.userData.ceuConstel && !CEUV.on)) continue;
+      if(o.isPoints || o.userData.escondido || (o.userData.cinturao && FILTROBJ.cinturao === false) || (o.userData.ceuConstel && !CEUV.on) || pickDorme(o)) continue;   /* r331 */
       o.getWorldPosition(v); v.project(camera);
       if(v.z > 1) continue;
       const px = ( v.x*0.5+0.5)*CRECT.width  + CRECT.left;
@@ -19608,7 +19638,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r330';
+const BUILD = 'r331';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -20261,6 +20291,7 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'27 DEZ 2026', l:'No mapa 1:1, tocar num planeta com o zoom afastado às vezes abria a lua dele, um vizinho ou um asteroide que nem estava com o nome na tela. Agora só responde ao toque quem está com o nome à vista, e a zona habitável desligada não abre mais a ficha no clique.'},
   {d:'27 DEZ 2026', l:'A ficha de Sagitário dizia que a mensagem de Arecibo foi mirada naquela região do céu; ela foi para Hércules. No lugar entrou o sinal Wow!, de 1977, que veio de lá.'},
   {d:'27 DEZ 2026', l:'Quando uma linha do tempo chegava ao fim, o botão de tocar não voltava ao desenho de pausar ao recomeçar.'},
   {d:'26 DEZ 2026', l:'As manchas do Sol no mapa 1:1 apareciam maiores do que são e não encolhiam com o Sol ao afastar: ficavam do mesmo tamanho na tela para sempre. Agora têm o tamanho real e somem junto com o disco.'},
