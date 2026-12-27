@@ -20,7 +20,7 @@ Feito por [Rodrigo Sanguanini](https://sanguanini.dev), com trilha sonora origin
 | As posições do mapa contra o JPL Horizons, a ISS e as fontes de agora | `node tools/aovivo.js` |
 | As 30 fontes de dados ao vivo (NOAA, NASA, USGS, CelesTrak, Launch Library...): no ar, com CORS e com dado fresco | `node tools/fontes.js` |
 | As 26 missões e rotas (lançamento, pouso, sobrevoos) | `node tools/missoes.js` |
-| O layout do celular: 32 telas com print e conferência de botão fora da tela e de ✕ coberto | `node tools/celular.js <pasta>` (`CEL_W=320 CEL_H=640` para outra tela, `CEL_PRIMEIRA=1` com os tutoriais da primeira vez) |
+| O layout do celular: 37 telas com print e conferência de botão fora da tela e de ✕ coberto | `node tools/celular.js <pasta>` (`CEL_W=320 CEL_H=640` para outra tela, `CEL_PRIMEIRA=1` com os tutoriais da primeira vez) |
 | A travada da primeira visita (cache de shaders frio) | `node tools/trava.js "sistema=sol" pt-BR` |
 | O Sol de hoje (raios X, explosões, aviso de clima espacial) | `node tools/sonda.js "sistema=sol" tools/sonda_sol.js pt-BR 120` |
 

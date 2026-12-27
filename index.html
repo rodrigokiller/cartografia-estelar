@@ -912,6 +912,7 @@ body.touch #localpop .lpbtns{flex-wrap:wrap;justify-content:flex-end;row-gap:6px
 body.touch #localpop #localx{position:absolute;top:0;right:0}
 body.touch.emtraj #simclock{display:none}
 body.touch.emtraj #hint{bottom:104px}
+@keyframes nomecorre{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--nomedesl,0px))}}   /* r329 · o nome comprido do card no celular: vai, para, volta, para */
 body.touch #hint{max-width:calc(100vw - 32px);white-space:normal;text-align:center;line-height:1.5}   /* r320 · o aviso do marco passava dos dois lados da tela */
 body.touch #trajclock{bottom:16px}
 .mbadge.vt{color:var(--amber);padding:3px 7px 0;display:inline-flex;align-items:center;justify-content:center;line-height:1}
@@ -1185,7 +1186,8 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
   #chevL{left:auto;right:122px}
   #chevR{right:84px}
   #panel::before,#panel::after{display:none}
-  #panel{top:auto;left:0;right:0;bottom:0;width:100%;max-height:34dvh;transition:max-height .35s cubic-bezier(.3,.9,.3,1);
+  /* r329 · três alturas: recolhida = a do cabeçalho (medida, --cardmin), .mid = a de sempre, .expanded = quase tudo */
+  #panel{top:auto;left:0;right:0;bottom:0;width:100%;max-height:var(--cardmin,118px);padding-bottom:env(safe-area-inset-bottom,0px);transition:max-height .35s cubic-bezier(.3,.9,.3,1);
     clip-path:none;border-left:none;border-right:none;border-bottom:none;border-top:1px solid var(--line2);
     border-radius:14px 14px 0 0}
   #zoomui{display:none;flex-direction:column;gap:10px;position:absolute;right:12px;
@@ -1194,7 +1196,28 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
     color:var(--ion);font-family:var(--mono);font-size:22px;line-height:1;border-radius:8px;
     -webkit-tap-highlight-color:transparent;touch-action:none}
   #zoomui button:active{background:rgba(63,140,255,.25);border-color:var(--ion)}
+  #panel.mid{max-height:max(34dvh, calc(var(--cardmin,118px) + 170px))}
   #panel.expanded{max-height:86dvh}
+  #panel:not(.mid):not(.expanded) #panelhead{border-bottom-color:transparent}
+  #panelbody{transition:visibility 0s}
+  #panel:not(.mid):not(.expanded) #panelbody{visibility:hidden;transition:visibility 0s linear .35s}   /* recolhida: os botões de baixo não pegam foco nem toque (some só depois de a folha descer) */
+  .nomelinha{display:flex;align-items:center;gap:10px;margin-top:5px}
+  .nomelinha h1.bodyname{flex:1 1 auto;min-width:0;margin-top:0}
+  .nomejan{display:block;white-space:nowrap}
+  .nomejan.corre,.nomejan.corta{overflow:hidden;text-shadow:none}   /* o corte só existe quando o nome não cabe (cortar sempre recortava o brilho do nome num retângulo) */
+  .nometx{display:inline-block}
+  .nomejan.corre{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent)}
+  .nomejan.corre .nometx{padding-right:16px;animation:nomecorre var(--nomedur,7s) ease-in-out infinite alternate}
+  .nomejan.corta{text-overflow:ellipsis}
+  .nomejan.corta .nometx{display:inline}
+  .xbtn.navmini{flex:0 0 auto;width:auto;margin-top:0;height:34px;padding:0 13px;font-size:10px;letter-spacing:2.4px;white-space:nowrap}
+  .sublinha{display:flex;align-items:center;gap:8px;margin-top:3px;min-height:20px}
+  .sublinha .subkind{flex:1 1 auto;min-width:0;margin-top:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sublinha .livebtn{flex:0 0 auto;margin-left:0;top:0}
+  /* o aviso e a barra de escala ficavam ATRÁS da folha no celular (bottom 26 e 14 px, com a folha por cima) */
+  #hint{bottom:calc(var(--folha,118px) + 12px)}
+  #reguabar{bottom:calc(var(--folha,118px) + 10px)}
+  body.escr11 #hint{bottom:calc(var(--folha,118px) + 46px)}   /* no 1:1 a barra de escala mora ali: o aviso sobe um degrau */
   #grip{display:block;width:44px;height:4px;background:var(--line2);border-radius:2px;margin:8px auto 0;cursor:grab}
   #panelhead{padding:4px 16px 10px;cursor:grab;touch-action:none}
   #panelbody{padding:12px 16px 26px}
@@ -1500,7 +1523,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <h2>MANUAL DO NAVEGADOR</h2>
       <button id="helpnovo">✦ O QUE MUDOU NESTA VERSÃO</button>
       <p><b>Toque</b> em um corpo para catalogar. Toque de novo (ou use o botão ► do card) para entrar.</p>
-      <p><b>Arraste</b> para girar<span class="kb"> · <b>scroll</b> para aproximar</span><span class="touchonly"> · <b>pinça</b> para aproximar. Os botões <b>+ / −</b> também ajustam o zoom</span>.</p>
+      <p><b>Arraste</b> para girar<span class="kb"> · <b>scroll</b> para aproximar</span><span class="touchonly"> · <b>pinça</b> para aproximar</span>.</p>
       <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até Andrômeda num zoom só. O botão no topo, ao lado do nome, alterna. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega.</p>
       <p><b>Botões ‹ ›</b> saltam entre planetas ou luas vizinhas<span class="kb">, assim como as setas do teclado</span>.</p>
       <p><b>≋ Camadas do mapa</b> (o ≋ do topo): cada classe numa linha só, com dois botões, LINHA (a órbita ou a rota) e OBJETO (o corpo inteiro, que leva a linha junto), e as camadas ao vivo da Terra na escala 1:1: satélites de verdade (CelesTrak), terremotos das últimas 24 h (USGS), a aurora (NOAA), os próximos lançamentos de foguete e, no zoom galáctico, o censo dos exoplanetas confirmados (NASA Exoplanet Archive), cada estrela com ENTRAR. Todas nascem desligadas.</p>
@@ -1516,7 +1539,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <p><b>Compartilhe:</b> o endereço da página acompanha o objeto (#corpo=europa). No card, o botão de <b>compartilhar</b> (ao lado do ✕) gera um cartão-imagem do corpo e abre o compartilhar do aparelho, ou baixa a imagem onde ele não existe, e <b>⧉</b> copia o link da vista exata: câmera, data do relógio, camadas ligadas e o lugar do planetário viajam junto.</p>
       <p><b>⚙︎ Configurações:</b> música e efeitos, <b>IDIOMA</b> (português ou inglês), coordenadas reais no painel, e os extras: <b>superfície em ladrilhos da NASA</b> (chegando perto na escala 1:1, a Terra vira a foto de satélite de ontem, a Lua e Marte viram os mosaicos do NASA Trek) e o efeito lightspeed. Nos corpos com mapa, o botão <b>FOTO / DESENHO</b> do card troca a pele.</p>
       <p class="sub kb">ESC volta um nível · / ou S busca · M registro · T tour · P foto · + e − zoom · ? este manual</p>
-      <p class="sub touchonly">Toque longo: modo foto · dois dedos: zoom · ♪ abre a trilha sonora · ⋯ abre os botões extras · a ficha sobe puxando pela borda</p>
+      <p class="sub touchonly">Toque longo: modo foto · dois dedos: zoom · ♪ abre a trilha sonora · ⋯ abre os botões extras · a ficha nasce recolhida, com o ENTRAR ao lado do nome: toque no nome ou puxe pela borda para abrir</p>
       <p><button class="xbtn" id="tutrever">▸ REVER O TUTORIAL DE BOAS-VINDAS</button></p>
       <p class="sub">UNIVERSATLAS · universatlas.com · o mapa Cartografia Estelar</p>
       <p class="sub">Dados: NASA/ESA/IAU, valores aproximados. Linhas em âmbar são referências de ficção.</p>
@@ -13189,7 +13212,7 @@ const CAM = {mode:'orbit', yaw:0.65, pitch:0.55, dist:48, min:14, max:95,
    é chamado no boot, antes do bloco onde vive o dolly, e um let lá embaixo
    daria TDZ (o mesmo tombo do LIVE no r45) */
 let ZOOM = null;
-function computeFocusOff(){ if(isMobile()) CAM.focusOff.set(0,-0.95,0); else CAM.focusOff.set(1.2,0.12,0); }
+function computeFocusOff(){ if(isMobile()) CAM.focusOff.set(0,-0.5,0); else CAM.focusOff.set(1.2,0.12,0); }   /* r329 · a folha recolhida ocupa um sétimo da tela (era um terço): o corpo desce para o meio do que sobra */
 function setCam(cfg){
   ZOOM = null;   /* cena nova: o alvo de zoom antigo não pode continuar puxando */
   CAM.mode = cfg.mode; CAM.min = cfg.min; CAM.max = cfg.max; CAM.dist = cfg.dist;
@@ -14785,7 +14808,7 @@ function swapScene(built, continuo){
   document.body.classList.toggle('focusmode', ACT.kind==='focus');
   document.body.classList.toggle('emsistema', ACT.kind==='system' || ACT.kind==='focus');
   document.body.classList.toggle('escr11', ACT.kind==='system' && !!ACT.escr && ST.sys === 'sol');
-  $('#panel').classList.remove('expanded');
+  $('#panel').classList.remove('expanded', 'mid');   /* r329 · cena nova: a folha recolhe e o mapa aparece */
 }
 
 /* ---------- persistência local ---------- */
@@ -18275,10 +18298,42 @@ function fecharFicha(){
     ? {type:'body', id:bFecha.satOf, act:'focus', t:performance.now()} : (paraTerra ? {type:'body', id:'terra', act:'focus', t:performance.now()} : (paraSol ? {type:'body', id:'sol', act:'focus', t:performance.now()} : null));
   uiSync(); syncHash();
 }
+/* r329 · o nome que não cabe ao lado do ENTRAR corre de um lado ao outro, parando nas duas pontas (pedido dele). A
+   distância e o tempo saem da medida (28 px por segundo, mais as pausas); com 'reduzir movimento' ligado no aparelho,
+   reticências no lugar da corrida */
+function nomeAjusta(){
+  const jan = document.querySelector('#headmini .nomejan'); if(!jan) return;
+  const tx = jan.firstElementChild; jan.classList.remove('corre', 'corta');
+  const sobra = tx.offsetWidth - jan.clientWidth;
+  if(sobra <= 2) return;
+  if(RM){ jan.classList.add('corta'); return; }
+  jan.style.setProperty('--nomedesl', -(sobra + 16) + 'px');
+  jan.style.setProperty('--nomedur', Math.max(3.4, 2.2 + (sobra + 16)/28).toFixed(1) + 's');
+  jan.classList.add('corre');
+}
+/* r329 · A FOLHA DO CARD NO CELULAR TEM TRÊS ALTURAS: 0 recolhida (só o cabeçalho: nome, subtítulo e o ENTRAR), 1 média
+   (a de sempre, um terço da tela) e 2 aberta (quase a tela toda). Ela nasce recolhida, para o mapa aparecer. Arrastar o
+   cabeçalho para cima ou para baixo anda um passo; tocar nele alterna entre recolhida e média. A altura recolhida é
+   MEDIDA do cabeçalho (--cardmin na raiz). A altura de AGORA da folha fica em --folha: o aviso e a barra de escala
+   sobem e descem com ela, sempre logo acima */
+function folhaNivel(){ const p = $('#panel'); return p.classList.contains('expanded') ? 2 : (p.classList.contains('mid') ? 1 : 0); }
+function folhaPoe(n){ const p = $('#panel'); n = Math.max(0, Math.min(2, n)); p.classList.toggle('mid', n === 1); p.classList.toggle('expanded', n === 2); }
+function folhaMede(){
+  const p = $('#panel'), hd = $('#panelhead'); if(!p || !hd) return;
+  const pb = parseFloat(getComputedStyle(p).paddingBottom) || 0, v = Math.ceil(hd.offsetHeight + pb + 1) + 'px';
+  if(folhaMede.v !== v){ folhaMede.v = v; document.documentElement.style.setProperty('--cardmin', v); }
+}
 function cardRender(){
   const cur = currentEntity(), b = cur.b;
   const lockOn = ST.level==='focus';
   const shId = (b && b.id && b.visual && b.quick && !b.region && ALLBODIES[b.id]) ? b.id : null;   /* r289 · o cartão de compartilhar mora no ícone do eyebrow */
+  /* r329 · NO CELULAR o ENTRAR mora no cabeçalho, ao lado do nome (ideia dele): assim a folha recolhe até a linha de
+     baixo do nome e o botão continua na tela em QUALQUER aparelho, porque o cabeçalho nunca é cortado. O nome que não
+     cabe corre de um lado ao outro (nomeAjusta). O FOTO/DESENHO e a LINHA DO TEMPO descem para a linha do subtítulo.
+     No desktop nada muda: o ENTRAR continua sendo o primeiro botão do corpo do card */
+  const mob = isMobile(); ST.cardMob = mob;
+  const navRot = (cur.type==='map' && cur.nav) ? (cur.navKind==='satlive' ? t('► ENTRAR · TRAVAR NO SATÉLITE') : (cur.navKind==='body'?t('► ENTRAR · TRAVAR LINK'):t('► ENTRAR · TRAVAR ROTA'))) : '';
+  const bEntrar = (mob && navRot) ? '<button class="xbtn primary navmini" id="navgo" title="'+navRot+'" aria-label="'+navRot+'">'+t('► ENTRAR')+'</button>' : '';
   $('#headmini').innerHTML =
     '<div class="eyebrow"><span>'+esc(b.desig||'')+'</span><span class="lock'+(lockOn?'':' off')+'">'+(lockOn?t('⬢ LINK TRAVADO'):t('MODO MAPA'))+'</span>'
     +(shId ? '<button id="cardshare" data-shareid="'+shId+'" title="'+t('Compartilhar o cartão deste corpo')+'" aria-label="'+t('Compartilhar o cartão deste corpo')+'">'+ico('compartilhar')+'</button>' : '')
@@ -18286,7 +18341,8 @@ function cardRender(){
     +(ST.mapCard ? '<button id="cardx2" title="'+t('Fechar esta ficha')+'">✕</button>'
       : ((ACT && ACT.kind==='system' && ACT.escr && ACT.galCentro && CAM.dist/(LY_UA*ESCR_UA) > 20000)
          ? '<button id="cardx2" data-xgal="1" title="Fechar o Sistema Solar e olhar a galáxia">✕</button>' : ''))+'</div>'+
-    '<h1 class="bodyname">'+esc(b.name)
+    (mob ? '<div class="nomelinha"><h1 class="bodyname"><span class="nomejan"><span class="nometx">'+esc(b.name)+'</span></span></h1>'+bEntrar+'</div><div class="sublinha"><div class="subkind">'+esc(b.kind||'')+'</div>'
+         : '<h1 class="bodyname">'+esc(b.name))
       + ((podeLive(lockOn ? ST.body : ((ST.mapCard && ST.mapCard.id) || '')))
          ? '<button class="livebtn'+(LIVE?' on':'')+'" id="btnlive" title="'+t('Alternar entre a foto de verdade e o mapa desenhado')+'"><i></i>'+(LIVE?t('FOTO'):t('DESENHO'))+'</button>'
          : '')
@@ -18295,12 +18351,12 @@ function cardRender(){
               || (ALLBODIES[cur.navId].foguete && ALLBODIES[cur.navId].traj))
           && ACT && ACT.kind==='system' && ALLBODIES[cur.navId]._sys===ST.sys)
          ? '<button class="livebtn'+((TRAJ && TRAJ.fase!=='volta' && TRAJ.id===cur.navId)?' on':'')+'" id="btntraj" title="'+t('Percorrer a rota no tempo')+'"><i></i>'+t('LINHA DO TEMPO')+'</button>'
-         : '') + '</h1>'+
-    '<div class="subkind">'+esc(b.kind||'')+'</div>';
+         : '') + (mob ? '</div>' : '</h1><div class="subkind">'+esc(b.kind||'')+'</div>');
+  nomeAjusta();
 
   let h = '';
   /* ENTRAR agora mora no TOPO do card, como o Rodrigo pediu */
-  if(cur.type==='map' && cur.nav) h += '<button class="xbtn primary" id="navgo">'+(cur.navKind==='satlive' ? t('► ENTRAR · TRAVAR NO SATÉLITE') : (cur.navKind==='body'?t('► ENTRAR · TRAVAR LINK'):t('► ENTRAR · TRAVAR ROTA')))+'</button>';
+  if(navRot && !mob) h += '<button class="xbtn primary" id="navgo">'+navRot+'</button>';
   { const bT = (cur.type==='body') ? cur.b : ((cur.navKind==='body' && ALLBODIES[cur.navId]) ? ALLBODIES[cur.navId] : null);
     if(bT && LOCAL_MUNDOS[bT.id] && ACT && (ACT.kind === 'system' || ACT.kind === 'focus') && ST.sys === 'sol') h += '<button class="xbtn" id="btnlocal" data-mundo="' + bT.id + '">'+t(bT.id === 'terra' ? (LOCAL.sel ? '✕ CANCELAR A ESCOLHA DO LUGAR' : '◎ ABRIR O PLANETÁRIO') : (bT.id === 'marte' ? '◎ O CÉU VISTO DE MARTE' : '◎ O CÉU VISTO DA LUA'))+'</button>'; }   /* r287; r308 · Marte e a Lua */
   { const bHab = (cur.type==='body') ? cur.b : ((cur.navKind==='body' && ALLBODIES[cur.navId]) ? ALLBODIES[cur.navId] : null);
@@ -18494,7 +18550,7 @@ function cardRender(){
     if(el.classList.contains('chip') || el.classList.contains('mbadge')) ACTION('focus', el.dataset.go);   /* 1º clique: ficha; ENTRAR fica no topo */
     else gotoFocus(el.dataset.go);
   }));
-  const xe = $('#xexp'); if(xe) xe.addEventListener('click', ()=>{ ST.expanded=!ST.expanded; cardRender(); if(isMobile()&&ST.expanded)$('#panel').classList.add('expanded'); });
+  const xe = $('#xexp'); if(xe) xe.addEventListener('click', ()=>{ ST.expanded=!ST.expanded; cardRender(); if(isMobile()&&ST.expanded) folhaPoe(2); });
   const hb2 = $('#btnhab'); if(hb2) hb2.addEventListener('click', ()=>abrirHab(cur.b && cur.b.id));
   const hl2 = $('#btnlocal'); if(hl2) hl2.addEventListener('click', ()=>localAbrirPara(hl2.dataset.mundo || 'terra'));   /* r287; r308 · por mundo */
   const cb = $('#cmpbtn'); if(cb) cb.addEventListener('click', ()=>{
@@ -19326,17 +19382,21 @@ head.addEventListener('pointerdown', e=>{
 head.addEventListener('pointermove', e=>{
   if(!HD || HD.done) return;
   const dy = e.clientY-HD.y;
-  if(dy<-42){ HD.done = true; $('#panel').classList.add('expanded'); }
-  else if(dy>42){ HD.done = true; $('#panel').classList.remove('expanded'); }
+  if(dy<-42){ HD.done = true; folhaPoe(folhaNivel() + 1); }
+  else if(dy>42){ HD.done = true; folhaPoe(folhaNivel() - 1); }
 });
 head.addEventListener('pointerup', e=>{
   if(HD && !HD.done && Math.abs(e.clientX-HD.x)+Math.abs(e.clientY-HD.y)<7 && isMobile())
-    $('#panel').classList.toggle('expanded');
+    folhaPoe(folhaNivel() === 1 ? 0 : 1);   /* r329 · recolhida e média se alternam no toque; da aberta, volta à média */
   HD = null;
 });
+if(window.ResizeObserver){ new ResizeObserver(()=>{ folhaMede(); }).observe(head);
+  const pnF = $('#panel'); new ResizeObserver(()=>{ document.documentElement.style.setProperty('--folha', pnF.offsetHeight + 'px'); }).observe(pnF); }
+folhaMede();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r328';
+const BUILD = 'r329';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -19356,6 +19416,9 @@ function resize(){
   renderer.setViewport(0, 0, w, h);
   camera.aspect = w/h; camera.updateProjectionMatrix();
   computeFocusOff();
+  /* r329 · cruzou a largura de celular (girar a tela, redimensionar a janela): o card muda de desenho */
+  if(ST.cardMob !== undefined && ST.cardMob !== isMobile() && typeof cardRender === 'function'){ try{ uiSync(); }catch(e){} }
+  if(typeof nomeAjusta === 'function'){ nomeAjusta(); folhaMede(); }
   if(RLOG.length < 5) RLOG.push(w+'x'+h);
 }
 let roQ = false;
@@ -19675,6 +19738,7 @@ function tutMostra(){
   $('#tutskip').style.display = (TUT.fila.length > 1 && TUT.i < TUT.fila.length-1) ? '' : 'none';
   TUT.alvoEls = [];
   if(p.alvo) document.querySelectorAll(p.alvo).forEach(el=>TUT.alvoEls.push(el));
+  if(isMobile() && folhaNivel() === 0 && TUT.alvoEls.some(el=>el.closest && el.closest('#panelbody'))) folhaPoe(1);   /* r329 · o alvo mora no corpo do card: a folha abre para ele aparecer */
   if(p.alvoLabel && ACT && ACT.labels){
     for(const L of ACT.labels)
       if(L.el && (L.el.textContent === p.alvoLabel || (L.base && L.base === p.alvoLabel))){
@@ -19985,6 +20049,9 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'26 DEZ 2026', l:'As manchas do Sol no mapa 1:1 apareciam maiores do que são e não encolhiam com o Sol ao afastar: ficavam do mesmo tamanho na tela para sempre. Agora têm o tamanho real e somem junto com o disco.'},
+  {d:'26 DEZ 2026', l:'Na Terra, os pontos dos tremores e os cones das bases de lançamento não respondiam ao toque (abria a ficha da Terra) e cresciam sem parar ao afastar; e o botão VER A BASE deixava a Terra do tamanho de um ponto.'},
+  {d:'26 DEZ 2026', l:'Nas primeiras horas da noite no Brasil, um pedaço da Terra em ladrilhos caía numa imagem fixa de 2004, porque a foto de ontem ainda não estava completa na NASA. Esse pedaço agora vem da foto de anteontem.'},
   {d:'26 DEZ 2026', l:'O botão de compartilhar da ficha ganhou o ícone de compartilhar de verdade (era uma seta para cima, que ninguém reconhecia).'},
   {d:'26 DEZ 2026', l:'Os satélites ao vivo agora ficam guardados no navegador por duas horas: da segunda vez em diante a camada e as passagens da ISS no planetário abrem na hora, sem baixar tudo de novo.'},
   {d:'26 DEZ 2026', l:'A Terra de perto em ladrilhos voltou a mostrar a foto de satélite de ontem: o satélite que a NASA usava parou de publicar em novembro e o mapa tinha caído, sem avisar, numa imagem fixa de 2004. Agora a foto vem dos dois satélites que estão no ar.'},
@@ -20009,6 +20076,10 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r329', d:'26 DEZ 2026', t:'NO CELULAR, A FICHA SAIU DA FRENTE DO MAPA', ls:[
+    'No celular a ficha agora nasce recolhida: só o nome do corpo, com o botão ENTRAR ao lado. O mapa ganha quase um terço a mais de tela. Toque no nome para abrir a ficha, ou puxe pela borda: são três alturas.',
+    'Nome comprido que não cabe ao lado do botão corre de um lado ao outro. Os avisos e a barra de escala, que ficavam escondidos atrás da ficha, aparecem logo acima dela.',
+    'Os botões de tocar, pausar e compartilhar passaram a ser desenhos do próprio UniversAtlas, iguais em qualquer aparelho (o pausar saía laranja em alguns celulares).']},
   {b:'r325', d:'26 DEZ 2026', t:'A LUA NO LUGAR CERTO E 122 PLANETAS NOVOS NO CENSO', ls:[
     'No mapa 1:1 a Lua agora segue a efeméride de verdade: está onde a NASA diz que ela está (conferido contra o JPL com menos de um centésimo de grau), na distância real, que varia do perigeu ao apogeu, com a órbita inclinada 5 graus e a face de sempre voltada para a Terra. Marte passou a girar pelo relógio marciano certo, com o dia e a noite no lugar.',
     'O censo dos exoplanetas foi atualizado: 6.460 planetas confirmados em 4.849 estrelas, 122 a mais que em setembro. Todos continuam com ENTRAR, e os links antigos de cada sistema seguem valendo.',

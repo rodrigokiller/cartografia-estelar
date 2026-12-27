@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r327, r326 e r325**, o que entrou nesta rodada (15 itens).
+1. **r329 a r325**, o que entrou nesta rodada (25 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 387 conferências em 8 sondas (384 no r325, mais as dos satélites guardados do r326) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 415 conferências em 9 sondas (384 no r325; as outras entraram do r326 ao r329) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -21,9 +21,29 @@ O que a bateria anotou sem ser falha:
 
 ---
 
+## r329 · no celular, a ficha saiu da frente do mapa
+
+- [ ] **A ficha recolhida.** No celular, abra o mapa: a ficha de baixo mostra só o nome (um sétimo da tela, antes era um terço). Toque num planeta: aparece o nome com o botão ► ENTRAR ao lado. Diga se a altura ficou boa ou se quer mais baixa ainda.
+- [ ] **As três alturas.** Toque no nome (ou na barrinha): a ficha sobe para a altura de antes, com os botões e os dados. Puxe para cima: abre quase a tela toda. Puxe para baixo: desce um passo de cada vez.
+- [ ] **O nome comprido.** Toque no cometa TSUCHINSHAN-ATLAS (ou busque): o nome corre de um lado ao outro ao lado do ENTRAR, parando nas pontas. Diga se a velocidade está boa.
+- [ ] **Os avisos.** No celular os avisos (TOQUE DE NOVO PARA ENTRAR, CARTÃO COMPARTILHADO, MÚSICA LIGADA) agora aparecem logo acima da ficha; antes ficavam escondidos atrás dela. No 1:1 a barra de escala também aparece ali.
+- [ ] **O planeta focado.** ENTRAR num planeta no celular: ele fica mais no meio da tela, com a ficha recolhida embaixo.
+
+---
+
+## r328 · os ícones da casa, as manchas do Sol e as marcas da Terra
+
+- [ ] **O pausar azul.** No celular, abra a trilha (♪): anterior, pausar e próxima são desenhos nossos, todos da mesma cor (o pausar saía laranja). O mesmo no relógio, na barra do tour e na linha do tempo.
+- [ ] **O compartilhar.** Um desenho só em qualquer aparelho: os três pontos ligados.
+- [ ] **As manchas do Sol.** No 1:1, toque no Sol e chegue perto: as manchas são pequenas, do tamanho real; afastando, encolhem junto com o Sol e somem. Tocar numa mancha de perto abre a região; com o Sol pequeno na tela, o toque abre o Sol.
+- [ ] **Tremores e lançamentos tocáveis.** No 1:1, ligue TERREMOTOS e LANÇAMENTOS no filtro ≋ e chegue na Terra: tocar num ponto abre a ficha do tremor, tocar num cone abre o lançamento (antes abria a Terra). Afastando, os pontos param de crescer. Na ficha de um lançamento, VER A BASE chega perto da Terra (antes ela ficava do tamanho de um ponto).
+- [ ] **A Terra em ladrilhos à noite.** Entre 21 h e 3 h, com SUPERFÍCIE EM LADRILHOS ligada, olhe o Pacífico e a costa oeste das Américas: sem pedaço de mapa antigo sem nuvem ao lado da foto de verdade.
+
+---
+
 ## r327 · o ícone de compartilhar
 
-- [ ] **O ícone de compartilhar.** Na ficha de qualquer corpo, ao lado do ✕: o botão agora tem o símbolo de compartilhar (três pontos ligados no Android e no PC, a caixa com a seta no iPhone e no Mac). Um toque abre o compartilhar do aparelho com o cartão do corpo; onde não existe, baixa a imagem.
+- [ ] **O ícone de compartilhar.** Na ficha de qualquer corpo, ao lado do ✕: o botão agora tem o símbolo de compartilhar (três pontos ligados no Android e no PC, a caixa com a seta no iPhone e no Mac). Um toque abre o compartilhar do aparelho com o cartão do corpo; onde não existe, baixa a imagem. (No r328 o desenho virou um só para todo aparelho: os três pontos ligados.)
 
 ---
 

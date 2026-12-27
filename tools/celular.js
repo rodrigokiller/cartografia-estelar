@@ -39,6 +39,16 @@ let codigo = 0;
       if(!(r.left >= 0 && r.right <= W + 1 && r.top >= 0 && r.bottom <= H + 1)) out.push('✕ fora da tela: ' + nome(x));
       else if(topo !== x && !x.contains(topo)){ var P = '#help,#cmp,#mission,#finder,#habpop,#evtpop,#satpop,#tourpop,#novopop,#datepop,#cfgpop,#filtpop,#velpop,#player,#localpop,#panel', pa = topo ? topo.closest(P) : null, pb = x.closest(P); if(!(pa && pa !== pb)) out.push('✕ coberto por ' + nome(topo) + ': ' + nome(x)); }
       if(Math.min(r.width, r.height) < 27.5) out.push('✕ pequeno para o dedo (' + Math.round(r.width) + 'x' + Math.round(r.height) + '): ' + nome(x)); });
+    /* r329 · o card no celular: o ENTRAR mora no cabeçalho e fica inteiro na tela; o nome que não cabe corre (ou ganha
+       reticências); e o cabeçalho inteiro aparece com a folha recolhida */
+    var pn = document.getElementById('panel'), hd = document.getElementById('panelhead'), ng = document.getElementById('navgo');
+    if(W < 900 && pn && vis(pn)){
+      var rp = pn.getBoundingClientRect(), rh = hd.getBoundingClientRect();
+      if(rh.bottom > H + 1 || rh.top < rp.top - 1) out.push('o cabeçalho do card não cabe na folha [' + Math.round(rh.top) + ' a ' + Math.round(rh.bottom) + ' de ' + H + ']');
+      if(ng){ var rn = ng.getBoundingClientRect(); if(!ng.closest('#panelhead')) out.push('o ENTRAR não está no cabeçalho do card'); else if(rn.left < 0 || rn.right > W + 1 || rn.top < rp.top || rn.bottom > H + 1 || rn.height < 30) out.push('o ENTRAR do cabeçalho está cortado ou pequeno [' + Math.round(rn.left) + ',' + Math.round(rn.top) + ' ' + Math.round(rn.width) + 'x' + Math.round(rn.height) + ']'); }
+      var jan = document.querySelector('#headmini .nomejan'); if(jan && jan.firstElementChild.offsetWidth - jan.clientWidth > 2 && !/corre|corta/.test(jan.className)) out.push('o nome do card não cabe e não corre: ' + jan.textContent);
+      var sk = document.querySelector('#headmini .subkind'); if(sk && sk.getBoundingClientRect().width < 60 && sk.textContent.length > 8) out.push('o subtítulo do card ficou espremido: ' + sk.textContent);
+    }
     return JSON.stringify(out.filter(function(v, i, a){ return a.indexOf(v) === i; }).slice(0, 10));
   })()`;
   try{
@@ -102,6 +112,12 @@ let codigo = 0;
     await dorme(3500); await print('25b-foco-terra', '');
     await print('26-tour', "tourStart ? tourStart('solar') : 0;");
     await dorme(2500); await print('26b-tour', '');
+    /* r329 · o card recolhido com nome comprido, e as outras duas alturas da folha */
+    await print('27-card-nome-comprido', "if(typeof tutFecha === 'function') tutFecha(); if(TOUR.on) tourStop(); " + FECHA + " gotoSystem('sol'); setTimeout(function(){ ACTION('focus','tsuchinshan'); }, 2600);");
+    await dorme(3200); await print('27b-card-nome-comprido', '');
+    await print('28-card-medio', "folhaPoe(1);");
+    await print('29-card-aberto', "folhaPoe(2);");
+    await print('30-card-recolhido-sistema', "folhaPoe(0); fecharFicha();");
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
     codigo = achados.length ? 1 : 0;
