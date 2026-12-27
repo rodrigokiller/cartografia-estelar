@@ -26,14 +26,20 @@ ACTION('focus', 'terra'); await dorme(600);
   ok('r329', 'o ENTRAR fica inteiro na tela com a folha recolhida, com tamanho de dedo', !!ng && dentro(ng) && r.height >= 30 && r.width >= 60 && folhaNivel() === 0, r ? 'de ' + Math.round(r.top) + ' a ' + Math.round(r.bottom) + ' px numa tela de ' + innerHeight : '');
   ok('r329', 'o FOTO/DESENHO desce para a linha do subtítulo', !!document.querySelector('#headmini .sublinha #btnlive') && !document.querySelector('#headmini h1 #btnlive')); }
 
-/* 3 · as três alturas */
-folhaPoe(1); await dorme(650);
-ok('r329', 'a altura média mostra o corpo do card', folhaNivel() === 1 && pn.offsetHeight > hd.offsetHeight + 120 && getComputedStyle(pb).visibility === 'visible', 'folha ' + pn.offsetHeight + ' px');
+/* 3 · as duas alturas (r333: a do meio saiu, ele tinha que puxar duas vezes para ver a ficha) */
 { showHint('TESTE DA SONDA'); await dorme(450); const h = document.getElementById('hint').getBoundingClientRect(), p = pn.getBoundingClientRect();
-  ok('r329', 'o aviso aparece logo acima da folha, e sobe com ela', h.height > 0 && h.bottom <= p.top + 1 && p.top - h.bottom < 70, 'aviso termina em ' + Math.round(h.bottom) + ' px · a folha começa em ' + Math.round(p.top) + ' px'); hideHint(); }
-folhaPoe(2); await dorme(650);
-ok('r329', 'a altura aberta toma quase a tela', folhaNivel() === 2 && pn.offsetHeight > innerHeight*0.55, 'folha ' + pn.offsetHeight + ' px de ' + innerHeight);
-folhaPoe(5); ok('r329', 'a folha não passa da terceira altura nem desce da primeira', folhaNivel() === 2 && (folhaPoe(-3), folhaNivel() === 0));
+  ok('r329', 'o aviso aparece logo acima da folha', h.height > 0 && h.bottom <= p.top + 1 && p.top - h.bottom < 70, 'aviso termina em ' + Math.round(h.bottom) + ' px · a folha começa em ' + Math.round(p.top) + ' px'); hideHint(); }
+const gesto = async dy=>{ const r = hd.getBoundingClientRect(), x0 = r.left + 44, y0 = r.top + 14, ev = (tp, yy)=>hd.dispatchEvent(new PointerEvent(tp, {bubbles:true, cancelable:true, pointerId:71, pointerType:'touch', isPrimary:true, clientX:x0, clientY:yy}));
+  ev('pointerdown', y0); if(dy){ ev('pointermove', y0 + dy*0.5); ev('pointermove', y0 + dy); } ev('pointerup', y0 + dy); await dorme(650); };
+await gesto(-90);
+ok('r333', 'puxar o cabeçalho para cima abre a ficha inteira de uma vez', folhaNivel() === 2 && pn.offsetHeight > innerHeight*0.55 && getComputedStyle(pb).visibility === 'visible', 'folha ' + pn.offsetHeight + ' px de ' + innerHeight);
+await gesto(90);
+ok('r333', 'puxar para baixo recolhe', folhaNivel() === 0 && Math.abs(pn.offsetHeight - (hd.offsetHeight + 1)) <= 3, 'folha ' + pn.offsetHeight + ' px');
+await gesto(0);
+ok('r333', 'tocar no cabeçalho também abre tudo', folhaNivel() === 2);
+await gesto(0);
+ok('r333', 'e tocar de novo recolhe', folhaNivel() === 0);
+ok('r333', 'só existem duas alturas: quem pede a do meio recebe a ficha aberta', (folhaPoe(1), folhaNivel() === 2) && !pn.classList.contains('mid') && (folhaPoe(-3), folhaNivel() === 0));
 await dorme(650);
 
 /* 4 · o nome comprido corre */

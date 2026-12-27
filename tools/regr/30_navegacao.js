@@ -134,6 +134,41 @@ ok('r203', 'comparar mostra os dois globos e a razão em texto', !!document.quer
 closeCmp();
 
 /* 9 · o cartão de compartilhar */
+await tenta('r333', 'o compartilhar em toda ficha', async ()=>{
+  fechaTudo(); if(ST.mapCard) fecharFicha(); await dorme(300);
+  ok('r333', 'o card da vista (o do sistema, sem nada escolhido) também tem o botão de compartilhar', !ST.mapCard && !!document.getElementById('cardshare'));
+  const png = x=>x && typeof x.img === 'string' && /^data:image\/png/.test(x.img) && x.img.length > 60000;
+  let c1 = cartaoCompartilhar(null, {retorna:'tudo'});
+  ok('r333', 'o cartão do sistema é gerado com a estrela dele e o link do sistema', png(c1) && c1.arte === 'sistema' && c1.chave === 'sol' && /#sistema=sol/.test(c1.link) && /^https?:\/\//.test(c1.link), c1 ? c1.arte + ' · ' + c1.link + ' · ' + Math.round(c1.img.length/1370) + ' KB' : 'vazio');
+  ACTION('focus', 'marte'); await dorme(450); c1 = cartaoCompartilhar(null, {retorna:'tudo'});
+  ok('r333', 'o de um corpo leva o link dele (#corpo=marte)', png(c1) && c1.arte === 'corpo' && /#corpo=marte/.test(c1.link), c1 ? c1.link : 'vazio');
+  ACTION('focus', 'iss'); await dorme(450); c1 = cartaoCompartilhar(null, {retorna:'tudo'});
+  ok('r333', 'nave também tem cartão (o modelo dela)', png(c1) && c1.arte === 'corpo' && c1.chave === 'iss' && !!document.getElementById('cardshare'), c1 ? Math.round(c1.img.length/1370) + ' KB' : 'vazio');
+  ACTION('focus', 'cinturao'); await dorme(450); c1 = cartaoCompartilhar(null, {retorna:'tudo'});
+  ok('r333', 'região (o cinturão) tem cartão com o campo de detritos', png(c1) && c1.arte === 'regiao', c1 ? c1.arte : 'vazio');
+  fecharFicha(); ST.mapCard = {type:'constel', id:'orion', act:'constel', t:performance.now()}; uiSync(); await dorme(300); c1 = cartaoCompartilhar(null, {retorna:'tudo'});
+  ok('r333', 'constelação tem cartão com as linhas dela', png(c1) && c1.arte === 'constel' && c1.chave === 'orion' && !!document.getElementById('cardshare'), c1 ? c1.arte + ' · ' + Math.round(c1.img.length/1370) + ' KB' : 'vazio');
+  ST.mapCard = {type:'estrela', id:'sirius', act:'estrela', t:performance.now()}; uiSync(); await dorme(300); c1 = cartaoCompartilhar(null, {retorna:'tudo'});
+  ok('r333', 'estrela do céu tem cartão', png(c1) && c1.arte === 'estrela', c1 ? c1.arte : 'vazio');
+  ST.mapCard = {type:'fronteira', id:'heliopausa', act:'fronteira', t:performance.now()}; uiSync(); await dorme(300); c1 = cartaoCompartilhar(null, {retorna:'tudo'});
+  ok('r333', 'e o que não tem desenho próprio (uma fronteira) sai com a mira do HUD', png(c1) && c1.arte === 'marca', c1 ? c1.arte : 'vazio');
+  ST.mapCard = null; uiSync(); await dorme(200);
+  /* o compartilhar de verdade: a imagem com o link na folha do aparelho, e o link copiado */
+  const nav0 = {share:navigator.share, canShare:navigator.canShare}; let dado = null, copiado = null;
+  try{
+    Object.defineProperty(navigator, 'canShare', {value:d=>!!(d && d.files && d.files.length), configurable:true});
+    Object.defineProperty(navigator, 'share', {value:d=>{ dado = d; return Promise.resolve(); }, configurable:true});
+    const cb = navigator.clipboard; if(cb){ const w0 = cb.writeText; cb.writeText = tx=>{ copiado = tx; return Promise.resolve(); }; setTimeout(()=>{ cb.writeText = w0; }, 4000); }
+    ACTION('focus', 'saturno'); await dorme(450); document.getElementById('cardshare').click();
+    await ate(()=>!!dado, 6000); await dorme(200);
+    ok('r333', 'compartilhar manda a IMAGEM e o LINK juntos', !!dado && dado.files && dado.files.length === 1 && /\.png$/.test(dado.files[0].name) && /#corpo=saturno/.test(dado.url || dado.text || ''), dado ? (dado.files[0].name + ' · ' + (dado.url || dado.text)) : 'a folha não abriu');
+    ok('r333', 'e o link fica copiado também', !navigator.clipboard || /#corpo=saturno/.test(copiado || ''), copiado || 'sem área de transferência');
+  } finally {
+    if(nav0.share) Object.defineProperty(navigator, 'share', {value:nav0.share, configurable:true}); else delete navigator.share;
+    if(nav0.canShare) Object.defineProperty(navigator, 'canShare', {value:nav0.canShare, configurable:true}); else delete navigator.canShare;
+  }
+  fecharFicha(); await dorme(300);
+});
 await tenta('r246', 'cartão', async ()=>{ const u = await cartaoCompartilhar('saturno', {retorna:true}); ok('r246', 'o cartão-imagem de Saturno é gerado (PNG de 1080 por 1350)', typeof u === 'string' && /^data:image\/png/.test(u) && u.length > 200000, u ? Math.round(u.length/1370) + ' KB' : 'vazio'); });
 
 /* 10 · eventos e relógio */

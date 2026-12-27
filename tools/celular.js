@@ -115,8 +115,7 @@ let codigo = 0;
     /* r329 · o card recolhido com nome comprido, e as outras duas alturas da folha */
     await print('27-card-nome-comprido', "if(typeof tutFecha === 'function') tutFecha(); if(TOUR.on) tourStop(); " + FECHA + " gotoSystem('sol'); setTimeout(function(){ ACTION('focus','tsuchinshan'); }, 2600);");
     await dorme(3200); await print('27b-card-nome-comprido', '');
-    await print('28-card-medio', "folhaPoe(1);");
-    await print('29-card-aberto', "folhaPoe(2);");
+    await print('29-card-aberto', "folhaPoe(2);");   /* r333 · a altura do meio saiu */
     await print('30-card-recolhido-sistema', "folhaPoe(0); fecharFicha();");
     /* r332 · os fenômenos das luas de Júpiter nos eventos, e o planetário de Marte com ESTA NOITE e os trânsitos */
     await print('31-eventos-jupiter', FECHA + " document.getElementById('dp_eventos').click(); setTimeout(function(){ document.querySelector('#evttags button[data-tag=jup]').click(); }, 300);");

@@ -3,18 +3,28 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r332 a r325**, o que entrou nesta rodada (46 itens).
+1. **r333 a r325**, o que entrou nesta rodada (51 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 529 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r332) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 541 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r333) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r333 · compartilhar em toda ficha, com o link, e a folha do celular com duas alturas
+
+- [ ] **A folha.** No celular, puxe o nome do corpo para cima: a ficha abre inteira de uma vez. Puxe para baixo: recolhe. Tocar no nome alterna as duas.
+- [ ] **O compartilhar com o link.** No celular, abra a ficha de Saturno, toque no compartilhar e mande para você mesmo no WhatsApp: tem que chegar a imagem E o link. Diga em qual aplicativo o link não chegou: nesse caso ele está copiado, é só colar.
+- [ ] **Em toda ficha.** O botão agora aparece no card do Sistema Solar (sem nada escolhido), numa galáxia, numa constelação (ligue as constelações e toque em Órion), numa estrela do céu e numa nave (a ISS). Diga se os desenhos agradam: a espiral da galáxia e as linhas da constelação são novos.
+- [ ] **No computador.** O botão baixa a imagem e copia o link: cole em qualquer lugar para conferir.
+- [ ] **O link da vista (⧉).** Continua levando câmera, data e camadas. O lugar do planetário não vai mais junto (se o lugar veio do GPS, ia a sua posição sem você saber). Diga se quer de volta.
 
 ---
 

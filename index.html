@@ -1192,7 +1192,8 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
   #chevL{left:auto;right:122px}
   #chevR{right:84px}
   #panel::before,#panel::after{display:none}
-  /* r329 · três alturas: recolhida = a do cabeçalho (medida, --cardmin), .mid = a de sempre, .expanded = quase tudo */
+  /* r329 · a folha recolhida tem a altura do cabeçalho (medida, --cardmin); .expanded = quase a tela toda.
+     r333 · a altura do meio (um terço da tela, a de antes do r329) saiu: ele tinha que puxar duas vezes para ver a ficha */
   #panel{top:auto;left:0;right:0;bottom:0;width:100%;max-height:var(--cardmin,118px);padding-bottom:env(safe-area-inset-bottom,0px);transition:max-height .35s cubic-bezier(.3,.9,.3,1);
     clip-path:none;border-left:none;border-right:none;border-bottom:none;border-top:1px solid var(--line2);
     border-radius:14px 14px 0 0}
@@ -1202,11 +1203,10 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
     color:var(--ion);font-family:var(--mono);font-size:22px;line-height:1;border-radius:8px;
     -webkit-tap-highlight-color:transparent;touch-action:none}
   #zoomui button:active{background:rgba(63,140,255,.25);border-color:var(--ion)}
-  #panel.mid{max-height:max(34dvh, calc(var(--cardmin,118px) + 170px))}
   #panel.expanded{max-height:86dvh}
-  #panel:not(.mid):not(.expanded) #panelhead{border-bottom-color:transparent}
+  #panel:not(.expanded) #panelhead{border-bottom-color:transparent}
   #panelbody{transition:visibility 0s}
-  #panel:not(.mid):not(.expanded) #panelbody{visibility:hidden;transition:visibility 0s linear .35s}   /* recolhida: os botões de baixo não pegam foco nem toque (some só depois de a folha descer) */
+  #panel:not(.expanded) #panelbody{visibility:hidden;transition:visibility 0s linear .35s}   /* recolhida: os botões de baixo não pegam foco nem toque (some só depois de a folha descer) */
   .nomelinha{display:flex;align-items:center;gap:10px;margin-top:5px}
   .nomelinha h1.bodyname{flex:1 1 auto;min-width:0;margin-top:0}
   .nomejan{display:block;white-space:nowrap}
@@ -1542,7 +1542,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <p><b>Trava de centro:</b> selecionar um corpo no mapa faz a câmera orbitá-lo: dá para chegar perto de Saturno sem trocar de escala. ESC ou ✕ soltam.</p>
       <p><b>⌗ Modo foto:</b> esconde o painel inteiro para uma captura limpa<span class="touchonly">. Um toque longo na tela faz o mesmo</span><span class="kb"> (ou a tecla <b>P</b>)</span>.</p>
       <p><b>► Tour:</b> dentro do registro de bordo<span class="kb"> (ou pela tecla <b>T</b>)</span>, o mapa se guia sozinho por uma rota comentada. Toque na cena para assumir o controle. Para projetar em sala, abra o endereço com <b>?aula=missoes</b> ou <b>?aula=ceu</b>: a rota começa sozinha, sem os botões de configuração.</p>
-      <p><b>Compartilhe:</b> o endereço da página acompanha o objeto (#corpo=europa). No card, o botão de <b>compartilhar</b> (ao lado do ✕) gera um cartão-imagem do corpo e abre o compartilhar do aparelho, ou baixa a imagem onde ele não existe, e <b>⧉</b> copia o link da vista exata: câmera, data do relógio, camadas ligadas e o lugar do planetário viajam junto.</p>
+      <p><b>Compartilhe:</b> o endereço da página acompanha o objeto (#corpo=europa). Em toda ficha, o botão de <b>compartilhar</b> (ao lado do ✕) gera um cartão-imagem do que está nela (um corpo, um sistema, uma galáxia, uma constelação) e manda o link junto: abre o compartilhar do aparelho, ou baixa a imagem e copia o link onde ele não existe. <b>⧉</b> copia o link da vista exata: câmera, data do relógio e camadas ligadas viajam junto.</p>
       <p><b>⚙︎ Configurações:</b> música e efeitos, <b>IDIOMA</b> (português ou inglês), coordenadas reais no painel, e os extras: <b>superfície em ladrilhos da NASA</b> (chegando perto na escala 1:1, a Terra vira a foto de satélite de ontem, a Lua e Marte viram os mosaicos do NASA Trek) e o efeito lightspeed. Nos corpos com mapa, o botão <b>FOTO / DESENHO</b> do card troca a pele.</p>
       <p class="sub kb">ESC volta um nível · / ou S busca · M registro · T tour · P foto · + e − zoom · ? este manual</p>
       <p class="sub touchonly">Toque longo: modo foto · dois dedos: zoom · ♪ abre a trilha sonora · ⋯ abre os botões extras · a ficha nasce recolhida, com o ENTRAR ao lado do nome: toque no nome ou puxe pela borda para abrir</p>
@@ -16237,8 +16237,10 @@ function vistaCodifica(){
               | (AUR.on ? 8 : 0) | (CEUV.on ? 16 : 0) | (CEUN.on ? 32 : 0);
   return [ESCR.on ? 'r' : 'c', cena, id, corpo,
     nn(CAM.yaw), nn(CAM.pitch), np(CAM.dist), np(CAM.pivot.x), np(CAM.pivot.y), np(CAM.pivot.z),
-    Math.round(SIMT.data).toString(36), SIMT.vel || 'real', flags.toString(36),
-    LOCAL.lat.toFixed(2) + ',' + LOCAL.lon.toFixed(2)].join('~');
+    Math.round(SIMT.data).toString(36), SIMT.vel || 'real', flags.toString(36)].join('~');
+  /* r333 · o LUGAR do planetário saiu do link da vista: se ele veio do GPS, quem copiava a vista de um planeta mandava junto,
+     sem saber, a própria posição (até 1 km). Quem quer mandar um céu usa o ⧉ do planetário, que diz o lugar à vista.
+     O leitor (vistaLe) segue aceitando os links antigos, que têm o décimo quarto campo */
 }
 /* devolve o pacote lido, ou null: quem monta a cena é quem chama */
 function vistaLe(s){
@@ -16407,30 +16409,119 @@ function bancadaMundo(b, rW){
    três dados rápidos e a assinatura universatlas.com. No celular abre a
    folha de compartilhar do sistema (navigator.share com arquivo); no
    desktop baixa o arquivo. opts.retorna devolve o dataURL (sondas). */
+/* r333 · O CARTÃO EM TODO CARD, COM O LINK. Ele pediu três coisas: o botão também no card da vista (sistema, galáxia,
+   universo), o link indo junto com a imagem, e perguntou se a imagem não podia ser gerada na hora conforme o tipo do
+   objeto. Ela SEMPRE foi gerada na hora (o globo sai do motor da bancada no clique); o que faltava era ter um desenho
+   para o que não é um globo. Agora cada tipo tem o seu: corpo e nave (o globo ou o modelo), região (o campo de
+   detritos), sistema (a estrela dele), galáxia (a espiral ou a nuvem, na cor da ficha), universo (o fundo de galáxias),
+   constelação (as estrelas e as linhas na posição real), estrela do céu (o ponto na cor da classe) e, para o resto
+   (fronteiras, satélites ao vivo, tremores, lançamentos), a mira do HUD.
+   O LINK: o endereço da página já acompanha o que está na ficha (syncHash); ele vai no compartilhar como url (o
+   Chrome do Android junta ao texto; se a combinação for recusada, vai dentro do texto) e TAMBÉM é copiado, porque
+   alguns aplicativos descartam o texto quando recebem uma imagem. No computador a imagem é baixada e o link copiado */
+const SITE_URL = 'https://www.universatlas.com/';
+function cartaoAlvo(id){
+  if(id){ const bb = ALLBODIES[id]; return bb ? {chave:id, b:bb, arte:bb.region ? 'regiao' : 'corpo', hash:'#corpo=' + id} : null; }
+  const cur = currentEntity(), b = cur.b, mc = ST.mapCard, hash = location.hash || '';
+  if(!b) return null;
+  if(cur.type === 'body' && b.id) return {chave:b.id, b, arte:b.region ? 'regiao' : 'corpo', hash};
+  if(mc && (!mc.type || mc.type === 'body') && ALLBODIES[mc.id]) return {chave:mc.id, b:ALLBODIES[mc.id], arte:ALLBODIES[mc.id].region ? 'regiao' : 'corpo', hash};
+  /* o link do que não tem endereço próprio (uma constelação, uma estrela sem sistema, uma fronteira, o zoom da galáxia
+     no 1:1) é o da VISTA exata (r305): quem recebe cai olhando para o mesmo lugar */
+  const vista = ()=>(typeof vistaCodifica === 'function' && ACT && ACT.kind === 'system') ? '#v=' + vistaCodifica() : hash;
+  let arte = 'marca', chave = 'universatlas', h2 = hash;
+  if(mc){
+    if(mc.type === 'constel'){ arte = 'constel'; chave = String(mc.id); h2 = vista(); }
+    else if(mc.type === 'estrela'){ arte = 'estrela'; chave = String(mc.id); h2 = (cur.nav && cur.navId) ? '#sistema=' + cur.navId : vista(); }
+    else if(mc.type === 'exo'){ arte = 'estrela'; chave = 'exo-' + mc.id; h2 = '#sistema=exo_' + mc.id; }
+    else if(mc.type === 'starsys'){ arte = SYS[mc.id] ? 'sistema' : 'estrela'; chave = String(mc.id); h2 = SYS[mc.id] ? '#sistema=' + mc.id : vista(); }
+    else if(GALAXIES.some(g=>g.id === mc.id)){ arte = 'galaxia'; chave = String(mc.id); h2 = cur.nav ? '#galaxia=' + mc.id : vista(); }
+    else { chave = (mc.type || 'ficha') + '-' + mc.id; h2 = vista(); }
+  } else if(b === UNIVERSE_CARD){ arte = 'universo'; chave = 'universo'; if(ST.level === 'system') h2 = vista(); }
+  else if(cur.sysd){ arte = 'sistema'; chave = ST.sys; }
+  else { arte = 'galaxia'; chave = cur.galNivel ? 'vialactea' : (ST.gal || 'vialactea'); if(ST.level === 'system') h2 = vista(); }
+  return {chave, b, arte, hash:h2};
+}
+/* as artes em 2D: todas cabem no quadrado de lado G com centro em (cx, cy); rnd é o sorteio determinístico do cartão */
+function cartaoArte(c, A, cx, cy, G, rnd){
+  const ponto = (x, y, r, cor, a)=>{ c.globalAlpha = a; c.fillStyle = cor; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); };
+  const brilho = (x, y, r, cor)=>{ const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, '#ffffff'); g.addColorStop(0.12, cor); g.addColorStop(1, 'rgba(0,0,0,0)'); c.globalAlpha = 1; c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); };
+  const hex = n=>'#' + new THREE.Color(n).getHexString();
+  c.save();
+  if(A.arte === 'constel' && CEU_LINHAS[A.chave]){
+    /* as estrelas da figura no plano tangente do céu (o leste fica à esquerda, como quem olha para cima) */
+    const ids = new Set(); CEU_LINHAS[A.chave].seg.forEach(p=>{ ids.add(p[0]); ids.add(p[1]); });
+    const est = {}; let mx = 0, my = 0, mz = 0;
+    for(const e of ESTRELAS_CEU) if(ids.has(e[0])){ const ra = e[2]*15*D2R, de = e[3]*D2R, v = [Math.cos(de)*Math.cos(ra), Math.cos(de)*Math.sin(ra), Math.sin(de)]; est[e[0]] = {v, mag:e[4], cl:e[5]}; mx += v[0]; my += v[1]; mz += v[2]; }
+    const mn = Math.hypot(mx, my, mz) || 1, c0 = [mx/mn, my/mn, mz/mn], le = Math.hypot(c0[0], c0[1]) || 1, E = [-c0[1]/le, c0[0]/le, 0], N = [c0[1]*E[2] - c0[2]*E[1], c0[2]*E[0] - c0[0]*E[2], c0[0]*E[1] - c0[1]*E[0]];
+    let lim = 1e-6;
+    for(const k in est){ const v = est[k].v, d = v[0]*c0[0] + v[1]*c0[1] + v[2]*c0[2]; est[k].x = -(v[0]*E[0] + v[1]*E[1] + v[2]*E[2])/d; est[k].y = -(v[0]*N[0] + v[1]*N[1] + v[2]*N[2])/d; lim = Math.max(lim, Math.abs(est[k].x), Math.abs(est[k].y)); }
+    const k2 = G*0.40/lim;
+    c.globalAlpha = 0.75; c.strokeStyle = '#6f9fd8'; c.lineWidth = 3; c.lineCap = 'round';
+    for(const p of CEU_LINHAS[A.chave].seg){ const a = est[p[0]], b2 = est[p[1]]; if(!a || !b2) continue; c.beginPath(); c.moveTo(cx + a.x*k2, cy + a.y*k2); c.lineTo(cx + b2.x*k2, cy + b2.y*k2); c.stroke(); }
+    for(const k in est){ const e = est[k], r = Math.max(5, 15 - e.mag*2.6); brilho(cx + e.x*k2, cy + e.y*k2, r*3.2, hex(CORCEU_G[e.cl] || 0xffffff)); ponto(cx + e.x*k2, cy + e.y*k2, r*0.55, '#ffffff', 1); }
+  } else if(A.arte === 'estrela'){
+    const e = ESTRELAS_CEU.find(x=>x[0] === A.chave), cor = hex(e ? (CORCEU_G[e[5]] || 0xffffff) : 0xfff2d8);
+    brilho(cx, cy, G*0.44, cor);
+    c.globalAlpha = 0.55; c.strokeStyle = cor; c.lineWidth = 2;
+    for(const [dx, dy] of [[1, 0], [0, 1]]){ const g = c.createLinearGradient(cx - dx*G*0.46, cy - dy*G*0.46, cx + dx*G*0.46, cy + dy*G*0.46); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, '#ffffff'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.strokeStyle = g; c.beginPath(); c.moveTo(cx - dx*G*0.46, cy - dy*G*0.46); c.lineTo(cx + dx*G*0.46, cy + dy*G*0.46); c.stroke(); }
+    ponto(cx, cy, G*0.035, '#ffffff', 1);
+  } else if(A.arte === 'galaxia'){
+    const g = GALAXIES.find(x=>x.id === A.chave) || GALAXIES[0], cor = new THREE.Color().setHSL(g.hue !== undefined ? g.hue : 0.58, 0.55, 0.72), espiral = /espiral|spiral/i.test((g.card && g.card.kind) || '');
+    const ang = 0.5 + rnd()*0.8, achat = 0.46 + rnd()*0.2, ca = Math.cos(ang), sa = Math.sin(ang), R = G*0.43;
+    const poe = (x, y, r, col, a)=>{ const yy = y*achat; ponto(cx + x*ca - yy*sa, cy + x*sa + yy*ca, r, col, a); };
+    for(let i = 0; i < 2600; i++){
+      let x, y; const u = rnd();
+      if(espiral && i > 1200){ const br = i % 2, tt = Math.pow(u, 0.7), th = tt*4.4 + br*Math.PI + (rnd() - 0.5)*0.7, rr = R*(0.12 + 0.88*tt)*(1 + (rnd() - 0.5)*0.30); x = Math.cos(th)*rr; y = Math.sin(th)*rr; }
+      else if(espiral && i > 600){ const rr = R*Math.sqrt(u), th = rnd()*Math.PI*2; x = Math.cos(th)*rr; y = Math.sin(th)*rr; }   /* a poeira do disco */
+      else { const rr = R*(espiral ? 0.30 : 0.85)*Math.pow(u, espiral ? 0.9 : 0.75), th = rnd()*Math.PI*2; x = Math.cos(th)*rr; y = Math.sin(th)*rr*(espiral ? 1 : 0.8 + rnd()*0.4); }
+      const dentro = Math.hypot(x, y)/R, col = dentro < 0.28 ? '#ffe9c2' : (rnd() < 0.25 ? '#ffffff' : '#' + cor.getHexString());
+      poe(x, y, 0.8 + rnd()*1.9, col, (espiral && i > 600 && i <= 1200) ? 0.10 + rnd()*0.22 : 0.25 + rnd()*0.6);
+    }
+    c.globalAlpha = 1; const gg = c.createRadialGradient(cx, cy, 0, cx, cy, R*0.30); gg.addColorStop(0, 'rgba(255,238,205,0.85)'); gg.addColorStop(1, 'rgba(255,238,205,0)'); c.fillStyle = gg; c.beginPath(); c.arc(cx, cy, R*0.30, 0, Math.PI*2); c.fill();
+  } else if(A.arte === 'universo'){
+    for(let i = 0; i < 170; i++){ const x = cx + (rnd() - 0.5)*G*0.95, y = cy + (rnd() - 0.5)*G*0.95, r = 3 + rnd()*13, a2 = rnd()*Math.PI, cor = new THREE.Color().setHSL(0.05 + rnd()*0.6, 0.5, 0.72);
+      c.save(); c.translate(x, y); c.rotate(a2); c.scale(1, 0.35 + rnd()*0.5); const g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.3, '#' + cor.getHexString()); g.addColorStop(1, 'rgba(0,0,0,0)'); c.globalAlpha = 0.35 + rnd()*0.55; c.fillStyle = g; c.beginPath(); c.arc(0, 0, r, 0, Math.PI*2); c.fill(); c.restore(); }
+  } else if(A.arte === 'regiao' && A.b.field){
+    const f = A.b.field, cor = hex(f.col || 0x9aa8bc), R = G*0.44;
+    for(let i = 0; i < 1500; i++){
+      let x, y; const th = rnd()*Math.PI*2;
+      if(f.shape === 'ring'){ const rr = R*(0.52 + 0.48*rnd()); x = Math.cos(th)*rr; y = Math.sin(th)*rr*0.36 + (rnd() - 0.5)*R*0.05; }
+      else if(f.shape === 'shell'){ const ph = Math.acos(2*rnd() - 1), rr = R*(0.82 + 0.18*rnd()); x = rr*Math.sin(ph)*Math.cos(th); y = rr*Math.cos(ph); }
+      else { const rr = R*0.9*Math.pow(rnd(), 0.6); x = Math.cos(th)*rr; y = Math.sin(th)*rr*0.75; }
+      ponto(cx + x, cy + y, 0.8 + rnd()*2.2, rnd() < 0.2 ? '#ffffff' : cor, 0.25 + rnd()*0.6);
+    }
+  } else {
+    /* a mira do HUD: para o que não tem corpo nem desenho próprio */
+    c.strokeStyle = '#6fb7ff'; c.lineCap = 'butt';
+    [[0.40, 0.55, 2], [0.30, 0.30, 1.5], [0.16, 0.7, 2]].forEach(([r, a, w])=>{ c.globalAlpha = a; c.lineWidth = w; c.beginPath(); c.arc(cx, cy, G*r, 0, Math.PI*2); c.stroke(); });
+    c.globalAlpha = 0.5; c.lineWidth = 1.5;
+    for(let k = 0; k < 36; k++){ const a = k*Math.PI/18, r0 = G*(k % 3 ? 0.405 : 0.385), r1 = G*0.43; c.beginPath(); c.moveTo(cx + Math.cos(a)*r0, cy + Math.sin(a)*r0); c.lineTo(cx + Math.cos(a)*r1, cy + Math.sin(a)*r1); c.stroke(); }
+    c.globalAlpha = 0.6; for(const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]){ c.beginPath(); c.moveTo(cx + dx*G*0.05, cy + dy*G*0.05); c.lineTo(cx + dx*G*0.14, cy + dy*G*0.14); c.stroke(); }
+    c.globalAlpha = 1; c.fillStyle = '#ffb454'; c.save(); c.translate(cx, cy); c.rotate(Math.PI/4); c.fillRect(-9, -9, 18, 18); c.restore();
+  }
+  c.restore(); c.globalAlpha = 1;
+}
 function cartaoCompartilhar(id, opts){
   opts = opts || {};
-  const b = ALLBODIES[id]; if(!b || !b.visual) return null;
+  const A = cartaoAlvo(id); if(!A) return null;
+  const b = A.b;
   if(!opts.retorna && typeof feito === 'function') feito('cartao');   /* r307 · a sonda usa retorna: não conta */
+  /* o link: o endereço de sempre, sem os parâmetros de campanha; aberto do disco, o do site */
+  const link = ((location.protocol === 'file:') ? SITE_URL + (LANG === 'en' ? '?lang=en' : '') : anlLinkBase()) + (A.hash || '');
+  if(!opts.retorna){
+    if(typeof anlEvento === 'function') anlEvento('compartilhar', {tipo:'cartao', corpo:A.chave, arte:A.arte});
+    /* copiado já no gesto do clique (depois do toBlob o navegador não deixa mais) */
+    try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).catch(()=>{}); }catch(e){}
+  }
   const W2 = 1080, H2 = 1350, G = 760;
-  /* 1) o globo, num renderizador próprio com o buffer preservado */
-  const cvg = document.createElement('canvas'); cvg.width = G; cvg.height = G;
-  const rnd = new THREE.WebGLRenderer({canvas:cvg, antialias:true, alpha:true, preserveDrawingBuffer:true});
-  rnd.setPixelRatio(1); rnd.setSize(G, G, false); rnd.setClearColor(0x000000, 0);
-  const sc = new THREE.Scene();
-  const cam = new THREE.OrthographicCamera(-1.55, 1.55, 1.55, -1.55, 0.1, 80); cam.position.set(0, 0, 12);
-  const rW = (b.visual.rings && b.visual.rings.rout > 1.6) ? 1.45/b.visual.rings.rout : 1.0;
-  const bw = bancadaMundo(b, rW), gW = bw.gW;   /* o helper devolve {gW, m, ext} */
-  gW.rotation.y = 0.6;
-  gW.traverse(o=>{ if(o.material && o.material.uniforms && o.material.uniforms.uL) o.material.uniforms.uL.value.set(-0.55, 0.35, 0.75).normalize(); });
-  sc.add(gW);
-  rnd.render(sc, cam);
-  /* 2) a composição em 2D */
+  /* 1) a composição em 2D */
   const cv = document.createElement('canvas'); cv.width = W2; cv.height = H2;
   const c = cv.getContext('2d');
   const grad = c.createLinearGradient(0, 0, 0, H2); grad.addColorStop(0, '#060b16'); grad.addColorStop(1, '#0b1630');
   c.fillStyle = grad; c.fillRect(0, 0, W2, H2);
-  /* estrelinhas determinísticas pelo id */
-  let sem = 0; for(const ch of id) sem = (sem*31 + ch.charCodeAt(0)) % 100000;
+  /* estrelinhas determinísticas pela chave */
+  let sem = 0; for(const ch of A.chave) sem = (sem*31 + ch.charCodeAt(0)) % 100000;
   const rnd2 = ()=>{ sem = (sem*9301 + 49297) % 233280; return sem/233280; };
   for(let i = 0; i < 140; i++){ const x = rnd2()*W2, y = rnd2()*H2, r = 0.6 + rnd2()*1.4; c.fillStyle = 'rgba(200,220,255,' + (0.25 + rnd2()*0.6).toFixed(2) + ')'; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); }
   /* moldura fina dos cantos, como o HUD */
@@ -16442,13 +16533,31 @@ function cartaoCompartilhar(id, opts){
   c.fillStyle = '#6fb7ff'; c.font = '500 26px ' + mono;
   const eyebrow = String(tpal(b.desig || '') || '').toUpperCase();
   c.fillText(eyebrow.length > 40 ? eyebrow.slice(0, 40) : eyebrow, W2/2, 118);
-  /* o globo */
-  c.drawImage(cvg, (W2 - G)/2, 150, G, G);
+  /* 2) a arte: o globo (ou o modelo da nave, ou a estrela do sistema) num renderizador próprio com o buffer preservado; o resto em 2D */
+  const globo = A.arte === 'corpo' ? b : ((A.arte === 'sistema' && SYS[A.chave]) ? SYS[A.chave].star : null);
+  if(globo){
+    const cvg = document.createElement('canvas'); cvg.width = G; cvg.height = G;
+    const rnd = new THREE.WebGLRenderer({canvas:cvg, antialias:true, alpha:true, preserveDrawingBuffer:true});
+    rnd.setPixelRatio(1); rnd.setSize(G, G, false); rnd.setClearColor(0x000000, 0);
+    const sc = new THREE.Scene();
+    const cam = new THREE.OrthographicCamera(-1.55, 1.55, 1.55, -1.55, 0.1, 80); cam.position.set(0, 0, 12);
+    const vg = globo.visual || {};
+    const rW = (vg.rings && vg.rings.rout > 1.6) ? 1.45/vg.rings.rout : 1.0;
+    const bw = bancadaMundo(globo, rW), gW = bw.gW;   /* o helper devolve {gW, m, ext} */
+    if(bw.nave) gW.scale.setScalar(1.9);
+    gW.rotation.y = 0.6;
+    gW.traverse(o=>{ if(o.material && o.material.uniforms && o.material.uniforms.uL) o.material.uniforms.uL.value.set(-0.55, 0.35, 0.75).normalize(); });
+    sc.add(gW);
+    rnd.render(sc, cam);
+    if(vg.mode === 'star'){ const gs = c.createRadialGradient(W2/2, 150 + G/2, G*0.26, W2/2, 150 + G/2, G*0.52); gs.addColorStop(0, 'rgba(255,214,150,0.42)'); gs.addColorStop(1, 'rgba(255,214,150,0)'); c.fillStyle = gs; c.beginPath(); c.arc(W2/2, 150 + G/2, G*0.52, 0, Math.PI*2); c.fill(); }
+    c.drawImage(cvg, (W2 - G)/2, 150, G, G);
+    descartaCena(sc); try{ rnd.forceContextLoss(); }catch(e){} rnd.dispose();   /* r293 · a cena e o contexto do cartão ficavam vivos a cada compartilhar */
+  } else cartaoArte(c, A, W2/2, 150 + G/2, G, rnd2);
   /* nome e subtítulo */
-  c.fillStyle = '#ffffff'; c.font = '700 74px ' + mono;
+  c.textAlign = 'center'; c.fillStyle = '#ffffff';
   const nome = String(b.name || '').toUpperCase();
-  c.font = (nome.length > 14 ? '700 56px ' : '700 74px ') + mono;
-  c.fillText(nome, W2/2, 980);
+  c.font = (nome.length > 22 ? '700 42px ' : (nome.length > 14 ? '700 56px ' : '700 74px ')) + mono;
+  c.fillText(nome.length > 34 ? nome.slice(0, 33) + '…' : nome, W2/2, 980);
   c.fillStyle = '#9fc0e8'; c.font = '400 30px ' + mono;
   const kind = String(b.kind || '');
   c.fillText(kind.length > 52 ? kind.slice(0, 50) + '…' : kind, W2/2, 1030);
@@ -16456,33 +16565,35 @@ function cartaoCompartilhar(id, opts){
   const qs = (b.quick || []).slice(0, 3);
   const colW = W2/3;
   qs.forEach((q, i)=>{
-    const cx = colW*i + colW/2;
-    c.fillStyle = '#6fb7ff'; c.font = '500 22px ' + mono; c.fillText(String(t(q[0])).toUpperCase(), cx, 1120);
+    const qx = colW*i + colW/2;
+    c.fillStyle = '#6fb7ff'; c.font = '500 22px ' + mono; c.fillText(String(t(q[0])).toUpperCase().slice(0, 22), qx, 1120);
     c.fillStyle = '#e8f1ff'; c.font = '600 32px ' + mono;
-    const vv = String(q[1]); c.fillText(vv.length > 18 ? vv.slice(0, 17) + '…' : vv, cx, 1162);
+    const vv = String(q[1]); c.fillText(vv.length > 18 ? vv.slice(0, 17) + '…' : vv, qx, 1162);
   });
-  /* assinatura */
+  /* assinatura, com o endereço do que está na ficha */
   c.fillStyle = 'rgba(111,183,255,0.5)'; c.fillRect(W2/2 - 140, 1228, 280, 2);
   c.textAlign = 'right'; c.fillStyle = '#6fb7ff'; c.font = '300 40px ' + mono; c.fillText('UNIVERS', W2/2 - 2, 1290);
   c.textAlign = 'left'; c.fillStyle = '#ffffff'; c.font = '700 40px ' + mono; c.fillText('ATLAS', W2/2 + 2, 1290);
   c.textAlign = 'center';
-  c.fillStyle = '#7f9cc8'; c.font = '400 22px ' + mono; c.fillText('universatlas.com' + (LANG === 'en' ? '/en' : '') + '  ·  #corpo=' + id, W2/2, 1326);
-  descartaCena(sc); try{ rnd.forceContextLoss(); }catch(e){} rnd.dispose();   /* r293 · a cena e o contexto do cartão ficavam vivos a cada compartilhar */
-  if(opts.retorna) return cv.toDataURL('image/png');
-  /* 3) compartilhar ou baixar */
+  const hCurto = /^#(corpo|sistema|galaxia|universo)/.test(A.hash || '') ? String(A.hash).replace(/&escala=real/, '').slice(0, 34) : '';   /* o link da vista (#v=) é comprido demais para a imagem */
+  c.fillStyle = '#7f9cc8'; c.font = '400 22px ' + mono; c.fillText('universatlas.com' + (LANG === 'en' ? '/en' : '') + (hCurto ? '  ·  ' + hCurto : ''), W2/2, 1326);
+  if(opts.retorna) return opts.retorna === 'tudo' ? {img:cv.toDataURL('image/png'), link, arte:A.arte, chave:A.chave} : cv.toDataURL('image/png');
+  /* 3) compartilhar (a imagem com o link) ou baixar (e o link fica copiado) */
   cv.toBlob(blob=>{
     if(!blob) return;
-    const arq = new File([blob], 'universatlas-' + id + '.png', {type:'image/png'});
+    const arqF = new File([blob], 'universatlas-' + A.chave.replace(/[^a-z0-9_-]/gi, '') + '.png', {type:'image/png'});
     const baixa = ()=>{
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = arq.name; document.body.appendChild(a); a.click();
+      const a = document.createElement('a'); a.href = url; a.download = arqF.name; document.body.appendChild(a); a.click();
       setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 2000);
-      showHint('CARTÃO SALVO · a imagem está nos downloads');
+      showHint(t('CARTÃO SALVO NOS DOWNLOADS · o link foi copiado'));
     };
-    if(navigator.share && navigator.canShare && navigator.canShare({files:[arq]})){
+    if(navigator.share && navigator.canShare){
+      const titulo = 'UNIVERSATLAS · ' + b.name, texto = b.name + (b.kind ? ' · ' + b.kind : '');
+      const jeitos = [{files:[arqF], title:titulo, text:texto, url:link}, {files:[arqF], title:titulo, text:texto + '\n' + link}, {files:[arqF]}];
+      const d = jeitos.find(x=>{ try{ return navigator.canShare(x); }catch(e){ return false; } });
       /* r293 · a folha recusou (gesto expirado no primeiro render, plataforma sem suporte)? baixa; cancelar é cancelar */
-      navigator.share({files:[arq], title:'UNIVERSATLAS · ' + b.name, text:b.kind || ''}).then(()=>showHint('CARTÃO COMPARTILHADO')).catch(err=>{ if(!err || err.name !== 'AbortError') baixa(); });
-      return;
+      if(d){ navigator.share(d).then(()=>showHint(t('COMPARTILHADO · a imagem e o link (o link também ficou copiado)'))).catch(err=>{ if(!err || err.name !== 'AbortError') baixa(); }); return; }
     }
     baixa();
   }, 'image/png');
@@ -18892,8 +19003,10 @@ function nomeAjusta(){
    cabeçalho para cima ou para baixo anda um passo; tocar nele alterna entre recolhida e média. A altura recolhida é
    MEDIDA do cabeçalho (--cardmin na raiz). A altura de AGORA da folha fica em --folha: o aviso e a barra de escala
    sobem e descem com ela, sempre logo acima */
-function folhaNivel(){ const p = $('#panel'); return p.classList.contains('expanded') ? 2 : (p.classList.contains('mid') ? 1 : 0); }
-function folhaPoe(n){ const p = $('#panel'); n = Math.max(0, Math.min(2, n)); p.classList.toggle('mid', n === 1); p.classList.toggle('expanded', n === 2); }
+/* r333 · DUAS alturas (pedido dele: 'arrastar pra cima já deveria abrir o card'): 0 recolhida, 2 aberta. O 1 de quem ainda
+   chama a altura do meio abre a ficha inteira */
+function folhaNivel(){ return $('#panel').classList.contains('expanded') ? 2 : 0; }
+function folhaPoe(n){ const p = $('#panel'); p.classList.remove('mid'); p.classList.toggle('expanded', n >= 1); }
 function folhaMede(){
   const p = $('#panel'), hd = $('#panelhead'); if(!p || !hd) return;
   const pb = parseFloat(getComputedStyle(p).paddingBottom) || 0, v = Math.ceil(hd.offsetHeight + pb + 1) + 'px';
@@ -18902,7 +19015,7 @@ function folhaMede(){
 function cardRender(){
   const cur = currentEntity(), b = cur.b;
   const lockOn = ST.level==='focus';
-  const shId = (b && b.id && b.visual && b.quick && !b.region && ALLBODIES[b.id]) ? b.id : null;   /* r289 · o cartão de compartilhar mora no ícone do eyebrow */
+  /* r289 · o cartão de compartilhar mora no ícone do eyebrow. r333 · em TODO card (só aparecia em corpo com globo): a imagem é desenhada conforme o tipo do que está na ficha */
   /* r329 · NO CELULAR o ENTRAR mora no cabeçalho, ao lado do nome (ideia dele): assim a folha recolhe até a linha de
      baixo do nome e o botão continua na tela em QUALQUER aparelho, porque o cabeçalho nunca é cortado. O nome que não
      cabe corre de um lado ao outro (nomeAjusta). O FOTO/DESENHO e a LINHA DO TEMPO descem para a linha do subtítulo.
@@ -18912,7 +19025,7 @@ function cardRender(){
   const bEntrar = (mob && navRot) ? '<button class="xbtn primary navmini" id="navgo" title="'+navRot+'" aria-label="'+navRot+'">'+t('► ENTRAR')+'</button>' : '';
   $('#headmini').innerHTML =
     '<div class="eyebrow"><span>'+esc(b.desig||'')+'</span><span class="lock'+(lockOn?'':' off')+'">'+(lockOn?t('⬢ LINK TRAVADO'):t('MODO MAPA'))+'</span>'
-    +(shId ? '<button id="cardshare" data-shareid="'+shId+'" title="'+t('Compartilhar o cartão deste corpo')+'" aria-label="'+t('Compartilhar o cartão deste corpo')+'">'+ico('compartilhar')+'</button>' : '')
+    +'<button id="cardshare" title="'+t('Compartilhar: a imagem e o link')+'" aria-label="'+t('Compartilhar: a imagem e o link')+'">'+ico('compartilhar')+'</button>'
     +'<button id="cardvista" title="'+t('Copiar o endereço desta vista exata: câmera, data e camadas')+'">⧉</button>'   /* r305 */
     +(ST.mapCard ? '<button id="cardx2" title="'+t('Fechar esta ficha')+'">✕</button>'
       : ((ACT && ACT.kind==='system' && ACT.escr && ACT.galCentro && CAM.dist/(LY_UA*ESCR_UA) > 20000)
@@ -19223,7 +19336,7 @@ function cardRender(){
     if(HAB.sel.indexOf(ba.dataset.habid) < 0) HAB.sel = HAB.perso.filter(x=>x !== ba.dataset.habid).concat([ba.dataset.habid]).slice(-12);
     abrirHab();
   }); }
-  { const bsh = $('#cardshare'); if(bsh) bsh.addEventListener('click', ()=>{ anlEvento('compartilhar', {tipo:'cartao', corpo:bsh.dataset.shareid}); cartaoCompartilhar(bsh.dataset.shareid); }); }
+  { const bsh = $('#cardshare'); if(bsh) bsh.addEventListener('click', ()=>cartaoCompartilhar()); }
   const bts = $('#btntoursis'); if(bts) bts.addEventListener('click', ()=>tourDoSistema(bts.dataset.sistour));
   const bss = $('#btnsubsis'); if(bss) bss.addEventListener('click', subSistema);
   pb.querySelectorAll('[data-vt]').forEach(el=>el.addEventListener('click', ()=>verLinhaDoTempo(el.dataset.vt)));
@@ -19981,17 +20094,17 @@ head.addEventListener('pointerdown', e=>{
   /* botao dentro do cabecalho (LIVE) precisa receber o proprio clique:
      capturar o ponteiro aqui desviaria o clique para o cabecalho */
   if(e.target.closest('button, a, input, select')) return;
-  HD = {x:e.clientX, y:e.clientY, done:false}; head.setPointerCapture(e.pointerId);
+  HD = {x:e.clientX, y:e.clientY, done:false}; try{ head.setPointerCapture(e.pointerId); }catch(er){}
 });
 head.addEventListener('pointermove', e=>{
   if(!HD || HD.done) return;
   const dy = e.clientY-HD.y;
-  if(dy<-42){ HD.done = true; folhaPoe(folhaNivel() + 1); }
-  else if(dy>42){ HD.done = true; folhaPoe(folhaNivel() - 1); }
+  if(dy<-42){ HD.done = true; folhaPoe(2); }   /* r333 · puxar para cima abre a ficha de uma vez; para baixo, recolhe */
+  else if(dy>42){ HD.done = true; folhaPoe(0); }
 });
 head.addEventListener('pointerup', e=>{
   if(HD && !HD.done && Math.abs(e.clientX-HD.x)+Math.abs(e.clientY-HD.y)<7 && isMobile())
-    folhaPoe(folhaNivel() === 1 ? 0 : 1);   /* r329 · recolhida e média se alternam no toque; da aberta, volta à média */
+    folhaPoe(folhaNivel() ? 0 : 2);   /* r333 · o toque no cabeçalho alterna recolhida e aberta */
   HD = null;
 });
 if(window.ResizeObserver){ new ResizeObserver(()=>{ folhaMede(); }).observe(head);
@@ -20000,7 +20113,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r332';
+const BUILD = 'r333';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -20685,6 +20798,10 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r333', d:'27 DEZ 2026', t:"COMPARTILHAR QUALQUER FICHA, COM O LINK JUNTO", ls:[
+    "O botão de compartilhar agora está em toda ficha: planeta, lua, nave, sistema, galáxia, constelação, estrela do céu e a própria vista em que você está. A imagem é desenhada na hora, conforme o que está na ficha: o globo, a estrela do sistema, a espiral da galáxia, as linhas da constelação.",
+    "O link vai junto com a imagem e também fica copiado: quem recebe abre direto naquele lugar do mapa.",
+    "No celular a ficha tem só duas alturas, recolhida e aberta: puxar para cima, ou tocar no nome, já abre tudo."]},
   {b:'r332', d:'27 DEZ 2026', t:"AS SOMBRAS, AS LUAS DE JÚPITER E O CÉU DE MARTE", ls:[
     "As sombras chegaram ao mapa. A sombra de uma lua anda pelo planeta (a de Io em Júpiter, quase todo dia), a lua que entra na sombra do planeta se apaga, a sombra da Lua cai na Terra nos eclipses do Sol (em 2 de agosto de 2027, em cima do Egito) e a Terra apaga a Lua nos eclipses lunares, com a borda curva e o cobre da totalidade.",
     "Nos eventos do céu, o filtro LUAS DE JÚPITER lista os trânsitos, as sombras, os eclipses e os sumiços das quatro luas de Galileu em volta da data do relógio, no horário em que se vê daqui. Escolher um leva o relógio até lá, e a câmera vai a Júpiter e olha do lado da Terra.",
