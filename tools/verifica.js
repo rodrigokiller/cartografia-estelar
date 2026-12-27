@@ -193,5 +193,41 @@ for(const [id, b] of Object.entries(ALLBODIES))
 const n = Object.keys(ALLBODIES).length;
 console.log(`${n} corpos · ${Object.keys(SYS).length} sistemas · ${STARSYS.length} marcadores · ${GALAXIES.length} galáxias`);
 if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('  ~ ' + a); }
+/* 9. r330 · AS LUAS PELO JPL E O RESTO DO INGLÊS. A tabela LUAS_EL do index.html é colada de tools/luas_el.js (gerado por
+      tools/luas.js): as duas têm que ser a mesma, toda lua da tabela precisa existir no atlas com o dono certo, e os
+      marcos em inglês (dados_en.js) vão por ÍNDICE por cima dos marcos em português: um marco a mais ou a menos e a
+      linha do tempo daquele corpo fica calada em português, sem erro nenhum */
+{ const a = todo.indexOf('/*LUAS_EL:ini*/'), b = todo.indexOf('/*LUAS_EL:fim*/');
+  if(a < 0 || b < 0) erros.push('as marcas LUAS_EL sumiram do index.html: tools/luas.js não consegue mais colar a tabela');
+  else {
+    let T = null; try{ T = new Function(todo.slice(a, b) + '\nreturn LUAS_EL;')(); }catch(e){ erros.push('LUAS_EL não executa: ' + e.message); }
+    const arqL = path.join(__dirname, 'luas_el.js');
+    if(T && fs.existsSync(arqL)){
+      const F = require(arqL);
+      if(JSON.stringify(T) !== JSON.stringify(F)) erros.push('LUAS_EL do index.html difere de tools/luas_el.js: rode node tools/luas.js --cola');
+      for(const id of Object.keys(T)){
+        const m = ALLBODIES[id];
+        if(!m) erros.push(`LUAS_EL tem "${id}", que não existe no atlas`);
+        else if(m._parent !== T[id].p) erros.push(`LUAS_EL.${id} diz que o dono é "${T[id].p}", e no atlas é "${m._parent}"`);
+      }
+    }
+  }
+  const arqE = path.join(RAIZ, 'dados_en.js');
+  if(fs.existsSync(arqE)){
+    const w = {}; try{ new Function('window', fs.readFileSync(arqE, 'utf8'))(w); }catch(e){ erros.push('dados_en.js não executa: ' + e.message); }
+    const DE = w.DADOS_EN || {}, MK = DE.__marcos || {};
+    for(const [id, b] of Object.entries(ALLBODIES)){
+      if(!(b.marcos && b.marcos.length)) continue;
+      if(!MK[id]) erros.push(`os marcos de "${id}" não têm tradução em dados_en.js (__marcos)`);
+      else if(MK[id].length !== b.marcos.length) erros.push(`"${id}" tem ${b.marcos.length} marcos em português e ${MK[id].length} em inglês: a linha do tempo ficaria em português`);
+      else b.marcos.forEach((m, i)=>{ if(!!m[2] !== !!MK[id][i][1]) erros.push(`o marco ${i + 1} de "${id}" tem fala num idioma só`); });
+    }
+    for(const id of Object.keys(MK)) if(!ALLBODIES[id]) erros.push(`dados_en.js traduz os marcos de "${id}", que não existe`);
+    const mC = todo.match(/const CEU_FICHA = \{/);
+    if(mC && DE.__ceu){ const ids = [...todo.slice(todo.indexOf('const CEU_FICHA = {'), todo.indexOf('const CEU_FICHA = {') + 200000).matchAll(/^  ([a-z0-9]+):\{desig:/gm)].map(x=>x[1]);
+      for(const id of ids) if(!DE.__ceu[id]) erros.push(`a figura do céu "${id}" não tem ficha em inglês (dados_en.js, __ceu)`); }
+  }
+}
+
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

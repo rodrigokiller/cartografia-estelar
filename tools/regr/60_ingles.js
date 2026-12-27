@@ -4,8 +4,8 @@
 /* O INGLÊS: o app aberto num navegador em inglês, varrido atrás de português que sobrou. As fichas dos 252 corpos,
    os cards dos sistemas e das galáxias, o manual, as novidades, as correções, os eventos, as rotas do tour, o
    registro e todo painel aberto de verdade. O detector conta palavras que só existem em português; nome próprio
-   com acento não acusa sozinho. O que a casa já sabe que está em português (as fichas das figuras do céu e os
-   marcos das linhas do tempo) entra como nota com a contagem, não como falha. */
+   com acento não acusa sozinho. Desde o r330 as fichas das figuras do céu e os marcos das linhas do tempo também
+   são conferidos (eram a última parte em português). */
 const FORTE = /(^|[^A-Za-zÀ-ÿ])(não|uma|dos|das|pela|pelo|são|está|também|você|então|já|até|após|ainda|onde|muito|foi|primeira|primeiro|planeta|estrela|lua|anos|dias|maior|mais|quando|entre|para|com|que|num|numa|aqui|agora|depois|porque|isso|ao|nos|nas|em|do|da|os|um)(?=$|[^A-Za-zÀ-ÿ0-9])/gi;
 const SUFIXO = /[A-Za-zÀ-ÿ]{3,}(ção|ções|ões|ão|dade|dades|ância|ência|ível|ável|mente|ário|ários|ória|eiro|eira)(?=$|[^A-Za-zÀ-ÿ])/i;
 const UNICA = /(^|[^A-Za-zÀ-ÿ.])(não|você|também|então|já|até|após|ainda|onde|muito|foi|quando|num|numa|aqui|daqui|depois|porque|isso|pela|pelo|dos|das|uma|neste|nesta|sistema|sistemas|visitado|visitados|corpo|corpos|ligado|desligado|voltar|entrar|fechar|abrir|buscar|escolher|hoje|amanhã|ontem|mês|todos|todas|nenhum|galáxia|galáxias|mapa|céu|cênico|órbita|órbitas|distância|diâmetro|gravidade|período|velocidade|satélite|satélites|missões|sondas|cometas|asteroides|cinturão|cinturões|anões|naves|foguetes|linha|linhas|objetos|camadas|trilha|faixa|música|efeitos|idioma|registro|bordo|patente|conquistas|rotas|paradas|próximo|próxima|relógio|semana|segundos|minutos|horas|eventos|chuvas|lançamentos|planeta|planetas|estrela|estrelas|lua|luas|anos|dias|maior|menor|primeira|primeiro|está|estão|visão|tela|aviso|nome|lugar|olhar|norte|sul|leste|oeste|noite|altura|rumo|vezes|vez|maiores|grande|pequeno|perto|longe|dentro|fora|acima|abaixo|sobre|sem|cada|seu|sua|ele|ela|esse|essa|este|esta)(?=$|[^A-Za-zÀ-ÿ0-9])/i;
@@ -72,10 +72,11 @@ for(const fk of ['heliopausa', 'zonahab', 'gelo', 'zodiaco', 'centro']) await pa
 { const ruins = PATENTES.map(p=>p.n || p.nome || p[1] || p).filter(x=>typeof x === 'string' && ptq(t(x))); ok('r307', 'as patentes têm inglês', ruins.length === 0, amostra(ruins, 4)); }
 { const ruins = []; for(const k in FRONTEIRAS){ const f = FRONTEIRAS[k]; const tx = [f.name, f.kind, f.desig].concat((f.quick || []).map(q=>q.join(' : ')), f.facts || [], [f.fict], (f.sections || []).reduce((a, x)=>a.concat([x.t], (x.rows || []).map(r=>[].concat(r).join(' : '))), [])).filter(ptq); if(tx.length) ruins.push(k + ' (' + tx.length + ')'); }
   if(ruins.length) R.notas.push('fichas de fronteira ainda em português no /en: ' + ruins.join(', ')); else ok('r232', 'as fichas das fronteiras (heliopausa, zona habitável, linha de gelo, eclíptica) estão em inglês', true); }
-{ let n = 0, pt = 0; for(const k in CEU_FICHA){ n++; const f = CEU_FICHA[k]; if([f.kind].concat(f.facts || []).some(ptq)) pt++; }
-  R.notas.push('fichas das figuras do céu: ' + pt + ' de ' + n + ' seguem em português no /en (decisão conhecida desde o r260)'); }
-{ let n = 0, pt = 0; const ex = []; for(const id in ALLBODIES){ const b = ALLBODIES[id]; for(const m of (b.marcos || [])){ if(m[2]){ n++; if(ptq(t(m[2]))){ pt++; if(ex.length < 2) ex.push(id + ': ' + m[2]); } } if(ptq(t(String(m[1])))) pt++; } }
-  R.notas.push('marcos das linhas do tempo: ' + pt + ' rótulos ou falas em português no /en (item da lista de espera) · ' + amostra(ex, 2)); }
+{ const ruins = []; let n = 0; for(const k in CEU_FICHA){ n++; const f = CEU_FICHA[k]; const tx = [f.desig, f.kind, f.fict].concat((f.quick || []).map(q=>q.join(' : ')), f.facts || [], (f.sections || []).reduce((a, x)=>a.concat([x.t], (x.rows || []).map(r=>[].concat(r).join(' : '))), [])); const pt = tx.filter(ptq); if(pt.length) ruins.push(k + ': ' + pt[0]); }
+  ok('r330', 'as fichas das ' + n + ' figuras do céu estão em inglês (tipo, dados, seções, curiosidades, ficção)', ruins.length === 0 && n === 25, ruins.length ? ruins.length + ' fichas · ' + amostra(ruins, 5) : ''); }
+{ let n = 0; const ruins = []; for(const id in ALLBODIES){ const b = ALLBODIES[id]; for(const m of (b.marcos || [])){ n++; if(ptq(String(m[1]))) ruins.push(id + ': ' + m[1]); if(m[2] && ptq(m[2])) ruins.push(id + ': ' + m[2]); } }
+  ok('r330', 'os ' + n + ' marcos das linhas do tempo estão em inglês (o rótulo e a fala)', ruins.length === 0 && n >= 190, ruins.length ? ruins.length + ' textos · ' + amostra(ruins, 5) : '');
+  ok('r330', 'as citações históricas voltaram ao original (a Águia pousou)', /The Eagle has landed/.test(ALLBODIES.apollo11.marcos[3][2] || ''), ALLBODIES.apollo11.marcos[3][2]); }
 
 /* 5 · o planetário em inglês */
 await tenta('r308', 'planetário em inglês', async ()=>{

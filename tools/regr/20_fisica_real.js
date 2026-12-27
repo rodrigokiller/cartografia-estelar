@@ -19,27 +19,19 @@ const T0 = Date.now(); await relogio(T0);
     const pp = P(pid); if(!pp){ ruins.push(pid + ' sem alvo'); continue; }
     for(const m of (ALLBODIES[pid].moons || [])){
       const km = ESCALA_REAL_LUAS[m.id]; const pm = P(m.id); if(!km){ ruins.push(m.id + ' sem distância na tabela'); continue; } if(!pm){ ruins.push(m.id + ' fora do mapa'); continue; }
-      const d = pm.distanceTo(pp)/UN_KM, e = (d - km)/km*100; lista.push(m.id);
-      if(Math.abs(e) > 0.6) ruins.push(m.id + ' ' + e.toFixed(1) + '%');
+      /* r330 · com o modelo do JPL a lua anda numa ELIPSE em volta do semi-eixo ajustado: a folga é a excentricidade dela
+         (Nereida vai de 1,4 a 9,6 milhões de km), e as pequenas de Plutão oscilam com o passo de Plutão em volta do par */
+      const elJ = LUAS_EL[m.id], kmJ = elJ ? elJ.a : km, exc = elJ ? elJ.e.reduce((a, x, i)=>i % 3 === 0 ? a + x : a, 0) : 0;
+      const d = pm.distanceTo(pp)/UN_KM, e = (d - kmJ)/kmJ*100, folga = 0.6 + exc*108 + (elJ && elJ.b ? 6 : 0); lista.push(m.id);
+      if(Math.abs(e) > folga) ruins.push(m.id + ' ' + e.toFixed(1) + '% (folga ' + folga.toFixed(1) + ')');
+      if(elJ && Math.abs(elJ.a/km - 1) > 0.012) ruins.push(m.id + ': semi-eixo do ajuste a ' + ((elJ.a/km - 1)*100).toFixed(1) + '% da tabela');
     }
   }
-  ok('r160', lista.length + ' luas no mapa, cada uma na distância real do planeta', !ruins.length && lista.length >= 45, ruins.slice(0, 8).join(' · ') || 'erro máximo abaixo de 0,6%');
+  ok('r160', lista.length + ' luas no mapa, cada uma na distância real do planeta', !ruins.length && lista.length >= 45, ruins.slice(0, 8).join(' · ') || 'todas dentro da elipse de cada uma');
   ok('r285', 'Saturno desenha as 16 luas', (ALLBODIES.saturno.moons || []).every(m=>!!P(m.id))); }
 
-/* 2 · o sentido das órbitas: um oitavo de período adiante, 45 graus (ao contrário nas retrógradas) */
-{ const casos = [['fobos', 'marte'], ['io', 'jupiter'], ['calisto', 'jupiter'], ['tita', 'saturno'], ['febe', 'saturno'], ['miranda', 'urano'], ['tritao', 'netuno'], ['caronte', 'plutao']];
-  const ang = (m, p)=>{ const a = P(m), b = P(p); const v = a.sub(b); const pk = acharPick(p); /* no plano do pai */ return lon(v); };
-  const antes = {}; for(const [m, p] of casos) antes[m] = ang(m, p);
-  const per = {}; for(const [m] of casos){ const q = (ALLBODIES[m].quick || []).find(x=>/ÓRBITA/.test(x[0])); per[m] = q ? diasDaOrbita(q[1]) : 0; }
-  const res = [];
-  for(const [m, p] of casos){
-    await relogio(T0 + per[m]/8*86400000);
-    const d = dif(ang(m, p), antes[m]), esp = ALLBODIES[m].retro ? -45 : 45;
-    /* planeta deitado ou órbita inclinada projeta o ângulo: vale o SINAL e a ordem de grandeza */
-    res.push(m + ' ' + d.toFixed(0) + '°' + ((Math.sign(d) === Math.sign(esp) && Math.abs(d) > 15 && Math.abs(d) < 80) ? '' : ' ✗'));
-    await relogio(T0);
-  }
-  ok('r160', 'as luas orbitam no sentido certo (Tritão e Febe ao contrário)', !res.some(x=>/✗/.test(x)), res.join(' · ')); }
+/* 2 · o sentido das órbitas: desde o r330 as luas andam no plano de verdade (as de Urano de pé sobre a eclíptica), e a
+   conferência do sentido, medida em 3D contra o giro do planeta, mora em 22_jpl.js */
 
 /* 3 · a Lua pela efeméride */
 { const L = localLua(T0), pT = P('terra'), pL = P('lua'), g = pL.clone().sub(pT);
@@ -82,7 +74,7 @@ const T0 = Date.now(); await relogio(T0);
   await relogio(Date.UTC(2024, 11, 24, 11, 53)); perto('r270', 'Parker no mergulho de 24 DEZ 2024', rUA('parker'), 0.0459, 0.004, ' UA');
   await relogio(Date.UTC(2028, 3, 9, 14, 0)); perto('r325', '67P no periélio de 9 ABR 2028', rUA('p67'), 1.2126, 0.01, ' UA');
   await relogio(Date.UTC(2025, 9, 29, 12, 0)); perto('r237', '3I/ATLAS no periélio de 29 OUT 2025', rUA('atlas3i'), 1.36, 0.03, ' UA');
-  await relogio(Date.UTC(2029, 3, 13, 21, 46)); { const d = P('apophis').distanceTo(P('terra'))/UN_KM; R.notas.push('Apophis em 13 ABR 2029 21:46 UTC fica a ' + Math.round(d).toLocaleString('pt-BR') + ' km do centro da Terra no mapa (o real: 38.000 km; o mapa usa a órbita de 2026, sem o puxão da Terra)'); ok('r244', 'Apophis em 13 ABR 2029: colado na Terra na escala do sistema (menos de 0,02 UA)', d < 0.02*149597870, Math.round(d).toLocaleString('pt-BR') + ' km'); }
+  await relogio(Date.UTC(2029, 3, 13, 21, 46)); { const d = P('apophis').distanceTo(P('terra'))/UN_KM; ok('r244', 'Apophis em 13 ABR 2029: colado na Terra na escala do sistema (menos de 0,02 UA)', d < 0.02*149597870, Math.round(d).toLocaleString('pt-BR') + ' km'); }
   await relogio(T0);
   const lj = lon(P('jupiter')); const tro = [['eurybates', 60], ['hektor', 60], ['patroclus', -60]].map(([id, esp])=>{ const d = dif(lon(P(id)), lj); return {id, d, ok:Math.sign(d) === Math.sign(esp) && Math.abs(d) > 35 && Math.abs(d) < 95}; });
   ok('r274', 'troianos: Euríbates e Heitor à frente de Júpiter, Pátroclo atrás', tro.every(x=>x.ok), tro.map(x=>x.id + ' ' + x.d.toFixed(0) + '°').join(' · ')); }

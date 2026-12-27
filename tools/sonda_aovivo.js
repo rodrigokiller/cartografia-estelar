@@ -21,6 +21,7 @@ if(!window.__run){
     /* posições heliocêntricas: a cena é (x_ecl, z_ecl, -y_ecl) e 1 UA = ESCR_UA unidades */
     const v = new THREE.Vector3(), pos = {};
     const ids = ['mercurio', 'venus', 'terra', 'marte', 'jupiter', 'saturno', 'urano', 'netuno', 'plutao', 'ceres', 'vesta', 'apophis', 'lua',
+      'fobos', 'io', 'europa', 'ganimedes', 'calisto', 'mimas', 'encelado', 'tita', 'japeto', 'miranda', 'titania', 'tritao', 'caronte',   /* r330 · as luas pelo JPL */
       'voyager1', 'voyager2', 'pioneer10', 'newhorizons', 'juice', 'clipper', 'lucy', 'parker', 'halley', 'encke', 'p67', 'swift', 'atlas3i', 'tsuchinshan'];
     ACT.scene.updateMatrixWorld(true);
     for(const id of ids){ const pk = acharPick(id); if(!pk){ pos[id] = null; continue; } pk.getWorldPosition(v); pos[id] = [v.x/ESCR_UA, -v.z/ESCR_UA, v.y/ESCR_UA]; }

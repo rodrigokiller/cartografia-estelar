@@ -27,7 +27,7 @@ const iso = ms=>new Date(ms).toISOString().slice(0, 16).replace('T', ' ');
 /* a primeira linha de dados de uma tabela do Horizons em CSV */
 function linha(t){ const a = t.indexOf('$$SOE'), b = t.indexOf('$$EOE'); if(a < 0 || b < 0) return null; return t.slice(a + 5, b).trim().split('\n')[0].split(',').map(x=>x.trim()); }
 async function vetor(cmd, ms, centro){
-  const t = await horizons({COMMAND:cmd, EPHEM_TYPE:'VECTORS', CENTER:centro || '500@10', REF_PLANE:'ECLIPTIC', REF_SYSTEM:'ICRF', START_TIME:iso(ms), STOP_TIME:iso(ms + 60000), STEP_SIZE:'1m', VEC_TABLE:'1', OUT_UNITS:'AU-D', CSV_FORMAT:'YES'});
+  const t = await horizons({COMMAND:cmd, EPHEM_TYPE:'VECTORS', CENTER:centro || '500@10', REF_PLANE:'ECLIPTIC', REF_SYSTEM:'ICRF', TIME_TYPE:'UT', TLIST_TYPE:'JD', TLIST:(ms/86400000 + 2440587.5).toFixed(6), VEC_TABLE:'1', OUT_UNITS:'AU-D', CSV_FORMAT:'YES'});   /* r330 · o instante exato em UTC: o padrão (TDB, no minuto cheio) atrasava até dois minutos, e Fobos anda um grau nesse tempo */
   const l = linha(t); if(!l) return null; return [+l[2], +l[3], +l[4]];
 }
 async function observador(cmd, ms, centro, extra, quant){
@@ -78,6 +78,15 @@ function reg(grupo, nome, app, ref, erro, tol, unid, obs){
     if(hg){ const km = Math.hypot(...g)*149597870.7, kmh = Math.hypot(...hg)*149597870.7;
       reg('A LUA', 'direção vista da Terra', lonLat(g).lon.toFixed(1) + '° de longitude', lonLat(hg).lon.toFixed(1) + '°', sep(g, hg), 2.0, '° de desvio');
       reg('A LUA', 'distância', Math.round(km).toLocaleString('pt-BR') + ' km', Math.round(kmh).toLocaleString('pt-BR') + ' km', (km - kmh)/kmh*100, 1, '%'); }
+  }
+  /* 2b · r330 · as outras luas vistas do centro do dono (o modelo ajustado sobre o JPL, conferido contra o JPL de agora) */
+  for(const [id, cmd, dono, centro, nome, tol] of [['fobos', '401', 'marte', '500@499', 'Fobos', 1.0], ['io', '501', 'jupiter', '500@599', 'Io', 1.0], ['europa', '502', 'jupiter', '500@599', 'Europa', 1.0],
+    ['ganimedes', '503', 'jupiter', '500@599', 'Ganimedes', 1.0], ['calisto', '504', 'jupiter', '500@599', 'Calisto', 1.0], ['mimas', '601', 'saturno', '500@699', 'Mimas', 1.5], ['encelado', '602', 'saturno', '500@699', 'Encélado', 1.0],
+    ['tita', '606', 'saturno', '500@699', 'Titã', 1.0], ['japeto', '608', 'saturno', '500@699', 'Jápeto', 1.0], ['miranda', '705', 'urano', '500@799', 'Miranda', 1.0], ['titania', '703', 'urano', '500@799', 'Titânia', 1.0],
+    ['tritao', '801', 'netuno', '500@899', 'Tritão', 1.0], ['caronte', '901', 'plutao', '500@999', 'Caronte', 1.0]]){
+    if(!A.pos[id] || !A.pos[dono]){ reg('AS LUAS', nome, 'fora do mapa', '', 99, tol, '° de desvio'); continue; }
+    const g = A.pos[id].map((x, i)=>x - A.pos[dono][i]), hg = await vetor(cmd, T, centro);
+    if(hg) reg('AS LUAS', nome + ': direção vista do planeta', Math.round(Math.hypot(...g)*149597870.7).toLocaleString('pt-BR') + ' km', Math.round(Math.hypot(...hg)*149597870.7).toLocaleString('pt-BR') + ' km', sep(g, hg), tol, '° de desvio');
   }
   { const l = await observador('301', T, '500@399', null, '10');
     if(l){ const ref = +l[l.length - 2] || +l[3]; reg('A LUA', 'fração iluminada (disquinho do relógio)', (A.lua.ilum*100).toFixed(1) + '%', ref.toFixed(1) + '%', A.lua.ilum*100 - ref, 1.5, 'pontos'); } }

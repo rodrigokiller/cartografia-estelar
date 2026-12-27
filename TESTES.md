@@ -3,21 +3,31 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r329 a r325**, o que entrou nesta rodada (25 itens).
+1. **r330 a r325**, o que entrou nesta rodada (33 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 415 conferências em 9 sondas (384 no r325; as outras entraram do r326 ao r329) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 451 conferências em 10 sondas (384 no r325; as outras entraram do r326 ao r330) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
-- Apophis em 13 ABR 2029 21:46 UTC fica a 150.184 km do centro da Terra no mapa (o real: 38.000 km; o mapa usa a órbita de 2026, sem o puxão da Terra)
-- fichas das figuras do céu: 25 de 25 seguem em português no /en (decisão conhecida desde o r260)
-- marcos das linhas do tempo: 184 rótulos ou falas em português no /en (item da lista de espera) · viking1: Dez meses de viagem numa transferência de Hohmann: a rota é a || viking1: 20 de julho de 1976: a primeira foto da superfície de Marte.
+
+---
+
+## r330 · as luas no lugar de verdade, os eixos e o Apophis de 2029
+
+- [ ] **As luas de Júpiter.** No 1:1, ENTRAR em Júpiter e afaste até ver as quatro grandes. Compare com um app de céu (Stellarium ou o NASA Eyes) na mesma hora: Io, Europa, Ganimedes e Calisto do mesmo lado e na mesma ordem. Acelere para 1 s = 1 hora: Io dá a volta em 42 horas.
+- [ ] **Saturno e os anéis.** Nos dois mapas, as luas andam no plano dos anéis (Jápeto e Febe ficam fora dele, e é assim mesmo). Leve o relógio a maio de 2025: os anéis ficam de perfil para o Sol. Em 2032, abertos ao máximo.
+- [ ] **Urano de pé.** As luas de Urano giram num plano quase em pé em relação aos outros planetas, junto com os anéis.
+- [ ] **Tritão e Nereida.** Em Netuno, Tritão anda ao contrário e inclinado. Nereida faz uma elipse comprida, de 1,4 a 9,6 milhões de km (acelere para 1 s = 1 mês).
+- [ ] **A pose nova no mapa cênico.** Saturno, Urano e os outros mudaram de pose no cênico, porque o eixo agora aponta para o lugar real do céu. Diga se gostou ou se prefere a pose antiga só no cênico.
+- [ ] **O Apophis de 2029.** Relógio · ◈ · eventos · APOPHIS (13 ABR 2029). No 1:1, ENTRAR na Terra: o nome APOPHIS aparece a três Terras de distância, por dentro da órbita da Lua. Toque nele para ver a linha da órbita e avance o relógio para maio: a linha muda, porque a Terra entortou a órbita.
+- [ ] **A linha do tempo do Apophis.** Na ficha do Apophis, ≋ LINHA DO TEMPO: a passagem de 30 MAR a 28 ABR 2029, com quatro marcos.
+- [ ] **O inglês.** Em /en, ligue CONSTELLATIONS e toque em ORION, e abra a linha do tempo da Apollo 11: tudo em inglês, com as frases históricas no original.
 
 ---
 

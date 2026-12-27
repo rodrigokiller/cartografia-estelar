@@ -174,7 +174,9 @@ const ALVOS = [
   {id:'giacobini', cmd:'DES=21P;CAP;', ini:'2018-03-01', fim:'2032-06-01', passo:1, enc:[]},
   {id:'tuttle', cmd:'DES=8P;CAP;', ini:'2007-06-01', fim:'2036-01-01', passo:1, enc:[]},
   {id:'ponsbrooks', cmd:'DES=12P;CAP;', ini:'1953-06-01', fim:'2096-06-01', passo:2, enc:[]},
-  {id:'thatcher', cmd:'DES=C/1861 G1;', ini:'1860-06-01', fim:'2277-01-01', passo:5, enc:[]}
+  {id:'thatcher', cmd:'DES=C/1861 G1;', ini:'1860-06-01', fim:'2277-01-01', passo:5, enc:[]},
+  /* r330 · o Apophis em volta da passagem de 13 ABR 2029: a Terra entorta a órbita dele (de Aten para Apollo), e dois corpos não dão conta */
+  {id:'apophis', cmd:'99942;', ini:'2028-10-01', fim:'2029-11-01', passo:0.25, enc:[['terra','2029-04-13 21:46']]}
 ];
 /* ---------- uma sonda ---------- */
 async function assa(A){
@@ -311,7 +313,7 @@ async function assa(A){
    periódicos e a Parker desenham a órbita pelos elementos, então levam só a marca de que têm rota real (o arquivo
    completo desce quando a linha do tempo abre). Perto de HOJE (60 dias para cada lado) a linha fica fina: é onde o
    corpo do mapa está agora, e a JUICE passa pela Terra no fim de setembro de 2026 */
-const SEM_LINHA = new Set(['parker', 'halley', 'p67', 'swift', 'encke', 'tempeltuttle', 'wirtanen', 'giacobini', 'tuttle', 'ponsbrooks', 'thatcher']);
+const SEM_LINHA = new Set(['apophis', 'parker', 'halley', 'p67', 'swift', 'encke', 'tempeltuttle', 'wirtanen', 'giacobini', 'tuttle', 'ponsbrooks', 'thatcher']);
 function refazResumo(){
   const dir = path.join(__dirname, '..', 'efem'), resumo = {}, hoje = Date.now()/86400000 + 2440587.5;
   global.window = global.window || {};

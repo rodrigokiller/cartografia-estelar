@@ -8,6 +8,7 @@
         REGR_JSON=arquivo.json               guarda tudo (para atualizar o TESTES.md)
         REGR_FALHAS=1                        lista só o que falhou
    Cada sonda começa com linhas  //@ hash=...  //@ lang=...  //@ tempo=...  (o endereço, o idioma e o prazo em s).
+   //@ dados=NOME:arquivo.json entrega um JSON de tools/regr como constante; //@ win=largura,altura muda a janela.
    Dentro dela valem: ok(ref, nome, condição, detalhe), perto(ref, nome, valor, esperado, tolerância, unidade),
    dorme(ms), ate(função, ms), fechaTudo(), e R (o objeto do resultado). Uma exceção vira uma conferência falha.  */
 const fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os');
@@ -46,7 +47,10 @@ function roda(arq){
   const cab = k=>{ const m = src.match(new RegExp('^//@ ' + k + '=(.*)$', 'm')); return m ? m[1].trim() : null; };
   const hash = cab('hash') || 'sistema=sol', lang = cab('lang') || 'pt-BR', tempo = cab('tempo') || '150';
   const tmp = path.join(os.tmpdir(), 'universatlas-regr-' + process.pid + '-' + arq);
-  fs.writeFileSync(tmp, PRELUDIO.replace('/*CORPO*/', ()=>src));
+  /* r330 · //@ dados=NOME:arquivo.json põe o JSON de tools/regr na sonda como a constante NOME (a referência do JPL das luas) */
+  let corpo = src; const dd = cab('dados');
+  if(dd){ const k = dd.indexOf(':'); corpo = 'const ' + dd.slice(0, k) + ' = ' + fs.readFileSync(path.join(DIR, dd.slice(k + 1)), 'utf8') + ';\n' + src; }
+  fs.writeFileSync(tmp, PRELUDIO.replace('/*CORPO*/', ()=>corpo));
   return new Promise(ok=>{
     const env = Object.assign({}, process.env); if(cab('win')) env.SONDA_WIN = cab('win');
     const p = cp.spawn(process.execPath, [path.join(__dirname, 'sonda.js'), hash, tmp, lang, tempo], {cwd:RAIZ, env});

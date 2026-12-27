@@ -55,6 +55,12 @@ projeção cilíndrica 2:1.
 **Regra:** nada de imagem entra sem URL e licença anotadas aqui ANTES do commit.
 
 
+## As efemérides do JPL (r316, r330)
+
+As trajetórias das sondas, dos cometas, dos visitantes e do Apophis (pasta `efem/`), as missões Artemis e SLIM, e a posição das luas dos outros planetas vêm do **JPL Horizons** (Solar System Dynamics Group, Jet Propulsion Laboratory, NASA; ssd.jpl.nasa.gov/horizons), de uso público. Nada é pedido ao JPL quando o app abre: os dados são assados antes pelas ferramentas (`tools/efem.js`, `tools/lunar.js`, `tools/luas.js`) e viajam junto com o site.
+
+As luas não são a efeméride do JPL ponto a ponto: cada uma é um modelo de Kepler que precessa, ajustado sobre os vetores do Horizons de 1990 a 2060. Conferido em datas fora do ajuste, 47 das 51 ficam a menos de meio grau do JPL; as piores são as capturadas, que o Sol perturba (Febe e Himalia, 2 graus em média), e Epimeteu (1 grau). Fora de 1990 a 2060 a conta continua, com o erro crescendo devagar. Os polos dos planetas são os da IAU (WGCCRE 2015).
+
 ## Satélites ao vivo (r261)
 
 A camada SATÉLITES AO VIVO NA TERRA usa dois terceiros, os dois sem chave:
