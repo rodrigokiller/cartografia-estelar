@@ -3,18 +3,33 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r331 a r325**, o que entrou nesta rodada (36 itens).
+1. **r332 a r325**, o que entrou nesta rodada (46 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 472 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r331) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 529 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r332) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r332 · as sombras, as luas de Júpiter, Fobos e Deimos e o 2024 YR4
+
+- [ ] **A sombra de Io.** Relógio · ◈ · ESCOLHER UM EVENTO DO CÉU · LUAS DE JÚPITER, e escolha um A SOMBRA DE IO EM JÚPITER. O relógio vai para o meio da passagem e a câmera vai a Júpiter: o ponto escuro tem que estar no disco, com Io ao lado ou na frente dele.
+- [ ] **O horário.** Compare dois ou três horários da lista com o Stellarium, ou com a tabela de fenômenos de Júpiter da Sky & Telescope: a diferença esperada é de um minuto.
+- [ ] **A luneta.** Depois do clique no 1:1, Júpiter fica do mesmo tamanho, mas visto de longe (sem a perspectiva de quem está colado). Diga se a transição incomoda. Escolher outro corpo, ou afastar bastante, desfaz.
+- [ ] **Io some.** Escolha um IO SOME e acelere para 1 s = 1 hora: Io escurece ao entrar na sombra de Júpiter e acende de novo do outro lado.
+- [ ] **O eclipse do Egito.** Eventos · ECLIPSES · 2 AGO 2027, e olhe a Terra do lado do Sol, nos dois mapas: a mancha escura da sombra da Lua em cima do Egito. Em 12 AGO 2026 ela fica a oeste da Islândia. Diga se a mancha está grande ou escura demais.
+- [ ] **O eclipse da Lua.** Eventos · ECLIPSES · 31 DEZ 2028, ENTRAR na Lua no 1:1: a Lua cor de cobre. Volte o relógio uma hora: a borda curva da sombra da Terra pelo meio dela. Diga se a cor está boa.
+- [ ] **Fobos e Deimos.** Card de Marte · O CÉU VISTO DE MARTE: procure FOBOS (nasce no oeste e anda rápido; com 1 s = 1 hora cruza o céu em quatro segundos) e DEIMOS. Dê zoom com a roda ou a pinça: agora chega bem mais perto, e a fase de Fobos aparece.
+- [ ] **O trânsito.** No planetário de Marte, ESTA NOITE: no fim do card, AS LUAS NA FRENTE DO SOL. ► VER O TRÂNSITO leva ao instante, e a bolinha de Fobos cruza o Sol em meio minuto.
+- [ ] **O 2024 YR4.** Busque 2024 YR4, leia a ficha e abra a linha do tempo: em 22 DEZ 2032 ele passa pela Terra e, seis horas depois, rente à Lua. No 1:1, com ASTEROIDES ligado no filtro, o nome dele aparece ao lado da Lua no marco RENTE À LUA.
+- [ ] **No celular.** O filtro LUAS DE JÚPITER nos eventos, o card ESTA NOITE de Marte com os trânsitos, e a pinça do planetário chegando ao zoom fundo.
 
 ---
 

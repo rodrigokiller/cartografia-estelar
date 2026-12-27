@@ -50,7 +50,7 @@ ok('r320', 'Sol tem a seção O CICLO SOLAR', sec('sol', /CICLO SOLAR/));
 ok('r127', 'Lua tem a seção AS VISITAS', sec('lua', /VISITAS/));
 ok('r117', 'Sedna tem a seção da Oort interna', sec('sedna', /OORT/));
 { const sem = ficha(Object.keys(ALLBODIES).filter(i=>!B(i).exo && !B(i).region)); ok('geral', 'todo corpo do atlas tem quick, seções e curiosidades', sem.length === 0, sem.slice(0, 12).join(' ')); }
-ok('r299', 'contadores: 252 corpos e 7 galáxias, sem duplicados', atlasTotal() === 252 && GALAXIES.length === 7 && new Set(GALAXIES.map(g=>g.id)).size === 7 && new Set(STARSYS.map(s=>s.id)).size === STARSYS.length, atlasTotal() + ' corpos · ' + GALAXIES.length + ' galáxias · ' + sysTotal() + ' sistemas');
+ok('r299', 'contadores: 253 corpos (com o 2024 YR4 do r332) e 7 galáxias, sem duplicados', atlasTotal() === 253 && GALAXIES.length === 7 && new Set(GALAXIES.map(g=>g.id)).size === 7 && new Set(STARSYS.map(s=>s.id)).size === STARSYS.length, atlasTotal() + ' corpos · ' + GALAXIES.length + ' galáxias · ' + sysTotal() + ' sistemas');
 
 /* sistemas */
 ok('r252', 'HD 80606, WASP-76 e PSR J1719 como sistemas', ['hd80606', 'wasp76', 'psrj1719'].every(k=>SYS[k] && SYS[k].bodies.length >= 1 && STARSYS.some(s=>s.id === k)));

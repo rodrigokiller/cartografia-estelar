@@ -119,4 +119,72 @@ await tenta('r330', 'o Apophis de 2029', async ()=>{
   trajLimpar(); await dorme(400);
   fechaTudo();
 });
+/* 6 · r332 · as sombras no mapa, contra fatos conhecidos de antemão: onde a sombra da Lua cai nos dois eclipses totais do
+   catálogo (o ponto de maior eclipse da NASA), quanto da Lua entra na umbra nos dois eclipses lunares, e Io em Júpiter
+   nos instantes que a conta dos fenômenos dá (conferida com o JPL Horizons em 27 DEZ 2026: 79 s no pior caso) */
+await tenta('r332', 'as sombras no mapa', async ()=>{
+  const S = ACT.sombras;
+  ok('r332', 'cada planeta com lua está na conta das sombras', !!(S && S.terra && S.marte && S.jupiter && S.saturno) && S.jupiter.luas.length >= 4 && S.terra.luas[0].lua === true, S ? Object.keys(S).map(k=>k + ':' + S[k].luas.length).join(' ') : 'sem tabela');
+  const onde = Dn=>{ const u = Dn.mesh.material.uniforms; if(!u || !u.uSombraOn || u.uSombraOn.value < 0.5) return null; return {lat:Math.asin(u.uSombraPos.value.y)/G, lon:-u.uSombraPos.value.x/G, R:u.uSombraR.value}; };
+  const longe = (a, lat, lon)=>a ? Math.acos(Math.max(-1, Math.min(1, Math.sin(a.lat*G)*Math.sin(lat*G) + Math.cos(a.lat*G)*Math.cos(lat*G)*Math.cos((a.lon - lon)*G))))/G : 999;
+  const diz = (g, lat, lon)=>g ? g.lat.toFixed(1) + ' / ' + g.lon.toFixed(1) + ' · a ' + longe(g, lat, lon).toFixed(1) + '° do ponto do catálogo' : 'sem sombra';
+  await relogio(Date.UTC(2026, 7, 12, 17, 46, 6)); let g = onde(S.terra);
+  ok('r332', 'eclipse total de 12 AGO 2026: a sombra da Lua cai a oeste da Islândia (65 N, 25 O)', S.terra.sombraDe === 'lua' && longe(g, 65.2, -25.2) < 2.5, diz(g, 65.2, -25.2));
+  await relogio(Date.UTC(2027, 7, 2, 10, 7, 50)); g = onde(S.terra);
+  ok('r332', 'eclipse total de 2 AGO 2027: a sombra cai no Egito (25,5 N, 33 L)', S.terra.sombraDe === 'lua' && longe(g, 25.5, 33.2) < 2.5, diz(g, 25.5, 33.2));
+  await relogio(Date.UTC(2027, 7, 3, 10, 7));
+  ok('r332', 'um dia depois não há sombra nenhuma na Terra', !S.terra.sombraDe && !onde(S.terra));
+  const lua = S.terra.luas[0], uL = ()=>lua.mesh.material.uniforms;
+  await relogio(Date.UTC(2028, 11, 31, 16, 52));
+  ok('r332', 'eclipse lunar total de 31 DEZ 2028: a Lua inteira dentro da umbra da Terra', lua.ecl > 0.999 && !!uL().uEclR && uL().uEclR.value.x > 2.4 && uL().uEclR.value.x < 2.9, 'fração ' + lua.ecl.toFixed(3) + ' · umbra de ' + (uL().uEclR ? uL().uEclR.value.x.toFixed(2) : '?') + ' raios lunares');
+  await relogio(Date.UTC(2026, 7, 28, 4, 13));
+  perto('r332', 'eclipse parcial de 28 AGO 2026: 93 por cento do diâmetro da Lua na umbra', lua.ecl*100, 93, 4, ' %');
+  await relogio(Date.UTC(2026, 7, 20, 4, 13));
+  ok('r332', 'fora de eclipse a Lua não tem sombra', lua.ecl === 0 && uL().uEclR.value.y === 0);
+  const ev = jupEventos(Date.UTC(2026, 11, 27), Date.UTC(2026, 11, 29));
+  const so = ev.find(e=>e.i === 0 && e.tipo === 'so'), sm = ev.find(e=>e.i === 0 && e.tipo === 'som');
+  ok('r332', 'a conta acha a sombra de Io e o sumiço de Io em 27 e 28 DEZ 2026', !!so && !!sm, ev.length + ' fenômenos em dois dias');
+  if(so && sm){
+    await relogio((so.ini + so.fim)/2 - so.tau); g = onde(S.jupiter);
+    ok('r332', 'no meio da passagem a sombra de Io está no disco de Júpiter, perto do equador', S.jupiter.sombraDe === 'io' && !!g && Math.abs(g.lat) < 8, g ? 'latitude ' + g.lat.toFixed(1) + '° · raio ' + g.R.toFixed(3) : 'sem sombra');
+    await relogio(so.ini - so.tau - 20*60000);
+    ok('r332', 'vinte minutos antes ela ainda não chegou', S.jupiter.sombraDe !== 'io');
+    const io = S.jupiter.luas.find(x=>x.id === 'io');
+    await relogio((sm.ini + sm.fim)/2 - sm.tau);
+    ok('r332', 'no meio do sumiço Io está apagada pela sombra de Júpiter', io.ecl > 0.99 && io.mesh.material.uniforms.uSombraOn.value === 1, 'fração ' + io.ecl.toFixed(2));
+    await relogio(sm.fim - sm.tau + 40*60000);
+    ok('r332', 'e acesa de novo quarenta minutos depois de reaparecer', io.ecl === 0 && io.mesh.material.uniforms.uSombraOn.value === 0);
+  }
+  const tr = ev.find(e=>e.i === 0 && e.tipo === 'tr' && e.ini > Date.UTC(2026, 11, 27, 12)), ecG = ev.find(e=>e.i === 2 && e.tipo === 'ec');
+  perto('r332', 'o trânsito de Io de 27 DEZ 2026 começa às 20:36 UTC visto da Terra (com as posições do JPL: 20:36:10)', tr ? (tr.ini - Date.UTC(2026, 11, 27, 20, 36, 10))/60000 : 99, 0, 2, ' min');
+  perto('r332', 'e o eclipse de Ganimedes às 19:05 (com as posições do JPL: 19:05:10)', ecG ? (ecG.ini - Date.UTC(2026, 11, 27, 19, 5, 10))/60000 : 99, 0, 3, ' min');
+});
+
+/* 7 · r332 · o 2024 YR4 rente à Lua (JPL Horizons, solução de 28 JUL 2026: 22.937 km do centro da Lua em 22 DEZ 2032 14:56:16) */
+await tenta('r332', 'o 2024 YR4 de 2032', async ()=>{
+  const TL = Date.UTC(2032, 11, 22, 14, 56, 16), km = (a, b)=>P(a).distanceTo(P(b))/UN_KM;
+  await relogio(Date.UTC(2027, 0, 1));
+  const r27 = P('yr4') ? P('yr4').length()/ESCR_UA : 0;
+  ok('r332', 'o 2024 YR4 está no mapa, na órbita de quatro anos (0,87 a 4,18 UA)', r27 > 0.86 && r27 < 4.19, r27.toFixed(2) + ' UA em 1 JAN 2027');
+  await relogio(TL);
+  ok('r332', 'a trajetória do JPL desce quando o relógio chega perto de 2032', await ate(()=>!!efemDe('yr4'), 20000));
+  await relogio(TL);
+  perto('r332', 'em 22 DEZ 2032 14:56 passa a 22.937 km do centro da Lua (21.200 km do chão)', km('yr4', 'lua'), 22937, 250, ' km');
+  ok('r332', 'pelo lado de fora: mais longe da Terra do que a Lua está', km('yr4', 'terra') > km('lua', 'terra'), Math.round(km('yr4', 'terra')) + ' contra ' + Math.round(km('lua', 'terra')) + ' km');
+  await relogio(Date.UTC(2032, 11, 22, 8, 20, 51));
+  perto('r332', 'seis horas e meia antes, a 278 mil km do centro da Terra', km('yr4', 'terra'), 278333, 600, ' km');
+  await relogio(Date.UTC(2033, 5, 1));
+  const c = corpoAU('yr4', SIMT.data);
+  perto('r332', 'depois da passagem vale a órbita nova, com o ano de 3,80 anos (era 4,01)', Math.pow(ELA_AST.yr4.depois.a, 1.5), 3.796, 0.01, ' anos');
+  ok('r332', 'e o corpo anda em cima dela', Math.abs(P('yr4').length()/ESCR_UA - Math.hypot(c.x, c.y, c.z)) < 0.003, (P('yr4').length()/ESCR_UA).toFixed(4) + ' contra ' + Math.hypot(c.x, c.y, c.z).toFixed(4) + ' UA');
+  ok('r332', 'o 2024 YR4 tem linha do tempo com quatro marcos', temLinhaDoTempo(ALLBODIES.yr4) && ALLBODIES.yr4.marcos.length === 4);
+  ok('r332', 'e o evento de 22 DEZ 2032 está nos eventos do céu', EVENTOS.some(e=>e.c === 'yr4' && /2032-12-22T14:56/.test(e.d)));
+  await relogio(T0); ACTION('focus', 'yr4'); await dorme(500); trajStart('yr4');
+  ok('r332', 'a linha do tempo abre com a rota do JPL', await ate(()=>!!(TRAJ && TRAJ.efem && TRAJ.id === 'yr4'), 15000), TRAJ ? (dataCurta(TRAJ.ms0) + ' a ' + dataCurta(TRAJ.ms1)) : 'sem TRAJ');
+  if(TRAJ){ TRAJ.pausado = true; TRAJ.fase = 'vai'; TRAJ.prog = trajProgDeMs(TL); await dorme(700); ACT.scene.updateMatrixWorld(true);
+    perto('r332', 'no marco RENTE À LUA o corpo está a 23 mil km dela', km('yr4', 'lua'), 22937, 3000, ' km'); }
+  trajLimpar(); await dorme(400);
+  fechaTudo();
+});
+
 await relogio(T0);

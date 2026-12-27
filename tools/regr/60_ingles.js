@@ -87,3 +87,15 @@ await tenta('r308', 'planetário em inglês', async ()=>{
   { const t2 = lePainel('#localcard'), p2 = t2.filter(ptq); ok('r303', 'o card ESTA NOITE (TONIGHT) está em inglês', t2.length > 3 && p2.length === 0, p2.length ? amostra(p2, 4) : t2.length + ' textos'); }
   localFecha();
 });
+/* 6 · r332 · os fenômenos das luas de Júpiter e os trânsitos de Fobos em inglês */
+await tenta('r332', 'o r332 em inglês', async ()=>{
+  document.getElementById('dp_eventos').click(); await dorme(250);
+  document.querySelector('#evttags button[data-tag=jup]').click(); await dorme(600);
+  { const tx = lePainel('#evtpop'), pt = tx.filter(ptq), n = document.querySelectorAll('#evtlista .evx').length;
+    ok('r332', 'os ' + n + ' fenômenos das luas de Júpiter e o rodapé estão em inglês', n >= 20 && pt.length === 0 && /IN FRONT OF JUPITER|THE SHADOW OF/.test(document.getElementById('evtlista').textContent), pt.length ? pt.length + ' em português · ' + amostra(pt, 4) : document.querySelector('#evtlista .evx').textContent.slice(0, 80)); }
+  document.getElementById('evtpopx').click(); await dorme(200);
+  localAbrirPara('marte'); await ate(()=>LOCAL.on, 8000); await dorme(700);
+  document.getElementById('localnoite').click(); await ate(()=>document.querySelectorAll('#lctrans button[data-trans]').length >= 1, 9000); await dorme(300);
+  { const t2 = lePainel('#localcard'), p2 = t2.filter(ptq); ok('r332', 'o card ESTA NOITE de Marte, com Fobos, Deimos e os trânsitos, está em inglês', /PHOBOS/.test(document.getElementById('localcard').textContent) && p2.length === 0, p2.length ? amostra(p2, 4) : t2.length + ' textos'); }
+  localFecha(); LOCAL.mundo = 'terra';
+});

@@ -55,11 +55,15 @@ projeção cilíndrica 2:1.
 **Regra:** nada de imagem entra sem URL e licença anotadas aqui ANTES do commit.
 
 
-## As efemérides do JPL (r316, r330)
+## As efemérides do JPL (r316, r330, r332)
 
 As trajetórias das sondas, dos cometas, dos visitantes e do Apophis (pasta `efem/`), as missões Artemis e SLIM, e a posição das luas dos outros planetas vêm do **JPL Horizons** (Solar System Dynamics Group, Jet Propulsion Laboratory, NASA; ssd.jpl.nasa.gov/horizons), de uso público. Nada é pedido ao JPL quando o app abre: os dados são assados antes pelas ferramentas (`tools/efem.js`, `tools/lunar.js`, `tools/luas.js`) e viajam junto com o site.
 
 As luas não são a efeméride do JPL ponto a ponto: cada uma é um modelo de Kepler que precessa, ajustado sobre os vetores do Horizons de 1990 a 2060. Conferido em datas fora do ajuste, 47 das 51 ficam a menos de meio grau do JPL; as piores são as capturadas, que o Sol perturba (Febe e Himalia, 2 graus em média), e Epimeteu (1 grau). Fora de 1990 a 2060 a conta continua, com o erro crescendo devagar. Os polos dos planetas são os da IAU (WGCCRE 2015).
+
+O **2024 YR4** (r332) segue a solução do JPL de 28 de julho de 2026 (485 observações, a última do telescópio James Webb em 26 de fevereiro de 2026): passa a 22.937 km do centro da Lua em 22 de dezembro de 2032, com incerteza de uns 2.300 km para cada lado. A ficha conta a história com os números da NASA e da ESA (o pico de 3,1 por cento em fevereiro de 2025, os 4,3 por cento de chance de impacto lunar, o descarte em março de 2026). Se a solução do JPL mudar, `node tools/efem.js yr4` refaz a trajetória.
+
+Os **fenômenos das luas de Júpiter** (r332) e os **trânsitos de Fobos e Deimos** vistos de Marte não são tabelas de ninguém: saem da conta do próprio app, sobre as luas ajustadas ao JPL. Foram conferidos com o Horizons (os códigos de visibilidade dos satélites e as posições vistas de um lugar de Marte): um minuto de diferença nos de Júpiter, segundos nos trânsitos que o Perseverance e o Curiosity fotografaram.
 
 ## Satélites ao vivo (r261)
 

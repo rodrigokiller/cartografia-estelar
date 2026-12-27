@@ -118,6 +118,11 @@ let codigo = 0;
     await print('28-card-medio', "folhaPoe(1);");
     await print('29-card-aberto', "folhaPoe(2);");
     await print('30-card-recolhido-sistema', "folhaPoe(0); fecharFicha();");
+    /* r332 · os fenômenos das luas de Júpiter nos eventos, e o planetário de Marte com ESTA NOITE e os trânsitos */
+    await print('31-eventos-jupiter', FECHA + " document.getElementById('dp_eventos').click(); setTimeout(function(){ document.querySelector('#evttags button[data-tag=jup]').click(); }, 300);");
+    await print('32-planetario-marte-noite', "document.getElementById('evtpop').classList.remove('on'); " + FECHA + " localAbrirPara('marte'); setTimeout(function(){ document.getElementById('localnoite').click(); }, 600);");
+    await dorme(2200); await print('32b-planetario-marte-transitos', "var sc = document.querySelector('#localcard .popscroll'); if(sc) sc.scrollTop = 99999;");
+    await print('33-fecha-marte', "localFecha(); LOCAL.mundo = 'terra';");
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
     codigo = achados.length ? 1 : 0;

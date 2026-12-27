@@ -139,12 +139,12 @@ function propaga(r0, v0, dt, mu){
   return r0.map((c, i)=>f*c + g*v0[i]);
 }
 /* ---------- quem é quem ---------- */
-const CENTROS = {terra:'500@399', venus:'500@299', marte:'500@499', jupiter:'500@599', saturno:'500@699', urano:'500@799', netuno:'500@899', plutao:'500@999',
+const CENTROS = {terra:'500@399', lua:'500@301', venus:'500@299', marte:'500@499', jupiter:'500@599', saturno:'500@699', urano:'500@799', netuno:'500@899', plutao:'500@999',
   dinkinesh:'SB:152830;', eurybates:'SB:3548;', patroclus:'SB:617;'};   /* o Horizons não aceita asteroide como centro: a série relativa sai da diferença das duas heliocêntricas */
 /* a zona de cada corpo em UA: dentro dela a posição sai do vetor relativo; o tamanho vem do mapa CÊNICO
    (3 raios desenhados divididos pela escala do lugar, senão a rota atravessaria o planeta desenhado) */
-const RAIO = {terra:6371, venus:6052, marte:3390, jupiter:71492, saturno:60268, urano:25559, netuno:24764, plutao:1188, dinkinesh:0.4, eurybates:32, patroclus:57};
-const DOUT = {terra:0.18, venus:0.154, marte:0.173, jupiter:1.45, saturno:1.81, urano:2.09, netuno:2.8, plutao:0.97, dinkinesh:0.06, eurybates:0.06, patroclus:0.06};
+const RAIO = {terra:6371, lua:1737.4, venus:6052, marte:3390, jupiter:71492, saturno:60268, urano:25559, netuno:24764, plutao:1188, dinkinesh:0.4, eurybates:32, patroclus:57};
+const DOUT = {terra:0.18, lua:0.0005, venus:0.154, marte:0.173, jupiter:1.45, saturno:1.81, urano:2.09, netuno:2.8, plutao:0.97, dinkinesh:0.06, eurybates:0.06, patroclus:0.06};
 const ALVOS = [
   {id:'voyager1', cmd:'-31', ini:'1977-09-05 14:00', fim:'2031-01-01', passo:1, enc:[['terra','1977-09-05 14:00'],['jupiter','1979-03-05 12:05'],['saturno','1980-11-12 23:46']]},
   {id:'voyager2', cmd:'-32', ini:'1977-08-20 15:40', fim:'2031-01-01', passo:1, enc:[['terra','1977-08-20 15:40'],['jupiter','1979-07-09 22:29'],['saturno','1981-08-26 03:24'],['urano','1986-01-24 18:00'],['netuno','1989-08-25 03:57']]},
@@ -176,7 +176,10 @@ const ALVOS = [
   {id:'ponsbrooks', cmd:'DES=12P;CAP;', ini:'1953-06-01', fim:'2096-06-01', passo:2, enc:[]},
   {id:'thatcher', cmd:'DES=C/1861 G1;', ini:'1860-06-01', fim:'2277-01-01', passo:5, enc:[]},
   /* r330 · o Apophis em volta da passagem de 13 ABR 2029: a Terra entorta a órbita dele (de Aten para Apollo), e dois corpos não dão conta */
-  {id:'apophis', cmd:'99942;', ini:'2028-10-01', fim:'2029-11-01', passo:0.25, enc:[['terra','2029-04-13 21:46']]}
+  {id:'apophis', cmd:'99942;', ini:'2028-10-01', fim:'2029-11-01', passo:0.25, enc:[['terra','2029-04-13 21:46']]},
+  /* r332 · o 2024 YR4 em volta de 22 DEZ 2032: passa a 278 mil km da Terra e, seis horas depois, a 23 mil km do centro da Lua (a zona da Lua vem
+     depois da da Terra: no app a última zona manda, e é a distância à Lua que interessa) */
+  {id:'yr4', cmd:'DES=2024 YR4;', ini:'2032-06-01', fim:'2033-07-01', passo:0.25, enc:[['terra','2032-12-22 08:21'],['lua','2032-12-22 14:56']]}
 ];
 /* ---------- uma sonda ---------- */
 async function assa(A){
@@ -266,7 +269,7 @@ async function assa(A){
         extra = extra.concat(med);
         let km = 0; for(let k = 1; k < med.length; k++) if(Math.hypot(med[k].x, med[k].y, med[k].z) < Math.hypot(med[km].x, med[km].y, med[km].z)) km = k;
         const ehAst = /^SB:/.test(centro);   /* asteroide: o rasante dura minutos (Dinkinesh a 425 km, 4,5 km/s): passo de 1 min */
-        if(ehAst || Math.hypot(med[km].x, med[km].y, med[km].z) < 12*R){
+        if(ehAst || c === 'lua' || Math.hypot(med[km].x, med[km].y, med[km].z) < 12*R){
           const jf = med[km].jd;
           extra = extra.concat(await serieRel(A.cmd, Math.max(lo, jf - (ehAst ? 1/24 : 1/12)), Math.min(hi, jf + (ehAst ? 1/24 : 1/12)), (ehAst ? 1 : 2)/1440, centro));
         }
@@ -313,7 +316,7 @@ async function assa(A){
    periódicos e a Parker desenham a órbita pelos elementos, então levam só a marca de que têm rota real (o arquivo
    completo desce quando a linha do tempo abre). Perto de HOJE (60 dias para cada lado) a linha fica fina: é onde o
    corpo do mapa está agora, e a JUICE passa pela Terra no fim de setembro de 2026 */
-const SEM_LINHA = new Set(['apophis', 'parker', 'halley', 'p67', 'swift', 'encke', 'tempeltuttle', 'wirtanen', 'giacobini', 'tuttle', 'ponsbrooks', 'thatcher']);
+const SEM_LINHA = new Set(['apophis', 'yr4', 'parker', 'halley', 'p67', 'swift', 'encke', 'tempeltuttle', 'wirtanen', 'giacobini', 'tuttle', 'ponsbrooks', 'thatcher']);
 function refazResumo(){
   const dir = path.join(__dirname, '..', 'efem'), resumo = {}, hoje = Date.now()/86400000 + 2440587.5;
   global.window = global.window || {};

@@ -138,3 +138,21 @@ await tenta('r185', 'troca de modo', async ()=>{
   ok('r185', 'de volta ao 1:1: o mapa abre já no zoom da galáxia', ESCR.on && ST.sys === 'sol' && nivel1x1() === 'galaxia', 'nível ' + nivel1x1() + ' · ' + (CAM.dist/AL).toFixed(0) + ' al');
   voarNivel('sistema'); await pousou();
 });
+/* r332 · no 1:1 o fenômeno de uma lua de Júpiter leva a câmera com a luneta cheia (18 vezes: a 160 raios, campo de 3 graus) */
+await tenta('r332', 'a luneta no 1:1', async ()=>{
+  const ev = jupEventos(Date.now(), Date.now() + 6*86400000).find(e=>e.tipo === 'tr');
+  ok('r332', 'há um trânsito de lua de Júpiter nos próximos seis dias', !!ev);
+  if(!ev) return;
+  SIMT.vel = 'seg'; SIMT.pausado = false; SIMT.data = (ev.ini + ev.fim)/2 - ev.tau; await dorme(500);
+  jupVer();
+  ok('r332', 'a câmera chega a Júpiter com a luneta em 18', await ate(()=>ST.mapCard && ST.mapCard.id === 'jupiter' && CAM.tele === 18 && !CAMTW, 9000), 'luneta ' + CAM.tele.toFixed(1) + ' · campo ' + camera.fov.toFixed(2) + '°');
+  const pJ = acharPick('jupiter'), vJ = pJ.getWorldPosition(new THREE.Vector3()), rJ = pJ.userData.r, lua = acharPick(JUP_LUAS[ev.i][0]).getWorldPosition(new THREE.Vector3());
+  perto('r332', 'a câmera fica a 160 raios de Júpiter (nove raios vezes dezoito)', camera.position.distanceTo(vJ)/rJ, 162, 6, ' raios');
+  /* no meio do trânsito, vista da Terra, a lua está em cima do disco: na tela, a menos de um raio do centro */
+  const a = vJ.clone().project(camera), b = lua.clone().project(camera), k = vJ.clone().add(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(rJ)).project(camera);
+  const rTela = Math.hypot((k.x - a.x)*CRECT.width/2, (k.y - a.y)*CRECT.height/2), dTela = Math.hypot((b.x - a.x)*CRECT.width/2, (b.y - a.y)*CRECT.height/2);
+  ok('r332', 'no meio do trânsito a lua aparece em cima do disco de Júpiter, como se vê da Terra', dTela < rTela*1.05 && rTela > 20, 'lua a ' + dTela.toFixed(0) + ' px do centro · disco de ' + rTela.toFixed(0) + ' px de raio');
+  const d0 = CAM.dist; ZOOM = null; CAM.dist = d0*3; await dorme(900);
+  ok('r332', 'afastar o zoom além de duas vezes e meia desliga a luneta', await ate(()=>CAM.tele === 1, 5000), 'luneta ' + CAM.tele.toFixed(2));
+  fecharFicha(); SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(300);
+});

@@ -108,4 +108,42 @@ await tenta('r308', 'outros mundos', async ()=>{
   ok('r325', 'planetário de Marte e mapa concordam sobre onde é meio-dia', decSol > 80, 'altura máxima do Sol no meridiano do meio-dia: ' + decSol.toFixed(1) + '°');
   localFecha(); await dorme(200);
 });
+/* r332 · Fobos e Deimos no céu de Marte. Os trânsitos pelo Sol são conferidos contra os que os jipes fotografaram, com a
+   hora do JPL Horizons visto do lugar (Jezero em 2 ABR 2022: 10:54:46; Gale em 20 AGO 2013: 07:12:29) */
+await tenta('r332', 'Fobos e Deimos no planetário de Marte', async ()=>{
+  localAbrirPara('marte'); await ate(()=>LOCAL.on, 8000); await dorme(700);
+  const Jz = [18.44, 77.45]; localVaiPara(Jz[0], Jz[1]);
+  const t0 = Date.UTC(2026, 11, 27), nasce = [], some = []; let ant = null, mxF = 0, mxD = 0, naSombra = 0;
+  for(let k = 0; k < 2200; k++){ const C = localCalcMundo(t0 + k*60000, Jz[0], Jz[1]), f = C.luas[0], d = C.luas[1];
+    if(ant !== null && ant < 0 && f.alt >= 0) nasce.push(f.az/G); if(ant !== null && ant >= 0 && f.alt < 0) some.push(f.az/G); ant = f.alt;
+    if(f.alt > 0){ mxF = Math.max(mxF, f.ang/G); if(f.ecl > 0.5) naSombra++; } if(d.alt > 0) mxD = Math.max(mxD, d.ang/G); }
+  ok('r332', 'Fobos nasce no OESTE e some no leste, mais de uma vez por dia', nasce.length >= 3 && nasce.every(a=>a > 240 && a < 300) && some.every(a=>a > 60 && a < 120), 'nasce em ' + nasce.map(a=>a.toFixed(0)).join(', ') + ' · some em ' + some.map(a=>a.toFixed(0)).join(', ') + ' graus');
+  perto('r332', 'no alto do céu Fobos mede 0,21 grau (um terço da nossa Lua)', mxF, 0.21, 0.02, '°');
+  perto('r332', 'e Deimos, 0,034 grau', mxD, 0.034, 0.006, '°');
+  ok('r332', 'Fobos passa parte da noite apagada, dentro da sombra de Marte', naSombra > 20, naSombra + ' minutos em 37 horas');
+  const tj = localTransitos(Date.UTC(2022, 2, 31), 18.44, 77.45, 4, 3).find(x=>x.id === 'fobos' && new Date(x.ms).getUTCDate() === 2);
+  ok('r332', 'acha o trânsito de Fobos que o Perseverance filmou em 2 ABR 2022 (JPL visto de Jezero: 10:54:46 UTC)', !!tj && Math.abs(tj.ms - Date.UTC(2022, 3, 2, 10, 54, 46)) < 30000, tj ? new Date(tj.ms).toISOString().slice(11, 19) + ' · ' + tj.dur.toFixed(0) + ' s · cobre ' + tj.pct + '%' : 'não achou');
+  const tg = localTransitos(Date.UTC(2013, 7, 20), -4.59, 137.44, 1, 3).find(x=>x.id === 'fobos');
+  ok('r332', 'e o que o Curiosity fotografou em 20 AGO 2013 (JPL visto de Gale: 07:12:29 UTC)', !!tg && Math.abs(tg.ms - Date.UTC(2013, 7, 20, 7, 12, 29)) < 30000, tg ? new Date(tg.ms).toISOString().slice(11, 19) + ' · ' + tg.dur.toFixed(0) + ' s' : 'não achou');
+  const td = localTransitos(Date.UTC(2019, 2, 17), -4.59, 137.44, 1.2, 3).find(x=>x.id === 'deimos');
+  ok('r332', 'e o de Deimos que o Curiosity viu em 17 MAR 2019', !!td, td ? new Date(td.ms).toISOString().slice(0, 19) + ' · ' + td.dur.toFixed(0) + ' s' : 'não achou');
+  const c0 = performance.now(), prox = localTransitos(AGORA, Jz[0], Jz[1], 720, 2), custo = performance.now() - c0;
+  ok('r332', 'há trânsitos de Fobos e de Deimos em Jezero nos próximos dois anos, e a busca não trava a tela', prox.some(x=>x.id === 'fobos') && prox.some(x=>x.id === 'deimos') && custo < 2500, prox.map(x=>x.id + ' ' + dataCurta(x.ms)).join(' · ') + ' · ' + custo.toFixed(0) + ' ms');
+  const pf = prox.find(x=>x.id === 'fobos');
+  if(pf){ const C = localCalcMundo(pf.ms, Jz[0], Jz[1]); SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = pf.ms; LOCAL.az = C.sol.az/G; LOCAL.alt = C.sol.alt/G; LOCAL.ultimo = 0; await dorme(500);
+    ok('r332', 'no instante do trânsito a esfera de Fobos está na frente do disco do Sol e o rótulo avisa', C.luas[0].trans && LOCAL.luasM.fobos.mesh.visible && LOCAL.luasM.fobos.mesh.position.length() < LOCAL.solDisco.position.length() && /NA FRENTE/.test(document.getElementById('locallbls').textContent), document.getElementById('locallbls').textContent.replace(/\s+/g, ' ').slice(0, 70)); }
+  /* de noite, com Fobos alta e acesa: o rótulo com a fase */
+  { let ms = t0, achou = 0; for(let k = 0; k < 4000 && !achou; k++){ const C = localCalcMundo(ms + k*120000, Jz[0], Jz[1]), f = C.luas[0]; if(C.sol.alt < -0.25 && f.alt > 0.5 && f.ecl < 0.1){ achou = ms + k*120000; LOCAL.az = f.az/G; LOCAL.alt = f.alt/G; } }
+    SIMT.data = achou; LOCAL.ultimo = 0; await dorme(500);
+    ok('r332', 'de noite Fobos aparece com o nome e a fase, e abre a ficha dela', !!achou && /FOBOS · \d+%/.test(document.getElementById('locallbls').textContent) && LOCAL.alvos.some(a=>a.id === 'fobos'), document.getElementById('locallbls').textContent.replace(/\s+/g, ' ').slice(0, 90)); }
+  SIMT.data = Date.UTC(2027, 10, 18, 3, 0); await dorme(300); localNoiteCard();
+  ok('r332', 'ESTA NOITE em Marte lista as luas e os próximos trânsitos pelo Sol, com o VER', await ate(()=>document.querySelectorAll('#lctrans button[data-trans]').length >= 2, 9000) && /FOBOS/.test(document.getElementById('localcard').textContent), document.querySelectorAll('#lctrans button[data-trans]').length + ' trânsitos');
+  ok('r332', 'e o fuso continua UTC: não pega o de um lugar da Terra com as mesmas coordenadas', LOCAL.tz === undefined && !LOCAL.nuvemVoo);
+  const bt = document.querySelector('#lctrans button[data-trans]');
+  if(bt){ const ini = +bt.dataset.ini; clica(bt); await dorme(400);
+    ok('r332', 'VER O TRÂNSITO leva o relógio para segundos antes e fecha o zoom no Sol', Math.abs(SIMT.data - ini) < 60000 && LOCAL.fov <= 10 && SIMT.vel === 'seg' && !document.getElementById('localcard').classList.contains('on'), 'campo ' + LOCAL.fov + '° · ' + ((ini - SIMT.data)/1000).toFixed(0) + ' s antes'); }
+  { const cv = document.getElementById('localcv'); for(let k = 0; k < 60; k++) cv.dispatchEvent(new WheelEvent('wheel', {deltaY:-120, bubbles:true, cancelable:true})); await dorme(200);
+    ok('r332', 'o zoom do planetário chega a 6 graus de campo (era 30)', Math.abs(LOCAL.fov - 6) < 0.01, LOCAL.fov.toFixed(1) + '°'); LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); }
+  localFecha(); LOCAL.mundo = 'terra'; SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
+});
 ok('geral', 'fechar tudo devolve o mapa do Sol', !LOCAL.on && ACT.kind === 'system');

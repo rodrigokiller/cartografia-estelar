@@ -99,7 +99,7 @@ gotoSystem('sol'); await ate(()=>ACT.kind === 'system' && ST.sys === 'sol', 8000
 
 /* 6 · o registro de bordo */
 missOpen(); await dorme(250);
-ok('r114', 'registro: cabeçalho com corpos, sistemas e galáxias', /252/.test(document.getElementById('misscard').textContent) && /57 SISTEMAS/.test(document.getElementById('misscard').textContent) && /7 GAL/.test(document.getElementById('misscard').textContent), (document.getElementById('misscnt') || {}).textContent);
+ok('r114', 'registro: cabeçalho com corpos, sistemas e galáxias', /253/.test(document.getElementById('misscard').textContent) && /57 SISTEMAS/.test(document.getElementById('misscard').textContent) && /7 GAL/.test(document.getElementById('misscard').textContent), (document.getElementById('misscnt') || {}).textContent);
 { const chips = [...document.querySelectorAll('#missfilt button, #misschips button')];
   ok('r307', 'registro: chips de filtro (conquistas, sistemas, onde chegamos...)', chips.length >= 9, chips.map(c=>c.textContent.trim()).join(' | ').slice(0, 200));
   const cq = chips.find(c=>/CONQUISTAS/.test(c.textContent)); clica(cq); await dorme(250);
@@ -149,6 +149,33 @@ ok('r284', 'o disquinho da Lua no relógio diz a fase e o próximo eclipse', /EC
 clica(document.getElementById('simlive') || document.querySelector('#simclock [id*=live]')); await dorme(300);
 ok('r134', '● AO VIVO devolve o relógio ao agora', SIMT.vel === 'real' && Math.abs(SIMT.data - Date.now()) < 3000);
 ok('r110', 'cinco velocidades no seletor', document.querySelectorAll('#velslider [data-vel], #velpop [data-vel]').length >= 5, document.querySelectorAll('#velpop [data-vel]').length);
+/* 10b · r332 · os fenômenos das luas de Júpiter nos eventos */
+await tenta('r332', 'as luas de Júpiter nos eventos', async ()=>{
+  clica(document.getElementById('dp_eventos')); await dorme(250); digita('evtq', ''); await dorme(150);
+  clica(document.querySelector('#evttags button[data-tag=jup]')); await dorme(500);
+  let itens = [...document.querySelectorAll('#evtlista .evx')];
+  ok('r332', 'eventos: o filtro LUAS DE JÚPITER lista os fenômenos dos próximos oito dias', itens.length >= 20 && itens.every(b=>b.dataset.g === 'jup' && b.dataset.ver), itens.length + ' fenômenos');
+  ok('r332', 'com os tipos (na frente, a sombra, o sumiço) e a hora em que cada um acaba', ['NA FRENTE DE JÚPITER', 'A SOMBRA DE', 'SOME'].every(x=>itens.some(b=>b.textContent.indexOf(x) >= 0)) && itens.every(b=>/\d\d:\d\d$/.test(b.textContent.trim())), itens[0] ? itens[0].textContent.slice(0, 90) : '');
+  ok('r332', 'o rodapé diz que o horário é o daqui e quanto a luz demora', /luz de Júpiter leva \d+ min/.test(document.getElementById('evtnota').textContent), document.getElementById('evtnota').textContent.slice(0, 80));
+  clica(document.querySelector('#evttags button[data-tag=todos]')); await dorme(250);
+  ok('r332', 'no filtro TODOS eles não entram (são dezenas por semana) e o rodapé volta', ![...document.querySelectorAll('#evtlista .evx')].some(b=>b.dataset.g === 'jup') && /Escolher um evento/.test(document.getElementById('evtnota').textContent));
+  clica(document.querySelector('#evttags button[data-tag=jup]')); await dorme(400);
+  const so = [...document.querySelectorAll('#evtlista .evx')].find(b=>/A SOMBRA DE/.test(b.textContent));
+  ok('r332', 'há uma sombra de lua na lista', !!so);
+  if(so){ const ver = new Date(so.dataset.ver).getTime(), tau = +so.dataset.tau; clica(so); await dorme(300);
+    ok('r332', 'escolher a sombra leva o relógio ao meio dela, na hora de lá (a luz ainda não chegou aqui)', Math.abs(SIMT.data - ver) < 5000 && tau > 30 && tau < 56 && !aberto('evtpop') && /LUZ CHEGA/.test(document.getElementById('hint').textContent), new Date(SIMT.data).toISOString().slice(0, 16) + ' · luz ' + tau + ' min');
+    ok('r332', 'e a câmera vai a Júpiter (no cênico a luneta abre só até onde a Terra deixa; no 1:1 a sonda 70 mede as 18 vezes)', await ate(()=>ST.mapCard && ST.mapCard.id === 'jupiter' && CAM.tele >= 1 && CAM.tele === CAM.teleAlvo && !CAMTW, 9000), 'luneta ' + CAM.tele.toFixed(1) + ' · campo ' + camera.fov.toFixed(2) + '°');
+    { const vJ0 = acharPick('jupiter').getWorldPosition(new THREE.Vector3()), dT0 = acharPick('terra').getWorldPosition(new THREE.Vector3()).distanceTo(vJ0), dC0 = camera.position.distanceTo(vJ0);
+      ok('r332', 'no cênico a luneta tem teto: a câmera não passa de 70 por cento do caminho até a Terra', dC0 < dT0*0.75, 'câmera a ' + dC0.toFixed(1) + ' un de Júpiter, a Terra a ' + dT0.toFixed(1)); }
+    { const vJ = acharPick('jupiter').getWorldPosition(new THREE.Vector3()), d = acharPick('terra').getWorldPosition(new THREE.Vector3()).sub(vJ).normalize(), c = camera.position.clone().sub(vJ).normalize();
+      ok('r332', 'olhando do lado da Terra: a câmera fica na reta entre os dois', c.dot(d) > 0.985, 'cosseno ' + c.dot(d).toFixed(4)); }
+    ok('r332', 'e a sombra da lua está desenhada em Júpiter', !!ACT.sombras.jupiter.sombraDe && ACT.sombras.jupiter.mesh.material.uniforms.uSombraOn.value === 1, 'sombra de ' + ACT.sombras.jupiter.sombraDe);
+    ACTION('focus', 'terra');
+    ok('r332', 'escolher outro corpo desfaz a luneta e devolve o campo de sempre', await ate(()=>CAM.tele === 1 && Math.abs(camera.fov - 55) < 0.01, 6000), 'luneta ' + CAM.tele.toFixed(2) + ' · campo ' + camera.fov.toFixed(1) + '°');
+    fecharFicha(); await dorme(300); }
+  clica(document.getElementById('simlive') || document.querySelector('#simclock [id*=live]')); await dorme(300);
+});
+
 
 /* 11 · o tour */
 await tenta('r254', 'tour', async ()=>{
