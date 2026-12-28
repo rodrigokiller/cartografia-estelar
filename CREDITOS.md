@@ -158,3 +158,9 @@ stream activity I. The annual streams" (Astronomy and Astrophysics, 1994).
 O que o app mostra é uma estimativa: a taxa real varia de ano para ano, e a
 conta vale para um céu escuro, longe da cidade. Nada da IMO é copiado além
 desses números.
+
+## Cometas, ocultações e eclipses do lugar (r338)
+
+- **JPL Horizons** (NASA/JPL, ssd.jpl.nasa.gov): os periélios dos cometas periódicos em cada volta (elementos osculadores) e as posições de referência com que o app foi conferido (o eclipse de 6 de fevereiro de 2027 visto de São Paulo, quatro ocultações e seis cometas).
+- **Brilho dos cometas**: a fórmula de costume, m = H + 5 log Δ + K log r. Para o Halley, o H 5,5 e o K 8 do JPL Small-Body Database; para os outros, valores ajustados ao pico observado na passagem mais conhecida de cada um. É uma estimativa: cometa muda de brilho sem avisar.
+- **Sol e Lua**: Jean Meeus, *Astronomical Algorithms* (capítulos 25 e 47), no tempo dinâmico (TT = UTC + 69,184 s).

@@ -3,18 +3,31 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r337 a r325**, o que entrou nesta rodada (75 itens).
+1. **r338 a r325**, o que entrou nesta rodada (83 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 674 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r336) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 739 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r338) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r338 · a agenda do céu do seu lugar, as ocultações e os cometas no planetário
+
+- [ ] **A agenda.** Planetário · ESTA NOITE · ► AGENDA · OS PRÓXIMOS 12 MESES DAQUI: a lista por mês, do seu lugar. Diga se está comprida demais, se falta algum tipo de evento e se no celular ela demora a aparecer.
+- [ ] **O eclipse de 6 FEV 2027.** Na agenda de São Paulo, ECLIPSE PARCIAL DO SOL (78 por cento coberto, das 11:31 às 14:59, máximo às 13:22): ► VER NO CÉU mostra o Sol mordido. No dia, compare a hora com a de um site de eclipses.
+- [ ] **As oposições.** JÚPITER EM OPOSIÇÃO (11 FEV 2027) e MARTE (19 FEV): ► VER NO CÉU aponta para o planeta alto perto da meia-noite.
+- [ ] **Uma ocultação.** Na agenda de São Paulo, A LUA ESCONDE ANTARES em 28 FEV 2027 (some às 02:00, volta às 02:46): ► VER SUMIR NA LUNETA põe a Lua na luneta e a estrela encosta na borda clara. Se puder olhar o céu de verdade nessa madrugada, compare a hora.
+- [ ] **A luneta na Lua no celular.** A Lua cabe na tela em pé e deitado, o nome ANTARES fica ao lado dela e arrastar solta a luneta.
+- [ ] **Um cometa no céu.** No painel de novidades, ▸ VER leva ao Hale-Bopp de 1997 na melhor noite do seu lugar. Toque nele: a ficha diz o brilho de agora. Diga se as caudas estão bonitas ou exageradas.
+- [ ] **O ESTA NOITE com cometa.** Em Lisboa (pelo mapa grande), com o relógio em 1 ABR 1997: o bloco COMETA NESTA NOITE e o ► VER NO CÉU.
+- [ ] **As horas da agenda.** Com rede, as horas saem no fuso do lugar; sem rede, em UTC, e o topo da agenda avisa.
 
 ---
 

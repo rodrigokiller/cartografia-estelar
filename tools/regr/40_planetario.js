@@ -386,4 +386,129 @@ await tenta('r336', 'os meteoros no céu', async ()=>{
     ok('r336', 'de dia não cai meteoro nenhum, nem com o radiante no céu', M.taxa === 0 && M.total === n1, 'taxa ' + M.taxa + ' · ' + (M.total - n1) + ' riscos'); }
   localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
 });
+/* r338 · AS OCULTAÇÕES, OS COMETAS E A AGENDA. As referências são do JPL Horizons, baixadas antes do código:
+   (a) o eclipse do Sol de 6 FEV 2027 visto de São Paulo (Sol e Lua topocêntricos de minuto em minuto, lon -46,63 lat -23,55):
+       começa às 14:31:23, máximo às 16:21:39 com 78,1 por cento da área coberta e o Sol a 73,5 graus, termina às 17:59:24 UT;
+   (b) quatro ocultações pelas posições topocêntricas de 10 em 10 s: Antares de São Paulo em 28 FEV 2027 (05:00:10 a 05:46:00),
+       Alcíone de Lisboa em 5 FEV 2028 (01:41:30 a 02:25:10), Antares da Cidade do Cabo em 14 JUL 2027 (19:56:02 a 21:27:30) e
+       Júpiter de Sydney em 19 MAR 2027 (08:33:32 a 09:48:45);
+   (c) seis cometas vistos do centro da Terra (RA e Dec astrométricas, graus): Hale-Bopp 1 ABR 1997 26,873 +44,556; Halley
+       20 MAR 1986 296,342 -25,807; 67P 15 ABR 2028 43,46 +17,68; Encke 1 FEV 2027 327,24 -7,41; Pons-Brooks 10 ABR 2024
+       41,647 +17,452; Wirtanen 16 DEZ 2018 59,016 +20,231.
+   As oposições e as elongações são as dos almanaques: Júpiter 11 FEV 2027, Marte 19 FEV 2027, Vênus 47,0 graus a oeste em
+   3 JAN 2027, Mercúrio 18,3 graus a leste em 3 FEV 2027. O eclipse parcial da Lua de 12 JAN 2028 tem o máximo às 04:13 UT */
+await tenta('r338', 'os eclipses, as ocultações e os planetas da agenda', async ()=>{
+  const E = agEclipses(Date.UTC(2026, 11, 28), Date.UTC(2028, 11, 31), -23.55, -46.63), s = E.find(e=>e.solar && Math.abs(e.max - Date.UTC(2027, 1, 6, 16, 22)) < 3600000);
+  ok('r338', 'de São Paulo, o eclipse do Sol de 6 FEV 2027 é parcial', !!s && s.classe === 'parcial', E.map(e=>(e.solar ? 'Sol ' : 'Lua ') + e.classe + ' ' + new Date(e.max).toISOString().slice(0, 16)).join(' · '));
+  if(s){
+    perto('r338', 'começa às 14:31:23 UT (JPL)', (s.ini - Date.UTC(2027, 1, 6, 14, 31, 23))/1000, 0, 60, ' s');
+    perto('r338', 'o máximo é às 16:21:39 UT', (s.max - Date.UTC(2027, 1, 6, 16, 21, 39))/1000, 0, 60, ' s');
+    perto('r338', 'termina às 17:59:24 UT', (s.fim - Date.UTC(2027, 1, 6, 17, 59, 24))/1000, 0, 60, ' s');
+    perto('r338', 'a Lua cobre 78,1 por cento da área do Sol', s.cob*100, 78.1, 1.2, '%');
+    perto('r338', 'com o Sol a 73,5 graus de altura', s.alt/G, 73.5, 0.5, '°'); }
+  { const l = E.find(e=>!e.solar); ok('r338', 'o eclipse parcial da Lua de 12 JAN 2028 tem o máximo às 04:13 UT, com uns 7 por cento na sombra', !!l && l.classe === 'parcial' && Math.abs(l.max - Date.UTC(2028, 0, 12, 4, 13)) < 4*60000 && l.mg > 0.03 && l.mg < 0.11, l ? new Date(l.max).toISOString().slice(0, 19) + ' · ' + l.mg.toFixed(3) : 'sem'); }
+  { const T = agEclipses(Date.UTC(2027, 1, 1), Date.UTC(2027, 1, 12), 35.68, 139.69); ok('r338', 'de Tóquio não há eclipse nesse dia (a sombra passa pela América do Sul e pela África)', T.length === 0, T.length + ' eclipses'); }
+  { const L = agEclipses(Date.UTC(2027, 6, 25), Date.UTC(2027, 7, 10), 38.72, -9.14)[0]; ok('r338', 'de Lisboa, o eclipse de 2 AGO 2027 é parcial e grande (a faixa total passa pelo sul da Espanha)', !!L && L.solar && L.classe === 'parcial' && L.cob > 0.85 && L.cob < 0.99, L ? Math.round(L.cob*100) + '% · ' + new Date(L.max).toISOString().slice(0, 16) : 'sem'); }
+  /* as ocultações contra o JPL */
+  const oc = (nome, lat, lon, ms, id, ini, fim, tol)=>{ const l = ocuBusca(ms - 2*86400000, ms + 2*86400000, lat, lon), e = l.find(x=>x.id === id);
+    ok('r338', nome, !!e && Math.abs(e.ini - ini) < tol*1000 && Math.abs(e.fim - fim) < tol*1000, e ? 'some ' + new Date(e.ini).toISOString().slice(11, 19) + ' (' + Math.round((e.ini - ini)/1000) + ' s) · volta ' + new Date(e.fim).toISOString().slice(11, 19) + ' (' + Math.round((e.fim - fim)/1000) + ' s)' : 'não achou · ' + l.map(x=>x.id).join(' ')); return e; };
+  const e1 = oc('Antares atrás da Lua vista de São Paulo em 28 FEV 2027: das 05:00:10 às 05:46:00 UT (JPL), com meio minuto de folga', -23.55, -46.63, Date.UTC(2027, 1, 28, 5), 'antares', Date.UTC(2027, 1, 28, 5, 0, 10), Date.UTC(2027, 1, 28, 5, 46, 0), 40);
+  oc('Alcíone, das Plêiades, vista de Lisboa em 5 FEV 2028: das 01:41:30 às 02:25:10', 38.72, -9.14, Date.UTC(2028, 1, 5, 2), 'pleiades', Date.UTC(2028, 1, 5, 1, 41, 30), Date.UTC(2028, 1, 5, 2, 25, 10), 45);
+  oc('Antares vista da Cidade do Cabo em 14 JUL 2027: das 19:56:02 às 21:27:30', -33.93, 18.42, Date.UTC(2027, 6, 14, 20), 'antares', Date.UTC(2027, 6, 14, 19, 56, 2), Date.UTC(2027, 6, 14, 21, 27, 30), 60);
+  oc('Júpiter visto de Sydney em 19 MAR 2027: das 08:33:32 às 09:48:45, com sete minutos de folga (a elipse média do planeta)', -33.87, 151.21, Date.UTC(2027, 2, 19, 9), 'jupiter', Date.UTC(2027, 2, 19, 8, 33, 32), Date.UTC(2027, 2, 19, 9, 48, 45), 420);
+  ok('r338', 'a de São Paulo é com a Lua minguante: some na borda clara e volta na escura, e as duas pontas dão para ver', !!e1 && !e1.cresce && e1.visI && e1.visF && /borda clara.*borda escura/.test(ocuTexto(e1)), e1 ? ocuTexto(e1) : '');
+  { const c0 = performance.now(), l = ocuBusca(Date.UTC(2027, 0, 1), Date.UTC(2028, 0, 1), -23.55, -46.63); ok('r338', 'um ano de ocultações de um lugar sai em menos de um segundo e meio', performance.now() - c0 < 1500 && l.length >= 1 && l.length < 20, l.length + ' em ' + Math.round(performance.now() - c0) + ' ms'); }
+  /* as oposições e as maiores distâncias do Sol */
+  const P = agPlanetas(Date.UTC(2026, 11, 28), Date.UTC(2027, 11, 28)), dia = (id, op)=>{ const x = P.find(q=>q.id === id && !!q.op === !!op); return x ? x.ms : 0; }, DIA = 86400000;
+  ok('r338', 'Júpiter em oposição em 11 FEV 2027 e Marte em 19 FEV 2027', Math.abs(dia('jupiter', 1) - Date.UTC(2027, 1, 11, 2)) < 1.2*DIA && Math.abs(dia('marte', 1) - Date.UTC(2027, 1, 19, 16)) < 1.2*DIA, new Date(dia('jupiter', 1)).toISOString().slice(0, 13) + ' · ' + new Date(dia('marte', 1)).toISOString().slice(0, 13));
+  { const v = P.find(q=>q.id === 'venus'), m = P.find(q=>q.id === 'mercurio');
+    ok('r338', 'Vênus a 47 graus a oeste do Sol em 3 JAN 2027 e Mercúrio a 18,3 a leste em 3 FEV 2027', !!v && !v.leste && Math.abs(v.elong - 47.0) < 0.4 && Math.abs(v.ms - Date.UTC(2027, 0, 3, 12)) < 2*DIA && !!m && m.leste && Math.abs(m.elong - 18.3) < 0.4 && Math.abs(m.ms - Date.UTC(2027, 1, 3, 12)) < 2*DIA, (v ? v.elong.toFixed(1) + (v.leste ? ' L ' : ' O ') + new Date(v.ms).toISOString().slice(0, 10) : '') + ' · ' + (m ? m.elong.toFixed(1) + (m.leste ? ' L ' : ' O ') + new Date(m.ms).toISOString().slice(0, 10) : '')); }
+});
+await tenta('r338', 'os cometas no céu', async ()=>{
+  const aberto = id=>document.getElementById(id).classList.contains('on');
+  const REF = [['halebopp', Date.UTC(1997, 3, 1), 26.873, 44.556, 0.1], ['halley', Date.UTC(1986, 2, 20), 296.342, -25.807, 0.6], ['p67', Date.UTC(2028, 3, 15), 43.46, 17.68, 0.15], ['encke', Date.UTC(2027, 1, 1), 327.24, -7.41, 0.15], ['ponsbrooks', Date.UTC(2024, 3, 10), 41.647, 17.452, 0.7], ['wirtanen', Date.UTC(2018, 11, 16), 59.016, 20.231, 0.6]];
+  for(const r of REF){ const T = localKepler('terra', r[1]), g = cometasGeo(r[1], T, 40).find(c=>c.id === r[0]), q = g ? localEquat(Math.atan2(g.y, g.x), Math.asin(g.z), 23.4392911*G) : null;
+    const sep = q ? Math.acos(Math.max(-1, Math.min(1, Math.sin(q.dec)*Math.sin(r[3]*G) + Math.cos(q.dec)*Math.cos(r[3]*G)*Math.cos(q.ra - r[2]*G))))/G : 99;
+    ok('r338', ALLBODIES[r[0]].name + ' em ' + new Date(r[1]).toISOString().slice(0, 10) + ' a menos de ' + String(r[4]).replace('.', ',') + ' grau do lugar do JPL', sep < r[4], sep.toFixed(2) + '° · mag ' + (g ? g.mag.toFixed(1) : '?')); }
+  { const T = localKepler('terra', Date.UTC(1997, 3, 1)), l = cometasGeo(Date.UTC(1997, 3, 1), T, 40), hb = l.find(c=>c.id === 'halebopp'), T2 = localKepler('terra', Date.UTC(2018, 11, 16)), w = cometasGeo(Date.UTC(2018, 11, 16), T2, 40).find(c=>c.id === 'wirtanen');
+    ok('r338', 'o brilho estimado: Hale-Bopp perto de -0,7 em abril de 1997 e Wirtanen perto de 4 em dezembro de 2018', !!hb && Math.abs(hb.mag + 0.7) < 0.4 && !!w && Math.abs(w.mag - 4) < 0.5, (hb ? hb.mag.toFixed(1) : '?') + ' · ' + (w ? w.mag.toFixed(1) : '?')); }
+  { const h61 = cometaHelio('halley', Date.UTC(2061, 6, 28, 17, 17), {}), h10 = cometaHelio('halley', Date.UTC(1910, 3, 20, 4, 17), {}), e27 = cometaHelio('encke', Date.UTC(2027, 1, 10, 5, 26), {});
+    ok('r338', 'nas outras voltas o periélio cai na data do JPL: Halley em 1910 e em 2061, Encke em 10 FEV 2027', Math.abs(h61.r - 0.586) < 0.002 && Math.abs(h10.r - 0.586) < 0.002 && Math.abs(e27.r - 0.3386) < 0.001, h61.r.toFixed(4) + ' · ' + h10.r.toFixed(4) + ' · ' + e27.r.toFixed(4)); }
+  /* no céu de Lisboa em 1 ABR 1997, ao anoitecer */
+  SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(1997, 3, 1, 20, 10);
+  LOCAL.mundo = 'terra'; localAbre(38.72, -9.14); await ate(()=>LOCAL.on, 8000); LOCAL.tz = 3600; LOCAL.nuvemErro = true; await dorme(700);
+  const C = localCalc(SIMT.data, 38.72, -9.14), c = C.cometas.find(x=>x.id === 'halebopp');
+  ok('r338', 'de Lisboa, às 20:10 UT, o Hale-Bopp está a uns 23 graus de altura no noroeste, com o Sol 14 graus abaixo do horizonte', !!c && c.alt/G > 18 && c.alt/G < 28 && c.az/G > 295 && c.az/G < 320 && C.sol.alt/G < -12, c ? (c.alt/G).toFixed(0) + '° · az ' + (c.az/G).toFixed(0) : 'sem');
+  if(c){ const dS = localDir(C.sol.alt, C.sol.az), dc = localDir(c.alt, c.az), dT = localDir(c.ion[4].alt, c.ion[4].az), dP = localDir(c.poeira[4].alt, c.poeira[4].az);
+    ok('r338', 'a cauda de íons aponta para longe do Sol (o Sol, a cabeça e a ponta na mesma linha) e mede de 5 a 30 graus', c.cauda/G > 5 && c.cauda/G <= 30.1 && Math.abs(dS.angleTo(dT) - dS.angleTo(dc) - dc.angleTo(dT)) < 0.5*G, (c.cauda/G).toFixed(1) + '° · desvio ' + ((dS.angleTo(dT) - dS.angleTo(dc) - dc.angleTo(dT))/G).toFixed(2) + '°');
+    ok('r338', 'a de poeira sai para o mesmo lado, mais curta e curvada para trás na órbita', dS.angleTo(dP) > dS.angleTo(dc) && dc.angleTo(dP) < c.cauda && dT.angleTo(dP) > 1*G, (dc.angleTo(dP)/G).toFixed(1) + '° · ' + (dT.angleTo(dP)/G).toFixed(1) + '° entre as pontas');
+    LOCAL.az = c.az/G; LOCAL.alt = c.alt/G + 6; LOCAL.fov = 50; LOCAL.cam.fov = 50; LOCAL.cam.updateProjectionMatrix(); LOCAL.ultimo = 0; await dorme(600);
+    const K = LOCAL.com, rt = [...document.querySelectorAll('#locallbls .llbl')].find(e=>/HALE-BOPP/.test(e.textContent));
+    ok('r338', 'no desenho: a coma acesa, as faixas das caudas e o nome com a magnitude embaixo', K.vis.length === 1 && K.vis[0].c.id === 'halebopp' && K.comas[0].visible && !K.comas[1].visible && K.malha.visible && !!rt && /HALE-BOPP · MAG -0,[4-9]/.test(rt.textContent) && /emb/.test(rt.className), rt ? rt.textContent + ' · ' + rt.className : 'sem rótulo');
+    { let aceso = 0, torto = 0; for(let k = 0; k < 10; k++){ const i = (k*3 + 1)*3; if(K.cor[i] + K.cor[i + 1] + K.cor[i + 2] > 0.01) aceso++; const v = new THREE.Vector3(K.pos[i], K.pos[i + 1], K.pos[i + 2]); if(Math.abs(v.length() - 690) > 0.5) torto++; }
+      ok('r338', 'cada faixa tem o meio aceso, apagando do núcleo para a ponta, na esfera do céu', aceso >= 7 && torto === 0 && K.cor[4] > K.cor[3*3*3 + 4] && K.cor[0] === 0, aceso + ' vértices acesos · ' + torto + ' fora da esfera'); }
+    clica(rt); await dorme(300);
+    { const tx = document.getElementById('localcard').textContent; ok('r338', 'tocar no cometa abre a ficha com o AGORA, DAQUI: a magnitude estimada, a distância do Sol no céu e a cauda', aberto('localcard') && /HALE-BOPP/.test(tx) && /AGORA, DAQUI/.test(tx) && /magnitude estimada -0,\d · a olho nu/.test(tx) && /a 4\d° do Sol · cauda de uns \d+°/.test(tx), tx.replace(/\s+/g, ' ').slice(0, 200)); }
+    localCardFecha(); }
+  SIMT.data = Date.UTC(1997, 3, 1, 13, 0); await dorme(500);
+  ok('r338', 'de dia o cometa some do céu', LOCAL.com.vis.length === 0 && !LOCAL.com.comas[0].visible && !LOCAL.com.malha.visible);
+  SIMT.data = Date.UTC(1997, 3, 1, 17, 0); await dorme(300); clica(document.getElementById('localnoite')); await dorme(900);
+  { const el = document.getElementById('localcard'), ln = [...el.querySelectorAll('.lc-alvo')].find(d=>/HALE-BOPP/.test(d.textContent));
+    ok('r338', 'o ESTA NOITE lista o cometa, com o brilho e como olhar', /COMETA NESTA NOITE/.test(el.textContent) && !!ln && /Magnitude estimada -0,\d\. A olho nu/.test(ln.textContent), ln ? ln.textContent.slice(0, 150) : 'sem linha');
+    if(ln){ clica(ln.querySelector('button')); await dorme(700);
+      const cc = localCalc(SIMT.data, 38.72, -9.14), ch = cc.cometas.find(x=>x.id === 'halebopp');
+      ok('r338', 'o VER NO CÉU do cometa leva à hora escura em que ele está alto e fecha o campo em volta da cauda', cc.sol.alt/G < -10 && !!ch && ch.alt/G > 10 && Math.abs(LOCAL.alt - ch.alt/G) < 1.5 && LOCAL.fov >= 14 && LOCAL.fov <= 50, 'Sol ' + (cc.sol.alt/G).toFixed(0) + '° · cometa ' + (ch ? (ch.alt/G).toFixed(0) : '?') + '° · campo ' + LOCAL.fov); } }
+  localCardFecha(); LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix();
+  SIMT.data = Date.UTC(2026, 11, 28, 23, 0); await dorme(500);
+  ok('r338', 'em 28 DEZ 2026 nenhum cometa do atlas está ao alcance: o céu fica sem mancha nenhuma', LOCAL.com.vis.length === 0 && localCalc(SIMT.data, 38.72, -9.14).cometas.every(x=>x.mag > 9.5));
+  localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
+});
+await tenta('r338', 'a agenda do céu de um lugar e a ocultação na luneta', async ()=>{
+  const aberto = id=>document.getElementById(id).classList.contains('on');
+  SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 28, 15, 0);
+  LOCAL.mundo = 'terra'; localAbre(-23.55, -46.63); await ate(()=>LOCAL.on, 8000); LOCAL.tz = -10800; LOCAL.nuvemErro = true; LOCAL.agCache = null; await dorme(600);
+  clica(document.getElementById('localnoite')); await dorme(800);
+  const bt = document.getElementById('localcardagenda');
+  ok('r338', 'o ESTA NOITE tem a porta da agenda', !!bt && /AGENDA · OS PRÓXIMOS 12 MESES DAQUI/.test(bt.textContent));
+  const c0 = performance.now(); clica(bt); await dorme(60);
+  ok('r338', 'a agenda abre na hora, dizendo que está calculando, com o ✕ no canto', aberto('localcard') && !!document.getElementById('lcagcalc') && !!document.getElementById('localcardx') && /A AGENDA DO CÉU DESTE LUGAR/.test(document.getElementById('localcard').textContent));
+  await ate(()=>!document.getElementById('lcagcalc'), 20000);
+  const el = document.getElementById('localcard'), ln = [...el.querySelectorAll('.lc-alvo')], tx = el.textContent, acha = re=>ln.find(d=>re.test(d.textContent));
+  ok('r338', 'a lista de doze meses chega em poucos segundos, separada por mês', ln.length >= 18 && ln.length <= 60 && performance.now() - c0 < 9000 && [...el.querySelectorAll('.lc-kind.mes')].map(e=>e.textContent).join(' ').indexOf('JAN 2027 FEV 2027 MAR 2027') === 0 && !window.__agErro, ln.length + ' linhas em ' + Math.round(performance.now() - c0) + ' ms · ' + (window.__agErro || 'sem erro'));
+  { const e = acha(/ECLIPSE PARCIAL DO SOL/); ok('r338', 'o eclipse de 6 FEV 2027 com a hora de São Paulo: máximo às 13:21 ou 13:22, das 11:31 às 14:59 ou 15:00, 78 por cento coberto', !!e && /6 FEV · 13:2[12]/.test(e.textContent) && /às 13:2[12], a Lua cobre 7[789]% do Sol, que está a 7[34]° de altura\. Daqui vai das 11:3[12] às (14:59|15:00)/.test(e.textContent) && /filtro de eclipse/.test(e.textContent), e ? e.textContent.slice(0, 190) : 'sem'); }
+  ok('r338', 'as oposições de Júpiter (11 FEV) e de Marte (19 ou 20 FEV) e a de Saturno em outubro', !!acha(/JÚPITER EM OPOSIÇÃO1[01] FEV/) && !!acha(/MARTE EM OPOSIÇÃO(19|20) FEV/) && !!acha(/SATURNO EM OPOSIÇÃO1[78] OUT/));
+  { const o = acha(/A LUA ESCONDE ANTARES28 FEV/); ok('r338', 'Antares atrás da Lua em 28 FEV, some às 02:00 na borda clara e volta às 02:46', !!o && /some às 02:00 na borda clara, volta às 02:46 na borda escura/.test(o.textContent) && /VER SUMIR NA LUNETA/.test(o.textContent), o ? o.textContent.slice(0, 150) : 'sem'); }
+  ok('r338', 'as chuvas que sobem em São Paulo, com a taxa e a Lua (as Quadrântidas, do norte, ficam de fora)', !!acha(/GEMÍNIDAS · PICO1[34] DEZ/) && !!acha(/ETA AQUÁRIDAS · PICO/) && !/QUADRÂNTIDAS/.test(tx) && /Com a Lua \(\d+%\) no céu, uns \d+\./.test(acha(/GEMÍNIDAS/).textContent));
+  ok('r338', 'as conjunções na melhor hora do lugar (Vênus e Marte a 0,3 grau em 24 NOV) e Mercúrio e Vênus longe do Sol', !!acha(/VÊNUS E MARTE24 NOV.*a 0,3° um do outro/) && !!acha(/VÊNUS LONGE DO SOL3 JAN.*A 47° do Sol.*de madrugada/) && ln.filter(d=>/MERCÚRIO LONGE DO SOL/.test(d.textContent)).length >= 3);
+  ok('r338', 'as linhas vêm em ordem de data e cada uma tem o seu botão', ln.every(d=>!!d.querySelector('button[data-ag]')) && (()=>{ const it = LOCAL.agCache.itens; for(let i = 1; i < it.length; i++) if(it[i].ms < it[i - 1].ms) return false; return it.length === ln.length; })());
+  /* o VER do eclipse */
+  clica(acha(/ECLIPSE PARCIAL DO SOL/).querySelector('button')); await dorme(700);
+  { const C = localCalc(SIMT.data, -23.55, -46.63); ok('r338', 'o VER do eclipse leva o relógio ao máximo, fecha o card e vira o olhar para o Sol mordido', Math.abs(SIMT.data - Date.UTC(2027, 1, 6, 16, 21, 39)) < 90000 && !aberto('localcard') && C.lua.eclSolar === 'parcial' && Math.abs(LOCAL.alt - C.sol.alt/G) < 0.6 && LOCAL.fov === 6, new Date(SIMT.data).toISOString().slice(0, 19) + ' · alt ' + LOCAL.alt.toFixed(1) + ' · campo ' + LOCAL.fov);
+    ok('r338', 'e o rótulo do Sol diz ECLIPSE PARCIAL', [...document.querySelectorAll('#locallbls .llbl.sol')].some(e=>/ECLIPSE PARCIAL/.test(e.textContent))); }
+  /* de volta: a agenda guardada abre sem calcular, e o ◂ ESTA NOITE volta */
+  LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); SIMT.data = Date.UTC(2026, 11, 28, 15, 0); await dorme(300);
+  localAgendaCard(); await dorme(80);
+  ok('r338', 'aberta de novo no mesmo dia, a agenda vem guardada (sem calcular outra vez)', !document.getElementById('lcagcalc') && document.querySelectorAll('#localcard .lc-alvo').length === ln.length);
+  clica(document.getElementById('localcardvolta')); await dorme(700);
+  ok('r338', 'o ◂ ESTA NOITE volta para o card da noite', /O QUE VER NAS PRÓXIMAS HORAS/.test(document.getElementById('localcard').textContent) && !!document.getElementById('localcardagenda'));
+  /* a ocultação na luneta */
+  localAgendaCard(); await dorme(80);
+  clica([...document.querySelectorAll('#localcard .lc-alvo')].find(d=>/A LUA ESCONDE ANTARES28 FEV/.test(d.textContent)).querySelector('button')); await dorme(900);
+  { const e = ocuBusca(Date.UTC(2027, 1, 27), Date.UTC(2027, 2, 1), -23.55, -46.63)[0], nomeE = ()=>[...document.querySelectorAll('#locallbls .llbl.est')].some(x=>x.textContent === 'ANTARES');
+    ok('r338', 'VER SUMIR NA LUNETA: a luneta presa na Lua, o campo fechado e o relógio 25 segundos antes de a estrela sumir', LOCAL.segue === 'lua' && LOCAL.fov <= 4 && Math.abs(SIMT.data - (e.ini - 25000)) < 4000 && !aberto('localcard') && /A LUA ESCONDE ANTARES · em 25 segundos o astro some na borda/.test(document.getElementById('hint').textContent) && /LUNETA NA LUA/.test(document.getElementById('localinfo').textContent), new Date(SIMT.data).toISOString().slice(11, 19) + ' · campo ' + LOCAL.fov.toFixed(2));
+    const antes = nomeE(); SIMT.data = e.ini + 40000; await dorme(500); const durante = nomeE(); SIMT.data = e.fim + 40000; await dorme(500); const depois = nomeE();
+    ok('r338', 'o nome ANTARES está ao lado da Lua antes, some enquanto ela a esconde e volta depois', antes && !durante && depois, antes + ' · ' + durante + ' · ' + depois);
+    { const C = localCalc(e.ini + 600000, -23.55, -46.63), o = {}; const sp = ocuSep(ocuAlvos().find(a=>a.id === 'antares'), e.ini + 600000, -23.55, -46.63, localPrecMatriz(e.ini), o);
+      ok('r338', 'dez minutos depois a estrela está mesmo atrás do disco (a esfera da Lua tampa o ponto)', sp < o.sd && Math.abs(o.sd - C.lua.ang/2) < 0.0002, (sp/G*60).toFixed(1) + '′ do centro · raio ' + (o.sd/G*60).toFixed(1) + '′'); }
+    const fa = LOCAL.fov; LOCAL.fov = 20; LOCAL.cam.fov = 20; await dorme(400);
+    ok('r338', 'abrindo o campo além de 12 graus a luneta solta a Lua', LOCAL.segue === null, 'campo ' + fa.toFixed(1) + ' > 20'); }
+  /* a novidade leva ao Hale-Bopp na melhor noite do lugar */
+  localFecha(); await dorme(300);
+  ok('r338', 'a novidade do r338 está no topo, com o botão de ver', NOVIDADES[0].b === 'r338' && typeof NOVIDADES[0].ver === 'function' && BUILD === 'r338');
+  NOVIDADES[0].ver(); await ate(()=>LOCAL.on && new Date(SIMT.data).getUTCFullYear() === 1997, 9000); await dorme(700);
+  { const C = localCalc(SIMT.data, LOCAL.lat, LOCAL.lon), c = C.cometas.find(x=>x.id === 'halebopp');
+    ok('r338', 'o botão da novidade abre o planetário no Hale-Bopp de 1997, na noite em que ele fica alto no escuro do lugar guardado', LOCAL.on && !!c && c.alt/G > 10 && C.sol.alt/G < -10 && LOCAL.com.vis.some(v=>v.c.id === 'halebopp'), new Date(SIMT.data).toISOString().slice(0, 16) + ' · ' + (c ? (c.alt/G).toFixed(0) + '° · mag ' + c.mag.toFixed(1) : 'sem cometa') + ' · lat ' + LOCAL.lat.toFixed(1)); }
+  LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix();
+  localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
+});
 ok('geral', 'fechar tudo devolve o mapa do Sol', !LOCAL.on && ACT.kind === 'system');

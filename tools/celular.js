@@ -138,6 +138,14 @@ let codigo = 0;
     await print('44-chuva-card', "LOCAL.segue = null; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); SIMT.pausado = false; SIMT.data = Date.UTC(2026, 11, 14, 5, 33); LOCAL.az = 352; LOCAL.alt = 33; setTimeout(function(){ localFicha('geminidas', 'chuva'); }, 500);");
     await print('45-chovendo', "document.getElementById('localcardlapso').click(); setTimeout(function(){ var rv = LOCAL.radVis[0], seq = [[0.955, 0.42], [0.99, 0.62], [0.02, 0.35], [0.935, 0.70], [0.01, 0.50]], n = 0, rnd = function(){ var q = seq[Math.floor(n/5) % seq.length], v = [q[0], q[1], 0.9, [0.05, 0.3, 0.6, 0.12, 0.8][Math.floor(n/5) % 5], 0.5][n % 5]; n++; return v; }; for(var k = 0; k < 5; k++) localMeteoro(rv.c, rv.dir, rnd); }, 900);   /* cinco riscos dentro do campo da tela, de brilhos diferentes */");
     await print('46-fecha-r336', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
+    /* r338 · a agenda do lugar, o ESTA NOITE com a ocultação, a Lua na luneta escondendo Antares e o Hale-Bopp no céu de Lisboa */
+    await print('47-agenda', "SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 28, 15, 0); localAbre(-23.55, -46.63); setTimeout(function(){ LOCAL.tz = -10800; LOCAL.nuvemErro = true; localAgendaCard(); }, 300);");
+    await print('48-agenda-pronta', "void 0;");
+    await print('49-noite-ocultacao', "SIMT.data = Date.UTC(2027, 1, 27, 23, 0); setTimeout(function(){ localNoiteCard(); }, 300);");
+    await print('50-lua-luneta', "ocuVer(Date.UTC(2027, 1, 28, 5, 0, 1), Date.UTC(2027, 1, 28, 5, 46, 4), true, 'ANTARES'); SIMT.pausado = true;");
+    await print('51-cometa', "localFecha(); SIMT.data = Date.UTC(1997, 3, 1, 20, 10); localAbre(38.72, -9.14); setTimeout(function(){ LOCAL.tz = 3600; var c = localCalc(SIMT.data, 38.72, -9.14).cometas[0]; LOCAL.az = c.az*180/Math.PI; LOCAL.alt = c.alt*180/Math.PI + 4; LOCAL.fov = 60; LOCAL.cam.fov = 60; LOCAL.cam.updateProjectionMatrix(); LOCAL.ultimo = 0; }, 500);");
+    await print('52-cometa-card', "localFicha('halebopp', 'corpo');");
+    await print('53-fecha-r338', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
     codigo = achados.length ? 1 : 0;

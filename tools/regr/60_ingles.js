@@ -136,3 +136,22 @@ await tenta('r336', 'o r336 em inglês', async ()=>{
     ok('r336', 'o ESTA NOITE com o par lado a lado, Urano e Netuno está em inglês', /SIDE BY SIDE TONIGHT/.test(tudo) && /VENUS AND MARS/.test(tudo) && pt.length === 0, pt.length ? amostra(pt, 4) : tx.length + ' textos'); }
   localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();
 });
+/* 9 · r338 · a agenda, a ocultação e o cometa em inglês */
+await tenta('r338', 'o r338 em inglês', async ()=>{
+  SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 28, 15, 0);
+  LOCAL.mundo = 'terra'; localAbre(-23.55, -46.63); await ate(()=>LOCAL.on, 8000); LOCAL.tz = -10800; LOCAL.nuvemErro = true; LOCAL.agCache = null; await dorme(600);
+  localNoiteCard(); await dorme(700);
+  ok('r338', 'a porta da agenda está em inglês', /CALENDAR · THE NEXT 12 MONTHS FROM HERE/.test((document.getElementById('localcardagenda') || {}).textContent || ''));
+  document.getElementById('localcardagenda').click(); await ate(()=>!document.getElementById('lcagcalc') && document.querySelectorAll('#localcard .lc-alvo').length > 5, 20000);
+  { const tx = lePainel('#localcard'), pt = tx.filter(ptq), tudo = document.getElementById('localcard').textContent;
+    ok('r338', 'a agenda inteira está em inglês: o eclipse, as oposições, a ocultação, as chuvas e os meses', /THE SKY CALENDAR OF THIS PLACE/.test(tudo) && /PARTIAL SOLAR ECLIPSE/.test(tudo) && /the Moon covers 7\d% of the Sun/.test(tudo) && /JUPITER AT OPPOSITION/.test(tudo) && /THE MOON HIDES ANTARES/.test(tudo) && /disappears at 02:00 at the bright limb, reappears at 02:46 at the dark limb/.test(tudo) && /GEMINIDS · PEAK/.test(tudo) && /FEB 2027/.test(tudo) && /VENUS FAR FROM THE SUN/.test(tudo) && pt.length === 0, pt.length ? amostra(pt, 5) : tx.length + ' textos'); }
+  localCardFecha(); SIMT.data = Date.UTC(2027, 1, 27, 23, 0); await dorme(300); localNoiteCard(); await dorme(800);
+  { const tx = lePainel('#localcard'), pt = tx.filter(ptq), tudo = document.getElementById('localcard').textContent;
+    ok('r338', 'o ESTA NOITE com a ocultação está em inglês', /THE MOON HIDES TONIGHT · seen from this place/.test(tudo) && /WATCH IT VANISH IN THE TELESCOPE/.test(tudo) && pt.length === 0, pt.length ? amostra(pt, 4) : tx.length + ' textos'); }
+  localFecha(); await dorme(200); SIMT.data = Date.UTC(1997, 3, 1, 17, 0); localAbre(38.72, -9.14); await ate(()=>LOCAL.on, 8000); LOCAL.tz = 3600; LOCAL.nuvemErro = true; await dorme(500); localNoiteCard(); await dorme(800);
+  { const tx = lePainel('#localcard'), pt = tx.filter(ptq), tudo = document.getElementById('localcard').textContent;
+    ok('r338', 'o ESTA NOITE com o cometa está em inglês', /COMET TONIGHT · the brightness is an estimate/.test(tudo) && /Estimated magnitude -0\.\d\. Naked eye in a dark sky/.test(tudo) && pt.length === 0, pt.length ? amostra(pt, 4) : tx.length + ' textos'); }
+  SIMT.data = Date.UTC(1997, 3, 1, 20, 10); localCardFecha(); await dorme(500); localFicha('halebopp', 'corpo'); await dorme(300);
+  { const tudo = document.getElementById('localcard').textContent; ok('r338', 'a ficha do cometa no planetário diz o brilho de agora em inglês', /NOW, FROM HERE/.test(tudo) && /estimated magnitude -0\.\d · to the naked eye/.test(tudo) && /4\d° from the Sun · tail of about \d+°/.test(tudo), tudo.replace(/\s+/g, ' ').slice(0, 200)); }
+  localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();
+});
