@@ -387,11 +387,13 @@ body.touch .novit button{padding:8px 12px;font-size:9px}
 #locallbls .llbl.leg b{display:block;font-weight:400;font-size:9px;letter-spacing:3px;color:#bcd8ff}
 #locallbls .llbl.leg span{white-space:nowrap}
 #locallbls .llbl.emb{transform:translate(-50%,45%)}
+#locallbls .llbl.rad{color:#a8e0b8;font-size:8.5px}   /* r335 · o radiante de uma chuva de meteoros */
 /* r294 · de dia o texto escurece e ganha halo claro: legível no azul do céu (pedido dele) */
 #localpop.dia #locallbls .llbl{color:#182a4e;text-shadow:0 0 3px rgba(255,255,255,.9),0 0 7px rgba(255,255,255,.7)}
 #localpop.dia #locallbls .llbl.sol{color:#8a4a08} #localpop.dia #locallbls .llbl.lua{color:#4a4630} #localpop.dia #locallbls .llbl.pla{color:#1a3c7a}
 #localpop.dia #locallbls .llbl.est{color:#2c3f66} #localpop.dia #locallbls .llbl.con{color:#2f5285;opacity:.95} #localpop.dia #locallbls .llbl.hz{color:#b05a00}
 #localpop.dia #locallbls .llbl.leg{color:#2c3f66} #localpop.dia #locallbls .llbl.leg b{color:#1a3c7a}
+#localpop.dia #locallbls .llbl.rad{color:#1f5a35}
 #localcard{position:absolute;right:10px;bottom:10px;width:250px;max-height:62%;display:none;background:rgba(6,12,24,.92);border:1px solid var(--line2);padding:10px 12px;
   font-family:var(--mono);color:var(--ion);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 #localcard.on{display:flex;flex-direction:column}
@@ -407,6 +409,7 @@ body.touch .novit button{padding:8px 12px;font-size:9px}
 #localcard .lc-alvo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline;
   border-left:1px solid var(--line2);padding:3px 0 3px 8px;margin-bottom:7px}
 #localcard .lc-alvo.top{border-left-color:var(--amber)}
+#localcard .lc-alvo .ab{grid-column:1/3;display:flex;gap:6px;flex-wrap:wrap}   /* r335 · VER NO CÉU e LUNETA lado a lado */
 #localcard .lc-alvo .an{grid-column:1;font-size:10px;letter-spacing:2px;color:var(--txt)}
 #localcard .lc-alvo.top .an{color:var(--amber)}
 #localcard .lc-alvo .aq{grid-column:2;font-size:8px;letter-spacing:1.4px;color:var(--ion);text-align:right}
@@ -466,6 +469,7 @@ body.touch #localbussola{width:60px;height:60px} body.touch #localmapa{width:120
 #evtlista .evx:hover{color:var(--amber);border-color:var(--amber)}
 #evtlista .evx .evd{color:var(--ion);display:block;font-size:8.5px;letter-spacing:1.8px}
 #evtlista .evx.past{opacity:.55}
+#evtlista .evx.dup{border-left:2px solid var(--amber)} #evtlista .evx.dup .evd{color:var(--amber)}   /* r335 · sombra dupla ou tripla em Júpiter */
 #evtlista .evx .evpast{color:var(--dim2);font-style:normal}   /* r291 · o texto sai do CSS para traduzir */
 #evtlista .evvazio{font-family:var(--mono);font-size:9px;color:var(--dim2);padding:10px 4px;letter-spacing:1.5px}
 #evtpop .tpn{font-family:var(--mono);font-size:8.5px;letter-spacing:1.2px;color:var(--dim2);line-height:1.7}
@@ -1539,11 +1543,11 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até Andrômeda num zoom só. O botão no topo, ao lado do nome, alterna. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega. Nos dois, os planetas e as luas ficam onde estão de verdade na data do relógio, com os eixos e os anéis apontando para o lugar certo do céu, e as sombras também: a de uma lua no planeta, a da Lua na Terra num eclipse do Sol, a da Terra apagando a Lua.</p>
       <p><b>Botões ‹ ›</b> saltam entre planetas ou luas vizinhas<span class="kb">, assim como as setas do teclado</span>.</p>
       <p><b>≋ Camadas do mapa</b> (o ≋ do topo): cada classe numa linha só, com dois botões, LINHA (a órbita ou a rota) e OBJETO (o corpo inteiro, que leva a linha junto), e as camadas ao vivo da Terra na escala 1:1: satélites de verdade (CelesTrak), terremotos das últimas 24 h (USGS), a aurora (NOAA), os próximos lançamentos de foguete e, no zoom galáctico, o censo dos exoplanetas confirmados (NASA Exoplanet Archive), cada estrela com ENTRAR. Todas nascem desligadas.</p>
-      <p><b>◎ Planetário:</b> no card da Terra, de Marte ou da Lua: o céu daquele lugar na data do relógio, com 5 mil estrelas, o Sol, a Lua na fase certa, os planetas e os eclipses. Tocar em Júpiter abre a <b>LUNETA</b>, com as quatro luas ao lado dele. De Marte, Fobos e Deimos cruzam o céu. <b>ESTA NOITE</b> lista o que vale a pena olhar nas próximas horas (em Marte, também as próximas vezes em que as luas passam na frente do Sol), <b>ISS</b> as passagens da estação, <b>⛶</b> o mapa grande com busca de lugares<span class="touchonly">, <b>APONTAR</b> dirige o olhar pelos sensores do celular e <b>GPS</b> usa a sua posição</span>. <b>⧉</b> copia o link deste céu: lugar, direção do olhar e data.</p>
+      <p><b>◎ Planetário:</b> no card da Terra, de Marte ou da Lua: o céu daquele lugar na data do relógio, com 5 mil estrelas, o Sol, a Lua na fase certa, os planetas e os eclipses. Tocar num planeta abre a <b>LUNETA</b>: as luas de Júpiter, os anéis de Saturno com Titã, a fase de Vênus e de Mercúrio, o disco de Marte. Em época de chuva de meteoros o <b>RADIANTE</b> aparece no céu: tocar nele diz o pico e quantos esperar por hora. De Marte, Fobos e Deimos cruzam o céu. <b>ESTA NOITE</b> lista o que vale a pena olhar nas próximas horas (em Marte, também as próximas vezes em que as luas passam na frente do Sol), <b>ISS</b> as passagens da estação, <b>⛶</b> o mapa grande com busca de lugares<span class="touchonly">, <b>APONTAR</b> dirige o olhar pelos sensores do celular e <b>GPS</b> usa a sua posição</span>. <b>⧉</b> copia o link deste céu: lugar, direção do olhar e data.</p>
       <p><b>O Sol de hoje:</b> o card do Sol mostra os raios X das últimas 24 h medidos pelo satélite GOES, com cada explosão marcada: tocar numa delas leva o relógio ao pico. Abaixo vêm o ciclo solar e o radar de 27 dias, e ENTRAR no Sol mostra as manchas de hoje. Quando o Sol está agitado (tempestade geomagnética, de radiação ou uma explosão forte agora), um aviso aparece no fim do carregamento com <b>▸ VER O SOL</b>.</p>
       <p><b>◫ Comparar:</b> toque no botão do card, abra outro corpo e toque de novo: os dois lado a lado em escala real. <b>◉ Bancada:</b> até doze mundos girando juntos em escala, com grupos prontos, busca para acrescentar qualquer corpo, e ⧉ para copiar o link da sua bancada.</p>
       <p><b>▤ Registro de bordo:</b> a lista completa do catálogo, o que você já visitou, sua patente e as <b>⬡ conquistas</b>: cada uma vale 2 corpos na carreira. Busca e filtros por habitáveis, planetas, luas, estrelas, regiões, missões e onde já chegamos.</p>
-      <p><b>Relógio do sistema:</b> a data real corre no canto inferior esquerdo, com pause, a velocidade no » (do tempo real a 1 s = 1 mês) e o disquinho com a fase da Lua. O <b>◈</b> vai a qualquer data ou a um <b>evento do céu</b>: eclipses, oposições, estações, chuvas de meteoros, os lançamentos e os fenômenos das luas de Júpiter (escolher um leva a câmera até lá). Tudo no mapa segue o relógio, das órbitas ao planetário.</p>
+      <p><b>Relógio do sistema:</b> a data real corre no canto inferior esquerdo, com pause, a velocidade no » (do tempo real a 1 s = 1 mês) e o disquinho com a fase da Lua. O <b>◈</b> vai a qualquer data ou a um <b>evento do céu</b>: eclipses, oposições, estações, chuvas de meteoros, os lançamentos e os fenômenos das luas de Júpiter, com as sombras duplas até 2032 (escolher um leva a câmera até lá). Tudo no mapa segue o relógio, das órbitas ao planetário.</p>
       <p><b>≋ Linha do tempo</b> (o ≋ dentro do card): sondas, cometas, visitantes e o Apophis de 2029 seguem a trajetória real do JPL; as Apollo, as Luna e a Chang’e 4 refazem a viagem pela física, com os horários e os lugares dos relatórios oficiais, e Artemis I e II e a SLIM seguem a rota medida. Os planetas ficam na data certa, os marcos são clicáveis e a nave é acompanhada de perto. O <b>◉</b> da barra põe você dentro da nave: arraste para olhar em volta.</p>
       <p><b>Trava de centro:</b> selecionar um corpo no mapa faz a câmera orbitá-lo: dá para chegar perto de Saturno sem trocar de escala. ESC ou ✕ soltam.</p>
       <p><b>⌗ Modo foto:</b> esconde o painel inteiro para uma captura limpa<span class="touchonly">. Um toque longo na tela faz o mesmo</span><span class="kb"> (ou a tecla <b>P</b>)</span>.</p>
@@ -1763,6 +1767,7 @@ uniform sampler2D uTer; uniform float uTerOn;
 uniform sampler2D uLuz;
 uniform float uSpotOn; uniform vec2 uSpotPos; uniform float uSpotR; uniform vec3 uSpotCol;
 uniform float uSombraOn; uniform vec2 uSombraPos; uniform float uSombraR;
+uniform vec4 uSombraB[2];   /* r335 · a segunda e a terceira sombra: longitude, seno da latitude, raio, ligada */
 uniform float uMode;   /* 0 rocky · 1 gas · 2 haze · 3 earth · 4 earth2 · 5 haze2 (r319: quem escolhe o ramo agora é o define MODO, abaixo; o uniform fica por compatibilidade) */
 /* r319 · UM PROGRAMA POR MODO. O ramo era escolhido pelo uniform uMode em tempo de execução, então o compilador da
    placa montava os SEIS ramos (25 fbm de 5 oitavas desenrolados) num programa só: 42 s para compilar numa Radeon no
@@ -1920,6 +1925,17 @@ void main(){
     float umb = smoothstep(uSombraR*1.00, uSombraR*0.42, dS);
     col = mix(col, col*0.42, pen*0.60);
     col = mix(col, col*0.08, umb*0.94);
+  }
+  /* r335 · duas ou três luas com a sombra no disco ao mesmo tempo (em Júpiter acontece umas vinte vezes por ano com
+     duas, e com três uma ou duas vezes por década): a mesma conta para as outras duas */
+  for(int iS = 0; iS < 2; iS++){
+    vec4 sB = uSombraB[iS];
+    if(sB.w > 0.5){
+      float cB = sqrt(max(0.0, 1.0 - sB.y*sB.y));
+      float dB = acos(clamp(dot(sp, vec3(cB*cos(sB.x), sB.y, cB*sin(sB.x))), -1.0, 1.0));
+      col = mix(col, col*0.42, smoothstep(sB.z*1.75, sB.z*0.95, dB)*0.60);
+      col = mix(col, col*0.08, smoothstep(sB.z*1.00, sB.z*0.42, dB)*0.94);
+    }
   }
 
   /* calotas polares */
@@ -5950,6 +5966,7 @@ function planetMaterial(v){
     uLights:{value:0.0}, uCrater:{value:v.crater||0.0},
     uL:{value:LDIR.clone()}, uTime:{value:0}, uAmb:{value:0.10},
     uSombraOn:{value:0}, uSombraPos:{value:new THREE.Vector2()}, uSombraR:{value:0.05},
+    uSombraB:{value:[new THREE.Vector4(), new THREE.Vector4()]},   /* r335 */
     uTer:{value:null}, uTerOn:{value:0}, uLuz:{value:null}
   };
   /* r181 · terreal:1 (só a Terra) liga os continentes de verdade; os outros
@@ -7508,6 +7525,25 @@ function jupEventos(ms0, ms1){
   }
   return ev.sort((p, q)=>p.ini - q.ini);
 }
+/* r335 · AS SOMBRAS MÚLTIPLAS: dos fenômenos de uma janela, os trechos em que duas ou três luas têm a sombra no disco ao
+   mesmo tempo (o espetáculo que os almanaques anunciam). Devolve [{tipo:'so2', ids, n, ini, fim, tau, tri}]: ids os
+   índices das luas, n 2 ou 3, tri o trecho com as três ([ini, fim]) ou null */
+function jupDuplas(evs){
+  const pts = [], out = [];
+  for(const e of evs) if(e.tipo === 'so'){ pts.push([e.ini, 1, e]); pts.push([e.fim, -1, e]); }
+  pts.sort((a, b)=>a[0] - b[0] || a[1] - b[1]);
+  const ativos = new Set(); let g = null, emTri = false;
+  for(const p of pts){
+    if(p[1] > 0) ativos.add(p[2]); else ativos.delete(p[2]);
+    if(ativos.size >= 2){
+      if(!g) g = {tipo:'so2', ids:[], n:2, ini:p[0], fim:p[0], tau:p[2].tau, tri:null};
+      for(const e of ativos) if(g.ids.indexOf(e.i) < 0) g.ids.push(e.i);
+      if(ativos.size >= 3){ g.n = 3; if(!g.tri) g.tri = [p[0], p[0]]; emTri = true; }
+      else if(emTri){ g.tri[1] = p[0]; emTri = false; }
+    } else if(g){ if(emTri){ g.tri[1] = p[0]; emTri = false; } g.fim = p[0]; g.ids.sort(); out.push(g); g = null; }
+  }
+  return out;
+}
 /* ================= r334 · AS LUAS DE GALILEU NA LUNETA =================
    Júpiter no planetário era um ponto. A 6 graus de campo (o zoom fundo do r332) ele continua um ponto: o disco tem 45
    segundos de arco e Calisto se afasta no máximo 10 minutos. A LUNETA fecha o campo em meio grau e SEGUE Júpiter (o céu
@@ -7532,19 +7568,114 @@ function localJupLuas(ms, T, hz){
   }
   return {alt:a0.alt, az:a0.az, ang:2*Math.asin(G.R/dKm), poloAlt:ap.alt, poloAz:ap.az, tau, luas, sombras};
 }
-/* o campo da luneta: o lado MENOR da tela cobre 0,21 grau (uns 6 minutos de arco para cada lado: até Ganimedes na maior distância).
-   O campo da câmera é o vertical: em pé ele cresce com a proporção da tela, deitado fica em 0,21 e o disco não encolhe */
-function localLunetaCampo(){ return 0.21*Math.max(1, Math.min(2.6, (LOCAL.H || 1)/(LOCAL.W || 1))); }
-/* liga a luneta em Júpiter: o campo fechado nele, o olhar preso nele */
-function localLuneta(){
+/* ================= r335 · A LUNETA NOS OUTROS PLANETAS =================
+   O r334 abriu a luneta em Júpiter. Os outros quatro planetas do céu têm cada um a sua coisa de luneta: SATURNO os anéis
+   (com a abertura da data: de perfil em 2025, 27 graus em 2032) e Titã ao lado; VÊNUS e MERCÚRIO a fase, como a Lua
+   (Vênus é um crescente enorme perto da Terra e um disquinho cheio do outro lado do Sol); MARTE o disco com as manchas
+   e a calota na pose de verdade da data. A conta é uma só: o planeta no instante em que a luz saiu, o polo norte da IAU
+   e (em Marte) o meridiano zero levados para o horizonte do lugar, e o rumo do Sol VISTO DO PLANETA, que é o que faz a
+   fase: a luz do planetário vem do Sol do nosso céu, e serve para a Lua, mas não para um planeta do outro lado dele.
+   R o raio equatorial (km), f o achatamento, suave a largura do terminador, fem o gênero do nome (a legenda concorda);
+   as luas: [id, tamanho do ponto em pixels, brilho] */
+const LUNETA_P = {
+  mercurio:{R:2439.7, f:0, cor:0xb9aea0, suave:0.03, fem:0},
+  venus:{R:6051.8, f:0, cor:0xfdf3dc, suave:0.14, fem:1},
+  marte:{R:3396.2, f:0.00589, cor:0xffffff, suave:0.04, fem:0},
+  saturno:{R:60268, f:0.09796, cor:0xffffff, suave:0.06, fem:0, anel:1, luas:[['tita', 5.6, 1], ['reia', 4.2, 0.85], ['dione', 3.7, 0.75], ['tetis', 3.7, 0.75]]},
+};
+const LUNETA_ROT = {jupiter:'► LUNETA · VER AS LUAS DE JÚPITER', saturno:'► LUNETA · VER OS ANÉIS E TITÃ', venus:'► LUNETA · VER A FASE DE VÊNUS', marte:'► LUNETA · VER O DISCO DE MARTE', mercurio:'► LUNETA · VER A FASE DE MERCÚRIO'};
+/* o globo: a luz vem do rumo uL (o Sol visto do planeta, no quadro do horizonte) e a borda escurece um pouco; o lado da
+   noite é transparente (de dia o céu aparece atrás do crescente), menos em quem tem anel atrás para tampar */
+const LUNETA_VERT = 'varying vec2 vUv; varying vec3 vNw; varying vec3 vNv;\nvoid main(){ vUv = uv; vNw = normalize(mat3(modelMatrix)*normal); vNv = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }';
+const LUNETA_FRAG = 'uniform sampler2D uMap; uniform vec3 uL; uniform vec3 uCor; uniform float uSuave; uniform float uOpaco;\nvarying vec2 vUv; varying vec3 vNw; varying vec3 vNv;\nvoid main(){\n  vec3 c = uCor*texture2D(uMap, vUv).rgb;\n  float l = dot(normalize(vNw), uL);\n  float lit = smoothstep(-uSuave, uSuave*2.5, l)*(0.4 + 0.6*pow(max(l, 0.0), 0.5));\n  lit *= 0.62 + 0.38*pow(clamp(normalize(vNv).z, 0.0, 1.0), 0.5);\n  gl_FragColor = vec4(c*lit, max(uOpaco, clamp(lit*3.0, 0.0, 1.0)));\n}';
+/* os anéis de Saturno, em raios do planeta: C (1,24 a 1,53, tênue), B (até 1,95, o mais claro), a divisão de Cassini,
+   A (2,03 a 2,27, com a falha de Encke). O anel é desenhado em duas metades, a de trás antes do globo e a da frente
+   depois (uLado), e a sombra do globo cai na metade de trás (uS é o rumo do Sol no quadro do anel) */
+const LUNETA_ANEL_VERT = 'varying vec3 vP;\nvoid main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }';
+const LUNETA_ANEL_FRAG = 'uniform vec2 uV; uniform float uLado; uniform vec3 uS;\nvarying vec3 vP;\nvoid main(){\n  if(dot(vP.xz, uV)*uLado < 0.0) discard;\n  float r = length(vP.xz);\n  float c = smoothstep(1.235, 1.26, r)*(1.0 - smoothstep(1.515, 1.53, r))*0.20;\n  float b = smoothstep(1.52, 1.545, r)*(1.0 - smoothstep(1.94, 1.955, r))*(0.80 + 0.15*smoothstep(1.6, 1.9, r));\n  float a = smoothstep(2.02, 2.035, r)*(1.0 - smoothstep(2.255, 2.27, r))*0.62;\n  a *= 1.0 - 0.5*smoothstep(2.205, 2.212, r)*(1.0 - smoothstep(2.218, 2.225, r));\n  float al = max(c, max(b, a));\n  if(al < 0.01) discard;\n  vec3 cor = mix(vec3(0.62, 0.56, 0.46), vec3(0.93, 0.87, 0.72), smoothstep(0.15, 0.9, al));\n  float ps = dot(vP, uS);\n  if(ps < 0.0 && length(vP - ps*uS) < 0.96) cor *= 0.10;\n  gl_FragColor = vec4(cor, al);\n}';
+const _plP = {x:0, y:0, z:0, nx:0, ny:0, nz:1}, _plG = {};
+/* um planeta para a luneta: hz leva um vetor da eclíptica J2000 ao horizonte do lugar, hzQ um vetor equatorial J2000.
+   Devolve a direção e o tamanho, a fase, B (a latitude da Terra vista de lá: a abertura dos anéis, o polo virado para
+   cá), o polo e o meridiano zero como rumos no céu, o rumo do Sol visto de lá e as luas */
+function localPlanLuneta(id, ms, T, hz, hzQ){
+  const K = LUNETA_P[id], pi = POLOS_IAU[id]; if(!K || !pi || !T) return null;
+  let P = localKepler(id, ms), tau = 0; if(!P) return null;
+  for(let k = 0; k < 2; k++){ tau = Math.hypot(P.x - T.x, P.y - T.y, P.z - T.z)*SB_UA_KM/LUZ_KMS*1000; P = localKepler(id, ms - tau); }
+  const dx = P.x - T.x, dy = P.y - T.y, dz = P.z - T.z, dUA = Math.hypot(dx, dy, dz), rS = Math.hypot(P.x, P.y, P.z);
+  const a0 = pi.a0*D2R, d0 = pi.d0*D2R, e = 23.4392911*D2R, ce = Math.cos(e), se = Math.sin(e);
+  const zx = Math.cos(d0)*Math.cos(a0), zy = Math.cos(d0)*Math.sin(a0), zz = Math.sin(d0);   /* o polo norte, equatorial J2000 */
+  let mx = -Math.sin(a0), my = Math.cos(a0), mz = 0;                                          /* sem mapa, qualquer rumo no equador serve */
+  if(id === 'marte'){ const Rm = localRotMundo(LOCAL_MUNDOS.marte, ms - tau), M = Rm.P, cw = Math.cos(Rm.W), sw = Math.sin(Rm.W); mx = M[0]*cw + M[3]*sw; my = M[1]*cw + M[4]*sw; mz = M[2]*cw + M[5]*sw; }   /* o meridiano zero na hora em que a luz saiu */
+  const qx = dx, qy = dy*ce - dz*se, qz = dy*se + dz*ce;                                      /* Terra -> planeta, equatorial */
+  const hp = hz(dx, dy, dz);
+  const o = {id, alt:hp.alt, az:hp.az, ang:2*Math.asin(K.R/(dUA*SB_UA_KM)), d:dUA, fase:(1 + (P.x*dx + P.y*dy + P.z*dz)/(rS*dUA))/2, tau,
+    B:Math.asin(Math.max(-1, Math.min(1, -(zx*qx + zy*qy + zz*qz)/dUA)))/D2R, polo:hzQ(zx, zy, zz), pm:hzQ(mx, my, mz), luz:hz(-P.x, -P.y, -P.z), luas:[]};
+  if(K.luas){
+    const G = SOMBRA_DONOS[id], n = sombraPolo(id), sx = dx/dUA, sy = dy/dUA, sz = dz/dUA, ux = P.x/rS, uy = P.y/rS, uz = P.z/rS, dSol = rS*SB_UA_KM;
+    for(const L of K.luas){
+      if(!luaJPL(L[0], ms - tau, _plP)) continue;
+      const a = hz(dx + _plP.x/SB_UA_KM, dy + _plP.y/SB_UA_KM, dz + _plP.z/SB_UA_KM); let b = 0;
+      sombraGeo(G, n, ux, uy, uz, _plP.x, _plP.y, _plP.z, _plG); if(!_plG.toca && _plG.fundo > 0 && _plG.b < G.R - _plG.fundo*(SOL_KM - G.R)/dSol) b |= 2;
+      sombraGeo(G, n, sx, sy, sz, _plP.x, _plP.y, _plP.z, _plG); if(_plG.toca) b |= 4; else if(_plG.fundo > 0 && _plG.b < G.R) b |= 8;
+      o.luas.push({id:L[0], nome:ALLBODIES[L[0]] ? ALLBODIES[L[0]].name : L[0].toUpperCase(), alt:a.alt, az:a.az, bits:b, px:L[1], op:L[2]});
+    }
+  }
+  return o;
+}
+/* o que a legenda diz embaixo do disco */
+function localLunetaEstado(A){
+  const K = LUNETA_P[A.id], seg = A.ang/D2R*3600, out = [], num = s=>(typeof LANG !== 'undefined' && LANG === 'en') ? s : s.replace('.', ',');
+  if(K.anel){
+    const b = Math.abs(A.B);
+    out.push(b < 1.5 ? t('ANÉIS DE PERFIL') : t('ANÉIS ABERTOS') + ' ' + Math.round(b) + '° · ' + t(A.B > 0 ? 'A FACE NORTE' : 'A FACE SUL'));
+    for(const q of A.luas) if(q.bits) out.push(q.nome + ' ' + t((q.bits & 4) ? 'NA FRENTE DO DISCO' : 'ESCONDIDA'));
+  } else {
+    out.push(Math.round(A.fase*100) + '% ' + t(K.fem ? 'ILUMINADA' : 'ILUMINADO'));
+    out.push(t('DISCO DE') + ' ' + num(seg < 10 ? seg.toFixed(1) : seg.toFixed(0)) + '″');
+    if(A.id === 'marte') out.push(t(A.B > 0 ? 'POLO NORTE VIRADO PARA CÁ' : 'POLO SUL VIRADO PARA CÁ'));
+  }
+  return out;
+}
+/* a pele do globo da luneta (uma textura por planeta, feita na primeira vez) */
+function localLunetaPele(id){
+  const U = LOCAL.lun, K = LUNETA_P[id]; if(!U || U.pele === id) return;
+  let tx = U.tex[id];
+  if(!tx){
+    if(id === 'marte' && typeof texturaMarte === 'function'){ tx = new THREE.CanvasTexture(texturaMarte().image); }
+    else {
+      const cv = document.createElement('canvas'); cv.width = 8; cv.height = 64; const g = (typeof ctx2dCPU === 'function') ? ctx2dCPU(cv) : cv.getContext('2d');
+      const faixas = id === 'saturno' ? ['#b7a67f', '#d6c79c', '#e3d4ae', '#d8c79d', '#cdb88a', '#e9dcb8', '#dccb9f', '#c7b085', '#e2d3aa', '#d3c193', '#cbb88c', '#b3a27c'] : ['#ffffff'];
+      faixas.forEach((cor, i)=>{ g.fillStyle = cor; g.fillRect(0, Math.round(i*64/faixas.length), 8, Math.ceil(64/faixas.length) + 1); });
+      tx = new THREE.CanvasTexture(cv);
+    }
+    tx.magFilter = THREE.LinearFilter; tx.minFilter = THREE.LinearFilter; tx.generateMipmaps = false; U.tex[id] = tx;
+  }
+  const u = U.mat.uniforms; u.uMap.value = tx; u.uCor.value.setHex(K.cor); u.uSuave.value = K.suave; u.uOpaco.value = K.anel ? 1 : 0; U.pele = id;
+}
+/* o campo da luneta. O campo da câmera é o VERTICAL: em pé ele cresce com a proporção da tela, deitado não, e o disco não
+   encolhe. Júpiter: o lado MENOR da tela cobre 0,21 grau (6 minutos de arco para cada lado: até Ganimedes na maior
+   distância). Saturno: 0,12 grau (Titã chega a 3 minutos). Os sem lua: o disco ocupa um sétimo do lado menor */
+function localLunetaCampo(id, ang){
+  const k = Math.max(1, Math.min(2.6, (LOCAL.H || 1)/(LOCAL.W || 1)));
+  if(!id || id === 'jupiter') return 0.21*k;
+  if(id === 'saturno') return 0.12*k;
+  return Math.max(0.01, Math.min(0.12, (ang || 0)/D2R*7))*k;
+}
+/* liga a luneta num planeta: o campo fechado nele, o olhar preso nele. Sem id (o botão do r334) é Júpiter */
+function localLuneta(id){
+  if(typeof id !== 'string' || !(id === 'jupiter' || LUNETA_P[id])) id = 'jupiter';
   if(LOCAL.mundo && LOCAL.mundo !== 'terra') return;
-  LOCAL.querJup = true; const C = localCalcMundo(SIMT.data, LOCAL.lat, LOCAL.lon); LOCAL.querJup = false;   /* a conta das luas só roda quando alguém pede */
-  if(!C.jup || C.jup.alt < 0.02){ showHint(t('JÚPITER ESTÁ ABAIXO DO HORIZONTE NESTA HORA')); return; }
+  if(id === 'jupiter') LOCAL.querJup = true; else LOCAL.querLun = id;   /* a conta só roda quando alguém pede */
+  const C = localCalcMundo(SIMT.data, LOCAL.lat, LOCAL.lon); LOCAL.querJup = false; LOCAL.querLun = null;
+  const A = id === 'jupiter' ? C.jup : C.lun, nome = ALLBODIES[id] ? ALLBODIES[id].name : id.toUpperCase();
+  if(!A || A.alt < 0.02){ showHint(nome + ' ' + t('ESTÁ ABAIXO DO HORIZONTE NESTA HORA')); return; }
   if(LOCAL.sens) localSensores(false);
-  LOCAL.segue = 'jupiter'; LOCAL.fov = localLunetaCampo(); LOCAL.az = C.jup.az/D2R; LOCAL.alt = C.jup.alt/D2R;
+  LOCAL.segue = id; LOCAL.fov = localLunetaCampo(id, A.ang); LOCAL.fovMin = id === 'jupiter' ? 0.12 : LOCAL.fov/3;
+  LOCAL.az = A.az/D2R; LOCAL.alt = A.alt/D2R;
   if(LOCAL.cam){ LOCAL.cam.fov = LOCAL.fov; LOCAL.cam.updateProjectionMatrix(); }
   LOCAL.ultimo = 0; localCardFecha();
-  showHint(t('LUNETA EM JÚPITER · a roda ou a pinça aproximam e afastam, arrastar solta'));
+  showHint(t('LUNETA EM') + ' ' + nome + ' · ' + t('a roda ou a pinça aproximam e afastam, arrastar solta'));
+  if(typeof anlEvento === 'function') anlEvento('luneta', {corpo:id});
 }
 /* ================= r332 · FOBOS E DEIMOS NO CÉU DE MARTE =================
    O r308 deixou as duas de fora por falta de âncora; o r330 deu a posição real delas (luaJPL). Vistas do chão são dois
@@ -7677,7 +7808,7 @@ function planetarioAbreLink(s){
   const mundo = LOCAL_MUNDOS[p[0]] ? p[0] : 'terra';
   const num = (x, d)=>{ const n = parseFloat(x); return isFinite(n) ? n : d; };
   const lat = num(p[1], LOCAL_MUNDOS[mundo].sitio[0]), lon = num(p[2], LOCAL_MUNDOS[mundo].sitio[1]);
-  const az = num(p[3], LOCAL.az), alt = num(p[4], LOCAL.alt), fov = Math.max(LOCAL.segue ? 0.12 : 6, Math.min(100, num(p[5], LOCAL.fov)));
+  const az = num(p[3], LOCAL.az), alt = num(p[4], LOCAL.alt), fov = Math.max(LOCAL.segue ? (LOCAL.fovMin || 0.12) : 6, Math.min(100, num(p[5], LOCAL.fov)));
   const ms = p[6] ? parseInt(p[6], 36) : NaN;
   if(isFinite(ms) && ms > 0){ SIMT.data = ms; SIMT.vel = 'seg'; SIMT.pausado = false; if(typeof simClockUI === 'function') simClockUI(); }
   LOCAL.mundo = mundo; LOCAL.tz = undefined; LOCAL.nuvem = null; LOCAL.nuvemErro = false;
@@ -7737,8 +7868,12 @@ function localCalc(ms, lat, lon){
     planetas.push({id, nome:ALLBODIES[id] ? ALLBODIES[id].name : id.toUpperCase(), alt:hz.alt, az:hz.az, d, fase});
   }
   /* r334 · Júpiter e as luas de Galileu para a luneta (só quando alguém olha de perto: a conta custa quatro luas a mais por quadro) */
-  const jup = (terra && (LOCAL.segue === 'jupiter' || LOCAL.fov < 3 || LOCAL.querJup)) ? localJupLuas(ms, terra, (x, y, z)=>{ const d = Math.hypot(x, y, z), q = localEquat(Math.atan2(y, x), Math.asin(z/d), 23.4392911*D2R); return localAltAzPrec(q.ra, q.dec, lst, φ, PM); }) : null;
-  return {lst, eps, PM, sol:{alt:hs.alt, az:hs.az, ang:angSol, ra:qs.ra, dec:qs.dec}, lua:{alt:hl.alt, az:hl.az, ang:angLua, ilum:(1 - Math.cos(sepSL))/2, eclLunar, eclSolar, sepSL}, planetas, jup};
+  const hzE = (x, y, z)=>{ const d = Math.hypot(x, y, z), q = localEquat(Math.atan2(y, x), Math.asin(z/d), 23.4392911*D2R); return localAltAzPrec(q.ra, q.dec, lst, φ, PM); };
+  const jup = (terra && (LOCAL.segue === 'jupiter' || LOCAL.fov < 3 || LOCAL.querJup)) ? localJupLuas(ms, terra, hzE) : null;
+  /* r335 · o planeta que está na luneta (Saturno, Vênus, Marte, Mercúrio): só enquanto ela está nele, ou por pedido */
+  const idLun = LOCAL.querLun || ((LOCAL.segue && LOCAL.segue !== 'jupiter') ? LOCAL.segue : null);
+  const lun = (terra && idLun && LUNETA_P[idLun]) ? localPlanLuneta(idLun, ms, terra, hzE, (x, y, z)=>localAltAzPrec(Math.atan2(y, x), Math.asin(z/Math.hypot(x, y, z)), lst, φ, PM)) : null;
+  return {lst, eps, PM, sol:{alt:hs.alt, az:hs.az, ang:angSol, ra:qs.ra, dec:qs.dec}, lua:{alt:hl.alt, az:hl.az, ang:angLua, ilum:(1 - Math.cos(sepSL))/2, eclLunar, eclSolar, sepSL}, planetas, jup, lun};
 }
 /* a seleção do lugar no mapa: satélites e tremores somem, sobra a Terra; tocar nela abre o céu */
 function localSelecao(liga){
@@ -7811,6 +7946,7 @@ function localFecha(){ if(LOCAL.sens) localSensores(false); if(LOCAL.segue){ LOC
 function localCardFecha(){ const el = document.getElementById('localcard'); if(el) el.classList.remove('on'); }
 function localFicha(id, tipo){
   const el = document.getElementById('localcard'); if(!el) return;
+  if(tipo === 'chuva'){ localFichaChuva(id); return; }   /* r335 · o radiante de uma chuva de meteoros */
   let b = null;
   if(tipo === 'estrela') b = fichaEstrela(id);
   else if(tipo === 'constel'){ const f = CEU_FICHA[id]; if(f) b = Object.assign({name:(CEU_LINHAS[id] ? CEU_LINHAS[id].nome : id.toUpperCase())}, f); }
@@ -7819,10 +7955,10 @@ function localFicha(id, tipo){
   const quick = (b.quick || []).slice(0, 6);
   el.innerHTML = '<div class="popscroll"><div class="lc-eye"><span>' + esc(tpal(b.desig || '')) + '</span><button id="localcardx">✕</button></div><h3>' + esc(t(b.name || id)) + '</h3><div class="lc-kind">' + esc(t(b.kind || '')) + '</div>'
     + '<div class="lc-q">' + quick.map(q=>'<div><div class="k">' + esc(t(q[0])) + '</div><div class="v">' + esc(q[1]) + '</div></div>').join('') + '</div>'
-    + ((id === 'jupiter' && tipo === 'corpo' && (!LOCAL.mundo || LOCAL.mundo === 'terra')) ? '<button class="lc-go" id="localcardlun">' + t('► LUNETA · VER AS LUAS DE JÚPITER') + '</button>' : '')   /* r334 */
+    + ((tipo === 'corpo' && LUNETA_ROT[id] && (!LOCAL.mundo || LOCAL.mundo === 'terra')) ? '<button class="lc-go" id="localcardlun">' + t(LUNETA_ROT[id]) + '</button>' : '')   /* r334 · r335: os cinco planetas */
     + '<button class="lc-go" id="localcardgo">' + t('► ABRIR A FICHA NO MAPA') + '</button></div>';
   el.classList.add('on');
-  { const bl = document.getElementById('localcardlun'); if(bl) bl.addEventListener('click', localLuneta); }
+  { const bl = document.getElementById('localcardlun'); if(bl) bl.addEventListener('click', ()=>localLuneta(id)); }
   document.getElementById('localcardx').addEventListener('click', localCardFecha);
   document.getElementById('localcardgo').addEventListener('click', ()=>{ localFecha(); ACTION(tipo === 'estrela' ? 'estrela' : (tipo === 'constel' ? 'constel' : 'focus'), id); });
 }
@@ -7949,6 +8085,24 @@ function localMonta(){
     const lj = JUP_LUAS.map(()=>{ const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_DOT, color:0xfff2dc, transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending})); sp.visible = false; sp.renderOrder = 6; sc.add(sp); return sp; });
     const sj = JUP_LUAS.map(()=>{ const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_DOT, color:0x000000, transparent:true, opacity:0.92, depthWrite:false, depthTest:false})); sp.visible = false; sp.renderOrder = 7; sc.add(sp); return sp; });
     LOCAL.jup = {mesh:mj, luas:lj, sombras:sj, y:new THREE.Vector3(0, 1, 0), v:new THREE.Vector3()}; }
+  /* r335 · os outros planetas na luneta: um globo com a luz do Sol de lá, os anéis em duas metades (a de trás antes do
+     globo, a da frente depois: a 600 de distância o buffer de profundidade não separa um do outro) e quatro pontos de lua */
+  { const matG = new THREE.ShaderMaterial({vertexShader:LUNETA_VERT, fragmentShader:LUNETA_FRAG, transparent:true, depthWrite:false,
+      uniforms:{uMap:{value:null}, uL:{value:new THREE.Vector3(0, 0, 1)}, uCor:{value:new THREE.Color(0xffffff)}, uSuave:{value:0.05}, uOpaco:{value:0}}});
+    const esf = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), matG); esf.renderOrder = 4;
+    const anG = new THREE.RingGeometry(1.2, 2.3, 128, 1); anG.rotateX(-Math.PI/2);
+    const anM = lado=>new THREE.ShaderMaterial({vertexShader:LUNETA_ANEL_VERT, fragmentShader:LUNETA_ANEL_FRAG, transparent:true, depthWrite:false, side:THREE.DoubleSide,
+      uniforms:{uV:{value:new THREE.Vector2(1, 0)}, uLado:{value:lado}, uS:{value:new THREE.Vector3(0, 0, 1)}}});
+    const anT = new THREE.Mesh(anG, anM(-1)), anF = new THREE.Mesh(anG, anM(1)); anT.renderOrder = 3; anF.renderOrder = 5;
+    const grp = new THREE.Object3D(); grp.add(anT); grp.add(esf); grp.add(anF); grp.visible = false; sc.add(grp);
+    const lp = [0, 1, 2, 3].map(()=>{ const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_DOT, color:0xfff2dc, transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending})); sp.visible = false; sp.renderOrder = 6; sc.add(sp); return sp; });
+    LOCAL.lun = {grp, esf, mat:matG, anT, anF, luas:lp, tex:{}, pele:null, bz:new THREE.Vector3(), v:new THREE.Vector3(), q:new THREE.Quaternion(), m4:new THREE.Matrix4()}; }
+  /* r335 · a marca do radiante de uma chuva de meteoros: oito tracinhos saindo de um ponto vazio, do mesmo tamanho na tela em qualquer zoom */
+  { const cr = document.createElement('canvas'); cr.width = cr.height = 64; const gr = (typeof ctx2dCPU === 'function') ? ctx2dCPU(cr) : cr.getContext('2d');
+    gr.strokeStyle = '#c4f0d0'; gr.lineWidth = 2.4; gr.lineCap = 'round';
+    for(let k = 0; k < 8; k++){ const a = k*Math.PI/4 + 0.2, r0 = (k % 2) ? 13 : 10, r1 = (k % 2) ? 24 : 30; gr.beginPath(); gr.moveTo(32 + Math.cos(a)*r0, 32 + Math.sin(a)*r0); gr.lineTo(32 + Math.cos(a)*r1, 32 + Math.sin(a)*r1); gr.stroke(); }
+    const tr = new THREE.CanvasTexture(cr);
+    LOCAL.rad = [0, 1, 2, 3].map(()=>{ const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tr, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, opacity:0.8})); sp.visible = false; sc.add(sp); return sp; }); LOCAL.radVis = []; }
   /* r298 · a faixa da Via Lactea no quadro EQUATORIAL, girada por matriz a cada quadro (a mesma conta das estrelas) */
   if(!LOCAL.via){
     const via = viaLacteaPontos(sc, (ra, dec)=>{ const r = ra*D2R, d = dec*D2R; return new THREE.Vector3(Math.cos(d)*Math.cos(r), Math.cos(d)*Math.sin(r), Math.sin(d)).multiplyScalar(720); }, QLOW ? 4.5 : 5.5, 0.085);
@@ -7963,7 +8117,7 @@ function localMonta(){
   cv.addEventListener('pointerdown', e=>{ dedos.set(e.pointerId, {x:e.clientX, y:e.clientY}); if(dedos.size === 2){ const p = [...dedos.values()]; pinca = {d0:Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), fov0:LOCAL.fov}; drag = null; return; } drag = {x:e.clientX, y:e.clientY, az:LOCAL.az, alt:LOCAL.alt, mexeu:false, off:LOCAL.sensOff || 0}; try{ cv.setPointerCapture(e.pointerId); }catch(er){} });
   cv.addEventListener('pointermove', e=>{
     if(dedos.has(e.pointerId)) dedos.set(e.pointerId, {x:e.clientX, y:e.clientY});
-    if(pinca && dedos.size === 2){ const p = [...dedos.values()]; const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); LOCAL.fov = Math.max(LOCAL.segue ? 0.12 : 6, Math.min(100, pinca.fov0*pinca.d0/Math.max(20, d))); cam.fov = LOCAL.fov; cam.updateProjectionMatrix(); LOCAL.ultimo = 0; return; }   /* r289 · a pinça muda o campo no toque */
+    if(pinca && dedos.size === 2){ const p = [...dedos.values()]; const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); LOCAL.fov = Math.max(LOCAL.segue ? (LOCAL.fovMin || 0.12) : 6, Math.min(100, pinca.fov0*pinca.d0/Math.max(20, d))); cam.fov = LOCAL.fov; cam.updateProjectionMatrix(); LOCAL.ultimo = 0; return; }   /* r289 · a pinça muda o campo no toque */
     if(!drag) return; const k = LOCAL.fov/Math.max(300, wrap.clientWidth);
     if(Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6){ drag.mexeu = true; if(LOCAL.segue){ LOCAL.segue = null; if(LOCAL.fov < 6){ LOCAL.fov = 6; cam.fov = 6; cam.updateProjectionMatrix(); } } }   /* r334 · arrastar solta a luneta e devolve o campo do planetário */
     if(LOCAL.sens){ LOCAL.sensOff = drag.off - (e.clientX - drag.x)*k; LOCAL.ultimo = 0; return; }   /* r297 · com os sensores no comando, o arrasto de lado corrige a bússola */
@@ -7978,7 +8132,7 @@ function localMonta(){
   document.getElementById('lmgcv').addEventListener('click', e=>{ const r = e.currentTarget.getBoundingClientRect(); const lon = ((e.clientX - r.left)/r.width - 0.5)*360, lat = (0.5 - (e.clientY - r.top)/r.height)*180; localVaiPara(Math.max(-89.9, Math.min(89.9, lat)), lon); localMapaGrande(false); });
   /* os índices das estrelas do catálogo pequeno por id (rótulos, constelações) */
   LOCAL.idxDe = idxDe; LOCAL.consIdx = {}; for(const k in CEU_LINHAS){ const st = new Set(); for(const sg of CEU_LINHAS[k].seg){ if(idxDe[sg[0]] !== undefined) st.add(idxDe[sg[0]]); if(idxDe[sg[1]] !== undefined) st.add(idxDe[sg[1]]); } LOCAL.consIdx[k] = [...st]; }
-  cv.addEventListener('wheel', e=>{ e.preventDefault(); LOCAL.fov = Math.max(LOCAL.segue ? 0.12 : 6, Math.min(100, LOCAL.fov*(e.deltaY > 0 ? 1.1 : 0.91))); cam.fov = LOCAL.fov; cam.updateProjectionMatrix(); LOCAL.ultimo = 0; }, {passive:false});
+  cv.addEventListener('wheel', e=>{ e.preventDefault(); LOCAL.fov = Math.max(LOCAL.segue ? (LOCAL.fovMin || 0.12) : 6, Math.min(100, LOCAL.fov*(e.deltaY > 0 ? 1.1 : 0.91))); cam.fov = LOCAL.fov; cam.updateProjectionMatrix(); LOCAL.ultimo = 0; }, {passive:false});
   window.addEventListener('resize', localResize);
 }
 function localResize(){
@@ -8101,6 +8255,94 @@ function localHora(ms){
   return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
 }
 function localHoraSufixo(){ return LOCAL.tz === undefined ? ' UTC' : ''; }
+/* ================= r335 · OS RADIANTES DAS CHUVAS DE METEOROS =================
+   Os eventos do céu já diziam o DIA de cada chuva; faltava o que interessa a quem vai para fora de casa: de onde os
+   meteoros saem, a que horas esse ponto sobe DESTE lugar, quantos dá para esperar e se a Lua atrapalha. Os números são
+   os da lista de trabalho da International Meteor Organization (Meteor Shower Calendar 2026, tabela 5): lam é a
+   longitude do Sol no pico (equinócio J2000: é ela que marca o pico, e por isso ele cai em horas diferentes a cada ano),
+   ra/dec o radiante no pico, zhr a taxa com o radiante no zênite e céu escuro, v a velocidade, r o índice de população
+   (quanto a contagem cai por magnitude perdida), a os dias de atividade em volta do pico. b é a queda da taxa por grau
+   de longitude do Sol longe do pico (Jenniskens 1994): as Quadrântidas duram horas, as Táuridas semanas.
+   HONESTO: taxa de meteoro é estimativa (o pico de verdade varia de ano para ano, e a cidade apaga quase tudo); o
+   radiante anda um grau por dia e aqui ele acompanha o Sol na eclíptica, o que é exato no pico e aproximado longe dele */
+const CHUVAS_MET = [
+  {id:'quadrantidas', nome:'QUADRÂNTIDAS', pai:null, de:'Poeira do asteroide 2003 EH1', em:'no Boieiro, perto do cabo da Ursa Maior', lam:283.15, ra:230, dec:49, zhr:80, v:41, r:2.1, b:2.5, a:[-6, 9]},
+  {id:'liridas', nome:'LÍRIDAS', pai:'thatcher', em:'na Lira, ao lado de Vega', lam:32.32, ra:271, dec:34, zhr:18, v:49, r:2.1, b:0.22, a:[-8, 8]},
+  {id:'etaaquaridas', nome:'ETA AQUÁRIDAS', pai:'halley', em:'em Aquário', lam:45.5, ra:338, dec:-1, zhr:50, v:66, r:2.4, b:0.08, a:[-17, 22]},
+  {id:'perseidas', nome:'PERSEIDAS', pai:'swift', em:'em Perseu, ao lado de Cassiopeia', lam:140.0, ra:48, dec:58, zhr:100, v:59, r:2.2, b:0.35, a:[-27, 11]},
+  {id:'draconidas', nome:'DRACÔNIDAS', pai:'giacobini', em:'na cabeça do Dragão', lam:195.4, ra:262, dec:54, zhr:5, v:20, r:2.6, b:7, a:[-3, 1]},
+  {id:'orionidas', nome:'ORIÔNIDAS', pai:'halley', em:'em Órion, acima de Betelgeuse', lam:208, ra:95, dec:16, zhr:20, v:66, r:2.5, b:0.12, a:[-19, 17]},
+  {id:'tauridas', nome:'TÁURIDAS', pai:'encke', em:'no Touro, perto das Plêiades', lam:230, ra:58, dec:22, zhr:5, v:29, r:2.3, b:0.03, a:[-23, 28]},
+  {id:'leonidas', nome:'LEÔNIDAS', pai:'tempeltuttle', em:'na foice do Leão', lam:235.27, ra:152, dec:22, zhr:15, v:71, r:2.5, b:0.39, a:[-11, 13]},
+  {id:'geminidas', nome:'GEMÍNIDAS', pai:'faetonte', em:'em Gêmeos, ao lado de Castor', lam:262.2, ra:112, dec:33, zhr:150, v:35, r:2.6, b:0.59, a:[-10, 6]},
+  {id:'ursideas', nome:'URSÍDEAS', pai:'tuttle', em:'na Ursa Menor, perto de Kochab', lam:270.7, ra:217, dec:76, zhr:10, v:33, r:2.8, b:0.61, a:[-5, 4]},
+];
+/* a longitude do Sol no equinócio J2000 (graus): a aparente da data sem a aberração, menos a precessão desde 2000 */
+function solLonJ2000(ms){ const T = (localJD(ms) - 2451545)/36525; return (((localSol(ms).lam/D2R + 0.00569 - 1.396971*T - 0.0003086*T*T) % 360) + 360) % 360; }
+/* o pico mais perto de ms: o instante em que o Sol chega à longitude da chuva */
+function chuvaPico(c, ms){
+  let tt = ms;
+  for(let k = 0; k < 8; k++){ const d = ((c.lam - solLonJ2000(tt) + 540) % 360) - 180; tt += d/0.98565*86400000; if(Math.abs(d) < 1e-5) break; }
+  return tt;
+}
+const _chC = {k:-1, l:[]};
+/* as chuvas em atividade na data (guardado por hora do relógio) */
+function chuvasAtivas(ms){
+  const k = Math.floor(ms/3600000); if(_chC.k === k) return _chC.l;
+  const l = [];
+  for(const c of CHUVAS_MET){ const p = chuvaPico(c, ms), d = (ms - p)/86400000; if(d >= c.a[0] && d <= c.a[1]) l.push({c, pico:p}); }
+  _chC.k = k; _chC.l = l; return l;
+}
+/* o radiante na data (ra, dec J2000, radianos): o do pico, andando com o Sol ao longo da eclíptica */
+function chuvaRadiante(c, ms){
+  const e = 23.4392911*D2R;
+  if(c._l === undefined){ const a = c.ra*D2R, d = c.dec*D2R; c._b = Math.asin(Math.sin(d)*Math.cos(e) - Math.cos(d)*Math.sin(e)*Math.sin(a)); c._l = Math.atan2(Math.sin(a)*Math.cos(e) + Math.tan(d)*Math.sin(e), Math.cos(a)); }
+  return localEquat(c._l + (((solLonJ2000(ms) - c.lam + 540) % 360) - 180)*D2R, c._b, e);
+}
+/* quantos por hora: a taxa do dia (zhr), a de um céu escuro com o radiante nessa altura (escuro) e a que sobra com a Lua
+   (a Lua cheia e alta tira umas duas magnitudes e meia do céu; cada magnitude perdida divide a contagem por r) */
+function chuvaTaxa(c, ms, alt, luaIlum, luaAlt){
+  const dl = Math.abs(((solLonJ2000(ms) - c.lam + 540) % 360) - 180), zhr = c.zhr*Math.pow(10, -c.b*dl);
+  if(alt <= 0) return {zhr, escuro:0, taxa:0};
+  const escuro = zhr*Math.sin(alt), perda = luaAlt > 0 ? 2.5*Math.pow(luaIlum, 1.5)*Math.min(1, 0.35 + Math.sin(luaAlt)) : 0;
+  return {zhr, escuro, taxa:escuro*Math.pow(c.r, -perda)};
+}
+/* a chuva vista de um lugar num instante */
+function chuvaResumo(c, ms, lat, lon){
+  const C = localCalc(ms, lat, lon), q = chuvaRadiante(c, ms), hz = localAltAzPrec(q.ra, q.dec, C.lst, lat*D2R, C.PM), tx = chuvaTaxa(c, ms, hz.alt, C.lua.ilum, C.lua.alt);
+  return {alt:hz.alt, az:hz.az, zhr:tx.zhr, escuro:tx.escuro, taxa:tx.taxa, sol:C.sol.alt, luaIlum:C.lua.ilum, luaAlt:C.lua.alt};
+}
+/* a melhor hora de uma janela: céu escuro (Sol 12 graus abaixo do horizonte) e o radiante acima de 5 graus */
+function chuvaMelhor(c, ms0, ms1, lat, lon){
+  let m = null;
+  for(let tt = ms0; tt <= ms1; tt += 1200000){ const r = chuvaResumo(c, tt, lat, lon); if(r.sol > -12*D2R || r.alt <= 5*D2R) continue; if(!m || r.taxa > m.taxa){ m = r; m.ms = tt; } }
+  return m;
+}
+/* o card de uma chuva dentro do planetário */
+function localFichaChuva(id){
+  const el = document.getElementById('localcard'), c = CHUVAS_MET.find(x=>x.id === id); if(!el || !c) return;
+  const ms = SIMT.data, dia = 86400000, pico = chuvaPico(c, ms), dp = new Date(pico), dm = d=>d.getUTCDate() + ' ' + MESES_N[d.getUTCMonth()];
+  const r = chuvaResumo(c, ms, LOCAL.lat, LOCAL.lon), pai = c.pai && ALLBODIES[c.pai];
+  const agora = r.alt <= 0 ? t('radiante abaixo do horizonte') : (r.sol > -6*D2R ? t('de dia não se vê') : (r.taxa < 1.5 ? t('poucos por hora') : '~' + Math.round(r.taxa) + ' ' + t('por hora')));
+  const quick = [[t('PICO'), dm(dp) + ' ' + dp.getUTCFullYear() + ' · ' + String(dp.getUTCHours()).padStart(2, '0') + ' h UTC'], [t('NO PICO'), '~' + c.zhr + ' ' + t('por hora')], [t('VELOCIDADE'), c.v + ' km/s'],
+    [t('RADIANTE'), t(c.em)], [t('AGORA, DAQUI'), agora], [t('A LUA'), Math.round(r.luaIlum*100) + '% · ' + t(r.luaAlt > 0 ? 'no céu' : 'fora do céu')]];
+  el.innerHTML = '<div class="popscroll"><div class="lc-eye"><span>' + t('CHUVA DE METEOROS') + ' · ' + dm(new Date(pico + c.a[0]*dia)) + ' › ' + dm(new Date(pico + c.a[1]*dia)) + '</span><button id="localcardx">✕</button></div><h3>' + esc(t(c.nome)) + '</h3>'
+    + '<div class="lc-kind">' + esc(pai ? t('Poeira de') + ' ' + pai.name : t(c.de)) + '</div>'
+    + '<div class="lc-q">' + quick.map(q=>'<div><div class="k">' + esc(q[0]) + '</div><div class="v">' + esc(q[1]) + '</div></div>').join('') + '</div>'
+    + '<div class="lc-kind">' + t('Os meteoros saem deste ponto e riscam o céu todo: olhe para o céu inteiro, não só para o radiante. A taxa vale para um céu escuro, longe da cidade.') + '</div>'
+    + '<button class="lc-go" id="localcardpico">' + t('► VER O PICO DAQUI') + '</button>'
+    + (pai ? '<button class="lc-go" id="localcardgo">' + t('► ABRIR A FICHA NO MAPA') + ' · ' + esc(pai.name) + '</button>' : '') + '</div>';
+  el.classList.add('on');
+  document.getElementById('localcardx').addEventListener('click', localCardFecha);
+  document.getElementById('localcardpico').addEventListener('click', ()=>{
+    const m = chuvaMelhor(c, pico - 20*3600000, pico + 20*3600000, LOCAL.lat, LOCAL.lon);
+    if(!m){ showHint(t('DESTE LUGAR O RADIANTE NÃO SOBE COM O CÉU ESCURO')); return; }
+    SIMT.data = m.ms; SIMT.vel = 'seg'; SIMT.pausado = false; if(typeof simClockUI === 'function') simClockUI();
+    LOCAL.az = m.az/D2R; LOCAL.alt = Math.min(85, m.alt/D2R); LOCAL.ultimo = 0; localCardFecha();
+    showHint(t(c.nome) + ' · ' + t('uns {n} por hora nesta hora, num céu escuro').replace('{n}', Math.max(1, Math.round(m.escuro))));
+  });
+  { const bg = document.getElementById('localcardgo'); if(bg) bg.addEventListener('click', ()=>{ localFecha(); ACTION('focus', c.pai); }); }
+}
 /* varre as próximas 24 h de 10 em 10 minutos: acha a NOITE (Sol abaixo de -6,
    o crepúsculo civil) e, dentro dela, a altura máxima de cada astro */
 function localNoiteCalc(ms0, lat, lon){
@@ -8181,7 +8423,8 @@ function localNoiteCard(){
         + '<span class="an">' + esc(a.nome) + '</span>'
         + '<span class="aq">' + Math.round(a.alt/D2R) + '° · ' + localRumo(a.az) + ' · ' + localHora(a.ms) + '</span>'
         + '<span class="ad">' + esc(t(LOCAL_DICA[a.id] || '')) + (extra ? ' · ' + extra : '') + '</span>'
-        + '<button data-noite="' + a.ms + '" data-az="' + (a.az/D2R).toFixed(2) + '" data-alt="' + (a.alt/D2R).toFixed(2) + '">' + t('► VER NO CÉU') + '</button>'
+        + '<span class="ab"><button data-noite="' + a.ms + '" data-az="' + (a.az/D2R).toFixed(2) + '" data-alt="' + (a.alt/D2R).toFixed(2) + '">' + t('► VER NO CÉU') + '</button>'
+        + (((!LOCAL.mundo || LOCAL.mundo === 'terra') && LUNETA_ROT[a.id]) ? '<button data-lunp="' + a.id + '" data-ms="' + a.ms + '">' + t('► LUNETA') + '</button>' : '') + '</span>'   /* r335 */
         + '</div>';
     }
     /* as estações espaciais desta noite, pelo mesmo motor do r296 */
@@ -8199,17 +8442,32 @@ function localNoiteCard(){
       }
     }
   }
+  /* r335 · as chuvas de meteoros em atividade nesta noite: a melhor hora deste lugar, quantos por hora e a Lua */
+  if((!LOCAL.mundo || LOCAL.mundo === 'terra') && R.noites.length){
+    const n0c = R.noites[0], meioN = (n0c[0] + n0c[1])/2, linhas = [];
+    for(const x of chuvasAtivas(meioN)){
+      const c = x.c, m = chuvaMelhor(c, n0c[0], n0c[1], LOCAL.lat, LOCAL.lon), noPico = x.pico > n0c[0] - 12*3600000 && x.pico < n0c[1] + 12*3600000, dpk = new Date(x.pico);
+      const quando = noPico ? t('PICO NESTA NOITE') : t('pico em') + ' ' + dpk.getUTCDate() + ' ' + MESES_N[dpk.getUTCMonth()];
+      if(!m){ if(Math.abs(meioN - x.pico) < 3*86400000) linhas.push('<div class="lc-alvo"><span class="an">' + esc(t(c.nome)) + '</span><span class="aq">' + quando + '</span><span class="ad">' + t('Deste lugar o radiante não sobe com o céu escuro: esta chuva é do outro hemisfério.') + '</span></div>'); continue; }
+      const nE = Math.round(m.escuro), comLua = m.luaAlt > 0 && m.luaIlum > 0.15;
+      linhas.push('<div class="lc-alvo' + (noPico ? ' top' : '') + '"><span class="an">' + esc(t(c.nome)) + '</span><span class="aq">' + quando + ' · ' + localHora(m.ms) + '</span>'
+        + '<span class="ad">' + (nE < 2 ? t('Poucos meteoros por hora: longe do pico, ou com o radiante baixo.') : t('Uns {n} por hora num céu escuro, com o radiante a {a}° de altura.').replace('{n}', nE).replace('{a}', Math.round(m.alt/D2R)) + ' ' + (comLua ? t('Com a Lua ({p}%) no céu, uns {m}.').replace('{p}', Math.round(m.luaIlum*100)).replace('{m}', Math.max(1, Math.round(m.taxa))) : t('Sem Lua nessa hora.'))) + '</span>'
+        + '<button data-noite="' + m.ms + '" data-az="' + (m.az/D2R).toFixed(2) + '" data-alt="' + (m.alt/D2R).toFixed(2) + '">' + t('► VER O RADIANTE') + '</button></div>');
+    }
+    if(linhas.length) h += '<div class="lc-kind" style="margin-top:4px">' + t('CHUVA DE METEOROS NESTA NOITE · os riscos saem do radiante e cruzam o céu todo') + '</div>' + linhas.join('');
+  }
   /* r334 · da Terra: o que as luas de Júpiter fazem nesta noite, com ele acima do horizonte */
   if((!LOCAL.mundo || LOCAL.mundo === 'terra') && R.noites.length && typeof jupEventos === 'function'){
     const n0j = R.noites[0], evj = [];
-    for(const e of jupEventos(n0j[0] - 5*3600000, n0j[1] + 6*3600000)){
-      const meio = Math.max(n0j[0], Math.min(n0j[1], (e.ini + e.fim)/2)); if(e.fim < n0j[0] || e.ini > n0j[1]) continue;
+    const evN = jupEventos(n0j[0] - 5*3600000, n0j[1] + 6*3600000);
+    for(const e of jupDuplas(evN).concat(evN)){   /* r335 · as sombras duplas e triplas da noite vêm na frente */
+      const meio = Math.max(n0j[0], Math.min(n0j[1], e.tri ? (e.tri[0] + e.tri[1])/2 : (e.ini + e.fim)/2)); if(e.fim < n0j[0] || e.ini > n0j[1]) continue;
       const pj = localCalc(meio, LOCAL.lat, LOCAL.lon).planetas.find(p=>p.id === 'jupiter'); if(!pj || pj.alt < 8*D2R) continue;
       evj.push({e, meio, alt:pj.alt});
     }
     if(evj.length){
       h += '<div class="lc-kind" style="margin-top:4px">' + t('AS LUAS DE JÚPITER NESTA NOITE · para ver com a luneta') + '</div>';
-      for(const x of evj.slice(0, 4)) h += '<div class="lc-alvo"><span class="an">' + esc(jupTitulo(x.e, localHora)) + '</span><span class="aq">' + localHora(x.e.ini) + localHoraSufixo() + ' · ' + t('Júpiter a') + ' ' + Math.round(x.alt/D2R) + '°</span><button data-lun="' + Math.round(x.meio) + '">' + t('► VER NA LUNETA') + '</button></div>';
+      for(const x of evj.slice(0, 5)) h += '<div class="lc-alvo' + (x.e.tipo === 'so2' ? ' top' : '') + '"><span class="an">' + esc(jupTitulo(x.e, localHora)) + '</span><span class="aq">' + localHora(x.e.ini) + localHoraSufixo() + ' · ' + t('Júpiter a') + ' ' + Math.round(x.alt/D2R) + '°</span><button data-lun="' + Math.round(x.meio) + '">' + t('► VER NA LUNETA') + '</button></div>';
     }
   }
   /* r332 · de Marte: os próximos trânsitos de Fobos e de Deimos pelo Sol vistos deste lugar (a conta roda depois do desenho) */
@@ -8217,6 +8475,7 @@ function localNoiteCard(){
   h += '</div>';
   el.innerHTML = h; el.classList.add('on');
   if(LOCAL.mundo === 'marte') setTimeout(localTransCard, 60);
+  el.querySelectorAll('button[data-lunp]').forEach(b=>b.addEventListener('click', ()=>{ SIMT.data = +b.dataset.ms; SIMT.vel = 'seg'; SIMT.pausado = false; if(typeof simClockUI === 'function') simClockUI(); localLuneta(b.dataset.lunp); }));   /* r335 */
   el.querySelectorAll('button[data-lun]').forEach(b=>b.addEventListener('click', ()=>{ SIMT.data = +b.dataset.lun; SIMT.vel = 'seg'; SIMT.pausado = false; if(typeof simClockUI === 'function') simClockUI(); localLuneta(); }));   /* r334 */
   document.getElementById('localcardx').addEventListener('click', localCardFecha);
   el.querySelectorAll('button[data-noite]').forEach(b=>b.addEventListener('click', ()=>{
@@ -8397,6 +8656,40 @@ function localFrame(){
       Jm.sombras.forEach((sp, i)=>{ const sb = C.jup.sombras[i]; sp.visible = !!sb; if(sb){ sp.position.copy(localDir(sb.alt, sb.az)).multiplyScalar(588); sp.scale.setScalar(Math.max(pxU*3.2, 600*Math.tan(C.jup.ang/2)*0.16)); } });
     } else { for(const sp of Jm.luas) sp.visible = false; for(const sp of Jm.sombras) sp.visible = false; }
   }
+  /* r335 · a luneta nos outros planetas: o globo na pose da data (o polo e o meridiano zero como rumos do céu), a luz do
+     Sol de lá, os anéis e as luas */
+  if(LOCAL.segue && LOCAL.segue !== 'jupiter'){ const Aq = C.lun; if(!Aq || Aq.id !== LOCAL.segue || Aq.alt < 0 || LOCAL.fov > 8) LOCAL.segue = null; else { LOCAL.az = Aq.az/D2R; LOCAL.alt = Aq.alt/D2R; } }
+  const lunP = !!(LOCAL.lun && C.lun && LOCAL.fov < 3 && C.lun.alt > 0);
+  if(LOCAL.lun){
+    const U = LOCAL.lun; U.grp.visible = lunP;
+    if(lunP){
+      const A = C.lun, K = LUNETA_P[A.id], dp = localDir(A.alt, A.az), pxU = 600*(LOCAL.fov*D2R)/Math.max(200, LOCAL.H);
+      U.grp.position.copy(dp).multiplyScalar(600); U.grp.scale.setScalar(600*Math.tan(A.ang/2));
+      const Yp = localDir(A.polo.alt, A.polo.az), Xp = localDir(A.pm.alt, A.pm.az);
+      Xp.addScaledVector(Yp, -Xp.dot(Yp)).normalize(); U.bz.crossVectors(Xp, Yp);
+      U.m4.makeBasis(Xp, Yp, U.bz); U.grp.quaternion.setFromRotationMatrix(U.m4);
+      U.esf.scale.set(1, 1 - K.f, 1);
+      localLunetaPele(A.id);
+      const Ls = localDir(A.luz.alt, A.luz.az); U.mat.uniforms.uL.value.copy(Ls);
+      U.anT.visible = U.anF.visible = !!K.anel;
+      if(K.anel){
+        U.q.copy(U.grp.quaternion).invert(); U.v.copy(dp).negate().applyQuaternion(U.q);
+        const uvA = U.anT.material.uniforms.uV.value.set(U.v.x, U.v.z); if(uvA.lengthSq() > 1e-12) uvA.normalize(); U.anF.material.uniforms.uV.value.copy(uvA);
+        U.v.copy(Ls).applyQuaternion(U.q); U.anT.material.uniforms.uS.value.copy(U.v); U.anF.material.uniforms.uS.value.copy(U.v);
+      }
+      LOCAL.plan[A.id].visible = false;
+      U.luas.forEach((sp, i)=>{ const q = A.luas[i]; if(!q || (q.bits & 10)){ sp.visible = false; return; } sp.visible = true; sp.position.copy(localDir(q.alt, q.az)).multiplyScalar(590); sp.scale.setScalar(pxU*q.px); sp.material.opacity = (q.bits & 4) ? 0.4 : q.op; });
+    } else for(const sp of U.luas) sp.visible = false;
+  }
+  /* r335 · os radiantes das chuvas de meteoros em atividade (só no céu da Terra) */
+  if(LOCAL.rad){
+    const ativas = (!LOCAL.mundo || LOCAL.mundo === 'terra') ? chuvasAtivas(ms) : [];
+    LOCAL.radVis.length = 0;
+    LOCAL.rad.forEach((sp, i)=>{ const x = ativas[i]; if(!x){ sp.visible = false; return; }
+      const qr = chuvaRadiante(x.c, ms), hr = localAltAzPrec(qr.ra, qr.dec, lst, φ, PM); if(hr.alt < -0.02){ sp.visible = false; return; }
+      const dr = localDir(hr.alt, hr.az); sp.visible = true; sp.position.copy(dr).multiplyScalar(690); sp.scale.setScalar(690*(LOCAL.fov*D2R)/Math.max(200, LOCAL.H)*30); sp.material.opacity = 0.4 + 0.5*noite;
+      LOCAL.radVis.push({c:x.c, dir:dr}); });
+  }
   /* a câmera olha para (az, alt) */
   const dV = localDir(LOCAL.alt*D2R, LOCAL.az*D2R);
   cam.position.set(0, 0, 0); if(LOCAL.sens && LOCAL.sensUp) cam.up.copy(LOCAL.sensUp); else cam.up.set(0, 1, 0); cam.lookAt(dV.x*10, dV.y*10, dV.z*10);   /* r297 · o up vem do topo da tela do aparelho */
@@ -8411,21 +8704,35 @@ function localFrame(){
   if(C.sol.alt > -0.02) rot(dS, t('SOL') + (C.lua.eclSolar ? ' · ' + t('ECLIPSE') + ' ' + t(C.lua.eclSolar.toUpperCase()) : '') + (trM ? ' · ' + trM.nome + ' ' + t('NA FRENTE') : ''), 'sol', 'sol', 'corpo', C.sol.ang/2);
   if(C.lua.alt > -0.02) rot(dL, t(C.lua.nome || 'LUA') + ' · ' + Math.round(C.lua.ilum*100) + '%' + (C.lua.eclLunar ? ' · ' + t('ECLIPSE') + ' ' + t(C.lua.eclLunar.toUpperCase()) : ''), 'lua', 'lua', 'corpo', C.lua.ang/2);
   for(const p of C.planetas) if(LOCAL.plan[p.id].visible) rot(localDir(p.alt, p.az), p.nome, 'pla', p.id, 'corpo');
-  if(lunJ){   /* r334 · na luneta: as luas à vista com o nome (a que cairia em cima de outra desce para baixo do ponto; sem lugar, fica sem nome) e,
-                 embaixo do disco, o nome de Júpiter com o que cada lua está fazendo: em cima do disco o nome batia no da lua mais próxima */
-    const qj = proj(localDir(C.jup.alt, C.jup.az)), postos = [];
-    for(const q of C.jup.luas){ if(q.bits & 14) continue; const pq = proj(localDir(q.alt, q.az)); if(!pq) continue;
+  /* r335 · os rótulos da luneta, num molde só para Júpiter e para os outros. Embaixo do astro vai a LEGENDA (o nome e o que
+     a luneta está mostrando: quebra só entre um item e outro e tem a largura da tela como teto; em cima do disco o nome
+     batia no da lua mais próxima). As luas à vista ganham o nome em cima do ponto; a que cairia em cima do disco, dos
+     anéis, da legenda ou de outra lua desce para baixo do ponto, e sem lugar fica sem nome (o toque continua valendo) */
+  const lunRot = (id, alt, az, ang, kA, luas, itens)=>{
+    const qc = proj(localDir(alt, az)), postos = [], pts = [];
+    for(const q of luas){ if(q.bits & 14) continue; const pq = proj(localDir(q.alt, q.az)); if(pq) pts.push({q, pq}); }
+    if(qc){
+      const rpx = (ang/2)/(LOCAL.fov*D2R)*LOCAL.H, maxw = Math.max(140, Math.round(LOCAL.W - 24)), nome = t(ALLBODIES[id].name), nTxt = itens.join(' · ').length;
+      const hL = 18 + (nTxt ? 15*Math.ceil(nTxt*7/maxw) : 0), wL = Math.min(maxw, Math.max(nome.length*10, nTxt*7));
+      /* a lua que cairia DENTRO da legenda empurra a legenda para baixo dela (no celular Titã ficava sem nome, com o ponto em cima do texto) */
+      let topo = qc.y + rpx*kA + 9;
+      for(let k = 0; k < 2; k++) for(const o of pts) if(Math.abs(o.pq.x - qc.x) < wL/2 + 10 && o.pq.y > topo - 16 && o.pq.y < topo + hL + 6) topo = o.pq.y + 16;
+      postos.push({x:qc.x, y:qc.y, w:2*rpx*kA + 6, h:2*rpx*(kA > 1 ? 1.25 : 1) + 6}, {x:qc.x, y:topo + hL/2, w:wL, h:hL});
+      LOCAL.alvos.push({id, tipo:'corpo', x:qc.x, y:qc.y});
+      hh += '<div class="llbl leg" data-id="' + id + '" data-tipo="corpo" style="left:' + qc.x.toFixed(0) + 'px;top:' + topo.toFixed(0) + 'px;width:max-content;max-width:' + maxw + 'px"><b>' + nome + '</b>' + itens.map(s=>'<span>' + s + '</span>').join(' · ') + '</div>';
+    }
+    for(const { q, pq } of pts){
       LOCAL.alvos.push({id:q.id, tipo:'corpo', x:pq.x, y:pq.y});
-      const lw = q.nome.length*8 + 8, bate = (yy)=>postos.some(o=>Math.abs(o.x - pq.x) < (o.w + lw)/2 + 4 && Math.abs(o.y - yy) < 13);
+      const lw = q.nome.length*8 + 8, bate = (yy)=>postos.some(o=>Math.abs(o.x - pq.x) < (o.w + lw)/2 + 4 && Math.abs(o.y - yy) < (o.h ? o.h/2 + 7 : 13));
       let cima = true; if(bate(pq.y - 12)){ cima = false; if(bate(pq.y + 14)) continue; }
       postos.push({x:pq.x, y:cima ? pq.y - 12 : pq.y + 14, w:lw});
       hh += '<div class="llbl pla' + (cima ? '' : ' emb') + '" data-id="' + q.id + '" data-tipo="corpo" style="left:' + pq.x.toFixed(0) + 'px;top:' + pq.y.toFixed(0) + 'px">' + q.nome + '</div>'; }
-    if(qj){ LOCAL.alvos.push({id:'jupiter', tipo:'corpo', x:qj.x, y:qj.y});
-      const est = C.jup.luas.filter(q=>q.bits).map(q=>'<span>' + q.nome + ' ' + t((q.bits & 1) ? ((q.bits & 4) ? 'NA FRENTE, COM A SOMBRA' : 'COM A SOMBRA NO DISCO') : ((q.bits & 4) ? 'NA FRENTE DO DISCO' : 'ESCONDIDA')) + '</span>');
-      hh += '<div class="llbl leg" data-id="jupiter" data-tipo="corpo" style="left:' + qj.x.toFixed(0) + 'px;top:' + (qj.y + (C.jup.ang/2)/(LOCAL.fov*D2R)*LOCAL.H + 9).toFixed(0) + 'px;width:max-content;max-width:' + Math.max(140, Math.round(LOCAL.W - 24)) + 'px"><b>' + t(ALLBODIES.jupiter.name) + '</b>' + est.join(' · ') + '</div>'; }
-  }
+  };
+  if(lunP) lunRot(C.lun.id, C.lun.alt, C.lun.az, C.lun.ang, LUNETA_P[C.lun.id].anel ? 2.3 : 1, C.lun.luas, localLunetaEstado(C.lun));
+  if(lunJ) lunRot('jupiter', C.jup.alt, C.jup.az, C.jup.ang, 1, C.jup.luas, C.jup.luas.filter(q=>q.bits).map(q=>q.nome + ' ' + t((q.bits & 1) ? ((q.bits & 4) ? 'NA FRENTE, COM A SOMBRA' : 'COM A SOMBRA NO DISCO') : ((q.bits & 4) ? 'NA FRENTE DO DISCO' : 'ESCONDIDA'))));
   if(C.luas) for(const q of C.luas) if(q.alt > 0.005 && !q.trans) rot(localDir(q.alt, q.az), q.nome + ' · ' + (q.ecl > 0.5 ? t('NA SOMBRA DE MARTE') : Math.round(q.ilum*100) + '%'), 'lua', q.id, 'corpo', q.ang/2);   /* r332 */
   for(const id in LOCAL_EST){ const e = LOCAL.estPos[id]; if(e && e.alt > 0.005) rot(localDir(e.alt, e.az), (id === 'iss' ? 'ISS' : 'TIANGONG') + (e.luz ? '' : ' · ' + t('NA SOMBRA')), 'pla', id, 'corpo'); }   /* r296 */
+  if(LOCAL.radVis) for(const rv of LOCAL.radVis) rot(rv.dir, t('RADIANTE') + ' · ' + t(rv.c.nome), 'rad', rv.c.id, 'chuva', 17*(LOCAL.fov*D2R)/Math.max(200, LOCAL.H));   /* r335 */
   {   /* r293 · os nomes das brilhantes e das constelações aparecem de dia também */
     ESTRELAS_CEU.forEach((s, i)=>{ if(s[4] > 1.0 || !s[1]) return; const hz = localAltAzPrec(s[2]*15*D2R, s[3]*D2R, lst, φ, PM); if(hz.alt > 0.01) rot(localDir(hz.alt, hz.az), t(s[1]), 'est', s[0], 'estrela'); });
     /* r289 · o nome de cada constelação no centroide das estrelas dela (só as acima do horizonte) */
@@ -8479,6 +8786,7 @@ function localInfo(C, ms, vis){
     + t('OLHANDO PARA') + ' ' + t(rumo) + ' · ' + Math.round(LOCAL.alt) + '° ' + t('ACIMA DO HORIZONTE') + ' · ' + solTxt + (C.lua && C.lua.ang > 0 ? ' · ' + t(C.lua.nome || 'LUA') + ' ' + Math.round(C.lua.ilum*100) + '%' : '') + ((LOCAL.mundo && LOCAL.mundo !== 'terra') ? ' · ' + t('HORÁRIO DA TERRA') : '')
     + ((LOCAL.segue === 'jupiter' && C.jup) ? ' · <b>' + t('LUNETA EM JÚPITER') + '</b> · ' + t('campo de') + ' ' + (LOCAL.fov*60).toFixed(0) + "'"
         + C.jup.luas.filter(q=>q.bits).map(q=>' · ' + q.nome + ' ' + t((q.bits & 1) ? 'COM A SOMBRA NO DISCO' : ((q.bits & 4) ? 'NA FRENTE DO DISCO' : ((q.bits & 2) ? 'NA SOMBRA DE JÚPITER' : 'ATRÁS DO DISCO')))).join('') : '')
+    + ((LOCAL.segue && LOCAL.segue !== 'jupiter' && C.lun) ? ' · <b>' + t('LUNETA EM') + ' ' + (ALLBODIES[C.lun.id] ? ALLBODIES[C.lun.id].name : '') + '</b> · ' + localLunetaEstado(C.lun).join(' · ') : '')   /* r335 */
     + (C.luas ? C.luas.filter(q=>q.alt > 0).map(q=>' · ' + q.nome + ' ' + Math.round(q.alt/D2R) + '°' + (q.ecl > 0.5 ? ' ' + t('NA SOMBRA') : '')).join('') : '')
     + (C.luas && C.luas.some(q=>q.trans) ? ' · <b>' + C.luas.find(q=>q.trans).nome + ' ' + t('PASSA NA FRENTE DO SOL') + '</b>' : '')
     + (C.lua.eclSolar ? ' · <b>' + t('ECLIPSE SOLAR') + ' ' + t(C.lua.eclSolar.toUpperCase()) + '</b>' : '') + (C.lua.eclLunar ? ' · <b>' + t('ECLIPSE LUNAR') + ' ' + t(C.lua.eclLunar.toUpperCase()) + '</b>' : '');
@@ -10565,17 +10873,17 @@ function buildSystem(sysId, spin0){
      de verdade em km (nos dois mapas: no cênico a lua desenhada fica na direção real, então a sombra aparece na hora
      certa, embaixo dela). Três efeitos: (1) a sombra da lua no planeta, no tamanho da umbra mais a penumbra; (2) a lua
      que entra na sombra do planeta escurece a partir do ponto que entra primeiro; (3) a Lua, que tem pele própria,
-     ganha a borda curva da sombra da Terra ponto a ponto e o cobre da totalidade. Uma sombra por planeta (a maior):
-     duas luas com sombra em Júpiter ao mesmo tempo mostram só uma */
-  const _sbO = {}, _sbV = new THREE.Vector3(), _sbQ = new THREE.Quaternion();
+     ganha a borda curva da sombra da Terra ponto a ponto e o cobre da totalidade.
+     r335 · até TRÊS sombras por planeta, da maior para a menor (D.sombrasDe diz de quem; D.sombraDe segue sendo a maior) */
+  const _sbO = {}, _sbV = new THREE.Vector3(), _sbQ = new THREE.Quaternion(), _sbC = [];
   function sombrasPoe(ms){
     for(const id in sombraD){
       const D = sombraD[id], pc = corpoAU(id, ms); if(!pc || !D.luas.length) continue;
       const rS = Math.hypot(pc.x, pc.y, pc.z), ux = pc.x/rS, uy = pc.y/rS, uz = pc.z/rS, dSol = rS*SB_UA_KM, G = D.G;
       const uP = D.mesh.material && D.mesh.material.uniforms, temS = !!(uP && uP.uSombraOn);
-      let melhor = 0;
-      if(temS) uP.uSombraOn.value = 0;
-      D.sombraDe = null;
+      let nS = 0;
+      if(temS){ uP.uSombraOn.value = 0; if(uP.uSombraB){ uP.uSombraB.value[0].w = 0; uP.uSombraB.value[1].w = 0; } }
+      D.sombraDe = null; if(D.sombrasDe) D.sombrasDe.length = 0; else D.sombrasDe = [];
       for(const q of D.luas){
         let mx, my, mz;
         if(q.lua){ const L = localLua(ms), lam = L.lam - luaPrec(ms), cb = Math.cos(L.beta); mx = L.r*cb*Math.cos(lam); my = L.r*cb*Math.sin(lam); mz = L.r*Math.sin(L.beta); }
@@ -10583,13 +10891,7 @@ function buildSystem(sysId, spin0){
         sombraGeo(G, D.n, ux, uy, uz, mx, my, mz, _sbO);
         if(_sbO.toca){
           const umb = Math.max(0, q.r - _sbO.L*(SOL_KM - q.r)/dSol), pen = q.r + _sbO.L*(SOL_KM + q.r)/dSol, Rs = Math.min(0.5, (umb + pen)/(1.42*G.R));
-          if(Rs > melhor){
-            melhor = Rs; D.sombraDe = q.id; D.sombraDir = [_sbO.hx, _sbO.hy, _sbO.hz];
-            if(temS){
-              _sbV.set(_sbO.hx, _sbO.hz, -_sbO.hy).applyQuaternion(D.mesh.getWorldQuaternion(_sbQ).invert());
-              uP.uSombraOn.value = 1; uP.uSombraPos.value.set(Math.atan2(_sbV.z, _sbV.x), Math.max(-1, Math.min(1, _sbV.y))); uP.uSombraR.value = Rs;
-            }
-          }
+          const cS = _sbC[nS] || (_sbC[nS] = {}); cS.Rs = Rs; cS.id = q.id; cS.x = _sbO.hx; cS.y = _sbO.hy; cS.z = _sbO.hz; nS++;
         }
         /* a lua na sombra do planeta: ecl é a fração do diâmetro dela dentro da umbra */
         let ecl = 0, Ru = 0, Rp = 0;
@@ -10611,6 +10913,20 @@ function buildSystem(sysId, spin0){
             _sbV.set(-_sbO.px, -_sbO.pz, _sbO.py).applyQuaternion(q.mesh.getWorldQuaternion(_sbQ).invert()).normalize();
             uM.uSombraOn.value = 1; uM.uSombraPos.value.set(Math.atan2(_sbV.z, _sbV.x), Math.max(-1, Math.min(1, _sbV.y))); uM.uSombraR.value = 7.6*ecl; q.escuro = true;
           } else if(q.escuro){ uM.uSombraOn.value = 0; q.escuro = false; }
+        }
+      }
+      if(nS){
+        const ord = _sbC.slice(0, nS).sort((a, b)=>b.Rs - a.Rs);
+        D.sombraDe = ord[0].id; D.sombraDir = [ord[0].x, ord[0].y, ord[0].z];
+        for(const c of ord) D.sombrasDe.push(c.id);
+        if(temS){
+          D.mesh.getWorldQuaternion(_sbQ).invert();
+          for(let k = 0; k < Math.min(3, nS); k++){
+            const c = ord[k]; _sbV.set(c.x, c.z, -c.y).applyQuaternion(_sbQ);
+            const lonS = Math.atan2(_sbV.z, _sbV.x), senS = Math.max(-1, Math.min(1, _sbV.y));
+            if(k === 0){ uP.uSombraOn.value = 1; uP.uSombraPos.value.set(lonS, senS); uP.uSombraR.value = c.Rs; }
+            else if(uP.uSombraB) uP.uSombraB.value[k - 1].set(lonS, senS, c.Rs, 1);
+          }
         }
       }
     }
@@ -20262,7 +20578,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r334';
+const BUILD = 'r335';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -20961,6 +21277,11 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r335', d:'28 DEZ 2026', t:"A LUNETA EM TODOS OS PLANETAS, OS RADIANTES DAS CHUVAS E AS SOMBRAS DUPLAS DE JÚPITER", ls:[
+    "A LUNETA do planetário agora abre nos cinco planetas do céu: Saturno com os anéis na abertura da data e Titã ao lado, Vênus e Mercúrio com a fase, como a Lua, e Marte com o disco na pose de verdade, com a calota do polo que está virado para cá. Toque no planeta e em LUNETA, ou use o botão no ESTA NOITE.",
+    "Em época de chuva de meteoros, o planetário marca o RADIANTE no céu do seu lugar. Toque nele: o card diz o pico do ano, quantos meteoros esperar por hora daqui e se a Lua atrapalha. ESTA NOITE mostra a melhor hora.",
+    "Duas luas de Júpiter com a sombra no disco ao mesmo tempo: o mapa e a luneta agora desenham as duas (e as três, em 20 de março de 2032). Nos eventos, o filtro LUAS DE JÚPITER segue com as próximas sombras duplas até 2032."],
+   ver:()=>{ localAbrirPara('terra', true); setTimeout(()=>{ if(LOCAL.on) localLuneta('saturno'); }, 1100); }},
   {b:'r334', d:'27 DEZ 2026', t:"A LUNETA DE JÚPITER, UM NOME SÓ PARA A NOSSA CASA E LINK PARA AS FIGURAS DO CÉU", ls:[
     "No planetário da Terra, toque em Júpiter e abra a LUNETA: o disco com as faixas e as quatro luas de Galileu em fila, onde estão de verdade. A lua some quando entra na sombra ou vai para trás do planeta, e a sombra dela aparece como um ponto escuro no disco. ESTA NOITE lista o que as luas fazem enquanto Júpiter está no céu do seu lugar.",
     "Afastando no mapa 1:1, o nome SOL vira SISTEMA SOLAR assim que os primeiros vizinhos entram na vista, e fica até a galáxia aparecer: não some mais no meio do caminho, nem fica soterrado pelos nomes das estrelas vizinhas.",
@@ -21152,6 +21473,8 @@ function novoAbre(){
    a hora não). Escolher um evento leva o relógio para o instante dele */
 const EVT_TAGS = [['todos','TODOS'],['eclipse','ECLIPSES'],['transito','TRÂNSITOS'],
   ['estacao','ESTAÇÕES'],['planetas','PLANETAS'],['cometa','COMETAS'],['chuva','CHUVAS DE METEOROS'],['jup','LUAS DE JÚPITER'],['marco','MARCOS'],['lanc','LANÇAMENTOS']];   /* r306 · r332: as luas de Júpiter */
+/* r335 · o pico de uma chuva de meteoros num ano, ao minuto, pela longitude do Sol (iso é o chute: o dia de sempre) */
+function chuvaDia(id, iso){ try{ const c = CHUVAS_MET.find(x=>x.id === id); return new Date(Math.round(chuvaPico(c, new Date(iso).getTime())/60000)*60000).toISOString(); }catch(e){ return iso; } }
 const EVENTOS = [
   {t:'ECLIPSE TOTAL DO SOL · Islândia e Espanha', d:'2026-08-12T17:46:00Z', g:'eclipse'},
   {t:'ECLIPSE PARCIAL DA LUA', d:'2026-08-28T04:13:00Z', g:'eclipse'},
@@ -21169,6 +21492,11 @@ const EVENTOS = [
   {t:'ECLIPSE TOTAL DA LUA', d:'2028-12-31T16:52:00Z', g:'eclipse', ap:1},
   {t:'ECLIPSE TOTAL DA LUA', d:'2029-06-26T03:22:00Z', g:'eclipse', ap:1},
   {t:'TRÂNSITO DE MERCÚRIO', d:'2032-11-13T08:54:00Z', g:'transito'},
+  /* r335 · as duas sombras TRIPLAS em Júpiter até 2032 (a anterior foi em 24 JAN 2015). d é o começo do trecho com as
+     três, visto da Terra; ver é o meio dele na hora de lá (menos a luz), para onde o relógio vai. Moram no grupo PLANETAS:
+     o grupo jup é o da lista calculada na hora, que não entra em TODOS (são dezenas por semana) */
+  {t:'TRÊS SOMBRAS EM JÚPITER · Io, Ganimedes e Calisto ao mesmo tempo, por mais de duas horas', d:'2032-03-20T10:50:00Z', g:'planetas', c:'jupiter', ver:'2032-03-20T11:12:00Z', tau:46, dupla:1},
+  {t:'TRÊS SOMBRAS EM JÚPITER · Io, Europa e Calisto, com Júpiter baixo no crepúsculo', d:'2032-12-30T09:44:00Z', g:'planetas', c:'jupiter', ver:'2032-12-30T09:35:00Z', tau:49, dupla:1},
   {t:'TRÂNSITO DE MERCÚRIO', d:'2039-11-07T08:46:00Z', g:'transito', ap:1},
   {t:'OPOSIÇÃO DE MARTE · o melhor Marte do céu', d:'2027-02-19T12:00:00Z', g:'planetas', ap:1},
   {t:'OPOSIÇÃO DE MARTE', d:'2029-03-25T12:00:00Z', g:'planetas', ap:1},
@@ -21224,16 +21552,17 @@ function apsideISO(afelio, ano){
     EVENTOS.push({t:'TERRA NO AFÉLIO · o mais longe do Sol', d:apsideISO(true, a), g:'estacao', ap:1});
     /* r253 · as chuvas de meteoros: o pico de cada uma (a data é certa, a hora
        não), com o cometa pai quando ele está no atlas (c: o clique cataloga) */
-    EVENTOS.push({t:t('QUADRÂNTIDAS · pico, ~80 por hora, do asteroide 2003 EH1'), d:a+'-01-03T12:00:00Z', g:'chuva', ap:1});
-    EVENTOS.push({t:t('LÍRIDAS · pico, ~18 por hora, poeira do cometa Thatcher'), d:a+'-04-22T12:00:00Z', g:'chuva', ap:1, c:'thatcher'});
-    EVENTOS.push({t:t('ETA AQUÁRIDAS · pico, ~50 por hora, poeira do HALLEY'), d:a+'-05-06T12:00:00Z', g:'chuva', ap:1, c:'halley'});
-    EVENTOS.push({t:t('PERSEIDAS · pico, ~100 por hora, poeira do SWIFT-TUTTLE'), d:a+'-08-12T12:00:00Z', g:'chuva', ap:1, c:'swift'});
-    EVENTOS.push({t:t('ORIÔNIDAS · pico, ~20 por hora, poeira do HALLEY'), d:a+'-10-21T12:00:00Z', g:'chuva', ap:1, c:'halley'});
-    EVENTOS.push({t:t('TÁURIDAS · pico, bolas de fogo lentas, poeira do ENCKE'), d:a+'-11-12T12:00:00Z', g:'chuva', ap:1, c:'encke'});
-    EVENTOS.push({t:t('DRACÔNIDAS · pico, ~10 por hora (tempestades em 1933 e 1946), poeira do GIACOBINI-ZINNER'), d:a+'-10-08T12:00:00Z', g:'chuva', ap:1, c:'giacobini'});
-    EVENTOS.push({t:t('LEÔNIDAS · pico, ~15 por hora (tempestades a cada 33 anos), poeira do TEMPEL-TUTTLE'), d:a+'-11-17T12:00:00Z', g:'chuva', ap:1, c:'tempeltuttle'});
-    EVENTOS.push({t:t('URSÍDEAS · pico, ~10 por hora, a última chuva do ano, poeira do TUTTLE'), d:a+'-12-22T12:00:00Z', g:'chuva', ap:1, c:'tuttle'});
-    EVENTOS.push({t:t('GEMÍNIDAS · pico, ~120 por hora, poeira do asteroide Faetonte'), d:a+'-12-14T12:00:00Z', g:'chuva', ap:1, c:'faetonte'});
+    /* r335 · o instante sai da longitude do Sol de cada chuva (chuvaPico), não mais de um dia fixo ao meio-dia */
+    EVENTOS.push({t:t('QUADRÂNTIDAS · pico, ~80 por hora, do asteroide 2003 EH1'), d:chuvaDia('quadrantidas', a+'-01-03T12:00:00Z'), g:'chuva', ap:1});
+    EVENTOS.push({t:t('LÍRIDAS · pico, ~18 por hora, poeira do cometa Thatcher'), d:chuvaDia('liridas', a+'-04-22T12:00:00Z'), g:'chuva', ap:1, c:'thatcher'});
+    EVENTOS.push({t:t('ETA AQUÁRIDAS · pico, ~50 por hora, poeira do HALLEY'), d:chuvaDia('etaaquaridas', a+'-05-06T12:00:00Z'), g:'chuva', ap:1, c:'halley'});
+    EVENTOS.push({t:t('PERSEIDAS · pico, ~100 por hora, poeira do SWIFT-TUTTLE'), d:chuvaDia('perseidas', a+'-08-12T12:00:00Z'), g:'chuva', ap:1, c:'swift'});
+    EVENTOS.push({t:t('ORIÔNIDAS · pico, ~20 por hora, poeira do HALLEY'), d:chuvaDia('orionidas', a+'-10-21T12:00:00Z'), g:'chuva', ap:1, c:'halley'});
+    EVENTOS.push({t:t('TÁURIDAS · pico, bolas de fogo lentas, poeira do ENCKE'), d:chuvaDia('tauridas', a+'-11-12T12:00:00Z'), g:'chuva', ap:1, c:'encke'});
+    EVENTOS.push({t:t('DRACÔNIDAS · pico, ~10 por hora (tempestades em 1933 e 1946), poeira do GIACOBINI-ZINNER'), d:chuvaDia('draconidas', a+'-10-08T12:00:00Z'), g:'chuva', ap:1, c:'giacobini'});
+    EVENTOS.push({t:t('LEÔNIDAS · pico, ~15 por hora (tempestades a cada 33 anos), poeira do TEMPEL-TUTTLE'), d:chuvaDia('leonidas', a+'-11-17T12:00:00Z'), g:'chuva', ap:1, c:'tempeltuttle'});
+    EVENTOS.push({t:t('URSÍDEAS · pico, ~10 por hora, a última chuva do ano, poeira do TUTTLE'), d:chuvaDia('ursideas', a+'-12-22T12:00:00Z'), g:'chuva', ap:1, c:'tuttle'});
+    EVENTOS.push({t:t('GEMÍNIDAS · pico, ~120 por hora, poeira do asteroide Faetonte'), d:chuvaDia('geminidas', a+'-12-14T12:00:00Z'), g:'chuva', ap:1, c:'faetonte'});
   }
 }
 const EVTF = {q:'', tag:'todos', tempo:'fut'};
@@ -21248,6 +21577,10 @@ function evtRotuloData(ev){
    frente, para trás, ou os dois, conforme o filtro de tempo). São uns 45 por semana: só aparecem no chip deles */
 /* r334 · o título de um fenômeno (a lista dos eventos e o card ESTA NOITE do planetário escrevem igual; hm formata a hora) */
 function jupTitulo(e, hm){
+  if(e.tipo === 'so2'){   /* r335 · duas ou três sombras ao mesmo tempo */
+    const ns = e.ids.map(i=>{ const idl = JUP_LUAS[i][0]; return ALLBODIES[idl] ? ALLBODIES[idl].name : idl.toUpperCase(); });
+    return t(e.n >= 3 ? 'TRÊS SOMBRAS EM JÚPITER' : 'DUAS SOMBRAS EM JÚPITER') + ' · ' + (ns.length > 2 ? ns.slice(0, -1).join(', ') + ' ' + t('E') + ' ' + ns[ns.length - 1] : ns.join(' ' + t('E') + ' ')) + ' · ' + t('até') + ' ' + hm(e.fim);
+  }
   const id = JUP_LUAS[e.i][0], nome = ALLBODIES[id] ? ALLBODIES[id].name : id.toUpperCase();
   if(e.tipo === 'tr') return nome + t(' NA FRENTE DE JÚPITER') + ' · ' + t('trânsito, até') + ' ' + hm(e.fim);
   if(e.tipo === 'so') return t('A SOMBRA DE ') + nome + t(' EM JÚPITER') + ' · ' + t('até') + ' ' + hm(e.fim);
@@ -21255,21 +21588,39 @@ function jupTitulo(e, hm){
   if(e.tipo === 'oc') return nome + t(' ATRÁS DE JÚPITER') + ' · ' + t('até') + ' ' + hm(e.fim);
   return nome + t(' SOME') + ' · ' + t(e.entra === 'ec' ? 'entra na sombra de Júpiter' : 'vai para trás do disco') + ', ' + t(e.sai === 'ec' ? 'sai da sombra às' : 'reaparece na borda às') + ' ' + hm(e.fim);
 }
+/* r335 · AS SOMBRAS MÚLTIPLAS ALÉM DA JANELA. A lista das luas de Júpiter é calculada na hora, oito dias em volta do
+   relógio; para saber QUANDO vem a próxima sombra dupla é preciso ir mais longe, e varrer anos a cada abertura custaria
+   segundos. A tabela sai do MESMO modelo do app (jupEstado de 4 em 4 minutos, bordas afinadas a 15 s, de 1 DEZ 2026 ao
+   fim de 2032, só com Júpiter a 18 graus ou mais do Sol): [minutos desde 1 DEZ 2026 0h UTC, duração em minutos, as luas
+   (bit 1 Io, 2 Europa, 4 Ganimedes, 8 Calisto)] e, nas triplas, [.., começo do trecho com as três, duração dele].
+   CONFERIDO com as posições do JPL Horizons na mesma geometria: a tripla de 20 MAR 2032 (das 10:50:20 às 13:06:50 UTC
+   no JPL, 10:50 às 13:06 aqui) e a dupla de 29 DEZ 2026 (14:07:05 às 16:24:50 no JPL, 14:07:30 às 16:24:45 aqui) */
+const JUP_DUPLAS_E0 = Date.UTC(2026, 11, 1), JUP_DUPLAS = [[5492,19,3],[10588,41,3],[15685,62,3],[20781,84,3],[25878,105,3],[30974,127,3],[33523,127,5],[36071,138,3],[41168,137,3],[43748,105,5],[46281,120,3],[51399,99,3],[56517,77,3],[61636,56,3],[66754,34,3],[71872,13,3],[87227,174,10],[135459,138,9],[183884,72,9],[239957,68,5],[250152,138,5],[256127,169,10],[260448,37,5],[332888,8,6],[343122,92,6],[353356,167,6],[449009,78,9],[456594,117,5],[466824,102,5],[497369,94,9],[593860,44,10],[640073,13,3],[645169,34,3],[650266,56,3],[655363,77,3],[660460,99,3],[663008,44,5],[665556,120,3],[670653,135,3],[673202,135,5],[675750,135,3],[680868,114,3],[683499,31,5],[685986,93,3],[691105,71,3],[696223,50,3],[701342,28,3],[706460,7,3],[786706,73,12],[810840,42,9],[879642,92,5],[889885,86,5],[1003391,53,6],[1086074,5,5],[1096268,128,5],[1106570,24,5],[1279750,21,3],[1284847,42,3],[1289944,64,3],[1295041,85,3],[1300138,107,3],[1302687,50,5],[1305236,128,3],[1310333,130,3],[1312936,76,5],[1315448,112,3],[1320567,91,3],[1325686,69,3],[1330804,48,3],[1335923,26,3],[1622511,85,6],[1632820,74,6],[1725745,23,5],[1735994,74,5],[1914335,18,3],[1919432,40,3],[1924529,61,3],[1929627,83,3],[1934724,104,3],[1939821,126,3],[1942370,91,5],[1944919,130,3],[1950030,116,3],[1952681,13,5],[1955148,95,3],[1960267,73,3],[1965386,52,3],[1970505,30,3],[1975624,9,3],[2148806,45,5],[2159050,80,5],[2251970,67,6],[2262224,132,6],[2272542,53,6],[2365422,123,5],[2375719,31,5],[2523199,45,10],[2543830,11,3],[2548927,33,3],[2554024,55,3],[2559122,76,3],[2564219,98,3],[2569317,120,3],[2571865,89,5],[2574414,134,3],[2579511,134,3],[2582103,91,5],[2584626,117,3],[2589745,95,3],[2594864,73,3],[2599982,52,3],[2605101,31,3],[2610220,9,3],[2716252,54,12],[2778296,59,5],[2788481,193,13,9,136],[2798800,20,5],[2836910,36,9],[2860836,73,12],[2860986,88,10],[2871219,10,6],[2881452,96,6],[2891686,169,6],[2901985,105,6],[2912303,20,6],[2984727,22,5],[2994922,137,5],[3005180,75,5],[3029855,125,10],[3102093,16,9],[3150399,137,9],[3173338,18,3],[3178435,40,3],[3183533,61,3],[3188630,83,3],[3193727,105,3],[3198776,175,11,49,81]];
+function jupDuplasTabela(ms0, ms1, max, doFim){
+  const out = [];
+  for(const d of JUP_DUPLAS){ const ini = JUP_DUPLAS_E0 + d[0]*60000; if(ini < ms0 || ini > ms1) continue;
+    out.push({tipo:'so2', ids:[0, 1, 2, 3].filter(i=>d[2] & (1 << i)), n:d.length > 3 ? 3 : 2, ini, fim:ini + d[1]*60000, tau:0, tri:d.length > 3 ? [ini + d[3]*60000, ini + (d[3] + d[4])*60000] : null}); }
+  return doFim ? out.slice(-max) : out.slice(0, max);
+}
 const JUPL = {chave:'', lista:[], nota:''};
 function jupLista(){
   const base = Math.floor(SIMT.data/3600000)*3600000, chave = base + ':' + EVTF.tempo;
   if(JUPL.chave === chave) return JUPL.lista;
   const dia = 86400000, ini = EVTF.tempo === 'fut' ? base - 5*3600000 : base - 8*dia, fim = EVTF.tempo === 'pas' ? base : base + 8*dia;
   const min = ms=>Math.round(ms/60000)*60000, hm = ms=>{ const x = new Date(min(ms)); return String(x.getUTCHours()).padStart(2, '0') + ':' + String(x.getUTCMinutes()).padStart(2, '0'); };
-  JUPL.lista = jupEventos(ini, fim).map(e=>{
-    const tit = jupTitulo(e, hm);
+  const o = {b:[0, 0, 0, 0]}, evs = jupEventos(ini, fim);
+  /* r335 · as sombras duplas e triplas: as da janela saem dos próprios fenômenos; as de mais longe, da tabela */
+  const fora = (EVTF.tempo === 'pas' ? [] : jupDuplasTabela(fim, Infinity, 12, false)).concat(EVTF.tempo === 'fut' ? [] : jupDuplasTabela(-Infinity, ini - 1, EVTF.tempo === 'pas' ? 12 : 6, true));
+  for(const d of fora) d.tau = jupEstado((d.ini + d.fim)/2, o) ? o.tau : 0;
+  JUPL.lista = evs.concat(jupDuplas(evs), fora).map(e=>{
+    const tit = jupTitulo(e, hm), a = e.tri ? e.tri[0] : e.ini, b = e.tri ? e.tri[1] : e.fim;
     /* o relógio vai para o meio do fenômeno NA HORA DE LÁ (a luz ainda não chegou): é quando o mapa mostra */
-    return {t:tit, d:new Date(min(e.ini)).toISOString(), g:'jup', c:'jupiter', ver:new Date((e.ini + e.fim)/2 - e.tau).toISOString(), tau:Math.round(e.tau/60000)};
+    return {t:tit, d:new Date(min(e.ini)).toISOString(), g:'jup', c:'jupiter', ver:new Date((a + b)/2 - e.tau).toISOString(), tau:Math.round(e.tau/60000), dupla:e.tipo === 'so2' ? 1 : 0};
   });
-  const o = {b:[0, 0, 0, 0]};
   JUPL.nota = '';
   if(jupEstado(SIMT.data, o)){
     JUPL.nota = t('Horários como se vê da Terra, em UTC: a luz de Júpiter leva {n} min para chegar. Saem do modelo do app e podem diferir alguns minutos dos almanaques.').replace('{n}', Math.round(o.tau/60000))
+      + ' ' + t('Depois dos oito dias a lista segue só com as sombras duplas e triplas (duas ou três luas com a sombra no disco ao mesmo tempo), calculadas até o fim de 2032.')
       + (o.elong < 18 ? ' <b>' + t('JÚPITER ESTÁ A {g} GRAUS DO SOL NO CÉU: os fenômenos acontecem, mas daqui não dá para ver.').replace('{g}', Math.round(o.elong)) + '</b>' : '');
   }
   JUPL.chave = chave;
@@ -21311,7 +21662,7 @@ function evtRender(){
   { const nt = $('#evtnota'); if(nt){ const txt = (ehJup && JUPL.nota) ? JUPL.nota : t('Escolher um evento leva o relógio do sistema para o instante dele. Datas com ·aprox são aproximadas.'); if(nt.innerHTML !== txt) nt.innerHTML = txt; } }
   const el = $('#evtlista');
   if(!lista.length){ el.innerHTML = '<div class="evvazio">' + ((EVTF.tag === 'lanc' && !LANC.pronto) ? t(LANC.erro ? 'OS LANÇAMENTOS NÃO CARREGARAM.' : 'BUSCANDO OS PRÓXIMOS LANÇAMENTOS...') : t('NADA ENCONTRADO COM ESSES FILTROS.')) + '</div>'; return; }
-  el.innerHTML = lista.map(ev=>'<button class="evx' + (evtData(ev) < agora ? ' past' : '') + '" data-evt="' + ev.d + '" data-g="' + ev.g + '"' + (ev.c ? ' data-corpo="' + ev.c + '"' : '') + (ev.li !== undefined ? ' data-lanc="' + ev.li + '"' : '') + (ev.ver ? ' data-ver="' + ev.ver + '" data-tau="' + ev.tau + '"' : '') + '>'
+  el.innerHTML = lista.map(ev=>'<button class="evx' + (evtData(ev) < agora ? ' past' : '') + (ev.dupla ? ' dup' : '') + '" data-evt="' + ev.d + '" data-g="' + ev.g + '"' + (ev.c ? ' data-corpo="' + ev.c + '"' : '') + (ev.li !== undefined ? ' data-lanc="' + ev.li + '"' : '') + (ev.ver ? ' data-ver="' + ev.ver + '" data-tau="' + ev.tau + '"' : '') + '>'
     + '<span class="evd">' + evtRotuloData(ev) + (evtData(ev) < agora ? '<i class="evpast">' + t(' · JÁ PASSOU') + '</i>' : '') + '</span>' + esc(t(ev.t)) + '</button>').join('');   /* r290 · os eventos traduzem */
 }
 function evtChips(){
@@ -21501,7 +21852,7 @@ $('#evtlista').addEventListener('click', e=>{
   const b = e.target.closest('button[data-evt]'); if(!b) return;
   /* r332 · fenômeno de uma lua de Júpiter: o relógio vai para o meio dele na hora DE LÁ (a lista mostra a hora em que a
      luz chega aqui), e no mapa do Sol a câmera vai a Júpiter e olha do lado da Terra */
-  if(b.dataset.g === 'jup' && b.dataset.ver){
+  if(b.dataset.ver){   /* r335 · todo evento com ver (os da lista de Júpiter e as duas triplas do catálogo) */
     const nomeEv = b.textContent.replace(b.querySelector('.evd').textContent, '').trim().split(' · ')[0];
     irParaEvento(b.dataset.ver, nomeEv);
     const dv = new Date(b.dataset.ver), dc = new Date(dv.getTime() + (+b.dataset.tau)*60000), h2 = x=>String(x.getUTCHours()).padStart(2, '0') + ':' + String(x.getUTCMinutes()).padStart(2, '0');

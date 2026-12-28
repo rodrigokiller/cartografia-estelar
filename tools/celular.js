@@ -126,6 +126,11 @@ let codigo = 0;
     await print('34-jupiter-card', "localAbre(35.68, 139.69); SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 27, 20, 47, 48); setTimeout(function(){ localFicha('jupiter', 'corpo'); }, 500);");
     await print('35-luneta', "localLuneta();");
     await print('36-fecha-luneta', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
+    /* r335 · a luneta em Saturno, o card ESTA NOITE com a chuva de meteoros e os botões da luneta, e o card da chuva */
+    await print('37-luneta-saturno', "localAbre(-23.55, -46.63); SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2027, 9, 10, 3, 0); setTimeout(function(){ localLuneta('saturno'); }, 600);");
+    await print('38-noite-chuva', "LOCAL.segue = null; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); SIMT.data = Date.UTC(2026, 11, 13, 22, 0); setTimeout(function(){ localNoiteCard(); }, 500);");
+    await print('39-chuva-card', "SIMT.data = Date.UTC(2026, 11, 14, 5, 30); LOCAL.az = 352; LOCAL.alt = 33; setTimeout(function(){ localFicha('geminidas', 'chuva'); }, 500);");
+    await print('40-fecha-chuva', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
     codigo = achados.length ? 1 : 0;

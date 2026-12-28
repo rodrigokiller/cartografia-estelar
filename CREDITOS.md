@@ -142,3 +142,19 @@ A mesma opção, agora com a Lua e Marte, usa os mosaicos globais do **NASA Trek
 Imagens de domínio público da NASA. Como no GIBS, nada é copiado para o
 repositório: os ladrilhos são buscados na hora e ficam só na memória do
 navegador, e o app mostra o crédito da fonte na primeira carga de cada corpo.
+
+## Chuvas de meteoros (r335)
+
+Os números das dez chuvas do planetário (a longitude do Sol no pico, o radiante,
+a taxa horária no zênite, a velocidade, o índice de população e o período de
+atividade) são os da lista de trabalho da **International Meteor Organization**:
+*2026 Meteor Shower Calendar*, tabela 5, "Working List of Visual Meteor Showers"
+(https://www.imo.net). Os horários de pico de 2026 do mesmo calendário serviram
+de conferência: o app os reproduz a uma hora, a partir da longitude do Sol.
+
+A queda da taxa longe do pico usa as inclinações de Peter Jenniskens, "Meteor
+stream activity I. The annual streams" (Astronomy and Astrophysics, 1994).
+
+O que o app mostra é uma estimativa: a taxa real varia de ano para ano, e a
+conta vale para um céu escuro, longe da cidade. Nada da IMO é copiado além
+desses números.

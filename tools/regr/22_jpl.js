@@ -187,4 +187,28 @@ await tenta('r332', 'o 2024 YR4 de 2032', async ()=>{
   fechaTudo();
 });
 
+/* r335 · AS SOMBRAS MÚLTIPLAS EM JÚPITER. O fato conhecido de antemão: a sombra TRIPLA de 20 MAR 2032 (a primeira desde
+   24 JAN 2015), que o modelo do app acha sozinho; com as posições do JPL Horizons na mesma geometria o trecho com as
+   três vai das 10:50:20 às 13:06:50 UTC visto da Terra, e a dupla de 29 DEZ 2026 das 14:07:05 às 16:24:50 */
+await tenta('r335', 'as sombras duplas e triplas em Júpiter', async ()=>{
+  const S = ACT.sombras, uJ = ()=>S.jupiter.mesh.material.uniforms, o = {b:[0, 0, 0, 0]};
+  const vS = (lon, sl)=>{ const c = Math.sqrt(Math.max(0, 1 - sl*sl)); return new THREE.Vector3(c*Math.cos(lon), sl, c*Math.sin(lon)); };
+  await relogio(Date.UTC(2032, 2, 20, 11, 12));   /* o meio do trecho com as três, na hora de lá (46 min antes de a luz chegar aqui) */
+  ok('r335', 'em 20 MAR 2032 Io, Ganimedes e Calisto têm a sombra em Júpiter ao mesmo tempo, e o mapa desenha as três', S.jupiter.sombrasDe.length >= 3 && ['io', 'ganimedes', 'calisto'].every(i=>S.jupiter.sombrasDe.includes(i)) && uJ().uSombraOn.value === 1 && uJ().uSombraB.value[0].w === 1 && uJ().uSombraB.value[1].w === 1, S.jupiter.sombrasDe.join(' + '));
+  { const a = vS(uJ().uSombraPos.value.x, uJ().uSombraPos.value.y), b = vS(uJ().uSombraB.value[0].x, uJ().uSombraB.value[0].y), c = vS(uJ().uSombraB.value[1].x, uJ().uSombraB.value[1].y), m = Math.min(a.angleTo(b), a.angleTo(c), b.angleTo(c));
+    ok('r335', 'cada uma no seu lugar do disco (nenhuma em cima da outra)', m > 0.08, 'a menor distância entre duas: ' + (m/G).toFixed(1) + '°'); }
+  await relogio(Date.UTC(2026, 11, 29, 14, 40));
+  ok('r335', 'em 29 DEZ 2026 são duas (Io e Europa): a segunda acende e a terceira fica apagada', S.jupiter.sombrasDe.includes('io') && S.jupiter.sombrasDe.includes('europa') && uJ().uSombraOn.value === 1 && uJ().uSombraB.value[0].w === 1 && uJ().uSombraB.value[1].w === 0, S.jupiter.sombrasDe.join(' + '));
+  await relogio(Date.UTC(2026, 11, 29, 18, 30));
+  ok('r335', 'duas horas depois as duas sombras saíram do disco', !S.jupiter.sombrasDe.includes('io') && !S.jupiter.sombrasDe.includes('europa') && uJ().uSombraB.value[1].w === 0, S.jupiter.sombrasDe.join(' + ') || 'nenhuma');
+  { let ruins = 0, n = 0; for(let k = 0; k < JUP_DUPLAS.length; k += 7){ const d = JUP_DUPLAS[k]; if(d.length > 3) continue; jupEstado(JUP_DUPLAS_E0 + (d[0] + d[1]/2)*60000, o); let m = 0; for(let i = 0; i < 4; i++) if(o.b[i] & 1) m |= 1 << i; n++; if((m & d[2]) !== d[2]) ruins++; }
+    ok('r335', 'a tabela das sombras duplas (até 2032) bate com o modelo: uma em cada sete, conferida no meio', ruins === 0 && JUP_DUPLAS.length > 100, JUP_DUPLAS.length + ' na tabela · ' + n + ' conferidas · ' + ruins + ' fora'); }
+  { const tr = JUP_DUPLAS.filter(d=>d.length > 3).map(d=>new Date(JUP_DUPLAS_E0 + (d[0] + d[3])*60000).toISOString().slice(0, 16));
+    ok('r335', 'as duas triplas da tabela: 20 MAR 2032 às 10:50 UTC (o JPL dá 10:50:20) e 30 DEZ 2032', tr.length === 2 && /^2032-03-20T10:(49|50|51)/.test(tr[0]) && /^2032-12-30/.test(tr[1]), tr.join(' · ')); }
+  { const dp = jupDuplas(jupEventos(Date.UTC(2026, 11, 29, 6), Date.UTC(2026, 11, 30, 0)));
+    ok('r335', 'os fenômenos de 29 DEZ 2026 dão a sombra dupla das 14:07 às 16:25 UTC (o JPL: 14:07:05 às 16:24:50)', dp.length === 1 && dp[0].n === 2 && Math.abs(dp[0].ini - Date.UTC(2026, 11, 29, 14, 7, 5)) < 120000 && Math.abs(dp[0].fim - Date.UTC(2026, 11, 29, 16, 24, 50)) < 120000, dp.map(d=>new Date(d.ini).toISOString().slice(11, 19) + ' a ' + new Date(d.fim).toISOString().slice(11, 19)).join(' · ')); }
+  { const dt = jupDuplas(jupEventos(Date.UTC(2032, 2, 20, 4), Date.UTC(2032, 2, 20, 20)));
+    ok('r335', 'e os de 20 MAR 2032 dão a tripla com o trecho das três das 10:50 às 13:07 (o JPL: 10:50:20 às 13:06:50)', dt.length === 1 && dt[0].n === 3 && !!dt[0].tri && Math.abs(dt[0].tri[0] - Date.UTC(2032, 2, 20, 10, 50, 20)) < 120000 && Math.abs(dt[0].tri[1] - Date.UTC(2032, 2, 20, 13, 6, 50)) < 120000, dt[0] && dt[0].tri ? new Date(dt[0].tri[0]).toISOString().slice(11, 19) + ' a ' + new Date(dt[0].tri[1]).toISOString().slice(11, 19) : 'sem tripla'); }
+});
+
 await relogio(T0);

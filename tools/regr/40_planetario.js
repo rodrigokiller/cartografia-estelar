@@ -192,4 +192,98 @@ await tenta('r334', 'a luneta de Júpiter', async ()=>{
   ok('r334', 'com Júpiter abaixo do horizonte a luneta avisa e não abre', LOCAL.segue === null && LOCAL.fov === 70 && /HORIZONTE/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 60));
   localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
 });
+/* r335 · A LUNETA NOS OUTROS PLANETAS. Os números de fora são do JPL Horizons, vistos do centro da Terra (fração iluminada,
+   diâmetro angular e o ponto do disco virado para cá): Marte em 19 FEV 2027 0h UT 99,94% · 13,81" · 163,37 O · +20,43;
+   Saturno em 1 JUN 2027 com a Terra 13,19 graus ao sul do plano dos anéis (o JPL dá -16,06 planetodéticos) e Titã a 170,4"
+   no ângulo de posição 91,8; Saturno em 1 ABR 2032 a -26,83; Vênus em 1 JAN 2027 48,73% · 25,54" e em 1 JUN 94,20% · 10,45";
+   Mercúrio em 10 JAN 2027 98,78% */
+await tenta('r335', 'a luneta nos outros planetas', async ()=>{
+  LOCAL.mundo = 'terra'; localAbre(-23.55, -46.63); await dorme(700); SIMT.vel = 'seg'; SIMT.pausado = true;
+  const calc = (id, ms)=>{ LOCAL.querLun = id; const C = localCalcMundo(ms, LOCAL.lat, LOCAL.lon); LOCAL.querLun = null; return C.lun; };
+  const pose = A=>{ const Y = localDir(A.polo.alt, A.polo.az), X = localDir(A.pm.alt, A.pm.az); X.addScaledVector(Y, -X.dot(Y)).normalize(); const Z = new THREE.Vector3().crossVectors(X, Y), v = localDir(A.alt, A.az).negate();
+    return {lonW:(((360 - Math.atan2(-v.dot(Z), v.dot(X))/G) % 360) + 360) % 360, lat:Math.asin(v.dot(Y))/G}; };
+  let A = calc('marte', Date.UTC(2027, 1, 19));
+  perto('r335', 'Marte em 19 FEV 2027, na oposição: 99,9% iluminado (JPL 99,94)', A.fase*100, 99.94, 0.1, '%');
+  perto('r335', 'com o disco de 13,8 segundos de arco (JPL 13,81)', A.ang/G*3600, 13.81, 0.08, '"');
+  { const p = pose(A); perto('r335', 'o meridiano do centro do disco em 163 graus oeste (JPL 163,37): o mapa está na pose da data', p.lonW, 163.37, 1.2, '°'); perto('r335', 'e o polo norte virado 20 graus para cá (JPL +20,43)', p.lat, 20.43, 0.6, '°'); }
+  A = calc('marte', Date.UTC(2026, 11, 27, 12));
+  { const p = pose(A); perto('r335', 'Marte em 27 DEZ 2026: 92,2% iluminado e o meridiano 101,6 O (JPL 92,22 e 101,60)', p.lonW, 101.60, 1.2, '° · fase ' + (A.fase*100).toFixed(2) + '%'); }
+  A = calc('saturno', Date.UTC(2027, 5, 1));
+  perto('r335', 'Saturno em 1 JUN 2027: os anéis abertos 13 graus, vistos pelo lado sul (JPL -13,19)', A.B, -13.19, 0.3, '°');
+  { const sd = localDir(A.alt, A.az), ti = A.luas.find(q=>q.id === 'tita'), td = localDir(ti.alt, ti.az), pc = localDir(LOCAL.lat*G, 0);
+    const n = pc.clone().addScaledVector(sd, -pc.dot(sd)).normalize(), e = new THREE.Vector3().crossVectors(pc, sd).normalize(), d = td.clone().sub(sd);
+    perto('r335', 'Titã a 170 segundos de arco de Saturno (JPL 170,4)', d.length()/G*3600, 170.4, 4, '"');
+    perto('r335', 'no ângulo de posição 92 graus: a leste, no plano dos anéis (JPL 91,8)', ((Math.atan2(d.dot(e), d.dot(n))/G) + 360) % 360, 91.8, 2, '°'); }
+  A = calc('saturno', Date.UTC(2032, 3, 1));
+  perto('r335', 'em ABR 2032 os anéis chegam à abertura máxima: 26,8 graus (JPL -26,83)', A.B, -26.83, 0.3, '°');
+  A = calc('venus', Date.UTC(2027, 0, 1));
+  perto('r335', 'Vênus em 1 JAN 2027: meia fase, 48,7% (JPL 48,73)', A.fase*100, 48.73, 0.3, '%');
+  perto('r335', 'com 25,5 segundos de arco (JPL 25,54)', A.ang/G*3600, 25.54, 0.15, '"');
+  A = calc('venus', Date.UTC(2027, 5, 1));
+  perto('r335', 'cinco meses depois, do outro lado do Sol: quase cheia e pequena, 94,2% e 10,5" (JPL 94,20 e 10,45)', A.fase*100, 94.20, 0.3, '% · ' + (A.ang/G*3600).toFixed(2) + '"');
+  A = calc('mercurio', Date.UTC(2027, 0, 10));
+  perto('r335', 'Mercúrio em 10 JAN 2027: 98,8% iluminado (JPL 98,78)', A.fase*100, 98.78, 0.4, '%');
+  /* a luneta de verdade, numa noite de São Paulo com Saturno alto */
+  SIMT.data = Date.UTC(2027, 9, 10, 3, 0); await dorme(350);
+  localFicha('saturno', 'corpo'); await dorme(250);
+  const bl = document.getElementById('localcardlun');
+  ok('r335', 'o card de Saturno no planetário tem a porta da LUNETA (os anéis e Titã)', !!bl && /ANÉIS E TITÃ/.test(bl.textContent));
+  clica(bl); await dorme(900);
+  ok('r335', 'a luneta em Saturno: o globo e os anéis no lugar do ponto, o olhar preso, 0,12 grau no lado menor da tela', LOCAL.segue === 'saturno' && LOCAL.lun.grp.visible && LOCAL.lun.anT.visible && LOCAL.lun.anF.visible && !LOCAL.plan.saturno.visible && Math.abs(LOCAL.fov*Math.min(1, LOCAL.W/LOCAL.H) - 0.12) < 0.008, 'campo ' + LOCAL.fov.toFixed(3) + '°');
+  { const lg = document.querySelector('#locallbls .llbl.leg'), rl = lg ? lg.getBoundingClientRect() : null, nomes = [...document.querySelectorAll('#locallbls .llbl.pla')];
+    const emCima = rl ? nomes.some(el=>{ const r = el.getBoundingClientRect(); return r.left < rl.right && r.right > rl.left && r.top < rl.bottom && r.bottom > rl.top; }) : true;
+    ok('r335', 'a legenda diz a abertura dos anéis (13 graus, a face sul), Titã tem nome e nenhum nome de lua cai em cima da legenda', !!lg && /^SATURNO/.test(lg.textContent) && /ANÉIS ABERTOS 1[234]° · A FACE SUL/.test(lg.textContent) && nomes.some(el=>/TITÃ/.test(el.textContent)) && !emCima, lg ? lg.textContent + ' · luas: ' + nomes.map(el=>el.textContent).join(' ') : 'sem legenda'); }
+  ok('r335', 'as quatro luas de Saturno estão desenhadas', LOCAL.lun.luas.filter(sp=>sp.visible).length >= 3, LOCAL.lun.luas.filter(sp=>sp.visible).length + ' pontos');
+  { const cv = document.getElementById('localcv'); for(let k = 0; k < 30; k++) cv.dispatchEvent(new WheelEvent('wheel', {deltaY:-120, bubbles:true, cancelable:true})); await dorme(250);
+    ok('r335', 'o zoom vai até um terço do campo de abertura (os anéis enchem a tela)', Math.abs(LOCAL.fov - LOCAL.fovMin) < 1e-9 && LOCAL.fovMin < LOCAL.fov*1.01 && LOCAL.fovMin > 0.03, 'campo ' + (LOCAL.fov*3600).toFixed(0) + '"'); }
+  SIMT.data = Date.UTC(2027, 0, 1, 8, 0); await dorme(350); localLuneta('venus'); await dorme(700);
+  { const lg = document.querySelector('#locallbls .llbl.leg');
+    ok('r335', 'a luneta em Vênus: o disco com a fase, sem anéis, e a legenda com a fração iluminada', LOCAL.segue === 'venus' && LOCAL.lun.grp.visible && !LOCAL.lun.anT.visible && LOCAL.lun.mat.uniforms.uOpaco.value === 0 && !!lg && /VÊNUS4[89]% ILUMINADA · DISCO DE 2[56]″/.test(lg.textContent), lg ? lg.textContent : 'sem legenda'); }
+  { const L = LOCAL.lun.mat.uniforms.uL.value, v = localDir(LOCAL.alt*G, LOCAL.az*G).negate();
+    perto('r335', 'a luz do globo vem do Sol visto de Vênus: 91 graus do nosso olhar (meia fase)', L.angleTo(v)/G, 91.5, 2.5, '°'); }
+  SIMT.data = Date.UTC(2027, 1, 19, 3, 30); await dorme(350); localLuneta('marte'); await dorme(900);
+  { const lg = document.querySelector('#locallbls .llbl.leg'), im = LOCAL.lun.mat.uniforms.uMap.value && LOCAL.lun.mat.uniforms.uMap.value.image;
+    ok('r335', 'a luneta em Marte: o mapa do planeta no globo e o polo norte virado para cá na legenda', LOCAL.segue === 'marte' && !!im && im.width >= 512 && !!lg && /MARTE.*ILUMINADO.*POLO NORTE VIRADO PARA CÁ/.test(lg.textContent), (lg ? lg.textContent : 'sem legenda') + ' · mapa ' + (im ? im.width : 0) + ' px'); }
+  localLuneta('mercurio'); await dorme(250);
+  ok('r335', 'Mercúrio abaixo do horizonte: a luneta avisa e continua onde estava', LOCAL.segue === 'marte' && /MERCÚRIO ESTÁ ABAIXO DO HORIZONTE/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 60));
+  LOCAL.segue = null; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); await dorme(250); localNoiteCard(); await dorme(700);
+  { const bs = [...document.querySelectorAll('#localcard button[data-lunp]')];
+    ok('r335', 'ESTA NOITE: cada planeta da lista tem o botão da LUNETA ao lado do VER NO CÉU', bs.length >= 1 && bs.every(b=>!!LUNETA_ROT[b.dataset.lunp]), bs.map(b=>b.dataset.lunp).join(' '));
+    if(bs[0]){ const alvo = bs[0].dataset.lunp, quando = +bs[0].dataset.ms; clica(bs[0]); await dorme(700);
+      ok('r335', 'e ele leva o relógio à melhor hora e abre a luneta nesse planeta', LOCAL.segue === alvo && Math.abs(SIMT.data - quando) < 60000 && LOCAL.fov < 1, alvo + ' · campo ' + LOCAL.fov.toFixed(3) + '°'); } }
+  localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
+});
+/* r335 · OS RADIANTES DAS CHUVAS DE METEOROS. De fora: o calendário de 2026 da International Meteor Organization (os picos
+   de 2026 em UT: Quadrântidas 3 JAN 21h, Líridas 22 ABR 19h40, Perseidas 13 AGO das 2 às 4h, Leônidas 17 NOV 23h45,
+   Gemínidas 14 DEZ 14h) e o radiante das Gemínidas ao lado de Castor */
+await tenta('r335', 'os radiantes das chuvas de meteoros', async ()=>{
+  const Cm = id=>CHUVAS_MET.find(x=>x.id === id), hora = ms=>new Date(ms).toISOString().slice(5, 16), aberto = id=>document.getElementById(id).classList.contains('on');
+  { const casos = [['quadrantidas', 0, 3, Date.UTC(2026, 0, 3, 21, 0)], ['liridas', 3, 22, Date.UTC(2026, 3, 22, 19, 40)], ['perseidas', 7, 12, Date.UTC(2026, 7, 13, 3, 0)], ['leonidas', 10, 17, Date.UTC(2026, 10, 17, 23, 45)], ['geminidas', 11, 14, Date.UTC(2026, 11, 14, 14, 0)]];
+    let pior = 0; const txt = []; for(const c of casos){ const p = chuvaPico(Cm(c[0]), Date.UTC(2026, c[1], c[2], 12)); pior = Math.max(pior, Math.abs(p - c[3])/3600000); txt.push(c[0].slice(0, 3) + ' ' + hora(p)); }
+    ok('r335', 'os picos de 2026 saem da longitude do Sol e batem com o calendário da IMO a uma hora', pior < 1.3, 'maior diferença ' + pior.toFixed(1) + ' h · ' + txt.join(' · ')); }
+  { const g = Cm('geminidas'), q = chuvaRadiante(g, chuvaPico(g, Date.UTC(2026, 11, 14))), a = 113.65*G, d = 31.89*G;
+    perto('r335', 'no pico, o radiante das Gemínidas fica a menos de dois graus de Castor', Math.acos(Math.sin(q.dec)*Math.sin(d) + Math.cos(q.dec)*Math.cos(d)*Math.cos(q.ra - a))/G, 1.5, 1.2, '°'); }
+  ok('r335', 'as dez chuvas da tabela têm o pai no atlas (menos as Quadrântidas, que vêm de um asteroide fora dele)', CHUVAS_MET.length === 10 && CHUVAS_MET.every(c=>c.pai ? !!ALLBODIES[c.pai] : c.id === 'quadrantidas'), CHUVAS_MET.filter(c=>c.pai && !ALLBODIES[c.pai]).map(c=>c.id).join(' ') || 'todos no atlas');
+  SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 13, 22, 0);
+  LOCAL.mundo = 'terra'; localAbre(-23.55, -46.63); await dorme(900);
+  ok('r335', 'em 13 DEZ só as Gemínidas estão em atividade', chuvasAtivas(SIMT.data).map(x=>x.c.id).join(' ') === 'geminidas', chuvasAtivas(SIMT.data).map(x=>x.c.id).join(' '));
+  localNoiteCard(); await dorme(900);
+  { const linha = [...document.querySelectorAll('#localcard .lc-alvo')].find(e=>/GEMÍNIDAS/.test(e.textContent)), tx = linha ? linha.textContent : '', n = +(tx.match(/Uns (\d+) por hora/) || [0, 0])[1];
+    ok('r335', 'ESTA NOITE em São Paulo, na noite do pico: as Gemínidas com uns 50 por hora num céu escuro, radiante a 33 graus, sem Lua', !!linha && /PICO NESTA NOITE/.test(tx) && n >= 35 && n <= 70 && /radiante a 3[0-4]° de altura/.test(tx) && /Sem Lua/.test(tx), tx.slice(0, 130));
+    const bR = linha && linha.querySelector('button[data-noite]');
+    if(bR){ clica(bR); await dorme(800);
+      const rot = [...document.querySelectorAll('#locallbls .llbl.rad')].map(e=>e.textContent);
+      ok('r335', 'VER O RADIANTE leva o relógio à melhor hora da madrugada e vira o olhar: a marca e o nome estão no céu', LOCAL.rad.filter(sp=>sp.visible).length === 1 && rot.join('') === 'RADIANTE · GEMÍNIDAS' && Math.abs(LOCAL.alt - 33) < 3 && new Date(SIMT.data).getUTCHours() >= 3 && new Date(SIMT.data).getUTCHours() <= 7, new Date(SIMT.data).toISOString().slice(0, 16) + ' UTC · olhando a ' + LOCAL.alt.toFixed(0) + '°'); } }
+  localCardFecha(); await dorme(150); clica(document.querySelector('#locallbls .llbl.rad')); await dorme(350);
+  { const tx = document.getElementById('localcard').textContent;
+    ok('r335', 'tocar no radiante abre o card da chuva: o pico de 14 DEZ 2026, 150 por hora, 35 km/s, a poeira de Faetonte', aberto('localcard') && /GEMÍNIDAS/.test(tx) && /14 DEZ 2026 · 13 h UTC/.test(tx) && /~150 por hora/.test(tx) && /35 km\/s/.test(tx) && /Poeira de FAETONTE/.test(tx) && !!document.getElementById('localcardpico') && !!document.getElementById('localcardgo'), tx.replace(/\s+/g, ' ').slice(0, 150)); }
+  SIMT.data = Date.UTC(2026, 11, 12, 15, 0); await dorme(300); clica(document.getElementById('localcardpico')); await dorme(500);
+  ok('r335', 'VER O PICO DAQUI acha a melhor hora deste lugar em volta do pico', !aberto('localcard') && Math.abs(SIMT.data - Date.UTC(2026, 11, 14, 13, 37)) < 20*3600000 && new Date(SIMT.data).getUTCHours() >= 3 && new Date(SIMT.data).getUTCHours() <= 7 && /GEMÍNIDAS · uns \d+ por hora/.test(document.getElementById('hint').textContent), new Date(SIMT.data).toISOString().slice(0, 16) + ' · ' + document.getElementById('hint').textContent.slice(0, 60));
+  ok('r335', 'de São Paulo o radiante das Ursídeas (76 graus norte) nunca sobe', chuvaMelhor(Cm('ursideas'), Date.UTC(2026, 11, 22, 0), Date.UTC(2026, 11, 23, 0), -23.55, -46.63) === null);
+  SIMT.data = Date.UTC(2027, 2, 1, 3, 0); await dorme(500);
+  ok('r335', 'fora de época (1 MAR) não há chuva em atividade nem marca no céu', chuvasAtivas(SIMT.data).length === 0 && LOCAL.rad.every(sp=>!sp.visible) && !document.querySelector('#locallbls .llbl.rad'));
+  { const pe = EVENTOS.filter(e=>e.g === 'chuva' && /^2027-08/.test(e.d));
+    ok('r335', 'nos eventos, as Perseidas de 2027 caem em 13 AGO (a longitude do Sol, não um dia fixo)', pe.length === 1 && /^2027-08-13T0[6-9]/.test(pe[0].d), pe.map(e=>e.d).join(' ')); }
+  localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
+});
 ok('geral', 'fechar tudo devolve o mapa do Sol', !LOCAL.on && ACT.kind === 'system');

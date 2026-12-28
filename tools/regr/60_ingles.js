@@ -99,3 +99,22 @@ await tenta('r332', 'o r332 em inglês', async ()=>{
   { const t2 = lePainel('#localcard'), p2 = t2.filter(ptq); ok('r332', 'o card ESTA NOITE de Marte, com Fobos, Deimos e os trânsitos, está em inglês', /PHOBOS/.test(document.getElementById('localcard').textContent) && p2.length === 0, p2.length ? amostra(p2, 4) : t2.length + ' textos'); }
   localFecha(); LOCAL.mundo = 'terra';
 });
+/* 7 · r335 · a luneta, o radiante e as sombras duplas em inglês */
+await tenta('r335', 'o r335 em inglês', async ()=>{
+  SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 14, 5, 30);
+  LOCAL.mundo = 'terra'; localAbre(-23.55, -46.63); await ate(()=>LOCAL.on, 8000); await dorme(900);
+  localFicha('geminidas', 'chuva'); await dorme(300);
+  { const tx = lePainel('#localcard'), pt = tx.filter(ptq); ok('r335', 'o card da chuva de meteoros está em inglês', /GEMINIDS/.test(document.getElementById('localcard').textContent) && /Dust from PHAETHON/.test(document.getElementById('localcard').textContent) && pt.length === 0, pt.length ? amostra(pt, 4) : tx.length + ' textos'); }
+  ok('r335', 'e o nome do radiante no céu também', [...document.querySelectorAll('#locallbls .llbl.rad')].some(e=>e.textContent === 'RADIANT · GEMINIDS'), [...document.querySelectorAll('#locallbls .llbl.rad')].map(e=>e.textContent).join(' | '));
+  localNoiteCard(); await dorme(900);
+  { const tx = lePainel('#localcard'), pt = tx.filter(ptq); ok('r335', 'o card ESTA NOITE com a chuva e os botões da luneta está em inglês', /METEOR SHOWER TONIGHT/.test(document.getElementById('localcard').textContent) && /► TELESCOPE/.test(document.getElementById('localcard').textContent) && pt.length === 0, pt.length ? amostra(pt, 4) : tx.length + ' textos'); }
+  SIMT.data = Date.UTC(2027, 9, 10, 3, 0); await dorme(350); localLuneta('saturno'); await dorme(800);
+  { const lg = document.querySelector('#locallbls .llbl.leg'); ok('r335', 'a legenda da luneta em Saturno está em inglês', !!lg && /^SATURNRINGS OPEN 1[234]° · THE SOUTH FACE/.test(lg.textContent) && [...document.querySelectorAll('#locallbls .llbl.pla')].some(e=>e.textContent === 'TITAN'), lg ? lg.textContent : 'sem legenda'); }
+  localFecha(); SIMT.data = Date.UTC(2026, 11, 27, 12, 0); await dorme(200);
+  document.getElementById('dp_eventos').click(); await dorme(250);
+  document.querySelector('#evttags button[data-tag=jup]').click(); await dorme(600);
+  { const dup = [...document.querySelectorAll('#evtlista .evx.dup')], tx = lePainel('#evtpop'), pt = tx.filter(ptq);
+    ok('r335', 'as sombras duplas dos eventos e o rodapé estão em inglês', dup.length >= 8 && dup.every(b=>/TWO SHADOWS ON JUPITER|THREE SHADOWS ON JUPITER/.test(b.textContent)) && dup.some(b=>/IO AND EUROPA/.test(b.textContent)) && pt.length === 0, pt.length ? amostra(pt, 4) : dup.length + ' duplas'); }
+  document.getElementById('evtpopx').click(); await dorme(200);
+  SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();
+});

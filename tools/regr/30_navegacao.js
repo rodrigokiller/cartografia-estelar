@@ -210,6 +210,24 @@ await tenta('r332', 'as luas de Júpiter nos eventos', async ()=>{
     fecharFicha(); await dorme(300); }
   clica(document.getElementById('simlive') || document.querySelector('#simclock [id*=live]')); await dorme(300);
 });
+/* 10c · r335 · as sombras duplas e triplas de Júpiter nos eventos */
+await tenta('r335', 'as sombras duplas nos eventos', async ()=>{
+  SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 27, 12, 0); await dorme(250);
+  clica(document.getElementById('dp_eventos')); await dorme(250); digita('evtq', ''); await dorme(150);
+  clica(document.querySelector('#evttags button[data-tag=jup]')); await dorme(600);
+  const dup = [...document.querySelectorAll('#evtlista .evx.dup')];
+  ok('r335', 'no filtro LUAS DE JÚPITER as sombras duplas vêm marcadas: as da semana e as de mais longe', dup.length >= 8 && dup.every(b=>/DUAS SOMBRAS EM JÚPITER|TRÊS SOMBRAS EM JÚPITER/.test(b.textContent) && b.dataset.ver) && dup.some(b=>new Date(b.dataset.evt).getTime() > SIMT.data + 9*86400000), dup.length + ' marcadas · ' + (dup[0] ? dup[0].textContent.slice(0, 84) : ''));
+  ok('r335', 'a de 29 DEZ 2026 às 14:07 UTC é de Io e Europa', dup.some(b=>/^2026-12-29T14:0[78]/.test(b.dataset.evt) && /IO E EUROPA/.test(b.textContent)), dup.filter(b=>/^2026-12-29/.test(b.dataset.evt)).map(b=>b.textContent.slice(0, 70)).join(' | '));
+  ok('r335', 'o rodapé diz que depois dos oito dias a lista segue só com as duplas', /sombras duplas e triplas/.test(document.getElementById('evtnota').textContent));
+  clica(document.querySelector('#evttags button[data-tag=todos]')); await dorme(250); digita('evtq', 'sombras'); await dorme(350);
+  const tri = [...document.querySelectorAll('#evtlista .evx')];
+  ok('r335', 'em TODOS, buscar sombras acha as duas triplas de 2032', tri.length === 2 && tri.every(b=>/TRÊS SOMBRAS EM JÚPITER/.test(b.textContent) && b.dataset.ver) && /^2032-03-20/.test(tri[0].dataset.evt), tri.map(b=>b.dataset.evt.slice(0, 10)).join(' · '));
+  if(tri[0]){ clica(tri[0]); await dorme(500);
+    ok('r335', 'escolher a tripla leva o relógio a 20 MAR 2032 e o mapa mostra as três sombras', Math.abs(SIMT.data - Date.UTC(2032, 2, 20, 11, 12)) < 60000 && await ate(()=>ACT.sombras.jupiter.sombrasDe.length >= 3 && ACT.sombras.jupiter.mesh.material.uniforms.uSombraB.value[1].w === 1, 6000), ACT.sombras.jupiter.sombrasDe.join(' + '));
+    await ate(()=>!CAMTW, 9000); ACTION('focus', 'terra'); await ate(()=>CAM.tele === 1, 6000); fecharFicha(); await dorme(300); }
+  clica(document.getElementById('dp_eventos')); await dorme(200); digita('evtq', ''); await dorme(150); clica(document.getElementById('evtpopx')); await dorme(150);
+  clica(document.getElementById('simlive') || document.querySelector('#simclock [id*=live]')); await dorme(300);
+});
 
 
 /* 11 · o tour */
