@@ -156,3 +156,45 @@ await tenta('r332', 'a luneta no 1:1', async ()=>{
   ok('r332', 'afastar o zoom além de duas vezes e meia desliga a luneta', await ate(()=>CAM.tele === 1, 5000), 'luneta ' + CAM.tele.toFixed(2));
   fecharFicha(); SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(300);
 });
+/* r334 · UM NOME SÓ PARA A NOSSA CASA: SOL até o primeiro vizinho entrar na vista, SISTEMA SOLAR dali até a galáxia virar mancha */
+await tenta('r334', 'o nome da nossa casa', async ()=>{
+  if(ST.mapCard) fecharFicha(); await dorme(300);
+  const sol = ACT.labels.find(L=>L.solLbl), sis = ACT.labels.find(L=>L.sisCasa);
+  ok('r334', 'os dois rótulos existem: SOL e SISTEMA SOLAR', !!sol && !!sis && sis.el.textContent === 'SISTEMA SOLAR', (sol ? sol.el.textContent : '?') + ' · ' + (sis ? sis.el.textContent : '?'));
+  const em = async ly=>{ ZOOM = null; CAMTW = null; VOOLONGE = false; CAM.pivot.set(0, 0, 0); CAM.dist = ly*AL; await dorme(450); return {sol:sol._vis === true, sis:sis._vis === true}; };
+  const linha = [], ruins = [];
+  for(const ly of [0.001, 0.2, 2, 3.2, 4, 12, 60, 250, 1000, 3200, 4500, 5900, 7000, 100000, 500000]){ const r = await em(ly); linha.push(ly + ':' + (r.sol ? 'SOL' : (r.sis ? 'SIS' : '-'))); if(r.sol === r.sis) ruins.push(ly); if((ly <= 3.5) !== r.sol) ruins.push(ly + '!'); }
+  ok('r334', 'afastando de casa até 500 mil anos-luz há sempre UM nome: SOL até 3,5 anos-luz, SISTEMA SOLAR depois', ruins.length === 0, linha.join(' '));
+  { const r = await em(700000); ok('r334', 'com a galáxia virando mancha (700 mil anos-luz) o nome descansa', !r.sol && !r.sis); }
+  /* ninguém em cima do nome */
+  const cima = [];
+  for(const ly of [60, 150, 300, 600, 1500, 2900]){ await em(ly); const r0 = sis.el.getBoundingClientRect();
+    for(const L of ACT.labels){ if(L === sis || L._vis !== true || !(L.ceuNome || L.sisLy)) continue; const r = L.el.getBoundingClientRect();
+      if(r.left < r0.right - 3 && r.right > r0.left + 3 && r.top < r0.bottom - 3 && r.bottom > r0.top + 3) cima.push(ly + ' al: ' + L.el.textContent); } }
+  ok('r334', 'nenhum nome de estrela ou de sistema vizinho fica escrito em cima do SISTEMA SOLAR', cima.length === 0, cima.slice(0, 5).join(' · ') || 'seis zooms, de 60 a 2.900 anos-luz');
+  await em(300); const viz = ACT.labels.filter(L=>L._vis === true && (L.ceuNome || L.sisLy)).length;
+  ok('r334', 'e os vizinhos que estão separados continuam com nome (a 300 anos-luz)', viz >= 3, viz + ' nomes de vizinhos na tela');
+  voarNivel('sistema'); await pousou();
+});
+/* r334 · O ENDEREÇO DAS FICHAS DO CÉU */
+await tenta('r334', 'link de constelação e de estrela', async ()=>{
+  const ceu0 = CEUV.on;
+  location.hash = '#constelacao=orion&escala=real';
+  ok('r334', 'o link #constelacao=orion abre a ficha de Órion, com as constelações ligadas', await ate(()=>ST.mapCard && ST.mapCard.type === 'constel' && ST.mapCard.id === 'orion' && CEUV.on, 8000), JSON.stringify(ST.mapCard));
+  await dorme(1300);
+  { const dC = new THREE.Vector3(); let n = 0; for(const par of CEU_LINHAS.orion.seg){ const e0 = ESTRELAS_CEU.find(x=>x[0] === par[0]); if(e0){ dC.add(dirCeu(e0[2], e0[3])); n++; } } dC.normalize();
+    const olhar = CAM.pivot.clone().sub(camera.position).normalize();
+    ok('r334', 'e a câmera vira para a figura', olhar.dot(dC) > 0.97, 'cosseno ' + olhar.dot(dC).toFixed(3)); }
+  ok('r334', 'o endereço da página passa a ser o da constelação', /#constelacao=orion/.test(location.hash), location.hash);
+  { const c1 = cartaoCompartilhar(null, {retorna:'tudo'}); ok('r334', 'e o compartilhar manda esse endereço', !!c1 && /#constelacao=orion/.test(c1.link), c1 ? c1.link : 'vazio'); }
+  fecharFicha(); await dorme(300);
+  ok('r334', 'fechar a ficha devolve o endereço do sistema', /#sistema=sol/.test(location.hash), location.hash);
+  location.hash = '#estrela=sirius&escala=real';
+  ok('r334', 'o link #estrela=sirius abre a ficha de Sírius', await ate(()=>ST.mapCard && ST.mapCard.type === 'estrela' && ST.mapCard.id === 'sirius', 8000), JSON.stringify(ST.mapCard));
+  ok('r334', 'e o endereço é o da estrela', /#estrela=sirius/.test(location.hash), location.hash);
+  fecharFicha(); await dorme(300);
+  location.hash = '#constelacao=naoexiste&escala=real'; await dorme(500);
+  ok('r334', 'constelação que não existe não abre nada nem quebra', !ST.mapCard);
+  if(!ceu0){ CEUV.on = false; if(ACT.ceuLinhas) ACT.ceuLinhas.visible = false; if(ACT.ceuLbls) ACT.ceuLbls.forEach(l=>{ l.off = true; }); }
+  location.hash = '#sistema=sol&escala=real'; await dorme(300);
+});

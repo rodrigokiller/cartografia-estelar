@@ -3,18 +3,29 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r333 a r325**, o que entrou nesta rodada (51 itens).
+1. **r334 a r325**, o que entrou nesta rodada (57 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 541 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r333) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 570 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r334) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r334 · a luneta de Júpiter, o nome da nossa casa e o link das figuras do céu
+
+- [ ] **A luneta.** Card da Terra · ABRIR O PLANETÁRIO, de noite, com Júpiter no céu: toque em JÚPITER e em ► LUNETA. Aparece o disco com as faixas e as luas em fila. Compare com o Stellarium na mesma hora: as mesmas luas, do mesmo lado.
+- [ ] **O fenômeno na luneta.** No planetário, ESTA NOITE: o bloco AS LUAS DE JÚPITER NESTA NOITE (só aparece quando há fenômeno com Júpiter no céu). ► VER NA LUNETA: a lua some, ou o ponto escuro da sombra aparece no disco. Acelere para 1 s = 1 hora para ver andar.
+- [ ] **Sair da luneta.** Arrastar solta e volta ao campo normal; a roda, ou a pinça, aproxima até Júpiter ficar grande. Diga se o disco está pequeno demais ao abrir.
+- [ ] **O nome da casa.** No 1:1, afaste devagar: SOL até os primeiros vizinhos aparecerem, depois SISTEMA SOLAR, sem sumir, até a galáxia. Diga se a troca acontece cedo ou tarde demais (hoje: a 3,5 anos-luz).
+- [ ] **Os vizinhos.** Entre 100 e 3 mil anos-luz não há mais nome escrito em cima de SISTEMA SOLAR: o vizinho que cairia em cima espera se separar. Diga se sumiram nomes demais.
+- [ ] **O link de constelação.** Ligue as constelações, toque em Órion e olhe o endereço: #constelacao=orion. Abra numa aba nova: cai na ficha, com o desenho aceso. O compartilhar manda esse link. Vale para estrela (#estrela=sirius).
 
 ---
 

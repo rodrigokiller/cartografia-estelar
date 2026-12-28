@@ -122,6 +122,10 @@ let codigo = 0;
     await print('32-planetario-marte-noite', "document.getElementById('evtpop').classList.remove('on'); " + FECHA + " localAbrirPara('marte'); setTimeout(function(){ document.getElementById('localnoite').click(); }, 600);");
     await dorme(2200); await print('32b-planetario-marte-transitos', "var sc = document.querySelector('#localcard .popscroll'); if(sc) sc.scrollTop = 99999;");
     await print('33-fecha-marte', "localFecha(); LOCAL.mundo = 'terra';");
+    /* r334 · a luneta de Júpiter (Tóquio, no meio de uma sombra de Io) e o card de Júpiter com a porta dela */
+    await print('34-jupiter-card', "localAbre(35.68, 139.69); SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 27, 20, 47, 48); setTimeout(function(){ localFicha('jupiter', 'corpo'); }, 500);");
+    await print('35-luneta', "localLuneta();");
+    await print('36-fecha-luneta', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
     codigo = achados.length ? 1 : 0;

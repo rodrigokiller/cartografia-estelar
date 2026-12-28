@@ -74,6 +74,9 @@ await tenta('r299', 'ladrilhos desligando', async ()=>{
   irAoCorpo('terra'); await ate(()=>!CAMTW, 9000); await dorme(600);
   clica(linha('data-ladrilhos')); await dorme(300);
   ok('r299', 'desligar os ladrilhos tira o tapete e solta as texturas', !LADR.on && !LADR.grupo && LADR.cache.size === 0, 'cache ' + LADR.cache.size);
+  /* r334 · o ladrilho que ainda estava a caminho chega depois do desligar: tem que ser descartado na chegada, sem mexer no contador */
+  await dorme(2500);
+  ok('r334', 'ladrilho que chega depois do desligar é descartado (cache vazio, nenhum pedido contado)', LADR.cache.size === 0 && LADR.emVoo === 0, 'cache ' + LADR.cache.size + ' · em voo ' + LADR.emVoo);
 });
 
 /* 3 · os terremotos, contra o próprio USGS */

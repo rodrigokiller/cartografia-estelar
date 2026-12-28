@@ -146,4 +146,50 @@ await tenta('r332', 'Fobos e Deimos no planetário de Marte', async ()=>{
     ok('r332', 'o zoom do planetário chega a 6 graus de campo (era 30)', Math.abs(LOCAL.fov - 6) < 0.01, LOCAL.fov.toFixed(1) + '°'); LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); }
   localFecha(); LOCAL.mundo = 'terra'; SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
 });
+/* r334 · A LUNETA DE JÚPITER. O instante é o do meio da sombra de Io de 27 DEZ 2026 vista da Terra (20:47:48 UTC, conferido com
+   o JPL no r332): Io na frente do disco com a sombra, Europa e Ganimedes escondidas, Calisto à vista. Tóquio, onde é noite */
+await tenta('r334', 'a luneta de Júpiter', async ()=>{
+  LOCAL.mundo = 'terra'; localAbre(35.68, 139.69); await ate(()=>LOCAL.on, 8000); await dorme(600);
+  SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 27, 20, 47, 48); LOCAL.ultimo = 0; await dorme(400);
+  localFicha('jupiter', 'corpo'); await dorme(200);
+  const bl = document.getElementById('localcardlun');
+  ok('r334', 'o card de Júpiter no planetário tem a porta da LUNETA', !!bl && /LUNETA/.test(bl.textContent));
+  clica(bl); await dorme(900);
+  ok('r334', 'a luneta fecha o campo (0,21 grau no lado menor da tela) e prende o olhar em Júpiter', LOCAL.segue === 'jupiter' && Math.abs(LOCAL.fov*Math.min(1, LOCAL.W/LOCAL.H) - 0.21) < 0.012 && Math.abs(LOCAL.cam.fov - LOCAL.fov) < 1e-6 && !document.getElementById('localcard').classList.contains('on'), 'campo ' + LOCAL.fov.toFixed(3) + '° · tela ' + LOCAL.W + ' x ' + LOCAL.H);
+  const C = localCalcMundo(SIMT.data, LOCAL.lat, LOCAL.lon), Jp = C.jup;
+  ok('r334', 'Júpiter está alto no céu de Tóquio nessa hora', !!Jp && Jp.alt > 0.5, Jp ? (Jp.alt/G).toFixed(0) + '°' : 'sem Júpiter');
+  if(Jp){
+    perto('r334', 'o disco de Júpiter mede uns 41 segundos de arco', Jp.ang/G*3600, 41, 4, '"');
+    const b = Jp.luas.map(q=>q.bits);
+    ok('r334', 'Io na frente com a sombra no disco, Europa e Ganimedes escondidas, Calisto à vista', (b[0] & 5) === 5 && !!(b[1] & 10) && !!(b[2] & 10) && b[3] === 0 && Jp.sombras.length === 1, 'bits ' + b.join(' ') + ' · ' + Jp.sombras.length + ' sombra');
+    /* as luas ficam na linha do equador de Júpiter: a direção de cada uma é perpendicular ao polo */
+    const dj = localDir(Jp.alt, Jp.az), pol = localDir(Jp.poloAlt, Jp.poloAz).sub(dj); pol.addScaledVector(dj, -pol.dot(dj)).normalize();
+    let pior = 0, maior = 0; for(const q of Jp.luas){ const v = localDir(q.alt, q.az).sub(dj), sep = v.length()/G; maior = Math.max(maior, sep); if(sep > 0.01) pior = Math.max(pior, Math.abs(v.normalize().dot(pol))); }
+    ok('r334', 'as quatro em fila, no plano do equador dele', pior < 0.2, 'maior desvio da fila: ' + (Math.asin(pior)/G).toFixed(1) + '°');
+    ok('r334', 'e a mais afastada (Calisto) a menos de 11 minutos de arco', maior > 0.02 && maior < 0.185, (maior*60).toFixed(1) + "'");
+  }
+  await dorme(400);
+  { const lg = document.querySelector('#locallbls .llbl.leg'), cx = document.getElementById('locallbls').getBoundingClientRect(), rl = lg ? lg.getBoundingClientRect() : null;
+    const nomes = [...document.querySelectorAll('#locallbls .llbl.pla')].map(e=>e.getBoundingClientRect());
+    const emCima = rl ? nomes.some(n=>n.left < rl.right && n.right > rl.left && n.top < rl.bottom && n.bottom > rl.top) : true;
+    ok('r334', 'a legenda mora embaixo do disco, leva o nome de Júpiter, cabe na tela e não tem nome de lua em cima', !!rl && /^JÚPITER/.test(lg.textContent) && rl.left >= cx.left - 1 && rl.right <= cx.right + 1 && rl.bottom <= cx.bottom + 1 && !emCima, rl ? 'legenda de ' + Math.round(rl.left - cx.left) + ' a ' + Math.round(rl.right - cx.left) + ' px numa tela de ' + Math.round(cx.width) : 'sem legenda'); }
+  ok('r334', 'o desenho: o disco no lugar do ponto, a sombra, Calisto com nome e a legenda de quem está escondida', LOCAL.jup.mesh.visible && !LOCAL.plan.jupiter.visible && LOCAL.jup.sombras[0].visible && LOCAL.jup.luas[3].visible && !LOCAL.jup.luas[1].visible && /CALISTO/.test(document.getElementById('locallbls').textContent) && /EUROPA ESCONDIDA/.test(document.getElementById('locallbls').textContent), document.getElementById('locallbls').textContent.replace(/\s+/g, ' ').slice(0, 110));
+  { const az0 = LOCAL.az; SIMT.pausado = false; SIMT.data += 20*60000; LOCAL.ultimo = 0; await dorme(400); const C2 = localCalcMundo(SIMT.data, LOCAL.lat, LOCAL.lon);
+    ok('r334', 'vinte minutos depois o olhar continua em cima de Júpiter (o céu girou 5 graus)', LOCAL.segue === 'jupiter' && Math.abs(LOCAL.az - C2.jup.az/G) < 0.05 && Math.abs(LOCAL.alt - C2.jup.alt/G) < 0.05 && Math.abs(LOCAL.az - az0) > 0.5, 'azimute ' + az0.toFixed(1) + ' → ' + LOCAL.az.toFixed(1)); SIMT.pausado = true; }
+  { const cv = document.getElementById('localcv'); for(let k = 0; k < 30; k++) cv.dispatchEvent(new WheelEvent('wheel', {deltaY:-120, bubbles:true, cancelable:true})); await dorme(200);
+    ok('r334', 'com a luneta o zoom chega a 7 minutos de arco de campo', Math.abs(LOCAL.fov - 0.12) < 1e-6, (LOCAL.fov*60).toFixed(1) + "'");
+    const r = cv.getBoundingClientRect(), ev = (tp, x, y)=>cv.dispatchEvent(new PointerEvent(tp, {bubbles:true, cancelable:true, pointerId:72, pointerType:'mouse', isPrimary:true, clientX:x, clientY:y}));
+    ev('pointerdown', r.left + 200, r.top + 200); ev('pointermove', r.left + 230, r.top + 210); ev('pointerup', r.left + 230, r.top + 210); await dorme(300);
+    ok('r334', 'arrastar solta a luneta e devolve o campo de 6 graus', LOCAL.segue === null && Math.abs(LOCAL.fov - 6) < 1e-6 && !LOCAL.jup.mesh.visible, 'campo ' + LOCAL.fov + '°'); }
+  /* ESTA NOITE em Tóquio: os fenômenos das luas com Júpiter no céu */
+  SIMT.data = Date.UTC(2026, 11, 27, 9, 0); LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); await dorme(300); localNoiteCard(); await dorme(600);
+  const bs = [...document.querySelectorAll('#localcard button[data-lun]')];
+  ok('r334', 'ESTA NOITE lista o que as luas de Júpiter fazem enquanto ele está no céu', bs.length >= 2 && /AS LUAS DE JÚPITER NESTA NOITE/.test(document.getElementById('localcard').textContent), bs.length + ' fenômenos');
+  if(bs[0]){ const alvo = +bs[0].dataset.lun; clica(bs[0]); await dorme(600);
+    ok('r334', 'VER NA LUNETA leva o relógio ao fenômeno e abre a luneta', Math.abs(SIMT.data - alvo) < 60000 && LOCAL.segue === 'jupiter' && LOCAL.fov < 1, 'campo ' + LOCAL.fov + '°'); }
+  /* de dia, com Júpiter embaixo do horizonte, a luneta avisa e não abre */
+  LOCAL.segue = null; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); SIMT.data = Date.UTC(2026, 11, 27, 3, 0); await dorme(300); localLuneta(); await dorme(200);
+  ok('r334', 'com Júpiter abaixo do horizonte a luneta avisa e não abre', LOCAL.segue === null && LOCAL.fov === 70 && /HORIZONTE/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 60));
+  localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
+});
 ok('geral', 'fechar tudo devolve o mapa do Sol', !LOCAL.on && ACT.kind === 'system');
