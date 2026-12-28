@@ -138,6 +138,78 @@ await tenta('r185', 'troca de modo', async ()=>{
   ok('r185', 'de volta ao 1:1: o mapa abre já no zoom da galáxia', ESCR.on && ST.sys === 'sol' && nivel1x1() === 'galaxia', 'nível ' + nivel1x1() + ' · ' + (CAM.dist/AL).toFixed(0) + ' al');
   voarNivel('sistema'); await pousou();
 });
+/* r339 · trocar de modo de DENTRO DE OUTRO SISTEMA (bug dele: no cênico, no centro da galáxia, o botão virava a chave e a
+   tela não mudava). O 1:1 abre o mapa no lugar daquele sistema, com a ficha dele; o cênico, parado lá, cai dentro dele */
+await tenta('r339', 'troca de modo de dentro de outro sistema', async ()=>{
+  const rastro = ()=>[...document.querySelectorAll('#crumbs a, #crumbs .here')].map(e=>(e.className === 'here' ? '[' + e.textContent + ']' : e.textContent)).join(' › ');
+  const noCenico = async (sid, foco)=>{
+    if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); }
+    VOOLONGE = null; DE11 = null;
+    if(foco){ gotoFocus(foco); await ate(()=>ST.level === 'focus' && ST.body === foco && !FADEIN && !DIVE, 25000); }
+    else { gotoSystem(sid); await ate(()=>ST.sys === sid && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); }
+    await dorme(700);
+  };
+  const noMapa = async ()=>{ await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !FADEIN, 30000); await dorme(1600); };
+  /* o caso dele */
+  await noCenico('sgra');
+  ok('r339', 'antes: cênico, dentro do sistema do Sagittarius A*', !ESCR.on && ST.sys === 'sgra' && !ACT.escr, document.getElementById('modebtn').textContent.trim() + ' · ' + ST.sys);
+  trocaEscala(); await noMapa();
+  { const ly = CAM.pivot.length()/AL;
+    ok('r339', 'o 1:1 abre o mapa único (a cena muda de verdade)', ESCR.on && ACT.kind === 'system' && !!ACT.escr && ST.sys === 'sol', ACT.kind + (ACT.escr ? ' 1:1' : ' cênico') + ' · ' + ST.sys);
+    ok('r339', 'a câmera fica parada no centro da galáxia, a uns 26 mil anos-luz de casa', ly > 24000 && ly < 28000 && !!VOOLONGE, Math.round(ly) + ' al · câmera a ' + Math.round(CAM.dist/AL) + ' al do ponto');
+    ok('r339', 'a ficha é a do centro da galáxia, com o ENTRAR', ST.mapCard && ST.mapCard.type === 'fronteira' && ST.mapCard.id === 'centro' && !!document.getElementById('navgo'), (ent().name || '') + ' · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha'));
+    ok('r339', 'o rastro diz onde se está (não SISTEMA SOLAR)', /\[SAGITTARIUS A\*\]/.test(rastro()) && !/SISTEMA SOLAR/.test(rastro()), rastro());
+    ok('r339', 'o aviso diz a distância de casa', /26\.000 ANOS-LUZ DE CASA/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent);
+    await dorme(1500);
+    ok('r339', 'o centro não escorre de volta ao Sol', CAM.pivot.length()/AL > 24000, Math.round(CAM.pivot.length()/AL) + ' al'); }
+  /* a volta: parado no lugar do sistema, o cênico cai DENTRO dele */
+  trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'sgra' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
+  ok('r339', 'de volta ao cênico, parado lá: cai dentro do sistema (não em casa)', !ESCR.on && ST.sys === 'sgra' && ACT.kind === 'system' && !ACT.escr && !VOOLONGE, ST.sys + ' · ' + ST.level);
+  /* de novo no 1:1, o ENTRAR do card voa (curto: a câmera já está lá) e o zoom out devolve ao mapa */
+  trocaEscala(); await noMapa();
+  { const t0 = performance.now(); clica(document.getElementById('navgo'));
+    await ate(()=>ST.sys === 'sgra' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); const ms = performance.now() - t0; await dorme(700);
+    ok('r339', 'o ENTRAR do card volta para dentro em menos de 4 s (o voo é só o zoom)', ST.sys === 'sgra' && ACT.kind === 'system' && ms < 4000, Math.round(ms) + ' ms');
+    ok('r339', 'entrando pelo mapa, a chegada guarda de onde se veio', !!DE11 && DE11.sis === 'sgra', DE11 ? DE11.sis : 'sem registro');
+    up(); await noMapa();
+    ok('r339', 'o zoom out do centro da galáxia devolve ao mapa 1:1, parado lá', ST.sys === 'sol' && !!ACT.escr && CAM.pivot.length()/AL > 24000 && /\[SAGITTARIUS A\*\]/.test(rastro()), Math.round(CAM.pivot.length()/AL) + ' al · ' + rastro()); }
+  /* dentro do sistema com o 1:1 ligado, o botão só vira a chave (a cena de lá é a mesma) e diz isso */
+  clica(document.getElementById('navgo')) || enterTarget('starsys', 'sgra');
+  await ate(()=>ST.sys === 'sgra' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); await dorme(700);
+  { const cenaS = ACT; trocaEscala(); await dorme(900);
+    ok('r339', 'dentro do sistema, o cênico mantém a cena, avisa e esquece o caminho de volta ao mapa', !ESCR.on && ACT === cenaS && ST.sys === 'sgra' && !DE11 && /DESENHADO NOS DOIS MODOS/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent); }
+  /* os outros lugares */
+  await noCenico('trappist'); trocaEscala(); await noMapa();
+  { const ly = CAM.pivot.length()/AL, lb = ACT.labels.find(l=>l.sisId === 'trappist');
+    ok('r339', 'TRAPPIST-1: o mapa para a 40 anos-luz com a ficha do sistema', ly > 38 && ly < 42 && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'trappist' && !!document.getElementById('navgo'), ly.toFixed(1) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : ''));
+    ok('r339', 'o sistema que está na ficha aparece no mapa mesmo de perto (o nome dele no centro da tela)', !!lb && lb._vis === true, lb ? 'rótulo ' + (lb._vis ? 'à vista' : 'escondido') : 'sem rótulo'); }
+  /* com a ficha fechada o estacionamento ainda lembra de qual sistema é */
+  fecharFicha(); await dorme(400); trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'trappist' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
+  ok('r339', 'parado em TRAPPIST-1 com a ficha fechada, o cênico ainda cai dentro dele', !ESCR.on && ST.sys === 'trappist' && ACT.kind === 'system', ST.sys + ' · ' + ST.level);
+  /* o Olho de Gato tem duas entradas no atlas e só uma no céu do mapa: vale o lugar da outra */
+  await noCenico('gato'); trocaEscala(); await noMapa();
+  ok('r339', 'o Olho de Gato (a entrada sem marcador próprio) para no lugar da nebulosa, a uns 3.300 anos-luz', CAM.pivot.length()/AL > 3000 && CAM.pivot.length()/AL < 3600 && ST.mapCard && ST.mapCard.type === 'starsys' && !!document.getElementById('navgo'), Math.round(CAM.pivot.length()/AL) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha'));
+  /* um sistema do censo, montado na hora */
+  { await exoGarante(); const iK = EXO.dados.h.findIndex(x=>x[0] === 'Kepler-442'), eraOn = EXO.on; exoSistema(iK);
+    await noCenico('exo_' + iK); trocaEscala(); await noMapa();
+    ok('r339', 'um sistema do censo (Kepler-442): o mapa para a uns 1.200 anos-luz com a ficha da estrela do censo', CAM.pivot.length()/AL > 1000 && CAM.pivot.length()/AL < 1400 && ST.mapCard && ST.mapCard.type === 'exo' && ST.mapCard.id === iK && !!document.getElementById('navgo'), Math.round(CAM.pivot.length()/AL) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha'));
+    trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'exo_' + iK && ACT.kind === 'system' && !FADEIN, 25000); await dorme(500);
+    ok('r339', 'e de lá o cênico volta para dentro do sistema do censo', ST.sys === 'exo_' + iK, ST.sys);
+    if(!eraOn){ EXO.on = false; store.set('carto:exo', '0'); cfgSync(); } }
+  await noCenico('trappist', 't1e'); trocaEscala(); await noMapa();
+  ok('r339', 'de dentro de um planeta de TRAPPIST-1: o mapa para no sistema dele', CAM.pivot.length()/AL > 38 && ST.mapCard && ST.mapCard.id === 'trappist', (CAM.pivot.length()/AL).toFixed(1) + ' al');
+  await noCenico('sirius'); trocaEscala(); await noMapa();
+  ok('r339', 'Sirius: o mapa para a 8,6 anos-luz com a ficha da estrela do céu', Math.abs(CAM.pivot.length()/AL - 8.6) < 0.3 && ST.mapCard && ST.mapCard.type === 'estrela' && ST.mapCard.id === 'sirius' && !!document.getElementById('navgo'), (CAM.pivot.length()/AL).toFixed(2) + ' al');
+  await noCenico('pa99'); trocaEscala(); await noMapa();
+  ok('r339', 'um sistema de Andrômeda: o mapa para na galáxia, a 2,5 milhões de anos-luz, com a ficha dela', CAM.pivot.length()/AL > 2.4e6 && ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === 'andromeda' && /\[ANDRÔMEDA/.test(rastro()) && !/VIA LÁCTEA/.test(rastro()), Math.round(CAM.pivot.length()/AL) + ' al · ' + rastro());
+  trocaEscala(); await ate(()=>!ESCR.on && ACT.kind === 'galaxy' && !FADEIN, 25000); await dorme(600);
+  ok('r339', 'e de lá o cênico cai na cena de Andrômeda', ST.level === 'galaxy' && ST.gal === 'andromeda', ST.level + ' · ' + ST.gal);
+  await noCenico('m51uls'); trocaEscala(); await noMapa();
+  ok('r339', 'um sistema que o mapa não tem (o do Redemoinho): o 1:1 abre em casa e diz por quê', ST.sys === 'sol' && !!ACT.escr && CAM.pivot.length() < 1 && !VOOLONGE && /NÃO TEM LUGAR NO MAPA 1:1/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent);
+  { const sem = Object.keys(SYS).filter(k=>k !== 'sol' && !/^exo_/.test(k) && !lugarNoMapa(k));
+    ok('r339', 'todo sistema do atlas tem lugar no mapa 1:1, menos os de galáxias que o mapa não desenha', sem.every(k=>(SYS[k].gal || 'vialactea') !== 'vialactea' && !ACT.ceuAlvos[SYS[k].gal]), sem.length ? 'sem lugar: ' + sem.join(', ') : 'todos'); }
+  ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; ST.mapCard = null; voarNivel('sistema'); await pousou();
+});
 /* r332 · no 1:1 o fenômeno de uma lua de Júpiter leva a câmera com a luneta cheia (18 vezes: a 160 raios, campo de 3 graus) */
 await tenta('r332', 'a luneta no 1:1', async ()=>{
   const ev = jupEventos(Date.now(), Date.now() + 6*86400000).find(e=>e.tipo === 'tr');

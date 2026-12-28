@@ -3,18 +3,27 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r338 a r325**, o que entrou nesta rodada (83 itens).
+1. **r339 a r325**, o que entrou nesta rodada (87 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 739 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r338) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 768 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r339) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r339 · conserto: trocar de modo de dentro de outro sistema
+
+- [ ] **O seu caso.** No mapa cênico, entre no Sagittarius A* (o centro da galáxia) e toque no botão MAPA CÊNICO, no topo: o mapa 1:1 abre parado no centro da galáxia, a 26 mil anos-luz de casa, com a ficha CENTRO DA GALÁXIA e o ENTRAR. Diga se era isso que você esperava ver.
+- [ ] **A volta.** Parado lá, toque de novo no botão: o cênico cai dentro do sistema do Sagittarius A*, não em casa. E o ENTRAR da ficha volta para dentro em uns dois segundos.
+- [ ] **Outros lugares.** O mesmo de dentro de TRAPPIST-1 (o nome dele aparece no centro da tela, a 40 anos-luz de casa), de Sirius e de um sistema de Andrômeda (o mapa para na galáxia). O rastro do topo diz o lugar.
+- [ ] **No celular.** O botão de modo de dentro de outro sistema: a ficha nasce recolhida com o ENTRAR ao lado do nome. Para voltar para casa sem teclado: VIA LÁCTEA no rastro e depois SISTEMA SOLAR na ficha da galáxia, ou a busca (no computador, o ESC). Diga se faz falta um caminho mais curto.
 
 ---
 

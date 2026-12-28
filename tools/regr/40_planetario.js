@@ -504,7 +504,7 @@ await tenta('r338', 'a agenda do céu de um lugar e a ocultação na luneta', as
     ok('r338', 'abrindo o campo além de 12 graus a luneta solta a Lua', LOCAL.segue === null, 'campo ' + fa.toFixed(1) + ' > 20'); }
   /* a novidade leva ao Hale-Bopp na melhor noite do lugar */
   localFecha(); await dorme(300);
-  ok('r338', 'a novidade do r338 está no topo, com o botão de ver', NOVIDADES[0].b === 'r338' && typeof NOVIDADES[0].ver === 'function' && BUILD === 'r338');
+  { const nv = NOVIDADES.find(n=>n.b === 'r338'); ok('r338', 'a novidade do r338 existe, com o botão de ver', !!nv && typeof nv.ver === 'function', nv ? nv.t : 'sem a entrada'); }   /* r339 · a conferência cravava o BUILD no r338 e acusaria todo build seguinte */
   NOVIDADES[0].ver(); await ate(()=>LOCAL.on && new Date(SIMT.data).getUTCFullYear() === 1997, 9000); await dorme(700);
   { const C = localCalc(SIMT.data, LOCAL.lat, LOCAL.lon), c = C.cometas.find(x=>x.id === 'halebopp');
     ok('r338', 'o botão da novidade abre o planetário no Hale-Bopp de 1997, na noite em que ele fica alto no escuro do lugar guardado', LOCAL.on && !!c && c.alt/G > 10 && C.sol.alt/G < -10 && LOCAL.com.vis.some(v=>v.c.id === 'halebopp'), new Date(SIMT.data).toISOString().slice(0, 16) + ' · ' + (c ? (c.alt/G).toFixed(0) + '° · mag ' + c.mag.toFixed(1) : 'sem cometa') + ' · lat ' + LOCAL.lat.toFixed(1)); }

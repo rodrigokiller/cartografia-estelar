@@ -155,3 +155,23 @@ await tenta('r338', 'o r338 em inglês', async ()=>{
   { const tudo = document.getElementById('localcard').textContent; ok('r338', 'a ficha do cometa no planetário diz o brilho de agora em inglês', /NOW, FROM HERE/.test(tudo) && /estimated magnitude -0\.\d · to the naked eye/.test(tudo) && /4\d° from the Sun · tail of about \d+°/.test(tudo), tudo.replace(/\s+/g, ' ').slice(0, 200)); }
   localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();
 });
+
+/* 10 · r339 · trocar de modo de dentro de outro sistema, em inglês */
+await tenta('r339', 'o r339 em inglês', async ()=>{
+  const aviso = ()=>document.getElementById('hint').textContent;
+  if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); }
+  gotoSystem('trappist'); await ate(()=>ST.sys === 'trappist' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
+  trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !!VOOLONGE && !FADEIN, 30000); await dorme(900);
+  ok('r339', 'o aviso do mapa 1:1 aberto no lugar do sistema está em inglês', /^TRAPPIST-1 · 40 LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
+  document.getElementById('navgo').dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true}));
+  await ate(()=>ST.sys === 'trappist' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); await dorme(600);
+  trocaEscala(); await dorme(700);
+  ok('r339', 'dentro do sistema, o aviso do cênico está em inglês', /^SCENIC MAP · THIS SYSTEM IS DRAWN IN BOTH MODES$/.test(aviso()), aviso());
+  gotoSystem('m51uls'); await ate(()=>ST.sys === 'm51uls' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
+  trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !FADEIN, 30000); await dorme(1500);
+  ok('r339', 'o aviso do sistema sem lugar no mapa está em inglês', /HAS NO PLACE ON THE 1:1 MAP · YOU ARE IN THE SOLAR SYSTEM$/.test(aviso()), aviso());
+  { const linha = (CORRECOES.find(c=>/de dentro de outro sistema/.test(c.l)) || {}).l; ok('r339', 'a linha das correções tem a versão em inglês', !!linha && /from inside another system/.test(t(linha)), linha ? t(linha).slice(0, 80) : 'sem linha'); }
+  { const p = [...document.querySelectorAll('#helpcard p')].find(e=>/Two maps/.test(e.textContent)); ok('r339', 'o parágrafo dos dois mapas do manual segue em inglês com a frase nova', !!p && /from inside another system, 1:1 opens the map at the place where it is/.test(p.textContent), p ? p.textContent.slice(0, 90) : 'parágrafo em português ou ausente'); }
+  ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null;
+  gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); await dorme(500);
+});

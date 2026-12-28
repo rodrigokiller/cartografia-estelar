@@ -146,6 +146,12 @@ let codigo = 0;
     await print('51-cometa', "localFecha(); SIMT.data = Date.UTC(1997, 3, 1, 20, 10); localAbre(38.72, -9.14); setTimeout(function(){ LOCAL.tz = 3600; var c = localCalc(SIMT.data, 38.72, -9.14).cometas[0]; LOCAL.az = c.az*180/Math.PI; LOCAL.alt = c.alt*180/Math.PI + 4; LOCAL.fov = 60; LOCAL.cam.fov = 60; LOCAL.cam.updateProjectionMatrix(); LOCAL.ultimo = 0; }, 500);");
     await print('52-cometa-card', "localFicha('halebopp', 'corpo');");
     await print('53-fecha-r338', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
+    /* r339 · trocar de modo de dentro de outro sistema: o cênico no centro da galáxia, e o 1:1 aberto no lugar dele (o botão de verdade) */
+    await print('54-outro-sistema', FECHA + " fecharFicha(); VOOLONGE = null; DE11 = null; if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); } gotoSystem('sgra');");
+    await dorme(2500); await print('55-outro-sistema-1para1', "document.getElementById('modebtn').click();");
+    await dorme(5000); await print('55b-outro-sistema-1para1', '');
+    await print('56-fecha-r339', "fecharFicha(); voltarParaCasa();");
+    await dorme(4500);
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
     codigo = achados.length ? 1 : 0;

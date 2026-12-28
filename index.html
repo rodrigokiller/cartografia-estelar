@@ -1541,7 +1541,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <button id="helpnovo">✦ O QUE MUDOU NESTA VERSÃO</button>
       <p><b>Toque</b> em um corpo para catalogar. Toque de novo (ou use o botão ► do card) para entrar.</p>
       <p><b>Arraste</b> para girar<span class="kb"> · <b>scroll</b> para aproximar</span><span class="touchonly"> · <b>pinça</b> para aproximar</span>.</p>
-      <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até Andrômeda num zoom só. O botão no topo, ao lado do nome, alterna. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega. Nos dois, os planetas e as luas ficam onde estão de verdade na data do relógio, com os eixos e os anéis apontando para o lugar certo do céu, e as sombras também: a de uma lua no planeta, a da Lua na Terra num eclipse do Sol, a da Terra apagando a Lua.</p>
+      <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até Andrômeda num zoom só. O botão no topo, ao lado do nome, alterna; de dentro de outro sistema, o 1:1 abre o mapa no lugar em que ele fica, e o ENTRAR volta para dentro. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega. Nos dois, os planetas e as luas ficam onde estão de verdade na data do relógio, com os eixos e os anéis apontando para o lugar certo do céu, e as sombras também: a de uma lua no planeta, a da Lua na Terra num eclipse do Sol, a da Terra apagando a Lua.</p>
       <p><b>Botões ‹ ›</b> saltam entre planetas ou luas vizinhas<span class="kb">, assim como as setas do teclado</span>.</p>
       <p><b>≋ Camadas do mapa</b> (o ≋ do topo): cada classe numa linha só, com dois botões, LINHA (a órbita ou a rota) e OBJETO (o corpo inteiro, que leva a linha junto), e as camadas ao vivo da Terra na escala 1:1: satélites de verdade (CelesTrak), terremotos das últimas 24 h (USGS), a aurora (NOAA), os próximos lançamentos de foguete e, no zoom galáctico, o censo dos exoplanetas confirmados (NASA Exoplanet Archive), cada estrela com ENTRAR. Todas nascem desligadas.</p>
       <p><b>◎ Planetário:</b> no card da Terra, de Marte ou da Lua: o céu daquele lugar na data do relógio, com 5 mil estrelas, o Sol, a Lua na fase certa, os planetas e os eclipses. Tocar num planeta abre a <b>LUNETA</b>: as luas de Júpiter, os anéis de Saturno com Titã, a fase de Vênus e de Mercúrio, o disco de Marte, Urano e Netuno com Tritão. Em época de chuva de meteoros o <b>RADIANTE</b> aparece no céu e os meteoros riscam na taxa estimada: tocar nele diz o pico, quantos esperar por hora e tem o <b>VER CHOVER</b>, que acelera o relógio. Os cometas do atlas aparecem como manchas com cauda quando chegam perto do Sol. De Marte, Fobos e Deimos cruzam o céu. <b>ESTA NOITE</b> lista o que vale a pena olhar nas próximas horas, inclusive a Lua escondendo um planeta ou uma estrela, com o <b>VER SUMIR NA LUNETA</b> (em Marte, também as próximas vezes em que as luas passam na frente do Sol); dentro dela, a <b>AGENDA</b> traz os próximos 12 meses daquele lugar: eclipses, conjunções, chuvas de meteoros, oposições, ocultações e cometas. <b>ISS</b> lista as passagens da estação, <b>⛶</b> abre o mapa grande com busca de lugares<span class="touchonly">, <b>APONTAR</b> dirige o olhar pelos sensores do celular e <b>GPS</b> usa a sua posição</span>. <b>⧉</b> copia o link deste céu: lugar, direção do olhar e data.</p>
@@ -6127,7 +6127,9 @@ function updateLabels(){
     /* r176 · calibrado por ele: entrava cedo demais e saía com a galáxia
        ainda ocupando a tela inteira */
     if(L.sisCasa && (dLy <= CASA_LY || dLy > 600000)){ oculta(L); continue; }
-    if(L.sisLy && (dLy < L.sisLy*0.8 || dLy > Math.min(L.sisLy*50, 250000))){ oculta(L); continue; }
+    /* r339 · o sistema que está na ficha aparece em qualquer zoom (a regra dele do r193: o escolhido sempre aparece). A
+       regra do zoom é a de quem olha de casa; com a câmera parada no lugar do sistema ele sumia do próprio mapa */
+    if(L.sisLy && !(L.sisId && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === L.sisId) && (dLy < L.sisLy*0.8 || dLy > Math.min(L.sisLy*50, 250000))){ oculta(L); continue; }
     if(foraDeCasa){
       /* o nome da estrela só aparece quando o zoom já abraça a distância dela */
       /* na escala GALÁCTICA a vizinhança inteira vira um grão: os nomes das
@@ -9949,7 +9951,9 @@ function solManchasMonta(mesh, R, frente){
       g.add(mp); g.add(mu);
     });
     mesh.add(g);
-    if(SOLR.regs.length && !window.__solManchasHint){ window.__solManchasHint = 1; showHint(SOLR.regs.length + ' ' + t('REGIÕES COM MANCHAS NO DISCO HOJE · DADOS DO NOAA')); }
+    /* r339 · só com o Sol por perto: com o mapa aberto longe de casa (a troca de modo de dentro de outro sistema) este
+       aviso chegava com os dados e apagava o que dizia onde a câmera estava */
+    if(SOLR.regs.length && !window.__solManchasHint && CAM.pivot.length() < 100 && CAM.dist < 5000){ window.__solManchasHint = 1; showHint(SOLR.regs.length + ' ' + t('REGIÕES COM MANCHAS NO DISCO HOJE · DADOS DO NOAA')); }
   });
 }
 /* r322 · a ficha de uma região ativa (o que o NOAA mede dela hoje), sem inventar nada: número, posição, área, manchas,
@@ -12072,11 +12076,11 @@ function buildSystem(sysId, spin0){
             pickables.push(pk4);
             ceuPicks.push({obj:pk4, alvo:alvo4, ang:0.028});
             const lb4 = {el:makeLabel(SYS[q4[0]].name, '', ()=>ACTION('sys', q4[0])),
-              sempre:true, sisLy:q4[3],
+              sempre:true, sisLy:q4[3], sisId:q4[0],
               get:(t4)=>{ t4.copy(alvo4).sub(camera.position).normalize().multiplyScalar(RAIO_CEU_LBL()*0.9).add(camera.position); }};
             labels.push(lb4);
             ceuAlvos[q4[0]] = alvo4.clone();
-            sisMarcas.push({spr:spr4, pick:pk4, ly:q4[3], alvo:alvo4});
+            sisMarcas.push({spr:spr4, pick:pk4, ly:q4[3], alvo:alvo4, id:q4[0]});
           }
           RLOG.push('sisceu-' + sisMarcas.length);
         }
@@ -12155,6 +12159,7 @@ function buildSystem(sysId, spin0){
              tela (uns 250 mil anos-luz), como qualquer outra galáxia */
           galCentro = C2.clone(); galPolo = zg.clone();
           ceuAlvos.vialactea = C2.clone();
+          ceuAlvos.sgra = C2.clone();   /* r339 · o lugar do sistema do Sagittarius A* no mapa: o ENTRAR do centro voa até lá e o zoom out devolve, como em todo sistema do céu */
           labels.push({el:makeLabel('VIA LÁCTEA', '', ()=>ACTION('galviz', 'vialactea')), sempre:true, galLbl2:1.6e6, off:true,
             get:(t2)=>{ t2.copy(cvl).sub(camera.position).normalize().multiplyScalar(RAIO_CEU_LBL()*0.8).add(camera.position); }});
           /* r175 · e o nosso endereço: quando o rótulo SOL descansa (3 mil AL)
@@ -12340,8 +12345,9 @@ function buildSystem(sysId, spin0){
           /* os sistemas do atlas acendem quando o zoom abraça a distância de
              cada um, e descansam quando a galáxia encolhe */
           for(const sm of sisMarcas){
-            const liga = dAL >= sm.ly*0.8 && dAL < Math.min(sm.ly*50, 2.5e5);
-            const f4 = liga ? Math.min(1, (dAL - sm.ly*0.8)/(sm.ly*0.6)) : 0;
+            const naFicha = !!(ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === sm.id);   /* r339 · o escolhido acende em qualquer zoom */
+            const liga = naFicha || (dAL >= sm.ly*0.8 && dAL < Math.min(sm.ly*50, 2.5e5));
+            const f4 = naFicha ? 1 : (liga ? Math.min(1, (dAL - sm.ly*0.8)/(sm.ly*0.6)) : 0);
             sm.spr.material.opacity = 0.55*f4;
             sm.pick.userData.escondido = !liga;
             if(liga){
@@ -16403,7 +16409,10 @@ function quandoCena(pronta, fn, prazo){
   const olha = ()=>{
     let okq = false; try{ okq = !!pronta() && !PREP.hold; }catch(e){}
     if(okq){ fn(); return; }
-    if(performance.now() - t0q < (prazo || 9000)) setTimeout(olha, 90);
+    /* r339 · o prazo era de 9 s: com os gráficos da cena nova compilando a frio (a primeira vez do mapa 1:1 naquele
+       navegador, ou um celular) a guarda segura o quadro por mais que isso, a espera desistia calada e o mapa abria em
+       casa. A rede de segurança da própria guarda é de 15 s: 30 s cobre com folga */
+    if(performance.now() - t0q < (prazo || 30000)) setTimeout(olha, 90);
   };
   setTimeout(olha, 90);
 }
@@ -18059,12 +18068,9 @@ function up(){
       const volta = DE11; DE11 = null;
       gotoSystem('sol', 'DE VOLTA AO MAPA 1:1');
       quandoCena(()=>ACT && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol', ()=>{
-        CAMTW = null; ZOOM = null;
-        CAM.pivot.copy(volta.alvo);
-        CAM.dist = volta.dist*2.4;
         /* estacionado longe: o ESC continua trazendo para casa */
-        VOOLONGE = {nome:(SYS[volta.sis] ? SYS[volta.sis].name : ''), ly:Math.round(volta.alvo.length()/(LY_UA*ESCR_UA))};
-        applyCam();
+        estacionaNoMapa(volta.alvo, volta.dist*2.4, SYS[volta.sis] ? SYS[volta.sis].name : '', null, volta.sis);
+        uiSync();
       });
       return;
     }
@@ -19698,6 +19704,67 @@ function buildFindIdx(){
 let VOOCEU = null, DE11 = null;   /* r216: sistema visitado a partir do mapa 1:1 */
 /* r216 · voa até a ÂNCORA de um sistema do céu do 1:1 (TRAPPIST, Kepler-452:
    marcadores sem estrela no catálogo popular) e entra emendado na chegada */
+/* ================= r339 · O LUGAR DE UM SISTEMA NO MAPA 1:1 =================
+   Bug dele: 'se eu estou no modo cênico em outro local fora do sistema solar (eu estava no centro da galáxia) eu fico no
+   modo 1 pra 1 mas não muda nada'. Só o Sistema Solar tem cena 1:1; os outros sistemas são desenhados nos dois modos. O
+   que o 1:1 tem deles é o LUGAR: a direção e a distância de verdade no mapa único. lugarNoMapa(sid) devolve esse lugar
+   e a ficha que o representa lá (a estrela do céu, o marcador do sistema, a estrela do censo, o centro da galáxia; para
+   um sistema de outra galáxia, a própria galáxia vizinha), ou null quando o mapa não o tem. Precisa do mapa 1:1 de pé */
+function lugarNoMapa(sid){
+  if(!(ACT && ACT.kind === 'system' && ACT.escr && ACT.ceuAlvos) || sid === 'sol') return null;
+  const S = SYS[sid]; if(!S) return null;
+  const UN = LY_UA*ESCR_UA, gal = S.gal || 'vialactea';
+  if(gal !== 'vialactea'){
+    const ag = ACT.ceuAlvos[gal], g = GALAXIES.find(x=>x.id === gal);
+    return (ag && g) ? {alvo:ag.clone(), card:{type:'galviz', id:gal, act:'galviz'}, nome:g.name, gal} : null;
+  }
+  const ceuId = SISTEMA_CEU[sid], e = ceuId ? ESTRELAS_CEU.find(x=>x[0] === ceuId) : null;
+  if(e) return {alvo:dirCeu(e[2], e[3]).normalize().multiplyScalar((CEU_LY[ceuId] || 900)*UN), card:{type:'estrela', id:ceuId, act:'estrela'}, nome:S.name};
+  if(/^exo_\d+$/.test(sid)){
+    const iE = parseInt(sid.slice(4), 10), s = (EXO.dados && EXO.dados.h) ? EXO.dados.h[iE] : null; if(!s) return null;
+    const al = dirCeu(s[1], s[2]).normalize().multiplyScalar(s[3]*UN);
+    ACT.ceuAlvos[sid] = al.clone();
+    return {alvo:al, card:{type:'exo', id:iE, act:'exo'}, nome:S.name};
+  }
+  /* sem marcador próprio, vale o de outro sistema do atlas com o MESMO nome (o Olho de Gato tem duas entradas, 'gato' e
+     'olhodegato', e só a segunda está no céu do mapa) */
+  const sidM = ACT.ceuAlvos[sid] ? sid : Object.keys(ACT.ceuAlvos).find(k=>SYS[k] && SYS[k].name === S.name && (SYS[k].gal || 'vialactea') === 'vialactea');
+  const a = sidM ? ACT.ceuAlvos[sidM] : null; if(!a) return null;
+  return {alvo:a.clone(), card:(sidM === 'sgra') ? {type:'fronteira', id:'centro', act:'fronteira'} : {type:'starsys', id:sidM, act:'sys', t:performance.now()}, nome:S.name};
+}
+/* estaciona a câmera do mapa 1:1 num lugar do céu: o pivô lá e a casa longe (o ESC continua trazendo para casa) */
+function estacionaNoMapa(alvo, dist, nome, gal, sis){
+  CAMTW = null; ZOOM = null; VOOCEU = null;
+  CAM.pivot.copy(alvo);
+  CAM.dist = dist;
+  VOOLONGE = {nome:nome || '', ly:Math.round(alvo.length()/(LY_UA*ESCR_UA)), gal:gal || null, sis:sis || null};
+  applyCam();
+}
+/* o mapa 1:1 está parado no lugar de um sistema do atlas (ou de uma galáxia vizinha) com a ficha dele aberta? É o que a
+   troca para o cênico usa para cair DENTRO dele, e não em casa */
+function lugarEstacionado(){
+  if(!(ACT && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol')) return null;
+  if(CAM.pivot.length() < LY_UA*ESCR_UA*0.2) return null;
+  const perto = a=>!!a && CAM.pivot.distanceTo(a) < a.length()*0.05;
+  /* a ficha aberta manda; sem ficha de lugar, vale onde a câmera foi estacionada */
+  let gid = (ST.mapCard && ST.mapCard.type === 'galviz') ? ST.mapCard.id : null, sid = null;
+  if(!gid && ST.mapCard){ const ce = currentEntity(); if(ce && ce.nav && ce.navKind === 'sys' && ce.navId) sid = ce.navId; }
+  if(!gid && !sid && VOOLONGE){ gid = VOOLONGE.gal || null; sid = gid ? null : (VOOLONGE.sis || null); }
+  if(gid){ const g = GALAXIES.find(x=>x.id === gid); return (g && g.nav && gid !== 'vialactea' && perto(ACT.ceuAlvos && ACT.ceuAlvos[gid])) ? {gal:gid} : null; }
+  if(!sid) return null;
+  if(/^exo_\d+$/.test(sid) && !SYS[sid] && exoSistema(parseInt(sid.slice(4), 10)) === null) return null;
+  const L = lugarNoMapa(sid);
+  return (L && !L.gal && perto(L.alvo)) ? {sis:sid} : null;
+}
+/* garante o MAPA 1:1 do Sol de pé, de qualquer cena e de qualquer modo, e só então roda fn (os botões VER das novidades
+   chamavam o trocaEscala e esperavam 1,4 s: de dentro de outro sistema não acontecia nada) */
+function noMapa11(fn){
+  if(ACT && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol'){ fn(); return; }
+  if(!ESCR.on){ ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); }
+  DE11 = null; VOOLONGE = null;
+  gotoSystem('sol', t('ESCALA 1:1 · OS CORPOS VIRAM POEIRA'));
+  quandoCena(()=>ACT && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol', fn);
+}
 function voarAteAncora(sisId, alvoPos){
   if(TRAJ || DIVE || TRANSITO) return;
   const d = alvoPos.length();
@@ -19709,7 +19776,7 @@ function voarAteAncora(sisId, alvoPos){
   const nomeS = (SYS[sisId] && SYS[sisId].name) || sisId.toUpperCase();
   CAMTW = null;
   ST.mapCard = null; uiSync();
-  VOOCEU = {t0:performance.now(), ms:5200, p0:CAM.pivot.clone(), p1:alvo,
+  VOOCEU = {t0:performance.now(), ms:(CAM.pivot.distanceTo(alvo) < d*0.02 ? 1600 : 5200), p0:CAM.pivot.clone(), p1:alvo,   /* r339 · já estacionado lá: o voo é só o zoom */
     d0:CAM.dist, d1:Math.max(CAM.min*4, Math.min(CAM.max*0.6, d*0.06)),
     y0:CAM.yaw, y1:yawAlvo, i0:CAM.pitch, i1:pitAlvo, sis:sisId, nome:nomeS,
     ly:Math.round(d/(LY_UA*ESCR_UA)), idCeu:null, longe:true};
@@ -19746,7 +19813,7 @@ function voarAteEstrela(idCeu){
   const pitAlvo = Math.max(-1.3, Math.min(1.3, Math.asin(-dir.y) + 0.06));
   CAMTW = null;
   ST.mapCard = null; uiSync();
-  VOOCEU = {t0:performance.now(), ms:(sis ? 5200 : 4200), p0:CAM.pivot.clone(), p1:alvo,
+  VOOCEU = {t0:performance.now(), ms:(CAM.pivot.distanceTo(alvo) < alvo.length()*0.02 ? 1600 : (sis ? 5200 : 4200)), p0:CAM.pivot.clone(), p1:alvo,   /* r339 */
     d0:CAM.dist, d1:Math.max(CAM.min*4, Math.min(CAM.max*0.6, ly*LY_UA*ESCR_UA*0.06)),
     y0:CAM.yaw, y1:yawAlvo, i0:CAM.pitch, i1:pitAlvo, sis, nome, ly, idCeu, longe:true};
   showHint(t('RUMO A ') + nome + ' · ' + (ly < 100 ? String(ly).replace('.', ',') : Math.round(ly)) + t(' ANOS-LUZ'));
@@ -19774,9 +19841,13 @@ function vooCeuStep(now){
     gotoSystem(v.sis, 'VOCÊ CHEGOU A ' + v.nome, null, true);
   } else {
     /* só marca 'longe de casa' se a viagem realmente saiu do sistema */
-    if(v.p1.length() > LY_UA*ESCR_UA*0.2) VOOLONGE = {nome:v.nome, ly:v.ly};
-    showHint(v.nome + ' · VOCÊ ESTÁ A ' + (v.ly < 100 ? String(v.ly).replace('.', ',') : Math.round(v.ly)) + ' ANOS-LUZ DE CASA. ESTE SISTEMA AINDA NÃO ESTÁ MAPEADO: ESC VOLTA PARA O SOL');
-    if(v.idCeu) ACTION('estrela', v.idCeu);
+    /* r339 · o aviso de 'sistema não mapeado' só vale longe: na volta para casa ele saía com SISTEMA SOLAR e 0 anos-luz */
+    const longeV = v.p1.length() > LY_UA*ESCR_UA*0.2;
+    if(longeV){
+      VOOLONGE = {nome:v.nome, ly:v.ly};
+      showHint(v.nome + ' · VOCÊ ESTÁ A ' + (v.ly < 100 ? String(v.ly).replace('.', ',') : Math.round(v.ly)) + ' ANOS-LUZ DE CASA. ESTE SISTEMA AINDA NÃO ESTÁ MAPEADO: ESC VOLTA PARA O SOL');
+    }
+    if(v.idCeu) ACTION('estrela', v.idCeu); else uiSync();
   }
 }
 let VOOLONGE = null;
@@ -19883,6 +19954,7 @@ function voarNivel(niv){
   if(!(ACT && ACT.kind === 'system' && ACT.escr)) return;
   const UNAL2 = LY_UA*ESCR_UA;
   CAMTW = null; ZOOM = null;
+  VOOLONGE = null;   /* r339 · quem voa pelo rastro saiu do lugar onde estava parado */
   if(niv === 'sistema'){
     ST.mapCard = null;
     CAMTW = {t0:performance.now(), ms:1700,
@@ -19914,9 +19986,15 @@ function crumbsRender(){
   if(nv){
     const corpo = (ST.mapCard && ST.mapCard.type === 'body' && ALLBODIES[ST.mapCard.id]
       && ALLBODIES[ST.mapCard.id]._sys === 'sol') ? ALLBODIES[ST.mapCard.id] : null;
-    items.push({t:t('UNIVERSO'), go:(nv !== 'universo') ? ()=>voarNivel('universo') : null});
-    items.push({t:t('VIA LÁCTEA'), go:(nv !== 'galaxia') ? ()=>voarNivel('galaxia') : null});
-    if(nv === 'sistema' || corpo)
+    /* r339 · estacionado longe de casa (no lugar de um sistema, de uma estrela ou de uma galáxia vizinha), o rastro diz
+       ESSE lugar: antes ficava SISTEMA SOLAR como o 'aqui' a 26 mil anos-luz. Vale enquanto a vista é a de lá (a câmera a
+       menos da metade da distância de casa) */
+    const dCasa = CAM.pivot.length();
+    const fora = (!corpo && VOOLONGE && VOOLONGE.nome && dCasa > LY_UA*ESCR_UA*0.2 && CAM.dist < dCasa*0.5) ? VOOLONGE : null;
+    items.push({t:t('UNIVERSO'), go:(fora || nv !== 'universo') ? ()=>voarNivel('universo') : null});
+    if(!(fora && fora.gal)) items.push({t:t('VIA LÁCTEA'), go:(fora || nv !== 'galaxia') ? ()=>voarNivel('galaxia') : null});
+    if(fora) items.push({t:fora.nome, go:null});
+    else if(nv === 'sistema' || corpo)
       items.push({t:t('SISTEMA SOLAR'), go:(corpo || nv !== 'sistema') ? ()=>voarNivel('sistema') : null});
     if(corpo) items.push({t:corpo.name, go:null});
     items.forEach((it,i)=>{
@@ -21204,7 +21282,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r338';
+const BUILD = 'r339';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -21871,6 +21949,7 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'28 DEZ 2026', l:"Trocar para a escala 1:1 de dentro de outro sistema (no centro da galáxia, por exemplo) só virava a chave, e a tela continuava igual. Agora o mapa 1:1 abre no lugar em que aquele sistema fica, com a ficha dele e o ENTRAR; de um sistema que o mapa não tem, abre em casa."},
   {d:'28 DEZ 2026', l:"No celular, Vênus, Mercúrio, as luas e os mundos de outros sistemas apareciam pretos no modo desenho: uma sombra de raio zero ficava ligada neles. Voltaram a ter luz."},
   {d:'28 DEZ 2026', l:"No planetário, a hora dos eclipses saía uns dois minutos atrasada: o Sol e a Lua agora seguem o tempo dinâmico, e o eclipse de 6 de fevereiro de 2027 visto de São Paulo bate com o JPL em meio minuto."},
   {d:'27 DEZ 2026', l:"No planetário de Marte e da Lua, os horários de ESTA NOITE podiam sair no fuso de um lugar da Terra com as mesmas coordenadas."},
@@ -21981,7 +22060,7 @@ const NOVIDADES = [
   {b:'r313', d:'21 SET 2026', t:'TODO SISTEMA DO CENSO É NAVEGÁVEL', ls:[
     'Tocar numa estrela da camada EXOPLANETAS e usar ENTRAR monta o sistema dela na hora: a estrela com a cor do tipo espectral, os planetas com o tamanho pelo raio, a cara pela classe (rochoso, mini-Netuno, gigante) e a temperatura, e a ordem pela distância estimada. As 4.747 estrelas viraram lugares.',
     'Cada planeta tem ficha (raio, massa, período, temperatura, descoberta) que separa o que é medido do que é estimado. E o painel de novidades ganhou, no fim, a lista de correções.'],
-   ver:()=>{ EXO.on = true; store.set('carto:exo', '1'); cfgSync(); const salta = ()=>{ if(!(ACT && ACT.escr)) return; ST.mapCard = null; CAMTW = null; ZOOM = null; CAM.pivot.set(0, 0, 0); CAM.dist = 300*LY_UA*ESCR_UA; applyCam(); uiSync(); }; if(ACT && ACT.escr) salta(); else { trocaEscala(); setTimeout(salta, 1400); } }},
+   ver:()=>{ EXO.on = true; store.set('carto:exo', '1'); cfgSync(); const salta = ()=>{ if(!(ACT && ACT.escr)) return; ST.mapCard = null; CAMTW = null; ZOOM = null; CAM.pivot.set(0, 0, 0); CAM.dist = 300*LY_UA*ESCR_UA; applyCam(); uiSync(); }; noMapa11(salta); }},
   {b:'r312', d:'21 SET 2026', t:'O PLANETÁRIO POR LINK E EM TODA CENA', ls:[
     'O planetário ganhou o ⧉: copia um link que abre o céu daquele lugar, olhando para onde você olhava, na data do seu relógio. E o botão de abrir agora aparece também dentro do planeta, no mapa cênico.',
     'Todo painel tem o ✕ de fechar no canto: manual, música, velocidade, busca, comparar e registro de bordo.'],
@@ -21989,7 +22068,7 @@ const NOVIDADES = [
   {b:'r310', d:'21 SET 2026', t:'O CENSO DOS EXOPLANETAS', ls:[
     'O zoom galáctico do 1:1 tinha 27 marcadores escolhidos à mão; agora a camada EXOPLANETAS CONFIRMADOS (no ≋) põe as 4.747 estrelas com planeta confirmado do NASA Exoplanet Archive na posição real do céu, e as 42 com um mundo temperado ficam verdes.',
     'Cada ponto abre a ficha da estrela com os planetas (raio, período, temperatura, ano e método), a busca acha qualquer uma pelo nome (ex.: Kepler-442) e as que já são sistemas do atlas têm ENTRAR.'],
-   ver:()=>{ EXO.on = true; store.set('carto:exo', '1'); cfgSync(); const salta = ()=>{ if(!(ACT && ACT.escr)) return; ST.mapCard = null; CAMTW = null; ZOOM = null; CAM.pivot.set(0, 0, 0); CAM.dist = 300*LY_UA*ESCR_UA; applyCam(); uiSync(); }; if(ACT && ACT.escr) salta(); else { trocaEscala(); setTimeout(salta, 1400); } }},
+   ver:()=>{ EXO.on = true; store.set('carto:exo', '1'); cfgSync(); const salta = ()=>{ if(!(ACT && ACT.escr)) return; ST.mapCard = null; CAMTW = null; ZOOM = null; CAM.pivot.set(0, 0, 0); CAM.dist = 300*LY_UA*ESCR_UA; applyCam(); uiSync(); }; noMapa11(salta); }},
   {b:'r309', d:'21 SET 2026', t:'O MANUAL REESCRITO', ls:[
     'O manual do ? parou no r90, mais de 200 entregas atrás, e ensinava uma coisa que já não existia (afastar o zoom para subir de escala no 1:1).',
     'Agora ele conta o que o app faz hoje: os dois mapas, as camadas ao vivo, o planetário e os outros mundos, a bancada, o relógio com os eventos, o compartilhar e as configurações, em português e em inglês.'],
@@ -22564,10 +22643,44 @@ function trocaEscala(){
      galáxia ou no universo cênico cai no MESMO nível do 1:1, e vice-versa */
   const nivAntes = (typeof nivel1x1 === 'function') ? nivel1x1() : null;
   const vinhaDe = ST.level;
+  /* r339 · de dentro de OUTRO sistema o botão só virava a chave (a cena de lá é a mesma nos dois modos) e a pessoa
+     ficava 'no 1:1' olhando o cênico. Agora o 1:1 abre o mapa único NO LUGAR daquele sistema, com a ficha dele (o ENTRAR
+     volta para dentro); sem lugar no mapa, abre em casa. E a volta: parado no lugar de um sistema, o cênico cai nele */
+  const sisFora = ((vinhaDe === 'system' || vinhaDe === 'focus') && ST.sys !== 'sol' && SYS[ST.sys] && !DIVE && !TRANSITO && !TRAJ) ? ST.sys : null;
+  const parado = (ESCR.on && !sisFora && !DIVE && !TRAJ) ? lugarEstacionado() : null;
   ESCR.on = !ESCR.on;
   store.set('carto:escr', ESCR.on ? '1' : '0');
+  if(!ESCR.on) VOOLONGE = null;
   cfgSync();
   syncHash();
+  if(sisFora){
+    DE11 = null;
+    if(!ESCR.on){ showHint('MAPA CÊNICO · ESTE SISTEMA É DESENHADO NOS DOIS MODOS'); return; }
+    if(TOUR.on) tourStop();
+    const nomeS = SYS[sisFora].name;
+    gotoSystem('sol', t('ESCALA 1:1 · LOCALIZANDO ') + nomeS);
+    quandoCena(()=>ACT && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol', ()=>{
+      const L = lugarNoMapa(sisFora);
+      if(!L){ showHint(nomeS + t(' NÃO TEM LUGAR NO MAPA 1:1 · VOCÊ ESTÁ NO SISTEMA SOLAR')); return; }
+      if(L.card.type === 'exo' && !EXO.on){ EXO.on = true; store.set('carto:exo', '1'); cfgSync(); }
+      const dL = L.alvo.length(), dirL = L.alvo.clone().normalize();
+      /* a câmera chega como quem veio de casa: olhando para o lugar, com o Sol nas costas */
+      CAM.yaw = Math.atan2(-dirL.x, -dirL.z);
+      CAM.pitch = Math.max(-1.3, Math.min(1.3, Math.asin(-dirL.y) + 0.06));
+      estacionaNoMapa(L.gal ? L.alvo : L.alvo.clone().multiplyScalar(0.997), dL*0.144, L.nome, L.gal, sisFora);
+      ST.mapCard = L.card;
+      uiSync(); syncHash();
+      const lyL = dL/(LY_UA*ESCR_UA);
+      showHint(L.gal ? (nomeS + t(' FICA EM ') + L.nome + t(' · A GALÁXIA NO LUGAR DELA NO MAPA 1:1'))
+        : (nomeS + ' · ' + exoNum(lyL, lyL < 100 ? 1 : 0) + t(' ANOS-LUZ DE CASA · O LUGAR DELE NO MAPA 1:1')));
+    });
+    return;
+  }
+  if(!ESCR.on && parado){
+    /* 1:1 parado no lugar de um sistema -> a cena dele; no de uma galáxia vizinha -> a cena dela */
+    if(parado.gal) gotoGalaxy(parado.gal); else gotoSystem(parado.sis);
+    return;
+  }
   if(ESCR.on && (vinhaDe === 'galaxy' || vinhaDe === 'universe')){
     /* cênico galáxia/universo -> o mesmo lugar no mapa único */
     gotoSystem('sol');
