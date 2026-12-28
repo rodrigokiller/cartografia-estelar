@@ -1914,7 +1914,7 @@ void main(){
 
   /* sombra de eclipse: a lua entre o Sol e o corpo projeta um disco escuro
      que passeia pela face iluminada (Io em Júpiter, a Lua na Terra) */
-  if(uSombraOn > 0.5){
+  if(uSombraOn > 0.5 && uSombraR > 0.0005){   /* r337 · sombra de raio zero não existe (ver o laço abaixo) */
     /* r332 · a distância ANGULAR de verdade entre o ponto e o centro da sombra (uSombraPos guarda a longitude e o seno
        da latitude do centro): a conta antiga, em longitude e seno, desenhava a sombra achatada 2,4 vezes no equador */
     float cS2 = sqrt(max(0.0, 1.0 - uSombraPos.y*uSombraPos.y));
@@ -1930,7 +1930,10 @@ void main(){
      duas, e com três uma ou duas vezes por década): a mesma conta para as outras duas */
   for(int iS = 0; iS < 2; iS++){
     vec4 sB = uSombraB[iS];
-    if(sB.w > 0.5){
+    /* r337 · SÓ com raio de verdade: com raio zero o smoothstep abaixo fica com as duas bordas iguais, o que o GLSL deixa
+       indefinido. No Windows (D3D) dava 0 e nada aparecia; no celular dava 1, e todo corpo que o sombrasPoe não visita
+       (Vênus, Mercúrio, as luas, os mundos de outros sistemas) ficava PRETO no modo desenho */
+    if(sB.w > 0.5 && sB.z > 0.0005){
       float cB = sqrt(max(0.0, 1.0 - sB.y*sB.y));
       float dB = acos(clamp(dot(sp, vec3(cB*cos(sB.x), sB.y, cB*sin(sB.x))), -1.0, 1.0));
       col = mix(col, col*0.42, smoothstep(sB.z*1.75, sB.z*0.95, dB)*0.60);
@@ -5966,7 +5969,7 @@ function planetMaterial(v){
     uLights:{value:0.0}, uCrater:{value:v.crater||0.0},
     uL:{value:LDIR.clone()}, uTime:{value:0}, uAmb:{value:0.10},
     uSombraOn:{value:0}, uSombraPos:{value:new THREE.Vector2()}, uSombraR:{value:0.05},
-    uSombraB:{value:[new THREE.Vector4(), new THREE.Vector4()]},   /* r335 */
+    uSombraB:{value:[new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0)]},   /* r335 · r337: o Vector4 do three nasce com w = 1, e aqui o w é o 'ligada': sem os zeros toda pele nascia com duas sombras de raio zero LIGADAS */
     uTer:{value:null}, uTerOn:{value:0}, uLuz:{value:null}
   };
   /* r181 · terreal:1 (só a Terra) liga os continentes de verdade; os outros
@@ -20812,7 +20815,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r336';
+const BUILD = 'r337';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -21479,6 +21482,7 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'28 DEZ 2026', l:"No celular, Vênus, Mercúrio, as luas e os mundos de outros sistemas apareciam pretos no modo desenho: uma sombra de raio zero ficava ligada neles. Voltaram a ter luz."},
   {d:'27 DEZ 2026', l:"No planetário de Marte e da Lua, os horários de ESTA NOITE podiam sair no fuso de um lugar da Terra com as mesmas coordenadas."},
   {d:'27 DEZ 2026', l:"A ficha do Apophis dizia que os 2,7 por cento de 2004 eram a maior chance de impacto já calculada: o 2024 YR4 passou disso em 2025."},
   {d:'27 DEZ 2026', l:'No mapa 1:1, tocar num planeta com o zoom afastado às vezes abria a lua dele, um vizinho ou um asteroide que nem estava com o nome na tela. Agora só responde ao toque quem está com o nome à vista, e a zona habitável desligada não abre mais a ficha no clique.'},

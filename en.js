@@ -751,6 +751,8 @@ ui: {
   '► ENTRAR':'► ENTER',
   /* r328 · o parar do tour */
   '■ PARAR TOUR':'■ STOP TOUR',
+  /* r337 · o conserto dos corpos pretos no celular */
+  "No celular, Vênus, Mercúrio, as luas e os mundos de outros sistemas apareciam pretos no modo desenho: uma sombra de raio zero ficava ligada neles. Voltaram a ter luz.":"On phones, Venus, Mercury, the moons and the worlds of other systems showed up black in drawing mode: a zero-radius shadow stayed switched on over them. They have light again.",
   /* r336 · os meteoros no céu, as conjunções e Urano e Netuno no planetário */
   "CHUVA DE METEOROS NO CÉU, AS CONJUNÇÕES E URANO E NETUNO NA LUNETA":"METEOR SHOWERS IN THE SKY, CONJUNCTIONS AND URANUS AND NEPTUNE IN THE TELESCOPE",
   "Em noite de chuva de meteoros, os riscos aparecem no céu do planetário, saindo do radiante na taxa estimada para o seu lugar. No tempo real é como na vida: um a cada minuto, mais ou menos. No card da chuva, ► VER CHOVER põe o relógio em 1 s = 1 min.":"On a meteor shower night, the streaks appear in the planetarium sky, coming out of the radiant at the rate estimated for your place. In real time it is like real life: one a minute, more or less. On the shower card, ► WATCH IT RAIN sets the clock to 1 s = 1 min.",

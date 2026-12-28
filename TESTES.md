@@ -3,7 +3,7 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r336 a r325**, o que entrou nesta rodada (73 itens).
+1. **r337 a r325**, o que entrou nesta rodada (75 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
@@ -15,6 +15,13 @@ O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r337 · conserto: os corpos pretos no celular
+
+- [ ] **No celular, no modo desenho.** Abra Vênus e Mercúrio no mapa (cênico e 1:1): eles têm dia e noite de novo. Olhe também uma lua (a Lua, Io), um mundo de outro sistema (TRAPPIST-1e) e o foco de um planeta no cênico.
+- [ ] **A bancada, o comparar e o cartão no celular.** Os globos têm luz (eles usam o mesmo desenho).
 
 ---
 

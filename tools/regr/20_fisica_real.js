@@ -108,3 +108,17 @@ await tenta('r322', 'manchas no Sol do 1:1', async ()=>{
   ok('r153', 'o centro da galáxia a 26 mil anos-luz', ACT.galCentro && Math.abs(ACT.galCentro.length()/al - 26000) < 800, ACT.galCentro ? Math.round(ACT.galCentro.length()/al) + ' al' : 'sem centro');
   const a = ACT.ceuAlvos || {}; ok('r155', 'Andrômeda a 2,5 milhões de anos-luz e as Nuvens de Magalhães', a.andromeda && Math.abs(a.andromeda.length()/al - 2.5e6) < 1e5 && !!a.magalhaes && !!a.pnm, Object.keys(a).filter(k=>!/^exo_/.test(k)).length + ' alvos no céu profundo'); }
 SIMT.vel = 'real'; SIMT.pausado = false; SIMT.data = Date.now();
+/* r337 · A SOMBRA FANTASMA. As sombras extras do r335 (uSombraB) nasciam LIGADAS com raio zero em toda pele que o sombrasPoe
+   não visita (Vênus, Mercúrio, as luas, os corpos fora do mapa do Sol): o Vector4 do three nasce com w = 1, e o w é o
+   'ligada'. Com raio zero o smoothstep da sombra fica com as duas bordas iguais, o que o GLSL deixa indefinido: no Windows
+   (D3D) dá 0 e nada aparecia em sonda nenhuma; no celular dá 1 e o corpo ficava preto no modo desenho (o print dele de
+   Vênus, 28 DEZ 2026). A sonda roda no D3D e não vê a cor: confere o estado que causa o defeito */
+await tenta('r337', 'nenhuma sombra fantasma', async ()=>{
+  let n = 0, ruins = 0;
+  ACT.scene.traverse(m=>{ const u = m.material && m.material.uniforms; if(!u || !u.uSombraB) return; n++; if(u.uSombraB.value.some(q=>q.w > 0.5 && !(q.z > 0.0005)) || (u.uSombraOn.value > 0.5 && !(u.uSombraR.value > 0.0005))) ruins++; });
+  ok('r337', 'nenhuma pele do mapa tem sombra ligada com raio zero (no celular ela pintava o corpo de preto)', n >= 8 && ruins === 0, n + ' peles · ' + ruins + ' com sombra fantasma');
+  const mt = planetMaterial(ALLBODIES.venus.visual), ub = mt.uniforms.uSombraB.value;
+  ok('r337', 'toda pele nova nasce com as sombras extras desligadas', ub.length === 2 && ub.every(q=>q.x === 0 && q.y === 0 && q.z === 0 && q.w === 0) && mt.uniforms.uSombraOn.value === 0, ub.map(q=>q.toArray().join(',')).join(' | '));
+  ok('r337', 'e o shader ignora sombra de raio zero, na primeira e nas extras', /uSombraOn > 0\.5 && uSombraR > 0\.0005/.test(PLANET_FRAG) && /sB\.w > 0\.5 && sB\.z > 0\.0005/.test(PLANET_FRAG));
+  { const ia = ANIM_MATS.indexOf(mt); if(ia >= 0) ANIM_MATS.splice(ia, 1); mt.dispose(); }
+});

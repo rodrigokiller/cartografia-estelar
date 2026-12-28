@@ -1,0 +1,37 @@
+/* tools/sonda_gpus.js · o brilho do disco de cada corpo, para comparar entre motores gráficos (r337).
+   Quem roda é o tools/gpus.js, uma vez por motor. O relógio fica parado numa data fixa (a mesma em todos os motores) e a
+   câmera vai para o lado do Sol de cada corpo: o que se mede é a média de um quadrado de 9 x 9 pixels no centro do disco */
+if(typeof ACT === 'undefined' || !ACT || !ACT.scene || !document.getElementById('boot').classList.contains('off')) return;
+if(!window.__run){ window.__run = (async()=>{ try{
+  const dorme = ms=>new Promise(r=>setTimeout(r, ms));
+  ['boasvindas', 'ceulocal', 'noite', 'isspass', 'satvivo', 'ladrilhos', 'subsis', 'linhadotempo'].forEach(k=>TUT.v.add(k)); if(typeof tutFecha === 'function') tutFecha();
+  SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2027, 0, 15, 12, 0); await dorme(700);
+  const gl = renderer.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  const res = {build:BUILD, gpu:dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '?', modo:ACT.escr ? '1:1' : 'cenico', c:{}};
+  /* a média de 9 x 9 pixels em volta de um ponto do mundo */
+  const brilho = v=>{
+    renderer.render(ACT.scene, camera);
+    const p = v.clone().project(camera), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, x = Math.round((p.x*0.5 + 0.5)*W), y = Math.round((p.y*0.5 + 0.5)*H), px = new Uint8Array(4*81);
+    if(x < 5 || y < 5 || x > W - 6 || y > H - 6 || p.z > 1) return -1;
+    gl.readPixels(x - 4, y - 4, 9, 9, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    let s = 0; for(let k = 0; k < 81; k++) s += px[k*4] + px[k*4 + 1] + px[k*4 + 2]; return Math.round(s/243);
+  };
+  if(ACT.escr){
+    /* o mapa 1:1: um corpo de cada desenho (rochoso, bruma, terra, gás, lua com mapa, lua com mancha, anão, asteroide) */
+    for(const id of ['mercurio', 'venus', 'terra', 'lua', 'marte', 'jupiter', 'io', 'saturno', 'tita', 'netuno', 'plutao', 'ceres']){
+      if(!acharPick(id)){ res.c[id] = -2; continue; }
+      irAoCorpo(id); await dorme(3200);
+      const v = acharPick(id).getWorldPosition(new THREE.Vector3());
+      CAM.yaw = Math.atan2(-v.x, -v.z); CAM.pitch = 0.15; applyCam(); await dorme(800);
+      res.c[id] = brilho(acharPick(id).getWorldPosition(new THREE.Vector3()));
+    }
+  } else {
+    /* o cênico: a cena de foco (toda pele é criada na hora) e um sistema de fora */
+    for(const id of ['venus', 'terra', 'saturno', 'europa', 't1e', 'kepler452b']){
+      if(!ALLBODIES[id]){ res.c['foco ' + id] = -2; continue; }
+      gotoFocus(id); await dorme(3600);
+      res.c['foco ' + id] = brilho(new THREE.Vector3(0, 0, 0));
+    }
+  }
+  window.__res = JSON.stringify({res, err:window.__err});
+}catch(e){ window.__res = 'ERRO ' + e.message + ' ' + String(e.stack).slice(0, 600); } })(); }
