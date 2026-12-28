@@ -3,18 +3,31 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r335 a r325**, o que entrou nesta rodada (65 itens).
+1. **r336 a r325**, o que entrou nesta rodada (73 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 623 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r335) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 674 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r336) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r336 · os meteoros no céu, as conjunções e Urano e Netuno na luneta
+
+- [ ] **A chuva no céu.** Planetário, toque no RADIANTE (ou leve o relógio a 14 DEZ 2026 de madrugada) e em ► VER O PICO DAQUI: no tempo real cai um risco a cada minuto, mais ou menos. Diga se os riscos aparecem bem no celular.
+- [ ] **Ver chover.** No card da chuva, ► VER CHOVER · 1 s = 1 min: o céu gira devagar e cai um por segundo. Tocar no radiante e em ■ VOLTAR AO TEMPO NORMAL desfaz. Diga se a velocidade está boa.
+- [ ] **As conjunções nos eventos.** Relógio · ◈ · EVENTOS · CONJUNÇÕES. Escolha uma: o planetário abre na melhor hora do seu lugar, olhando para o par.
+- [ ] **Uma de verdade.** A Lua e Júpiter ficam lado a lado na noite de 23 JAN 2027 (1,4 grau, vistos do centro da Terra). Olhe o céu nessa noite e compare com o que o planetário mostra.
+- [ ] **Lado a lado no ESTA NOITE.** Numa noite com par (leve o relógio a 24 NOV 2027: Vênus e Marte), o bloco LADO A LADO NESTA NOITE e o ► VER NO CÉU de campo fechado.
+- [ ] **Urano e Netuno no céu.** De noite os dois aparecem como pontos fracos com nome. Diga se o nome deles polui o céu.
+- [ ] **Netuno e Urano na luneta.** Toque em NETUNO · ► LUNETA: o disco azul e Tritão ao lado. Em URANO: o disco e as quatro luas em volta (ele está de polo para cá).
+- [ ] **Os planetas com zoom.** Aproxime o planetário (pinça ou roda) num planeta: o ponto não vira mais uma bola grande.
 
 ---
 

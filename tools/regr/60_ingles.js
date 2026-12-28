@@ -118,3 +118,21 @@ await tenta('r335', 'o r335 em inglês', async ()=>{
   document.getElementById('evtpopx').click(); await dorme(200);
   SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();
 });
+/* 8 · r336 · as conjunções, o VER CHOVER e Netuno na luneta em inglês */
+await tenta('r336', 'o r336 em inglês', async ()=>{
+  document.getElementById('dp_eventos').click(); await dorme(250);
+  document.querySelector('#evttags button[data-tag=conj]').click(); await dorme(800);
+  { const it = [...document.querySelectorAll('#evtlista .evx')], tx = lePainel('#evtpop'), pt = tx.filter(ptq);
+    ok('r336', 'as conjunções dos eventos e o rodapé estão em inglês', it.length >= 10 && it.every(b=>/ AND .* SIDE BY SIDE · \d+\.\d+° apart, (at dusk|before dawn|all night|in the first half of the night|in the second half of the night)/.test(b.textContent)) && it.some(b=>/^THE MOON AND /.test(b.textContent.replace(b.querySelector('.evd').textContent, '').trim())) && pt.length === 0, pt.length ? amostra(pt, 4) : it.length + ' conjunções'); }
+  document.querySelector('#evttags button[data-tag=todos]').click(); await dorme(150); document.getElementById('evtpopx').click(); await dorme(200);
+  SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 14, 5, 33);
+  LOCAL.mundo = 'terra'; localAbre(-23.55, -46.63); await ate(()=>LOCAL.on, 8000); await dorme(800);
+  localFicha('geminidas', 'chuva'); await dorme(300);
+  ok('r336', 'o botão do VER CHOVER está em inglês', /WATCH IT RAIN · 1 s = 1 min/.test((document.getElementById('localcardlapso') || {}).textContent || ''), (document.getElementById('localcardlapso') || {}).textContent);
+  localCardFecha(); SIMT.data = Date.UTC(2027, 9, 1, 2, 0); await dorme(400); localLuneta('netuno'); await dorme(800);
+  { const lg = document.querySelector('#locallbls .llbl.leg'); ok('r336', 'a legenda da luneta em Netuno e o nome de Tritão estão em inglês', !!lg && /^NEPTUNEDISC OF 2\.4″/.test(lg.textContent) && [...document.querySelectorAll('#locallbls .llbl.pla')].some(e=>e.textContent === 'TRITON'), lg ? lg.textContent : 'sem legenda'); }
+  LOCAL.segue = null; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); SIMT.data = Date.UTC(2027, 10, 24, 21, 0); await dorme(350); localNoiteCard(); await dorme(900);
+  { const tx = lePainel('#localcard'), pt = tx.filter(ptq), tudo = document.getElementById('localcard').textContent;
+    ok('r336', 'o ESTA NOITE com o par lado a lado, Urano e Netuno está em inglês', /SIDE BY SIDE TONIGHT/.test(tudo) && /VENUS AND MARS/.test(tudo) && pt.length === 0, pt.length ? amostra(pt, 4) : tx.length + ' textos'); }
+  localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();
+});

@@ -131,6 +131,13 @@ let codigo = 0;
     await print('38-noite-chuva', "LOCAL.segue = null; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); SIMT.data = Date.UTC(2026, 11, 13, 22, 0); setTimeout(function(){ localNoiteCard(); }, 500);");
     await print('39-chuva-card', "SIMT.data = Date.UTC(2026, 11, 14, 5, 30); LOCAL.az = 352; LOCAL.alt = 33; setTimeout(function(){ localFicha('geminidas', 'chuva'); }, 500);");
     await print('40-fecha-chuva', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
+    /* r336 · as conjunções nos eventos, o planetário aberto numa conjunção, Netuno na luneta e os meteoros com o VER CHOVER */
+    await print('41-conjuncoes', "document.getElementById('dp_eventos').click(); setTimeout(function(){ document.querySelector('#evttags button[data-tag=conj]').click(); }, 300);");
+    await print('42-conj-ver', "document.querySelector('#evttags button[data-tag=todos]').click(); document.getElementById('evtpop').classList.remove('on'); localAbre(-23.55, -46.63); setTimeout(function(){ conjVer('venus', 'marte', Date.UTC(2027, 10, 25, 0, 57)); }, 500);");
+    await print('43-luneta-netuno', "SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2027, 9, 1, 2, 0); setTimeout(function(){ localLuneta('netuno'); }, 400);");
+    await print('44-chuva-card', "LOCAL.segue = null; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); SIMT.pausado = false; SIMT.data = Date.UTC(2026, 11, 14, 5, 33); LOCAL.az = 352; LOCAL.alt = 33; setTimeout(function(){ localFicha('geminidas', 'chuva'); }, 500);");
+    await print('45-chovendo', "document.getElementById('localcardlapso').click(); setTimeout(function(){ var rv = LOCAL.radVis[0], seq = [[0.955, 0.42], [0.99, 0.62], [0.02, 0.35], [0.935, 0.70], [0.01, 0.50]], n = 0, rnd = function(){ var q = seq[Math.floor(n/5) % seq.length], v = [q[0], q[1], 0.9, [0.05, 0.3, 0.6, 0.12, 0.8][Math.floor(n/5) % 5], 0.5][n % 5]; n++; return v; }; for(var k = 0; k < 5; k++) localMeteoro(rv.c, rv.dir, rnd); }, 900);   /* cinco riscos dentro do campo da tela, de brilhos diferentes */");
+    await print('46-fecha-r336', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
     codigo = achados.length ? 1 : 0;

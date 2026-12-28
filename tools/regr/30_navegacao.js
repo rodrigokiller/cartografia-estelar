@@ -210,6 +210,29 @@ await tenta('r332', 'as luas de Júpiter nos eventos', async ()=>{
     fecharFicha(); await dorme(300); }
   clica(document.getElementById('simlive') || document.querySelector('#simclock [id*=live]')); await dorme(300);
 });
+/* 10d · r336 · as conjunções nos eventos */
+await tenta('r336', 'as conjunções nos eventos', async ()=>{
+  clica(document.getElementById('dp_eventos')); await dorme(250); digita('evtq', ''); await dorme(150);
+  ok('r336', 'eventos: o chip CONJUNÇÕES existe', [...document.querySelectorAll('#evttags button')].some(b=>b.dataset.tag === 'conj' && /CONJUNÇÕES/.test(b.textContent)));
+  clica(document.querySelector('#evttags button[data-tag=conj]')); await dorme(800);
+  let itens = [...document.querySelectorAll('#evtlista .evx')];
+  ok('r336', 'o filtro CONJUNÇÕES lista as dos próximos dois anos: planeta com planeta e a Lua com planeta', itens.length >= 10 && itens.every(b=>b.dataset.g === 'conj' && /^[a-z]+,[a-z]+$/.test(b.dataset.conj)) && itens.some(b=>/^lua,/.test(b.dataset.conj)) && itens.some(b=>!/^lua,/.test(b.dataset.conj)), itens.length + ' conjunções');
+  ok('r336', 'cada uma diz quem, a distância e se é ao anoitecer ou de madrugada', itens.every(b=>/ E .* LADO A LADO · a \d+,\d+° um do outro, (ao anoitecer|de madrugada|a noite inteira|na primeira metade da noite|na segunda metade da noite)/.test(b.textContent)), itens[0] ? itens[0].textContent.slice(0, 100) : '');
+  ok('r336', 'o rodapé avisa que a distância é a do centro da Terra', /centro da Terra/.test(document.getElementById('evtnota').textContent));
+  clica(document.querySelector('#evttags button[data-tag=todos]')); await dorme(300);
+  { const todos = [...document.querySelectorAll('#evtlista .evx')].filter(b=>b.dataset.conj);
+    ok('r336', 'em TODOS entram só as de planeta com planeta (as da Lua são dezenas)', todos.length >= 1 && todos.every(b=>!/^lua,/.test(b.dataset.conj)), todos.length + ' em TODOS'); }
+  clica(document.querySelector('#evttags button[data-tag=conj]')); await dorme(400);
+  const alvo = [...document.querySelectorAll('#evtlista .evx')].find(b=>!/^lua,/.test(b.dataset.conj));
+  if(alvo){ const ms = new Date(alvo.dataset.evt).getTime(), par = alvo.dataset.conj.split(','); clica(alvo);
+    ok('r336', 'escolher uma fecha os eventos e abre o planetário da Terra', await ate(()=>LOCAL.on && !aberto('evtpop'), 6000));
+    await ate(()=>/um do outro deste lugar|NÃO APARECEM JUNTOS/.test(document.getElementById('hint').textContent), 5000);
+    { const tx = document.getElementById('hint').textContent, achou = /um do outro deste lugar/.test(tx), C = localCalc(SIMT.data, LOCAL.lat, LOCAL.lon);
+      ok('r336', 'na melhor hora escura do lugar guardado, a no máximo um dia e meio do instante, olhando para o par', achou ? (C.sol.alt < -6*Math.PI/180 && Math.abs(SIMT.data - ms) <= 36.2*3600000 && LOCAL.fov >= 8 && LOCAL.fov <= 40) : /NÃO APARECEM JUNTOS/.test(tx), par.join(' e ') + ' · ' + tx.slice(0, 80)); }
+    localFecha(); await dorme(250); }
+  clica(document.getElementById('dp_eventos')); await dorme(200); clica(document.querySelector('#evttags button[data-tag=todos]')); await dorme(150); clica(document.getElementById('evtpopx')); await dorme(150);
+  clica(document.getElementById('simlive') || document.querySelector('#simclock [id*=live]')); await dorme(300);
+});
 /* 10c · r335 · as sombras duplas e triplas de Júpiter nos eventos */
 await tenta('r335', 'as sombras duplas nos eventos', async ()=>{
   SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 27, 12, 0); await dorme(250);
