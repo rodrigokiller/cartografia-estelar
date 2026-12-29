@@ -3,7 +3,7 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r340 a r325**, o que entrou nesta rodada (95 itens).
+1. **r341 a r325**, o que entrou nesta rodada (95 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
@@ -23,7 +23,7 @@ O que a bateria anotou sem ser falha:
 - [ ] **Os dois álbuns.** Abra o ♪ do topo: duas abas, VOL. I e VOL. II. Tocar em VOL. II troca a música na hora (com a passagem suave de sempre) e mostra a capa do planeta laranja e a lista das faixas dele. Voltar ao VOL. I retoma a faixa em que ele tinha parado.
 - [ ] **A escolha fica guardada.** Com o VOL. II tocando, dê F5 e toque na tela: ele volta no VOL. II, na mesma faixa.
 - [ ] **As faixas, uma a uma.** Ouça as 18 do Vol. II pelo player, na ordem do disco (69 minutos). O volume de uma para a outra é parelho: no máximo 2,4 LU de diferença entre elas, o mesmo nível do Vol. I.
-- [ ] **O começo da Saudade da Terra.** Saiu o primeiro segundo e meio (as três notas de entrada no timbre que não é o do sax): ela começa direto no sax com o grave. Diga se era isso, se falta cortar mais, ou se prefere a original.
+- [ ] **A Saudade da Terra inteira (r341).** O corte que eu tinha feito no começo dela saiu: a faixa voltou a ser a versão que você escolheu, do primeiro segundo ao último (4:19), no site e na sua biblioteca. Ouça o começo e confira que está como no Suno.
 - [ ] **No celular.** O ♪ fixo do topo abre o player: as duas abas cabem na largura, o ✕ não cobre nada e a lista rola.
 - [ ] **Os nomes e a ordem.** Os três nomes que eu dei às versões irmãs: OPOSIÇÃO (a segunda Conjunção), SINGULARIDADE (o segundo Horizonte de Eventos, logo depois do primeiro) e UM TRILHÃO DE ANOS (a segunda Anã Vermelha, perto do fim). Trocar um nome ou a ordem é uma linha.
 - [ ] **Quem chega pela primeira vez** ouve o Vol. I. Diga se prefere que seja o Vol. II.

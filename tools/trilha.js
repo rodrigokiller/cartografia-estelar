@@ -1,7 +1,8 @@
 /* A TRILHA DO VOL. II · grava as faixas no padrão do Vol. I: nome NN-nome.mp3, metadados e capa embutida.
 
    Os arquivos crus (como vieram do Suno, <clip>.mp3) moram em _audio/vol2/, fora do git e fora do site.
-   O áudio NÃO é recodificado (cópia do fluxo), a não ser nas faixas com corte.
+   O áudio NÃO é recodificado (cópia do fluxo): hoje nenhuma faixa tem corte.
+   REGRA: o áudio de uma faixa que o Rodrigo escolheu não se mexe (corte, fade, volume) sem ele pedir.
 
      node tools/trilha.js          grava todas as faixas da tabela
      node tools/trilha.js 5 6      só essas
@@ -22,8 +23,8 @@ const FAIXAS = [
   [2,  'chuva-de-meteoros',    'Chuva de Meteoros',    '01b38ddb-c9e4-4cd7-93e3-66d671c47cce'],
   [3,  'neon-e-helio',         'Néon e Hélio',         '24f30136-8ef7-4a83-8094-792959f5fe8e'],
   [4,  'lado-oculto',          'Lado Oculto',          '036221d0-1edd-4782-8a2c-f1787976a3df'],
-  /* as três notas de entrada saem num timbre que não é o do sax (falha da geração); o grave e o sax entram em 1,56 s */
-  [5,  'saudade-da-terra',     'Saudade da Terra',     '04cdbbf4-b4ba-4d55-829a-02147ec9ad24', {corte:1.50, sobe:0.05}],
+  /* INTEIRA, como veio do Suno: as três notas de entrada têm outro timbre, e o Rodrigo quer a faixa assim (o corte do r340 foi desfeito no r341) */
+  [5,  'saudade-da-terra',     'Saudade da Terra',     '04cdbbf4-b4ba-4d55-829a-02147ec9ad24'],
   [6,  'ana-vermelha',         'Anã Vermelha',         '50325640-e73b-431a-b8f2-0c0c956f3988'],   /* a versão calma, de pads */
   [7,  'mar-da-tranquilidade', 'Mar da Tranquilidade', '24b9d6e4-eefa-4329-adbf-145ee9c658c0'],
   [8,  'conjuncao',            'Conjunção',            '15f4fe78-45db-455f-a928-49e8a2c972c2'],
