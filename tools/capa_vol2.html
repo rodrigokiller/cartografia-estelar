@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <!-- A CAPA DO VOL. II (Cartografia Estelar, Vol. II: Noite Orbital), desenhada em canvas 2D, sem imagem de fora.
-     Para gerar de novo (1500 px e depois 1000 px), da pasta do repositorio:
-       chrome --headless=new --window-size=1000,1000 --force-device-scale-factor=1.5 --virtual-time-budget=20000 --screenshot=audio/vol2/capa-1500.png tools/capa_vol2.html
+     r342: o gigante passou do laranja ao AZUL (escolha do Rodrigo: em miniatura a capa laranja se confundia com a do Vol. I).
+     A cor mora num bloco so, o PALETA abaixo: lo e hi sao as faixas do gigante, G a cor do clarao (halo, atmosfera, mar, nuvens),
+     T o tom da sombra, HALO a forca do halo. As cidades seguem em ambar (COL e CG).
+     Para gerar de novo (1500 px, depois 1000 px e a miniatura de 160 px), da pasta do repositorio:
+       chrome --headless=new --window-size=1000,1000 --force-device-scale-factor=1.5 --virtual-time-budget=25000 --screenshot=audio/vol2/capa-1500.png tools/capa_vol2.html
        ffmpeg -y -i audio/vol2/capa-1500.png -vf scale=1000:1000:flags=lanczos -q:v 2 audio/vol2/capa.jpg
+       ffmpeg -y -i audio/vol2/capa-1500.png -vf scale=160:160:flags=lanczos -q:v 3 audio/vol2/capa-mini.jpg
      e node tools/trilha.js grava a capa nova dentro de cada faixa. -->
 <html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Share+Tech+Mono&display=block" rel="stylesheet">
 <style>html,body{margin:0;background:#030309;overflow:hidden}#w{position:relative;width:1000px;height:1000px;overflow:hidden}
 canvas,svg{position:absolute;left:0;top:0;width:1000px;height:1000px}.t{position:absolute;white-space:nowrap;font-family:'Share Tech Mono',monospace}
-.h{font-family:'Chakra Petch',sans-serif;font-weight:700;color:#fff;font-size:80px;line-height:76px;letter-spacing:7.5px;left:87px;top:652px;text-shadow:0 0 20px rgba(255,140,80,.5),0 2px 26px #030309,0 0 50px #030309}</style></head><body><div id="w">
+.h{font-family:'Chakra Petch',sans-serif;font-weight:700;color:#fff;font-size:80px;line-height:76px;letter-spacing:7.5px;left:87px;top:652px;text-shadow:0 0 20px rgba(90,160,255,.55),0 2px 26px #030309,0 0 50px #030309}</style></head><body><div id="w">
 <canvas id="c" width="1500" height="1500"></canvas>
 <svg viewBox="0 0 1000 1000" fill="none" stroke="#5f93cf" stroke-width="1.1"><path d="M90 47H953V910L910 953H47V90Z"/><path d="M500 47V76M47 499H76M924 499H953" opacity=".8"/><path d="M87 866H913" opacity=".4"/><path d="M92 90l8 8-8 8-8-8z" fill="#ffb454" stroke="none" style="filter:drop-shadow(0 0 5px #ff9a3c)"/></svg>
 <div class="t" style="left:108px;top:87px;font-size:19px;letter-spacing:6.5px;color:#6fb7ff">NAV-CON · TRILHA DE BORDO</div>
@@ -16,6 +20,8 @@ canvas,svg{position:absolute;left:0;top:0;width:1000px;height:1000px}.t{position
 <div class="t" style="left:87px;top:820px;font-size:21px;letter-spacing:8.4px;color:#ffb454">VOLUME II · NOITE ORBITAL</div>
 <div class="t" style="left:87px;top:881px;font-size:17px;letter-spacing:5px;color:#9fb0d2">RODRIGO SANGUANINI</div>
 <div class="t" style="right:82px;top:881px;font-size:17px;letter-spacing:5px;color:#6fb7ff">UNIVERSATLAS.COM</div></div><script>
+// PALETA (a versao laranja do r340 era lo [205,84,34], hi [255,186,104], G [1,.37,.2], T [1,.86,.7], HALO 1)
+const lo=[22,56,178],hi=[132,200,255],G=[.30,.60,1],T=[.68,.86,1],HALO=1.15;
 const N=1500,K=1.5,g=c.getContext('2d');let s=77;const R=()=>(s=(s*16807)%2147483647)/2147483647;
 const H=(x,y,z)=>{let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(z,1274126177)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
 const L=(a,b,t)=>a+(b-a)*t,S=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
@@ -24,6 +30,7 @@ return L(L(L(H(i,j,k),H(i+1,j,k),u),L(H(i,j+1,k),H(i+1,j+1,k),u),v),L(L(H(i,j,k+
 const fb=(x,y,z,o)=>{let a=.5,r=0;for(;o--;){r+=a*vn(x,y,z);x=x*2.03+7.1;y=y*2.03+3.7;z=z*2.03+1.3;a*=.5}return r};
 // camera na origem, planeta de raio 1 em C
 const C=[0,-1.02,.55],D2=C[1]*C[1]+C[2]*C[2],F=900,ang=Math.asin(1/Math.sqrt(D2)),GX=500,GY=372,GR=214;
+const W=G.map(v=>L(v,1,.22));   // o clarao um pouco mais claro, para a linha da atmosfera
 const land=(x,y,z)=>fb(x*5.2+11,y*5.2+4,z*5.2+2,5);
 const im=g.createImageData(N,N),d=im.data;
 for(let py=0;py<N;py++)for(let px=0;px<N;px++){const X=(px+.5)/K,Y=(py+.5)/K;let r=3,gg=3.5,b=10;
@@ -33,23 +40,24 @@ for(let py=0;py<N;py++)for(let px=0;px<N;px++){const X=(px+.5)/K,Y=(py+.5)/K;let
  if(alt>0){ // ceu
   const n=fb(X/260,Y/260,3,5),m=S(.42,.75,n);r+=16*m;gg+=9*m;b+=26*m;
   const dx=(X-GX)/GR,dy=(Y-GY)/GR,e=Math.hypot(dx,dy);
-  const hal=Math.exp(-Math.max(0,e-1)*3.4);r+=92*hal;gg+=34*hal;b+=18*hal;
+  const hal=Math.exp(-Math.max(0,e-1)*3.4)*HALO;r+=92*G[0]*hal;gg+=92*G[1]*hal;b+=92*G[2]*hal;
   if(e<1.006){const nz=Math.sqrt(Math.max(0,1-e*e)),c0=Math.cos(.2),s0=Math.sin(.2),lx=dx*c0+dy*s0,ly=-dx*s0+dy*c0;
    const w=fb(lx*2.6+5,ly*7,nz*2.6,5)-.48,w2=fb(lx*6+w*3,ly*20,nz*6+9,4)-.47,t=.5+.5*Math.sin((ly+w*.16+w2*.05)*17)*.62+w2*.55;
-   let cr=L(205,255,t),cg=L(84,186,t),cb=L(34,104,t);
-   const li=Math.max(0,dx*-.42+dy*-.52+nz*.74),lv=dx*-.42+dy*-.52+nz*.74,sh=.035+1.07*Math.pow(S(-.16,.98,lv),.8);cr*=sh;cg*=sh*(.86+.14*sh);cb*=sh*(.7+.3*sh);
+   let cr=L(lo[0],hi[0],t),cg=L(lo[1],hi[1],t),cb=L(lo[2],hi[2],t);
+   const lv=dx*-.42+dy*-.52+nz*.74,sh=.035+1.07*Math.pow(S(-.16,.98,lv),.8);
+   cr*=sh*(T[0]+(1-T[0])*sh);cg*=sh*(T[1]+(1-T[1])*sh);cb*=sh*(T[2]+(1-T[2])*sh);
    const co=S(1.006,.994,e);r=L(r,cr,co);gg=L(gg,cg,co);b=L(b,cb,co)}
   // atmosfera
   const f1=Math.exp(-alt/7),f2=Math.exp(-alt/34);
-  r+=f1*L(30,215,az)+f2*L(8,92,az);gg+=f1*L(120,120,az)+f2*L(34,30,az);b+=f1*L(150,70,az)+f2*L(48,22,az);
+  r+=f1*L(30,215*W[0],az)+f2*L(8,92*G[0],az);gg+=f1*L(120,215*W[1],az)+f2*L(34,92*G[1],az);b+=f1*L(150,215*W[2],az)+f2*L(48,92*G[2],az);
  }else{ // chao
   const t=vc-Math.sqrt(Math.max(0,vc*vc-D2+1)),x=vx*t,y=vy*t-C[1],z=vz*t-C[2];
   const l=S(.44,.52,land(x,y,z)),cl=S(.5,.78,fb(x*13+3,y*13,z*13+8,5));
   const f=Math.exp(alt/16),f2=Math.exp(alt/75);
-  r=4+5*l+cl*(7+75*f2*az);gg=5+5*l+cl*(9+26*f2*az);b=12+5*l+cl*(16+14*f2*az);
+  r=4+5*l+cl*(7+75*G[0]*f2*az);gg=5+5*l+cl*(9+75*G[1]*f2*az);b=12+5*l+cl*(16+75*G[2]*f2*az);
   // brilho no mar
-  const gl=(1-l)*Math.exp(-Math.pow((X-GX)/(70-alt*.25),2))*Math.exp(alt/120)*(.55+.9*vn(x*160,y*160,z*400));r+=95*gl;gg+=40*gl;b+=16*gl;
-  r+=f*L(20,200,az);gg+=f*L(80,92,az);b+=f*L(105,50,az)}
+  const gl=(1-l)*Math.exp(-Math.pow((X-GX)/(70-alt*.25),2))*Math.exp(alt/120)*(.55+.9*vn(x*160,y*160,z*400));r+=95*G[0]*gl;gg+=95*G[1]*gl;b+=95*G[2]*gl;
+  r+=f*L(20,200*W[0],az);gg+=f*L(80,200*W[1],az);b+=f*L(105,200*W[2],az)}
  const i=(py*N+px)*4,no=(H(px,py,1)-.5)*3;d[i]=r+no;d[i+1]=gg+no;d[i+2]=b+no;d[i+3]=255}
 g.putImageData(im,0,0);g.scale(K,K);
 const altp=(X,Y)=>{const v=[X-500,-(Y-500),F],q=Math.hypot(...v);return(Math.acos((v[1]*C[1]+v[2]*C[2])/q/Math.sqrt(D2))-ang)*F};
@@ -58,13 +66,13 @@ for(let i=0;i<520;i++){const x=R()*1000,y=R()*640,k=R(),r=k<.04?1.5:.3+R()*.6;if
 g.globalCompositeOperation='lighter';
 const proj=p=>{const x=p[0]+C[0],y=p[1]+C[1],z=p[2]+C[2];if(z<.02)return null;if(p[0]*x+p[1]*y+p[2]*z>-.004)return null;return[500+F*x/z,500-F*y/z,Math.hypot(x,y,z)]};
 const nrm=p=>{const q=Math.hypot(...p);return p.map(v=>v/q)};
-const COL=['255,170,86','255,170,86','255,196,120','255,140,64','255,222,170','255,96,84','88,214,226'];
+const COL=['255,170,86','255,170,86','255,196,120','255,140,64','255,222,170','255,96,84','88,214,226'],CG=['255,140,60','255,110,50'];
 const dot=(p,al,sz)=>{const q=proj(p);if(!q||q[0]<-5||q[0]>1005||q[1]>1005)return;const k=.16/q[2],tx=1-.72*S(630,700,q[1])*S(790,560,q[0])-.9*S(720,840,q[1])*(1-.72*S(630,700,q[1])*S(790,560,q[0]));g.fillStyle=`rgba(${COL[R()*7|0]},${Math.min(1,al*(.5+.6*k))*tx})`;const z=Math.max(.55,sz*k*1.5);g.fillRect(q[0]-z/2,q[1]-z/2,z,z)};
 const tang=n=>{const u=nrm([n[1],-n[0],.0001]);return[u,[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]]]};
 const cid=[];let tr=0;while(cid.length<520&&tr++<60000){const p=nrm([(R()-.5)*1.1,1,-.54+(R())*.62]);const l=land(...p);if(l<.475||!proj(p))continue;if(l>.56&&R()<.6)continue;cid.push({p,m:Math.pow(R(),3.2)})}
 cid.forEach(o=>{const[u,v]=tang(o.p),q=proj(o.p),rr=.004+.026*o.m,n=40+900*o.m|0,k=.16/q[2];
- const G=rr*F/q[2]*1.1,tx=(1-.7*S(630,700,q[1])*S(790,560,q[0]))*(1-.92*S(720,840,q[1]));const gr=g.createRadialGradient(0,0,0,0,0,G);gr.addColorStop(0,`rgba(255,140,60,${(.10+.32*o.m)*tx})`);gr.addColorStop(1,'rgba(255,110,50,0)');
- const fl=Math.max(.12,Math.min(1,-(o.p[0]*(o.p[0]+C[0])+o.p[1]*(o.p[1]+C[1])+o.p[2]*(o.p[2]+C[2]))/q[2]));g.save();g.translate(q[0],q[1]);g.scale(1,fl);g.fillStyle=gr;g.fillRect(-G,-G,2*G,2*G);g.restore();
+ const GG=rr*F/q[2]*1.1,tx=(1-.7*S(630,700,q[1])*S(790,560,q[0]))*(1-.92*S(720,840,q[1]));const gr=g.createRadialGradient(0,0,0,0,0,GG);gr.addColorStop(0,`rgba(${CG[0]},${(.10+.32*o.m)*tx})`);gr.addColorStop(1,`rgba(${CG[1]},0)`);
+ const fl=Math.max(.12,Math.min(1,-(o.p[0]*(o.p[0]+C[0])+o.p[1]*(o.p[1]+C[1])+o.p[2]*(o.p[2]+C[2]))/q[2]));g.save();g.translate(q[0],q[1]);g.scale(1,fl);g.fillStyle=gr;g.fillRect(-GG,-GG,2*GG,2*GG);g.restore();
  const th=R()*3;for(let i=0;i<n;i++){let a,r;if(R()<.5){a=th+(R()*9|0)*.698;r=rr*1.7*R()}else{a=R()*6.283;r=rr*Math.pow(R(),1.5)}const x=r*Math.cos(a),y=r*Math.sin(a)*.8;dot(nrm([0,1,2].map(j=>o.p[j]+u[j]*x+v[j]*y)),.3+.7*R(),.8+R()*.9)}});
 // estradas
 cid.forEach((o,i)=>{if(o.m<.02)return;cid.map((e,j)=>[Math.hypot(e.p[0]-o.p[0],e.p[1]-o.p[1],e.p[2]-o.p[2]),j]).sort((a,b)=>a[0]-b[0]).slice(1,3).forEach(([ds,j])=>{if(ds>.12)return;const e=cid[j].p,n=ds*1500|0,w=R()*9;for(let k=0;k<n;k++){const t=k/n,z=.05*ds*Math.sin(t*7+w)*Math.sin(t*3.14);dot(nrm([o.p[0]+(e[0]-o.p[0])*t+z,o.p[1]+(e[1]-o.p[1])*t,o.p[2]+(e[2]-o.p[2])*t+z]),.42*R(),.6)}})});
