@@ -1,7 +1,7 @@
 # UNIVERSATLAS (Cartografia Estelar)
 
 Mapa estelar 3D interativo (252 corpos, 57 sistemas, 7 galáxias, e um censo de 6.460 exoplanetas) em HTML único + Three.js, sem build.
-Feito por [Rodrigo Sanguanini](https://sanguanini.dev), com trilha sonora original de 14 faixas.
+Feito por [Rodrigo Sanguanini](https://sanguanini.dev), com trilha sonora original em dois álbuns.
 
 **No ar:** https://www.universatlas.com
 

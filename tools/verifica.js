@@ -229,5 +229,22 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
   }
 }
 
+/* 10. r340 · A TRILHA. Todo arquivo de faixa e toda capa citados no ALBUNS do player existem em disco, nenhum
+       álbum está vazio e nenhuma faixa aparece duas vezes. Arquivo ausente não dá erro na tela: o player cai
+       calado no ambiente gerado, e ninguém percebe até ouvir. */
+{ const a = todo.indexOf('const ALBUNS = ['), b = todo.indexOf('let PLAYLIST = ');
+  if(a < 0 || b < a) erros.push('o ALBUNS do player sumiu do index.html');
+  else { let AL = null; try{ AL = new Function(todo.slice(a, b) + '\nreturn ALBUNS;')(); }catch(e){ erros.push('ALBUNS não executa: ' + e.message); }
+    if(AL){ const vistos = new Set(); let nF = 0;
+      for(const al of AL){
+        if(!al.faixas || !al.faixas.length) erros.push(`o álbum "${al.id}" não tem faixa`);
+        if(!al.capa || !fs.existsSync(path.join(RAIZ, al.capa))) erros.push(`a capa do álbum "${al.id}" não existe: ${al.capa}`);
+        for(const f of al.faixas || []){ nF++;
+          if(vistos.has(f.file)) erros.push(`a faixa ${f.file} aparece duas vezes no ALBUNS`); vistos.add(f.file);
+          if(!fs.existsSync(path.join(RAIZ, f.file))) erros.push(`a faixa "${f.title}" aponta para um arquivo que não existe: ${f.file}`);
+          else if(fs.statSync(path.join(RAIZ, f.file)).size < 500000) erros.push(`o arquivo da faixa "${f.title}" tem menos de 500 KB: ${f.file}`);
+          if(!f.title || f.title !== f.title.toUpperCase()) erros.push(`a faixa ${f.file} está sem título em maiúsculas`); } }
+      console.log(AL.length + ' álbuns · ' + nF + ' faixas no player'); } } }
+
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

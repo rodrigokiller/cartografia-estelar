@@ -83,7 +83,8 @@ let codigo = 0;
     await print('2-menu', "document.getElementById('btnmore').click();");
     await print('3-card-terra', "if(typeof moreClose === 'function') moreClose(); ACTION('focus','terra');");
     await print('4-player', "document.getElementById('btnsnd').click();");
-    await print('5-filtro', "document.getElementById('btnsnd').click(); document.getElementById('btnfilt').click();");
+    await print('4b-player-vol2', "document.querySelector('#pl_albs button[data-alb=v2]').click();");   /* r340 · o segundo álbum, com a capa e a lista dele */
+    await print('5-filtro', "document.querySelector('#pl_albs button[data-alb=v1]').click(); document.getElementById('btnsnd').click(); document.getElementById('btnfilt').click();");
     await print('6-config', "document.getElementById('filtpop').classList.remove('on'); document.getElementById('btncfg').click();");
     await print('7-manual', "document.getElementById('cfgpop').classList.remove('on'); document.getElementById('btnhelp').click();");
     await print('8-registro', "document.getElementById('help').classList.remove('on'); missOpen();");

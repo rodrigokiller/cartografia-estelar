@@ -3,18 +3,31 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r339 a r325**, o que entrou nesta rodada (87 itens).
+1. **r340 a r325**, o que entrou nesta rodada (95 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 768 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r339) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 778 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r340) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r340 · o segundo álbum da trilha: Noite Orbital
+
+- [ ] **Os dois álbuns.** Abra o ♪ do topo: duas abas, VOL. I e VOL. II. Tocar em VOL. II troca a música na hora (com a passagem suave de sempre) e mostra a capa do planeta laranja e a lista das faixas dele. Voltar ao VOL. I retoma a faixa em que ele tinha parado.
+- [ ] **A escolha fica guardada.** Com o VOL. II tocando, dê F5 e toque na tela: ele volta no VOL. II, na mesma faixa.
+- [ ] **As faixas, uma a uma.** Ouça as 18 do Vol. II pelo player, na ordem do disco (69 minutos). O volume de uma para a outra é parelho: no máximo 2,4 LU de diferença entre elas, o mesmo nível do Vol. I.
+- [ ] **O começo da Saudade da Terra.** Saiu o primeiro segundo e meio (as três notas de entrada no timbre que não é o do sax): ela começa direto no sax com o grave. Diga se era isso, se falta cortar mais, ou se prefere a original.
+- [ ] **No celular.** O ♪ fixo do topo abre o player: as duas abas cabem na largura, o ✕ não cobre nada e a lista rola.
+- [ ] **Os nomes e a ordem.** Os três nomes que eu dei às versões irmãs: OPOSIÇÃO (a segunda Conjunção), SINGULARIDADE (o segundo Horizonte de Eventos, logo depois do primeiro) e UM TRILHÃO DE ANOS (a segunda Anã Vermelha, perto do fim). Trocar um nome ou a ordem é uma linha.
+- [ ] **Quem chega pela primeira vez** ouve o Vol. I. Diga se prefere que seja o Vol. II.
+- [ ] **No Plexamp.** O Vol. 2 está na sua biblioteca de música, numa pasta ao lado da do Vol. 1 e no mesmo formato: confira se o álbum aparece com a capa e as 18 faixas na ordem.
 
 ---
 

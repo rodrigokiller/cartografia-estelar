@@ -18,3 +18,6 @@ _chk.js
 _video.html
 _sonda.html
 _aud.html
+
+# os arquivos crus das faixas, como vieram do Suno (o que vai para o git e o audio/ gravado pelo tools/trilha.js)
+_audio/

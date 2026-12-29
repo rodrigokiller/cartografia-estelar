@@ -134,6 +134,34 @@ ok('r203', 'comparar mostra os dois globos e a razão em texto', !!document.quer
 closeCmp();
 
 /* 9 · o cartão de compartilhar */
+/* r340 · os dois álbuns no player */
+await tenta('r340', 'os dois álbuns no player', async ()=>{
+  fechaTudo(); const alb0 = AUDIO.alb, mudo0 = AUDIO.muted;
+  clica(document.getElementById('btnsnd')); await dorme(250);
+  const abas = [...document.querySelectorAll('#pl_albs button')], li = ()=>[...document.querySelectorAll('#pl_list li')], capa = document.getElementById('pl_capa'), nomeAlb = ()=>document.getElementById('pl_alb').textContent, tit = ()=>document.getElementById('pl_title').textContent;
+  ok('r340', 'o player abre com uma aba por álbum, e a do álbum que toca fica acesa', aberto('player') && abas.length === 2 && abas.length === ALBUNS.length && abas.filter(b=>b.classList.contains('on')).length === 1 && document.querySelector('#pl_albs button.on').dataset.alb === AUDIO.alb, abas.map(b=>b.textContent + (b.classList.contains('on') ? '*' : '')).join(' | '));
+  AUDIO.setAlbum('v1'); await dorme(200);
+  ok('r340', 'o Vol. I lista as 14 faixas de sempre, com a capa dele', li().length === 14 && ALBUNS[0].faixas.length === 14 && /audio\/capa-mini\.jpg$/.test(capa.getAttribute('src') || '') && /^VOL\. I · /.test(nomeAlb()), li().length + ' faixas · ' + capa.getAttribute('src') + ' · ' + nomeAlb());
+  AUDIO.setTrack(3); await dorme(150);
+  clica(document.querySelector('#pl_albs button[data-alb="v2"]')); await dorme(300);
+  const n2 = ALBUNS[1].faixas.length;
+  ok('r340', 'tocar na aba VOL. II troca a lista, o nome, a capa e a escolha guardada', AUDIO.alb === 'v2' && store.get('carto:alb') === 'v2' && n2 >= 14 && li().length === n2 && PLAYLIST === ALBUNS[1].faixas && /vol2\/capa-mini\.jpg$/.test(capa.getAttribute('src') || '') && nomeAlb() === 'VOL. II · NOITE ORBITAL' && document.querySelector('#pl_albs button.on').dataset.alb === 'v2', li().length + ' faixas · ' + nomeAlb());
+  ok('r340', 'o título mostrado é o da faixa do álbum novo, e só a linha dela fica marcada', tit() === PLAYLIST[AUDIO.trk].title && li().filter(x=>x.classList.contains('cur')).length === 1 && li()[AUDIO.trk].classList.contains('cur'), tit());
+  clica(li()[5]); await dorme(200);
+  ok('r340', 'escolher uma faixa do Vol. II guarda a posição dele sem mexer na do Vol. I', AUDIO.trk === 5 && store.get('carto:trk:v2') === '5' && store.get('carto:trk') === '3' && tit() === ALBUNS[1].faixas[5].title, 'v2 ' + store.get('carto:trk:v2') + ' · v1 ' + store.get('carto:trk') + ' · ' + tit());
+  await ate(()=>capa.complete && capa.naturalWidth > 0, 6000);
+  ok('r340', 'a capa do Vol. II carrega (imagem quadrada, à vista)', capa.naturalWidth >= 120 && capa.naturalWidth === capa.naturalHeight && capa.style.visibility !== 'hidden' && capa.getBoundingClientRect().width > 30, capa.naturalWidth + 'x' + capa.naturalHeight);
+  AUDIO.setAlbum('v1'); await dorme(250);
+  ok('r340', 'voltar ao Vol. I devolve as 14 faixas e a faixa em que ele tinha parado', AUDIO.alb === 'v1' && li().length === 14 && AUDIO.trk === 3 && tit() === ALBUNS[0].faixas[3].title && store.get('carto:alb') === 'v1', AUDIO.trk + ' · ' + tit());
+  AUDIO.setAlbum('nada'); await dorme(100);
+  ok('r340', 'álbum que não existe não muda nada', AUDIO.alb === 'v1' && li().length === 14 && tit() === ALBUNS[0].faixas[3].title);
+  const todas = ALBUNS.reduce((a, al)=>a.concat(al.faixas), []);
+  ok('r340', 'nenhuma faixa repetida entre os álbuns e todo arquivo mora na pasta do álbum dele', new Set(todas.map(f=>f.file)).size === todas.length && ALBUNS[0].faixas.every(f=>/^audio\/\d\d-[a-z0-9-]+\.mp3$/.test(f.file)) && ALBUNS[1].faixas.every(f=>/^audio\/vol2\/\d\d-[a-z0-9-]+\.mp3$/.test(f.file)), todas.length + ' faixas');
+  const nv = NOVIDADES.find(x=>x.b === 'r340'); fechaTudo(); await dorme(100); if(nv && nv.ver) nv.ver(); await dorme(300);
+  ok('r340', 'o VER da novidade abre o player no Vol. II', !!nv && !!nv.ver && aberto('player') && AUDIO.alb === 'v2' && li().length === n2 && !AUDIO.muted, nomeAlb());
+  if(AUDIO.muted !== mudo0) AUDIO.toggle();
+  AUDIO.setAlbum(alb0); fechaTudo(); await dorme(150);
+});
 await tenta('r333', 'o compartilhar em toda ficha', async ()=>{
   fechaTudo(); if(ST.mapCard) fecharFicha(); await dorme(300);
   ok('r333', 'o card da vista (o do sistema, sem nada escolhido) também tem o botão de compartilhar', !ST.mapCard && !!document.getElementById('cardshare'));

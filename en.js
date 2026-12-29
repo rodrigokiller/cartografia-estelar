@@ -31,6 +31,11 @@ ui: {
   'TOUR INICIADO · TOQUE NA CENA PARA ASSUMIR O CONTROLE':'TOUR STARTED · TAP THE SCENE TO TAKE CONTROL', 'TOUR ENCERRADO':'TOUR ENDED',
   'ROTA CONCLUÍDA · DE VOLTA AO SEU POSTO':'ROUTE COMPLETED · BACK TO YOUR POST', 'O mapa se guia sozinho':'The map guides itself', '► TOUR':'► TOUR',
   /* player */
+  '<b>♪ Trilha sonora:</b> o ♪ do topo abre o player, com dois álbuns da casa: o <b>VOL. I</b>, de ambiente espacial, e o <b>VOL. II · NOITE ORBITAL</b>, de sintetizadores analógicos. Tocar num deles troca a música na hora; a escolha e a faixa em que cada um parou ficam guardadas.':'<b>♪ Soundtrack:</b> the ♪ at the top opens the player, with two house albums: <b>VOL. I</b>, space ambient, and <b>VOL. II · NOITE ORBITAL</b>, analog synthesizers. Tapping one switches the music right away; your choice and the track where each one stopped are remembered.',
+  "UM SEGUNDO ÁLBUM NA TRILHA: NOITE ORBITAL":"A SECOND ALBUM ON THE SOUNDTRACK: NOITE ORBITAL",
+  "A trilha de bordo ganhou o Vol. II, NOITE ORBITAL: 18 faixas novas de sintetizadores analógicos, lentas e noturnas, quase 70 minutos para deixar o mapa aberto enquanto se navega.":"The onboard soundtrack got Vol. II, NOITE ORBITAL (Orbital Night): 18 new analog synthesizer tracks, slow and nocturnal, almost 70 minutes made for leaving the map open while you explore.",
+  "No player (o ♪ do topo), os botões VOL. I e VOL. II trocam de álbum na hora, cada um com a capa dele. A escolha fica guardada, e cada álbum lembra a faixa em que parou.":"In the player (the ♪ at the top), the VOL. I and VOL. II buttons switch albums right away, each with its own cover. Your choice is saved, and each album remembers the track where it stopped.",
+  '29 DEZ 2026':'DEC 29, 2026',
   '♪ TRANSMISSÃO DE BORDO':'♪ ONBOARD TRANSMISSION', 'Tocar/Pausar':'Play/Pause', 'SOM: LIGADO':'SOUND: ON', 'SOM: DESLIGADO':'SOUND: OFF', 'Volume':'Volume',
   /* tutorial */
   '▸ TUTORIAL DE BORDO':'▸ ONBOARD TUTORIAL', 'PULAR':'SKIP', '◂ VOLTAR':'◂ BACK', 'PRÓXIMO ▸':'NEXT ▸', 'COMEÇAR ▸':'START ▸', 'CONCLUIR':'FINISH', 'ENTENDI':'GOT IT',

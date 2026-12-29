@@ -228,6 +228,20 @@ body.preparando #labels{visibility:hidden}   /* r324 · quadro congelado: os ró
 #player .pl-list li:hover{background:rgba(63,140,255,.12)}
 #player .pl-list li.cur{color:var(--amber)}
 #player .pl-mute{width:100%;margin-top:8px}
+/* r340 · os álbuns no player: as abas (o molde dos chips dos eventos), a capa e o nome do álbum */
+#player .pl-albs{display:flex;gap:5px;margin:4px 0 10px}
+#player .pl-albs button{flex:1;background:none;border:1px solid var(--line2);color:var(--dim);cursor:pointer;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;padding:5px 8px}
+#player .pl-albs button:hover{color:var(--ion)}
+#player .pl-albs button.on{color:var(--amber);border-color:var(--amber)}
+#player .pl-cab{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+#player .pl-capa{display:block;flex:none;width:46px;height:46px;border:1px solid var(--line);background:rgba(6,12,24,.6);object-fit:cover}
+#player .pl-cabtx{flex:1;min-width:0}
+#player .pl-alb{font-family:var(--mono);font-size:8.5px;letter-spacing:2px;color:var(--dim);margin-bottom:4px}
+#player .pl-cab .pl-title{margin-bottom:0}
+body.touch #player .pl-albs{margin-top:20px}   /* o ✕ do toque tem 30 px: as abas descem para não ficar sob ele */
+body.touch #player .pl-albs button{padding:9px 8px;font-size:9.5px}
+@media (max-height:480px){ #player .pl-list{max-height:max(81px,calc(100dvh - 310px))} }   /* r340 · celular deitado: com as abas e a capa o player passava da tela; quem encolhe é a lista */
 /* popover de filtros das linhas: mesmo corpo do player */
 #filtpop{position:absolute;top:60px;right:14px;z-index:20;width:min(280px,86vw);display:none;
   max-height:calc(100vh - 92px);overscroll-behavior:contain;
@@ -1348,7 +1362,14 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
   <div id="player">
     <button class="fpx" id="playerx" title="Fechar">✕</button>
     <div class="pl-now">♪ TRANSMISSÃO DE BORDO</div>
-    <div class="pl-title" id="pl_title">…</div>
+    <div class="pl-albs" id="pl_albs"></div>
+    <div class="pl-cab">
+      <img class="pl-capa" id="pl_capa" alt="" width="46" height="46">
+      <div class="pl-cabtx">
+        <div class="pl-alb" id="pl_alb"></div>
+        <div class="pl-title" id="pl_title">…</div>
+      </div>
+    </div>
     <div class="pl-ctl">
       <button id="pl_prev" title="Anterior" data-ico="anterior"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h1.7v10H2.5zM8.7 3v10L4.5 8zM13.5 3v10L9.2 8z"/></svg></button>
       <button id="pl_play" title="Tocar/Pausar" data-ico="pausa"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
@@ -1554,6 +1575,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <p><b>⌗ Modo foto:</b> esconde o painel inteiro para uma captura limpa<span class="touchonly">. Um toque longo na tela faz o mesmo</span><span class="kb"> (ou a tecla <b>P</b>)</span>.</p>
       <p><b>► Tour:</b> dentro do registro de bordo<span class="kb"> (ou pela tecla <b>T</b>)</span>, o mapa se guia sozinho por uma rota comentada. Toque na cena para assumir o controle. Para projetar em sala, abra o endereço com <b>?aula=missoes</b> ou <b>?aula=ceu</b>: a rota começa sozinha, sem os botões de configuração.</p>
       <p><b>Compartilhe:</b> o endereço da página acompanha o objeto (#corpo=europa). Em toda ficha, o botão de <b>compartilhar</b> (ao lado do ✕) gera um cartão-imagem do que está nela (um corpo, um sistema, uma galáxia, uma constelação) e manda o link junto: abre o compartilhar do aparelho, ou baixa a imagem e copia o link onde ele não existe. <b>⧉</b> copia o link da vista exata: câmera, data do relógio e camadas ligadas viajam junto.</p>
+      <p><b>♪ Trilha sonora:</b> o ♪ do topo abre o player, com dois álbuns da casa: o <b>VOL. I</b>, de ambiente espacial, e o <b>VOL. II · NOITE ORBITAL</b>, de sintetizadores analógicos. Tocar num deles troca a música na hora; a escolha e a faixa em que cada um parou ficam guardadas.</p>
       <p><b>⚙︎ Configurações:</b> música e efeitos, <b>IDIOMA</b> (português ou inglês), coordenadas reais no painel, e os extras: <b>superfície em ladrilhos da NASA</b> (chegando perto na escala 1:1, a Terra vira a foto de satélite de ontem, a Lua e Marte viram os mosaicos do NASA Trek) e o efeito lightspeed. Nos corpos com mapa, o botão <b>FOTO / DESENHO</b> do card troca a pele.</p>
       <p class="sub kb">ESC volta um nível · / ou S busca · M registro · T tour · P foto · + e − zoom · ? este manual</p>
       <p class="sub touchonly">Toque longo: modo foto · dois dedos: zoom · ♪ abre a trilha sonora · ⋯ abre os botões extras · a ficha nasce recolhida, com o ENTRAR ao lado do nome: toque no nome ou puxe pela borda para abrir</p>
@@ -16934,23 +16956,49 @@ COORD.real = store.get('carto:coord', '0') === '1';
   if(v){ const on = new Set(String(v).replace(/^v1:/, '').split(',').filter(Boolean));
     for(const k of ['planeta','anao','asteroide','lua','estrela','cometa','sonda','satelite','foguete','cinturao']) FILTROBJ[k] = on.has(k); } }
 
-/* ---------- áudio: playlist + ambiente generativo + sfx ---------- */
-const PLAYLIST = [
-  {file:'audio/01-heliopausa.mp3',           title:'HELIOPAUSA'},
-  {file:'audio/02-cartas-de-navegacao.mp3',  title:'CARTAS DE NAVEGAÇÃO'},
-  {file:'audio/03-vento-solar.mp3',          title:'VENTO SOLAR'},
-  {file:'audio/04-perielio.mp3',             title:'PERIÉLIO'},
-  {file:'audio/05-paralaxe.mp3',             title:'PARALAXE'},
-  {file:'audio/06-quinhentos-anos-luz.mp3',  title:'QUINHENTOS ANOS-LUZ'},
-  {file:'audio/07-orbita-baixa.mp3',         title:'ÓRBITA BAIXA'},
-  {file:'audio/08-ponto-de-lagrange.mp3',    title:'PONTO DE LAGRANGE'},
-  {file:'audio/09-deriva-cosmica.mp3',       title:'DERIVA CÓSMICA'},
-  {file:'audio/10-vela-solar.mp3',           title:'VELA SOLAR'},
-  {file:'audio/11-sombra-da-terra.mp3',      title:'SOMBRA DA TERRA'},
-  {file:'audio/12-transito.mp3',             title:'TRÂNSITO'},
-  {file:'audio/13-ruido-de-fundo.mp3',       title:'RUÍDO DE FUNDO'},
-  {file:'audio/14-ultima-transmissao.mp3',   title:'ÚLTIMA TRANSMISSÃO'}
+/* ---------- áudio: os álbuns + ambiente generativo + sfx ----------
+   r340 · dois álbuns. Cada um com a pasta, a capa e as faixas na ordem do disco; o PLAYLIST é a lista do álbum que
+   está tocando (quem troca é o AUDIO.setAlbum). Faixa nova do Vol. II: tools/trilha.js grava o arquivo com os
+   metadados, e a linha entra aqui (o verifica confere que todo arquivo citado existe). */
+const ALBUNS = [
+  {id:'v1', vol:'VOL. I', nome:'CARTOGRAFIA ESTELAR', capa:'audio/capa-mini.jpg', faixas:[
+    {file:'audio/01-heliopausa.mp3',           title:'HELIOPAUSA'},
+    {file:'audio/02-cartas-de-navegacao.mp3',  title:'CARTAS DE NAVEGAÇÃO'},
+    {file:'audio/03-vento-solar.mp3',          title:'VENTO SOLAR'},
+    {file:'audio/04-perielio.mp3',             title:'PERIÉLIO'},
+    {file:'audio/05-paralaxe.mp3',             title:'PARALAXE'},
+    {file:'audio/06-quinhentos-anos-luz.mp3',  title:'QUINHENTOS ANOS-LUZ'},
+    {file:'audio/07-orbita-baixa.mp3',         title:'ÓRBITA BAIXA'},
+    {file:'audio/08-ponto-de-lagrange.mp3',    title:'PONTO DE LAGRANGE'},
+    {file:'audio/09-deriva-cosmica.mp3',       title:'DERIVA CÓSMICA'},
+    {file:'audio/10-vela-solar.mp3',           title:'VELA SOLAR'},
+    {file:'audio/11-sombra-da-terra.mp3',      title:'SOMBRA DA TERRA'},
+    {file:'audio/12-transito.mp3',             title:'TRÂNSITO'},
+    {file:'audio/13-ruido-de-fundo.mp3',       title:'RUÍDO DE FUNDO'},
+    {file:'audio/14-ultima-transmissao.mp3',   title:'ÚLTIMA TRANSMISSÃO'}
+  ]},
+  {id:'v2', vol:'VOL. II', nome:'NOITE ORBITAL', capa:'audio/vol2/capa-mini.jpg', faixas:[
+    {file:'audio/vol2/01-noite-orbital.mp3',          title:'NOITE ORBITAL'},
+    {file:'audio/vol2/02-chuva-de-meteoros.mp3',      title:'CHUVA DE METEOROS'},
+    {file:'audio/vol2/03-neon-e-helio.mp3',           title:'NÉON E HÉLIO'},
+    {file:'audio/vol2/04-lado-oculto.mp3',            title:'LADO OCULTO'},
+    {file:'audio/vol2/05-saudade-da-terra.mp3',       title:'SAUDADE DA TERRA'},
+    {file:'audio/vol2/06-ana-vermelha.mp3',           title:'ANÃ VERMELHA'},
+    {file:'audio/vol2/07-mar-da-tranquilidade.mp3',   title:'MAR DA TRANQUILIDADE'},
+    {file:'audio/vol2/08-conjuncao.mp3',              title:'CONJUNÇÃO'},
+    {file:'audio/vol2/09-memoria-de-tita.mp3',        title:'MEMÓRIA DE TITÃ'},
+    {file:'audio/vol2/10-os-aneis.mp3',               title:'OS ANÉIS'},
+    {file:'audio/vol2/11-cidade-suspensa.mp3',        title:'CIDADE SUSPENSA'},
+    {file:'audio/vol2/12-horizonte-de-eventos.mp3',   title:'HORIZONTE DE EVENTOS'},
+    {file:'audio/vol2/13-singularidade.mp3',          title:'SINGULARIDADE'},
+    {file:'audio/vol2/14-oposicao.mp3',               title:'OPOSIÇÃO'},
+    {file:'audio/vol2/15-sinal-humano.mp3',           title:'SINAL HUMANO'},
+    {file:'audio/vol2/16-um-trilhao-de-anos.mp3',     title:'UM TRILHÃO DE ANOS'},
+    {file:'audio/vol2/17-amanhecer-em-orbita.mp3',    title:'AMANHECER EM ÓRBITA'},
+    {file:'audio/vol2/18-luz-antiga.mp3',             title:'LUZ ANTIGA'}
+  ]}
 ];
+let PLAYLIST = ALBUNS[0].faixas;
 const MUSIC_URL = null; // troque por 'minha-trilha.mp3' (mesmo diretório) para tocar sua própria música em loop
 /* r293 · nenhum efeito antes do primeiro gesto do usuário: o ?aula= disparava o whoosh do tour antes de qualquer
    clique, criando o AudioContext suspenso (aviso do navegador e um sopro atrasado no primeiro toque) */
@@ -16960,7 +17008,11 @@ const AUDIO = (function(){
   let ctx=null, master=null, musGain=null, started=false, amb=null, extEl=null;
   let sfxMudo = false;   /* efeitos separados da música */
   let muted = store.get('carto:snd','0')==='1';
-  let trk = Math.min(PLAYLIST.length-1, Math.max(0, parseInt(store.get('carto:trk','0'),10)||0));
+  let alb = Math.max(0, ALBUNS.findIndex(a=>a.id === store.get('carto:alb', 'v1')));   /* r340 · o álbum escolhido */
+  PLAYLIST = ALBUNS[alb].faixas;
+  const trkChave = ()=>alb === 0 ? 'carto:trk' : 'carto:trk:' + ALBUNS[alb].id;   /* cada álbum lembra a faixa em que parou */
+  const trkLe = ()=>Math.min(PLAYLIST.length-1, Math.max(0, parseInt(store.get(trkChave(),'0'),10)||0));
+  let trk = trkLe();
   let vol = Math.min(1, Math.max(0, parseFloat(store.get('carto:vol','0.5'))||0.5));
   let mediaOk = null, audioEl = null;
   function showNow(t){
@@ -16969,7 +17021,21 @@ const AUDIO = (function(){
     el.classList.add('on');
     clearTimeout(showNow._t); showNow._t = setTimeout(()=>el.classList.remove('on'), 3400);
   }
+  /* r340 · o álbum no player: as abas, o nome, a capa (só pedida com o player aberto) e a lista das faixas dele */
+  function plAlbum(){
+    const ab = ALBUNS[alb];
+    document.querySelectorAll('#pl_albs button').forEach(b=>b.classList.toggle('on', b.dataset.alb === ab.id));
+    const an = $('#pl_alb'); if(an) an.textContent = ab.vol + ' · ' + ab.nome;
+    const cp = $('#pl_capa'), pp = $('#player');
+    if(cp && pp && pp.classList.contains('on') && cp.getAttribute('data-de') !== ab.capa){ cp.setAttribute('data-de', ab.capa); cp.style.visibility = ''; cp.src = ab.capa; }
+    const ls = $('#pl_list');
+    if(ls && ls.getAttribute('data-alb') !== ab.id){
+      ls.setAttribute('data-alb', ab.id); ls.scrollTop = 0;
+      ls.innerHTML = PLAYLIST.map((f,i)=>'<li data-i="'+i+'"><span>'+esc(f.title)+'</span><span>'+String(i+1).padStart(2,'0')+'</span></li>').join('');
+    }
+  }
   function plSync(){
+    plAlbum();
     const it = PLAYLIST[trk];
     const tt = $('#pl_title'); if(tt) tt.textContent = it ? it.title : '…';
     const ls = $('#pl_list');
@@ -17024,9 +17090,21 @@ const AUDIO = (function(){
   }
   function setTrack(i){
     trk = (i+PLAYLIST.length)%PLAYLIST.length;
-    store.set('carto:trk', String(trk));
+    store.set(trkChave(), String(trk));
     if(muted){ plSync(); return; }
-    startMedia();
+    startMedia(); plSync();   /* r340 · o título e a linha marcada mudam no toque, sem esperar o arquivo começar a tocar */
+  }
+  /* r340 · trocar de álbum: a música muda na hora, com o crossfade de sempre, e volta para a faixa em que o álbum parou */
+  function setAlbum(id){
+    const k = ALBUNS.findIndex(a=>a.id === id);
+    if(k < 0 || k === alb){ plSync(); return; }
+    alb = k; PLAYLIST = ALBUNS[alb].faixas; store.set('carto:alb', ALBUNS[alb].id);
+    trk = trkLe();
+    try{ anlEvento('album', {id:ALBUNS[alb].id}); }catch(e){}
+    if(muted || !started){ plSync(); return; }
+    if(amb && !amb.media) stopAmbient();   /* o ambiente gerado (arquivos ausentes) sai: o álbum novo tenta os arquivos dele */
+    mediaOk = null;
+    startMedia(); plSync();
   }
   function setVol(v){
     vol = Math.min(1, Math.max(0, v));
@@ -17253,7 +17331,7 @@ const AUDIO = (function(){
   function syncBtn(){ const b = $('#btnsnd'); if(b) b.classList.toggle('mut', muted); }
   return {boot, sfx, toggle, running,
     toggleSfx(){ sfxMudo = !sfxMudo; store.set('carto:sfx', sfxMudo ? '1' : '0'); },
-    get sfxMudo(){ return sfxMudo; }, setTrack, setVol, next:()=>setTrack(trk+1), prev:()=>setTrack(trk-1), plSync, get trk(){return trk;}, get muted(){return muted;}, get playing(){return !!(audioEl && !audioEl.paused);}, pause:()=>{ killFade(); if(audioEl){ audioEl.volume = vol; audioEl.pause(); } plSync(); }, resume:()=>{ if(muted){ toggle(); return; } if(audioEl){ audioEl.volume = vol; audioEl.play().catch(()=>{}); } else startAmbient(); plSync(); }};
+    get sfxMudo(){ return sfxMudo; }, setTrack, setVol, setAlbum, get alb(){ return ALBUNS[alb].id; }, next:()=>setTrack(trk+1), prev:()=>setTrack(trk-1), plSync, get trk(){return trk;}, get muted(){return muted;}, get playing(){return !!(audioEl && !audioEl.paused);}, pause:()=>{ killFade(); if(audioEl){ audioEl.volume = vol; audioEl.pause(); } plSync(); }, resume:()=>{ if(muted){ toggle(); return; } if(audioEl){ audioEl.volume = vol; audioEl.play().catch(()=>{}); } else startAmbient(); plSync(); }};
 })();
 
 /* ---------- voo de câmera ---------- */
@@ -21282,7 +21360,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r339';
+const BUILD = 'r340';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -21984,6 +22062,10 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r340', d:'29 DEZ 2026', t:"UM SEGUNDO ÁLBUM NA TRILHA: NOITE ORBITAL", ls:[
+    "A trilha de bordo ganhou o Vol. II, NOITE ORBITAL: 18 faixas novas de sintetizadores analógicos, lentas e noturnas, quase 70 minutos para deixar o mapa aberto enquanto se navega.",
+    "No player (o ♪ do topo), os botões VOL. I e VOL. II trocam de álbum na hora, cada um com a capa dele. A escolha fica guardada, e cada álbum lembra a faixa em que parou."],
+   ver:()=>{ $('#filtpop').classList.remove('on'); $('#cfgpop').classList.remove('on'); $('#datepop').classList.remove('on'); $('#player').classList.add('on'); AUDIO.setAlbum('v2'); if(AUDIO.muted) AUDIO.toggle(); }},
   {b:'r338', d:'28 DEZ 2026', t:"A AGENDA DO CÉU DO SEU LUGAR, A LUA ESCONDENDO ESTRELAS E OS COMETAS NO PLANETÁRIO", ls:[
     "No planetário, o ESTA NOITE ganhou a AGENDA: os próximos 12 meses do seu lugar numa lista só. Os eclipses que dá para ver daí (e quanto do Sol ou da Lua fica coberto), as conjunções, o pico das chuvas de meteoros com a Lua, as oposições de Marte, Júpiter e Saturno e as melhores épocas de Mercúrio e Vênus. Cada linha tem o ► VER, que leva o relógio e o olhar até lá.",
     "Ocultações: quando a Lua passa na frente de um planeta ou de uma estrela brilhante (Antares, Régulo, Espiga, Aldebarã, as Plêiades), o ESTA NOITE e a agenda dizem a hora em que o astro some e a hora em que volta, vistas do seu lugar. ► VER SUMIR NA LUNETA põe a Lua na luneta 25 segundos antes.",
@@ -23070,8 +23152,12 @@ $('#pl_play').addEventListener('click', ()=>{ if(AUDIO.playing) AUDIO.pause(); e
 $('#pl_vol').addEventListener('input', e=>AUDIO.setVol(e.target.value/100));
 (function(){
   const ls = $('#pl_list');
-  ls.innerHTML = PLAYLIST.map((t,i)=>'<li data-i="'+i+'"><span>'+esc(t.title)+'</span><span>'+String(i+1).padStart(2,'0')+'</span></li>').join('');
   ls.addEventListener('click', e=>{ const li = e.target.closest('li[data-i]'); if(li) AUDIO.setTrack(+li.dataset.i); });
+  const abas = $('#pl_albs');   /* r340 · as abas dos álbuns; a lista das faixas e a capa são desenhadas pelo plSync */
+  abas.innerHTML = ALBUNS.map(a=>'<button data-alb="'+a.id+'">'+esc(a.vol)+'</button>').join('');
+  abas.addEventListener('click', e=>{ const b = e.target.closest('button[data-alb]'); if(b) AUDIO.setAlbum(b.dataset.alb); });
+  $('#pl_capa').addEventListener('error', function(){ this.style.visibility = 'hidden'; });
+  AUDIO.plSync();
 })();
 $('#navback').addEventListener('click', navBack);
 $('#navfwd').addEventListener('click', navFwd);
