@@ -23,7 +23,7 @@ if(!window.__run){
   const perto = (ref, nome, v, esp, tol, un)=>ok(ref, nome, isFinite(v) && Math.abs(v - esp) <= tol, (isFinite(v) ? (Math.abs(v) < 100 ? (+v).toFixed(3) : Math.round(v)) : v) + (un || '') + ' (esperado ' + esp + (un || '') + ' ± ' + tol + ')');
   const tenta = async (ref, nome, f)=>{ try{ await f(); }catch(e){ ok(ref, nome + ' [exceção]', false, e && e.message); } };
   const fechaTudo = ()=>{ try{
-    ['help', 'cmp', 'mission', 'finder', 'habpop', 'evtpop', 'satpop', 'tourpop', 'novopop', 'datepop', 'cfgpop', 'filtpop', 'velpop', 'player'].forEach(id=>{ const e = document.getElementById(id); if(e) e.classList.remove('on'); });
+    ['help', 'cmp', 'mission', 'finder', 'habpop', 'evtpop', 'eclpop', 'satpop', 'tourpop', 'novopop', 'datepop', 'cfgpop', 'filtpop', 'velpop', 'player'].forEach(id=>{ const e = document.getElementById(id); if(e) e.classList.remove('on'); });
     if(typeof LOCAL !== 'undefined' && LOCAL.on) localFecha();
     if(typeof HAB !== 'undefined') HAB.rodando = false;
     if(typeof TRAJ !== 'undefined' && TRAJ) trajLimpar();

@@ -179,13 +179,14 @@ await tenta('r339', 'troca de modo de dentro de outro sistema', async ()=>{
   { const cenaS = ACT; trocaEscala(); await dorme(900);
     ok('r339', 'dentro do sistema, o cênico mantém a cena, avisa e esquece o caminho de volta ao mapa', !ESCR.on && ACT === cenaS && ST.sys === 'sgra' && !DE11 && /DESENHADO NOS DOIS MODOS/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent); }
   /* os outros lugares */
-  await noCenico('trappist'); trocaEscala(); await noMapa();
-  { const ly = CAM.pivot.length()/AL, lb = ACT.labels.find(l=>l.sisId === 'trappist');
-    ok('r339', 'TRAPPIST-1: o mapa para a 40 anos-luz com a ficha do sistema', ly > 38 && ly < 42 && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'trappist' && !!document.getElementById('navgo'), ly.toFixed(1) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : ''));
+  /* r343 · TRAPPIST-1 ganhou cena 1:1 própria (a sonda 75 confere): o exemplo de sistema SEM cena própria passa a ser Kepler-452 */
+  await noCenico('kepler452'); trocaEscala(); await noMapa();
+  { const ly = CAM.pivot.length()/AL, lb = ACT.labels.find(l=>l.sisId === 'kepler452');
+    ok('r339', 'Kepler-452: o mapa para a 1.400 anos-luz com a ficha do sistema', ly > 1300 && ly < 1500 && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'kepler452' && !!document.getElementById('navgo'), ly.toFixed(1) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : ''));
     ok('r339', 'o sistema que está na ficha aparece no mapa mesmo de perto (o nome dele no centro da tela)', !!lb && lb._vis === true, lb ? 'rótulo ' + (lb._vis ? 'à vista' : 'escondido') : 'sem rótulo'); }
   /* com a ficha fechada o estacionamento ainda lembra de qual sistema é */
-  fecharFicha(); await dorme(400); trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'trappist' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
-  ok('r339', 'parado em TRAPPIST-1 com a ficha fechada, o cênico ainda cai dentro dele', !ESCR.on && ST.sys === 'trappist' && ACT.kind === 'system', ST.sys + ' · ' + ST.level);
+  fecharFicha(); await dorme(400); trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'kepler452' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
+  ok('r339', 'parado em Kepler-452 com a ficha fechada, o cênico ainda cai dentro dele', !ESCR.on && ST.sys === 'kepler452' && ACT.kind === 'system', ST.sys + ' · ' + ST.level);
   /* o Olho de Gato tem duas entradas no atlas e só uma no céu do mapa: vale o lugar da outra */
   await noCenico('gato'); trocaEscala(); await noMapa();
   ok('r339', 'o Olho de Gato (a entrada sem marcador próprio) para no lugar da nebulosa, a uns 3.300 anos-luz', CAM.pivot.length()/AL > 3000 && CAM.pivot.length()/AL < 3600 && ST.mapCard && ST.mapCard.type === 'starsys' && !!document.getElementById('navgo'), Math.round(CAM.pivot.length()/AL) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha'));
@@ -196,8 +197,8 @@ await tenta('r339', 'troca de modo de dentro de outro sistema', async ()=>{
     trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'exo_' + iK && ACT.kind === 'system' && !FADEIN, 25000); await dorme(500);
     ok('r339', 'e de lá o cênico volta para dentro do sistema do censo', ST.sys === 'exo_' + iK, ST.sys);
     if(!eraOn){ EXO.on = false; store.set('carto:exo', '0'); cfgSync(); } }
-  await noCenico('trappist', 't1e'); trocaEscala(); await noMapa();
-  ok('r339', 'de dentro de um planeta de TRAPPIST-1: o mapa para no sistema dele', CAM.pivot.length()/AL > 38 && ST.mapCard && ST.mapCard.id === 'trappist', (CAM.pivot.length()/AL).toFixed(1) + ' al');
+  await noCenico('kepler452', 'kepler452b'); trocaEscala(); await noMapa();
+  ok('r339', 'de dentro de um planeta (Kepler-452b): o mapa para no sistema dele', CAM.pivot.length()/AL > 1300 && ST.mapCard && ST.mapCard.id === 'kepler452', (CAM.pivot.length()/AL).toFixed(1) + ' al');
   await noCenico('sirius'); trocaEscala(); await noMapa();
   ok('r339', 'Sirius: o mapa para a 8,6 anos-luz com a ficha da estrela do céu', Math.abs(CAM.pivot.length()/AL - 8.6) < 0.3 && ST.mapCard && ST.mapCard.type === 'estrela' && ST.mapCard.id === 'sirius' && !!document.getElementById('navgo'), (CAM.pivot.length()/AL).toFixed(2) + ' al');
   await noCenico('pa99'); trocaEscala(); await noMapa();

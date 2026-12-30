@@ -98,3 +98,19 @@ await tenta('r337', 'nenhuma sombra fantasma', async ()=>{
   ok('r337', 'e o shader ignora sombra de raio zero, na primeira e nas extras', /uSombraOn > 0\.5 && uSombraR > 0\.0005/.test(PLANET_FRAG) && /sB\.w > 0\.5 && sB\.z > 0\.0005/.test(PLANET_FRAG));
   { const ia = ANIM_MATS.indexOf(mt); if(ia >= 0) ANIM_MATS.splice(ia, 1); mt.dispose(); }
 });
+
+/* r343 · a faixa do eclipse e a sombra do instante no globo do mapa cênico */
+await tenta('r343', 'a sombra do eclipse no cênico', async ()=>{
+  const sepG = (la1, lo1, la2, lo2)=>Math.acos(Math.max(-1, Math.min(1, Math.sin(la1*G)*Math.sin(la2*G) + Math.cos(la1*G)*Math.cos(la2*G)*Math.cos((lo1 - lo2)*G))))/G;
+  emapaAbre(Date.UTC(2027, 7, 2, 10, 7), 25.69, 32.64); await ate(()=>!!EMAPA.e, 9000);
+  const e = EMAPA.e; emapaTerra(); await ate(()=>!!EMAPA.faixa && !CAMTW, 14000);
+  SIMT.pausado = true; SIMT.data = e.max; await dorme(900);
+  const oo = ACT.objs.find(x=>x.id === 'terra'), lv = ACT.liveGiro.find(x=>x.grupo === oo.corpo), um = lv.mesh.material.uniforms, pk = acharPick('terra');
+  const vT = pk.getWorldPosition(new THREE.Vector3()), dC = camera.position.clone().sub(vT).normalize(), dS = vT.clone().multiplyScalar(-1).normalize();
+  const d = sepG(Math.asin(um.uSombraPos.value.y)/G, -um.uSombraPos.value.x/G, e.ge.lat/G, e.ge.lon/G);
+  ok('r343', 'no mapa cênico a faixa do eclipse também entra na Terra desenhada, e a câmera chega pelo lado do dia', ACT.kind === 'system' && !ACT.escr && !!EMAPA.faixa && EMAPA.faixa.parent === lv.mesh && dC.dot(dS) > 0.95 && CAM.dist >= 4.4, 'cos ' + dC.dot(dS).toFixed(3) + ' · zoom ' + CAM.dist.toFixed(1));
+  ok('r343', 'no máximo de 2 AGO 2027 a sombra da Lua cai em cima do ponto de maior eclipse, no Egito', um.uSombraOn.value === 1 && d < 1.5, 'a ' + d.toFixed(2) + '°');
+  SIMT.pausado = false; SIMT.data = T0; await dorme(700);
+  ok('r343', 'de volta à data de hoje a faixa sai', !EMAPA.faixa);
+  fecharFicha(); await dorme(300);
+});

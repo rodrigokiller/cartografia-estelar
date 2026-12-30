@@ -3,18 +3,36 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r342 a r325**, o que entrou nesta rodada (95 itens).
+1. **r343 a r325**, o que entrou nesta rodada (108 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 778 conferências em 11 sondas (384 no r325; as outras entraram do r326 ao r340) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 888 conferências em 13 sondas (384 no r325; as outras entraram do r326 ao r343) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r343 · o mapa de cada eclipse, a escala 1:1 em TRAPPIST-1 e Alpha Centauri e os grandes cometas no céu
+
+- [ ] **O mapa de um eclipse.** No relógio, ◈ e os eventos: no filtro ECLIPSES cada linha tem o botão ◐ MAPA (a lista agora traz todos, de 2024 a 2039). Abra o de 12 AGO 2026: a faixa clara cruza a Islândia e a Espanha, com as horas; a mancha âmbar é onde ele é parcial. Diga se o desenho está claro ou carregado.
+- [ ] **Toque num lugar.** No mapa, toque em Burgos, em Madri e em São Paulo: o texto diz o tipo visto de lá, quanto do Sol fica coberto e as horas (em UTC e no seu relógio). O + aproxima em volta da marca.
+- [ ] **O próximo eclipse daqui.** O de 6 FEV 2027 (anular): de São Paulo é parcial, uns 78% do Sol. Se quiser, compare as horas com outra fonte.
+- [ ] **VER DAQUI NO PLANETÁRIO.** No de 2 AGO 2027, toque no Egito e use o botão: na totalidade o céu escurece e Vênus aparece. O escuro está na medida?
+- [ ] **VER A SOMBRA ATRAVESSAR A TERRA.** O relógio corre do começo ao fim do eclipse em uns 40 segundos, com a mancha escura andando em cima da faixa desenhada no globo, nos dois mapas. A velocidade está boa?
+- [ ] **O eclipse da Lua.** O mapa de 31 DEZ 2028 mostra de onde se vê inteiro; o botão leva à Lua cor de cobre no mapa 1:1.
+- [ ] **Na agenda do planetário.** A linha de cada eclipse tem o ◐ VER O MAPA ao lado do VER NO CÉU.
+- [ ] **No celular.** O mapa do eclipse: o toque no lugar, o + e o −, os dois botões, em pé e deitado.
+- [ ] **TRAPPIST-1 no 1:1.** Entre em TRAPPIST-1 e toque no botão de modo: a estrela pequena e os sete planetas (1B a 1H) no tamanho e na distância de verdade, onde os trânsitos dizem que estão. Com 1 s = 1 hora eles correm. Os nomes curtos servem?
+- [ ] **ENTRAR num planeta de lá.** Toque em 1E e ENTRAR: a câmera voa até ele sem trocar de cena, com a estrela vermelha grande no céu. O zoom out além do limite devolve ao mapa 1:1, parado em TRAPPIST-1.
+- [ ] **Alpha Centauri no 1:1.** A e B como dois pontos a 18 UA um do outro; Proxima fica 700 vezes mais longe (ache afastando o zoom, ou pela ficha). A cena parece vazia demais?
+- [ ] **Os grandes cometas.** Na ficha do McNaught, do Hyakutake ou do Tsuchinshan, o botão ◎ VER A PASSAGEM abre o céu do seu lugar na melhor noite daquela visita. De São Paulo, o McNaught é o crepúsculo de 19 JAN 2007, a sudoeste. A cauda está bonita ou exagerada?
+- [ ] **O McNaught de dia.** No planetário, leve o relógio para 14 JAN 2007 ao meio-dia: o cometa aparece ao lado do Sol, como foi visto.
 
 ---
 

@@ -37,7 +37,7 @@ let codigo = 0;
     var xs = Array.prototype.slice.call(document.querySelectorAll('.fpx, #cardx2, #localx, #helpx, #missx, #cmpx, #findx, #habpopx, #evtpopx, #novopopx, #playerx, .tphead button, #solalerta .fpx')).filter(vis);
     xs.forEach(function(x){ var r = x.getBoundingClientRect(), topo = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2);
       if(!(r.left >= 0 && r.right <= W + 1 && r.top >= 0 && r.bottom <= H + 1)) out.push('✕ fora da tela: ' + nome(x));
-      else if(topo !== x && !x.contains(topo)){ var P = '#help,#cmp,#mission,#finder,#habpop,#evtpop,#satpop,#tourpop,#novopop,#datepop,#cfgpop,#filtpop,#velpop,#player,#localpop,#panel', pa = topo ? topo.closest(P) : null, pb = x.closest(P); if(!(pa && pa !== pb)) out.push('✕ coberto por ' + nome(topo) + ': ' + nome(x)); }
+      else if(topo !== x && !x.contains(topo)){ var P = '#help,#cmp,#mission,#finder,#habpop,#evtpop,#eclpop,#satpop,#tourpop,#novopop,#datepop,#cfgpop,#filtpop,#velpop,#player,#localpop,#panel', pa = topo ? topo.closest(P) : null, pb = x.closest(P); if(!(pa && pa !== pb)) out.push('✕ coberto por ' + nome(topo) + ': ' + nome(x)); }
       if(Math.min(r.width, r.height) < 27.5) out.push('✕ pequeno para o dedo (' + Math.round(r.width) + 'x' + Math.round(r.height) + '): ' + nome(x)); });
     /* r329 · o card no celular: o ENTRAR mora no cabeçalho e fica inteiro na tela; o nome que não cabe corre (ou ganha
        reticências); e o cabeçalho inteiro aparece com a folha recolhida */
@@ -78,7 +78,7 @@ let codigo = 0;
         if(r.length){ achados.push({nome, r}); console.log('  ' + nome + ': ' + r.join(' | ')); }
       }catch(e){ console.log('  ' + nome + ': a conferência falhou · ' + e.message); }
     }
-    const FECHA = "['help','cmp','mission','finder','habpop','evtpop','satpop','tourpop','novopop','datepop','cfgpop','filtpop','velpop','player'].forEach(function(id){ var e = document.getElementById(id); if(e) e.classList.remove('on'); }); if(typeof HAB !== 'undefined') HAB.rodando = false; if(typeof LOCAL !== 'undefined' && LOCAL.on) localFecha(); if(typeof moreClose === 'function') moreClose();";
+    const FECHA = "['help','cmp','mission','finder','habpop','evtpop','eclpop','satpop','tourpop','novopop','datepop','cfgpop','filtpop','velpop','player'].forEach(function(id){ var e = document.getElementById(id); if(e) e.classList.remove('on'); }); if(typeof HAB !== 'undefined') HAB.rodando = false; if(typeof LOCAL !== 'undefined' && LOCAL.on) localFecha(); if(typeof moreClose === 'function') moreClose();";
     await print('1-casa', '');
     await print('2-menu', "document.getElementById('btnmore').click();");
     await print('3-card-terra', "if(typeof moreClose === 'function') moreClose(); ACTION('focus','terra');");
@@ -153,6 +153,26 @@ let codigo = 0;
     await dorme(5000); await print('55b-outro-sistema-1para1', '');
     await print('56-fecha-r339', "fecharFicha(); voltarParaCasa();");
     await dorme(4500);
+    /* r343 · o mapa de um eclipse (a lista, o mapa com um lugar marcado, o zoom, o da Lua), TRAPPIST-1 e Alpha Centauri no 1:1 e o botão da passagem de um cometa */
+    await print('57-eclipses-lista', FECHA + " EVTF.tag = 'eclipse'; EVTF.tempo = 'fut'; EVTF.q = ''; evtChips(); evtRender(); document.getElementById('evtpop').classList.add('on');");
+    await print('58-eclipse-mapa', "emapaAbre(Date.UTC(2026, 7, 12, 17, 46), 42.34, -3.70);");
+    await dorme(1500); await print('58b-eclipse-mapa', '');
+    await print('59-eclipse-zoom', "emapaZoom(1); emapaZoom(1);");
+    await print('60-eclipse-lua', "emapaAbre(Date.UTC(2028, 11, 31, 16, 52), 35.68, 139.69);");
+    await dorme(1500); await print('60b-eclipse-lua', '');
+    await print('61-trappist-cenico', FECHA + " if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); } VOOLONGE = null; DE11 = null; gotoSystem('trappist');");
+    await dorme(2500); await print('62-trappist-1para1', "document.getElementById('modebtn').click();");
+    await dorme(5000); await print('62b-trappist-1para1', '');
+    await print('63-trappist-ficha', "ACTION('focus', 't1e');");
+    await dorme(600); await print('63b-trappist-entrar', "enterTarget('focus', 't1e');");
+    await dorme(3500); await print('63c-trappist-de-perto', '');
+    await print('64-alphacen-cenico', "fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); gotoSystem('alphacen');");
+    await dorme(2500); await print('64b-alphacen-1para1', "document.getElementById('modebtn').click();");
+    await dorme(5000); await print('64c-alphacen-1para1', '');
+    await print('65-casa-cenico', "ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(3500); await print('65b-cometa-botao', "ACTION('focus', 'mcnaught'); if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('66-fecha-r343', "fecharFicha();");
+    await dorme(800);
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
     codigo = achados.length ? 1 : 0;

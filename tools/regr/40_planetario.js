@@ -511,4 +511,38 @@ await tenta('r338', 'a agenda do céu de um lugar e a ocultação na luneta', as
   LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix();
   localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
 });
+/* r343 · OS COMETAS DE ÓRBITA ABERTA e o espalhamento frontal. Referência baixada do JPL Horizons antes do código (visto do
+   centro da Terra, RA e Dec astrométricas em graus, e o brilho que cada um mostrou): McNaught 14 JAN 2007 12h 301,721
+   -21,986 (magnitude -5,5, visto de dia) e 20 JAN 23h 309,565 -40,230; Hyakutake 25 MAR 1996 0h 218,725 +53,963
+   (magnitude 0, a 0,102 UA) e 15 ABR 44,353 +37,017; Tsuchinshan-ATLAS 9 OUT 2024 12h 194,653 -2,937 (magnitude -4,9,
+   com o cometa a 3,5 graus do Sol) e 14 OUT 22h 224,216 +0,245; ATLAS G3 13 JAN 2025 12h 295,530 -16,541 (-3,8);
+   3I/ATLAS 29 OUT 2025 12h 202,403 -6,949 e 19 DEZ 2025 6h 161,521 +7,100 */
+await tenta('r343', 'os cometas de órbita aberta', async ()=>{
+  const REF = [['mcnaught', Date.UTC(2007, 0, 14, 12), 301.72143, -21.98602], ['mcnaught', Date.UTC(2007, 0, 20, 23), 309.56528, -40.22966], ['hyakutake', Date.UTC(1996, 2, 25), 218.72544, 53.96340], ['hyakutake', Date.UTC(1996, 3, 15), 44.35291, 37.01730],
+    ['tsuchinshan', Date.UTC(2024, 9, 9, 12), 194.65334, -2.93728], ['tsuchinshan', Date.UTC(2024, 9, 14, 22), 224.21592, 0.24531], ['atlasg3', Date.UTC(2025, 0, 13, 12), 295.52965, -16.54129], ['atlas3i', Date.UTC(2025, 9, 29, 12), 202.40347, -6.94918], ['atlas3i', Date.UTC(2025, 11, 19, 6), 161.52083, 7.10015]];
+  const geo = (id, ms)=>cometasGeo(ms, localKepler('terra', ms), 40).find(c=>c.id === id);
+  let pior = 0, quem = '', falta = 0;
+  for(const r of REF){ const g = geo(r[0], r[1]); if(!g){ falta++; continue; } const q = localEquat(Math.atan2(g.y, g.x), Math.asin(g.z), 23.4392911*G), ra = ((q.ra/G) % 360 + 360) % 360, dec = q.dec/G;
+    const sp = Math.acos(Math.max(-1, Math.min(1, Math.sin(dec*G)*Math.sin(r[3]*G) + Math.cos(dec*G)*Math.cos(r[3]*G)*Math.cos((ra - r[2])*G))))/G; if(sp > pior){ pior = sp; quem = r[0]; } }
+  ok('r343', 'os cinco cometas de órbita aberta a menos de um quarto de grau do JPL, em nove datas', !falta && pior < 0.25, 'pior ' + pior.toFixed(3) + '° (' + quem + ')' + (falta ? ' · ' + falta + ' sem posição' : ''));
+  const m1 = geo('mcnaught', Date.UTC(2007, 0, 14, 12)), m2 = geo('tsuchinshan', Date.UTC(2024, 9, 9, 12)), m3 = geo('tsuchinshan', Date.UTC(2024, 9, 14, 22)), m4 = geo('hyakutake', Date.UTC(1996, 2, 25)), m5 = geo('atlasg3', Date.UTC(2025, 0, 13, 12));
+  ok('r343', 'o brilho de cada um na data famosa: McNaught perto de -5, Tsuchinshan -5 entre a Terra e o Sol e 0,4 cinco dias depois, Hyakutake 0, ATLAS G3 -4', !!m1 && m1.mag > -5.7 && m1.mag < -4.6 && !!m2 && m2.mag > -5.8 && m2.mag < -4.5 && !!m3 && m3.mag > -0.2 && m3.mag < 1.0 && !!m4 && Math.abs(m4.mag) < 0.4 && !!m5 && m5.mag > -4.5 && m5.mag < -3.4, [m1, m2, m3, m4, m5].map(x=>x ? x.mag.toFixed(1) : '?').join(' · '));
+  ok('r343', 'o espalhamento frontal só entra com o cometa entre a Terra e o Sol: nada de lado ou de frente, 2,3 magnitudes a 31 graus, 6,3 a 7 graus', cometaFrontal(0) === 0 && cometaFrontal(-0.6) === 0 && Math.abs(cometaFrontal(Math.cos(31.46*G)) - 2.32) < 0.1 && Math.abs(cometaFrontal(Math.cos(7*G)) - 6.3) < 0.2, cometaFrontal(Math.cos(31.46*G)).toFixed(2) + ' · ' + cometaFrontal(Math.cos(7*G)).toFixed(2));
+  { const a = cometaHelio('hyakutake', Date.UTC(2026, 8, 6), {}), b = cometaHelio('mcnaught', Date.UTC(2026, 8, 6), {}), c = cometaHelio('atlas3i', Date.UTC(2026, 8, 6), {}), p = cometaHelio('mcnaught', COMETAS_ABERTOS.mcnaught.tp, {});
+    ok('r343', 'longe do periélio a conta não se perde: em 2026 o Hyakutake a uns 54 UA, o McNaught a 41 e o 3I/ATLAS, na hipérbole, a 11; no periélio, a distância da tabela', Math.abs(a.r - 54.3) < 1.5 && Math.abs(b.r - 40.8) < 1.5 && Math.abs(c.r - 11) < 0.6 && Math.abs(p.r - COMETAS_ABERTOS.mcnaught.q) < 1e-9, a.r.toFixed(1) + ' · ' + b.r.toFixed(1) + ' · ' + c.r.toFixed(1) + ' · ' + p.r.toFixed(6)); }
+  { const s = cometaMelhorNoite('mcnaught', -23.55, -46.63), l = cometaMelhorNoite('hyakutake', 38.72, -9.14), d = x=>new Date(x.ms).toISOString().slice(0, 16);
+    ok('r343', 'a melhor noite: o McNaught de São Paulo é no crepúsculo de meados de janeiro de 2007, a sudoeste; o Hyakutake de Lisboa é a noite de 25 MAR 1996, alto no céu escuro', !!s && s.crep && s.ms > Date.UTC(2007, 0, 14) && s.ms < Date.UTC(2007, 0, 25) && s.mag < 1 && s.az/G > 210 && s.az/G < 255 && !!l && !l.crep && l.ms > Date.UTC(1996, 2, 23) && l.ms < Date.UTC(1996, 2, 28) && l.alt/G > 40, (s ? d(s) + ' mag ' + s.mag.toFixed(1) + ' az ' + (s.az/G).toFixed(0) : 'nada') + ' · ' + (l ? d(l) + ' alt ' + (l.alt/G).toFixed(0) : 'nada')); }
+  ok('r343', 'a passagem de cada um: McNaught 2007, Hale-Bopp 1997, Halley 1986; o 67P e o 3I/ATLAS, que nunca chegam ao binóculo, ficam sem botão', cometaPassagem('mcnaught').ano === 2007 && cometaPassagem('halebopp').ano === 1997 && cometaPassagem('halley').ano === 1986 && cometaPassagem('p67') === null && cometaPassagem('atlas3i') === null && cometaPassagem('terra') === null);
+  const guardado = store.get('carto:local', ''); store.set('carto:local', '-23.550,-46.630');
+  cometaVerPassagem('mcnaught'); await ate(()=>LOCAL.on && new Date(SIMT.data).getUTCFullYear() === 2007, 9000); await dorme(900);
+  { const C = localCalc(SIMT.data, LOCAL.lat, LOCAL.lon), c = C.cometas.find(x=>x.id === 'mcnaught'), hint = document.getElementById('hint').textContent;
+    ok('r343', 'VER A PASSAGEM abre o planetário no lugar guardado, no crepúsculo de janeiro de 2007, com o McNaught desenhado e a cauda de dezenas de graus', LOCAL.on && !!c && c.mag < 1 && c.alt/G > 4 && C.sol.alt/G < -4.5 && C.sol.alt/G > -12 && LOCAL.com.vis.some(q=>q.c.id === 'mcnaught') && c.cauda/G > 15 && /EM 2007, NO CREPÚSCULO DESTE LUGAR/.test(hint), new Date(SIMT.data).toISOString().slice(0, 16) + ' · mag ' + (c ? c.mag.toFixed(1) + ' · ' + (c.alt/G).toFixed(0) + '° · cauda ' + (c.cauda/G).toFixed(0) + '°' : '?') + ' · ' + hint.slice(0, 50)); }
+  localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); store.set('carto:local', guardado); await dorme(300);
+  ACTION('focus', 'mcnaught'); await dorme(500);
+  { const b = document.getElementById('cometaver'); ok('r343', 'a ficha do McNaught tem o botão VER A PASSAGEM DE 2007 NO PLANETÁRIO', !!b && /VER A PASSAGEM DE 2007 NO PLANETÁRIO/.test(b.textContent), b ? b.textContent : 'sem botão'); }
+  ACTION('focus', 'p67'); await dorme(500); const sem67 = !document.getElementById('cometaver');
+  ACTION('focus', 'terra'); await dorme(500);
+  ok('r343', 'a do 67P e a da Terra não têm', sem67 && !document.getElementById('cometaver'));
+  ST.mapCard = null; uiSync(); await dorme(200);
+});
 ok('geral', 'fechar tudo devolve o mapa do Sol', !LOCAL.on && ACT.kind === 'system');

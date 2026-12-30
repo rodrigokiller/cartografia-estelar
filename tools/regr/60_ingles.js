@@ -161,18 +161,51 @@ await tenta('r338', 'o r338 em inglês', async ()=>{
 await tenta('r339', 'o r339 em inglês', async ()=>{
   const aviso = ()=>document.getElementById('hint').textContent;
   if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); }
-  gotoSystem('trappist'); await ate(()=>ST.sys === 'trappist' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
+  /* r343 · TRAPPIST-1 ganhou cena 1:1 própria: o exemplo de sistema sem ela passa a ser Kepler-452 */
+  gotoSystem('kepler452'); await ate(()=>ST.sys === 'kepler452' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
   trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !!VOOLONGE && !FADEIN, 30000); await dorme(900);
-  ok('r339', 'o aviso do mapa 1:1 aberto no lugar do sistema está em inglês', /^TRAPPIST-1 · 40 LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
+  ok('r339', 'o aviso do mapa 1:1 aberto no lugar do sistema está em inglês', /^KEPLER-452 · 1,400 LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
   document.getElementById('navgo').dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true}));
-  await ate(()=>ST.sys === 'trappist' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); await dorme(600);
+  await ate(()=>ST.sys === 'kepler452' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); await dorme(600);
   trocaEscala(); await dorme(700);
   ok('r339', 'dentro do sistema, o aviso do cênico está em inglês', /^SCENIC MAP · THIS SYSTEM IS DRAWN IN BOTH MODES$/.test(aviso()), aviso());
   gotoSystem('m51uls'); await ate(()=>ST.sys === 'm51uls' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
   trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !FADEIN, 30000); await dorme(1500);
   ok('r339', 'o aviso do sistema sem lugar no mapa está em inglês', /HAS NO PLACE ON THE 1:1 MAP · YOU ARE IN THE SOLAR SYSTEM$/.test(aviso()), aviso());
   { const linha = (CORRECOES.find(c=>/de dentro de outro sistema/.test(c.l)) || {}).l; ok('r339', 'a linha das correções tem a versão em inglês', !!linha && /from inside another system/.test(t(linha)), linha ? t(linha).slice(0, 80) : 'sem linha'); }
-  { const p = [...document.querySelectorAll('#helpcard p')].find(e=>/Two maps/.test(e.textContent)); ok('r339', 'o parágrafo dos dois mapas do manual segue em inglês com a frase nova', !!p && /from inside another system, 1:1 opens the map at the place where it is/.test(p.textContent), p ? p.textContent.slice(0, 90) : 'parágrafo em português ou ausente'); }
+  { const p = [...document.querySelectorAll('#helpcard p')].find(e=>/Two maps/.test(e.textContent)); ok('r339', 'o parágrafo dos dois mapas do manual segue em inglês com a frase nova', !!p && /from inside the other systems, 1:1 opens the map at the place where the system is/.test(p.textContent), p ? p.textContent.slice(0, 90) : 'parágrafo em português ou ausente'); }
   ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null;
+  gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); await dorme(500);
+});
+
+/* 11 · r343 · o mapa dos eclipses, a escala 1:1 nos outros sistemas e a passagem dos cometas, em inglês */
+await tenta('r343', 'o r343 em inglês', async ()=>{
+  const aviso = ()=>document.getElementById('hint').textContent, tx = id=>document.getElementById(id).textContent;
+  { const n = NOVIDADES.find(x=>x.b === 'r343'), pt = n ? [n.t].concat(n.ls).map(x=>t(x)).filter(ptq) : ['sem a entrada'];
+    ok('r343', 'a novidade do r343 está em inglês', !!n && pt.length === 0 && /THE MAP OF EVERY ECLIPSE/.test(t(n.t)), amostra(pt)); }
+  { const l = CORRECOES.find(c=>/Madri, em 12 de agosto/.test(c.l)); ok('r343', 'a linha das correções tem a versão em inglês', !!l && /Madrid, on August 12, 2026/.test(t(l.l))); }
+  emapaAbre(Date.UTC(2026, 7, 12, 17, 46), 42.34, -3.70); await ate(()=>!!EMAPA.e && tx('ecllocal').length > 5, 9000); await dorme(200);
+  { const cab = document.querySelector('#eclpop .tphead span').textContent, todos = [cab, tx('ecltit'), tx('ecllocal'), tx('eclleg'), tx('eclplan'), tx('eclterra')], pt = todos.filter(ptq);
+    ok('r343', 'o mapa do eclipse inteiro em inglês: o título, o lugar, a legenda e os dois botões', pt.length === 0 && /ECLIPSE MAP/.test(cab) && /TOTAL SOLAR ECLIPSE · 12 AUG 2026/.test(todos[1]) && /Maximum at 17:4\d UTC over 65\.\d° N 25\.\d° W/.test(todos[1]) && /TOTAL FROM HERE\. At maximum, at 18:\d\d UTC/.test(todos[2]) && /The darkness lasts about 1 min/.test(todos[2]) && /Bright band/.test(todos[3]) && /SEE IT FROM HERE IN THE PLANETARIUM/.test(todos[4]) && /WATCH THE SHADOW CROSS THE EARTH/.test(todos[5]), amostra(pt) || todos[2].slice(0, 120)); }
+  emapaAbre(Date.UTC(2028, 11, 31, 16, 52), -23.55, -46.63); await ate(()=>!!EMAPA.e && !EMAPA.e.solar && tx('ecllocal').length > 5, 9000); await dorme(200);
+  { const todos = [tx('ecltit'), tx('ecllocal'), tx('eclleg'), tx('eclterra')], pt = todos.filter(ptq);
+    ok('r343', 'o mapa do eclipse da Lua em inglês', pt.length === 0 && /TOTAL LUNAR ECLIPSE · 31 DEC 2028/.test(todos[0]) && /The Moon is overhead at/.test(todos[0]) && /the Moon is below the horizon/.test(todos[1]) && /SEE THE MOON IN THE EARTH.S SHADOW/.test(todos[3]), amostra(pt) || todos[0].slice(0, 120)); }
+  emapaFecha();
+  EVTF.tag = 'eclipse'; EVTF.tempo = 'tud'; EVTF.q = ''; evtChips(); evtRender(); document.getElementById('evtpop').classList.add('on'); await dorme(200);
+  { const linhas = [...document.querySelectorAll('#evtlista .evrow')].map(e=>e.textContent), pt = linhas.filter(ptq).concat(ptq(tx('evtnota')) ? [tx('evtnota')] : []);
+    ok('r343', 'a lista dos eclipses calculados e o botão do mapa em inglês (' + linhas.length + ' linhas)', linhas.length > 50 && pt.length === 0 && linhas.some(x=>/HYBRID SOLAR ECLIPSE/.test(x)) && linhas.every(x=>/◐ MAP$/.test(x)) && /2024 to 2039/.test(tx('evtnota')), amostra(pt)); }
+  document.getElementById('evtpop').classList.remove('on');
+  ACTION('focus', 'mcnaught'); await dorme(500);
+  { const b = document.getElementById('cometaver'); ok('r343', 'o botão da passagem do cometa em inglês', !!b && /^◎ SEE THE 2007 PASSAGE IN THE PLANETARIUM$/.test(b.textContent), b ? b.textContent : 'sem botão'); }
+  fecharFicha(); await dorme(200);
+  if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); }
+  gotoSystem('trappist'); await ate(()=>ST.sys === 'trappist' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
+  trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && !!ACT.escr && ST.sys === 'trappist' && !FADEIN && !PREP.hold, 30000); await dorme(1500);
+  { const rt = ACT.labels.filter(L=>L._vis === true).map(L=>L.el.textContent);
+    ok('r343', 'TRAPPIST-1 no 1:1 em inglês: o aviso, os nomes 1B a 1H (a letra E sozinha viraria AND) e o rumo do Sol', /^1:1 SCALE · TRAPPIST-1 AT ITS TRUE MEASURES/.test(aviso()) && rt.includes('1E') && !rt.includes('AND') && rt.some(x=>/^TOWARD THE SUN · 40\.7 LIGHT-YEARS/.test(x)), aviso().slice(0, 60) + ' · ' + rt.join('|')); }
+  trocaEscala(); await ate(()=>!ESCR.on && ACT.kind === 'system' && !ACT.escr && ST.sys === 'trappist' && !FADEIN, 30000); await dorme(1200);
+  ok('r343', 'o aviso da volta ao desenho em inglês', !ptq(aviso()) && aviso().length > 5, aviso());
+  { const ps = [...document.querySelectorAll('#helpcard p')].map(e=>e.textContent), a = ps.find(x=>/Two maps/.test(x)), b = ps.find(x=>/Planetarium:/.test(x)), c = ps.find(x=>/System clock/.test(x));
+    ok('r343', 'os três parágrafos do manual seguem em inglês com as frases novas', !!a && /TRAPPIST-1 and Alpha Centauri also have 1:1 on the inside/.test(a) && !!b && /SEE THE PASSAGE opens the sky of that visit/.test(b) && /each with its MAP/.test(b) && !!c && /the MAP of each one shows the path of the shadow on Earth/.test(c), (a ? 'ok' : 'sem Two maps') + ' · ' + (b ? 'ok' : 'sem Planetarium') + ' · ' + (c ? 'ok' : 'sem System clock')); }
   gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); await dorme(500);
 });
