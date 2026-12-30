@@ -46,7 +46,7 @@ class CDP {
 const dorme = ms=>new Promise(ok=>setTimeout(ok, ms));
 const URL0 = 'http://127.0.0.1:' + HPORTA + '/index.html?analise=log&utm_source=instagram&utm_medium=cpc&utm_campaign=teste&lang=pt#sistema=sol';
 (async ()=>{
-  const perfil = path.join(require('os').tmpdir(), 'universatlas-sonda-anl-' + process.pid);
+  const perfil = require('./perfil').novo('universatlas-sonda-anl-');   /* r344 */
   const proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=pt-BR', '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1', '--user-data-dir=' + perfil, '--window-size=1000,760', 'about:blank'], {stdio:'ignore'});
   const t0 = Date.now(); let cdp = null; const falhas = [], hosts = new Set(); let saida = '';
   const ok = (cond, msg)=>{ if(!cond) falhas.push(msg); return cond; };
@@ -139,7 +139,7 @@ const URL0 = 'http://127.0.0.1:' + HPORTA + '/index.html?analise=log&utm_source=
       + '\n  hosts tocados pela rede: ' + externos.join(', ');
   }catch(e){ saida = 'FALHA: ' + e.message + (falhas.length ? '\n  ' + falhas.join('\n  ') : ''); }
   console.log(saida + ' · ' + ((Date.now() - t0)/1000).toFixed(1) + 's');
-  if(cdp) cdp.fecha(); proc.kill(); servidor.close();
+  if(cdp) cdp.fecha(); require('./perfil').fecha(proc, perfil); servidor.close();   /* r344 */
   try{ fs.rmSync(perfil, {recursive:true, force:true}); }catch(e){}
   process.exit(/^TUDO OK/.test(saida) ? 0 : 1);
 })();

@@ -545,4 +545,45 @@ await tenta('r343', 'os cometas de órbita aberta', async ()=>{
   ok('r343', 'a do 67P e a da Terra não têm', sem67 && !document.getElementById('cometaver'));
   ST.mapCard = null; uiSync(); await dorme(200);
 });
+/* r344 · O CÉU VISTO DE OUTRO SOL. Os fatos conhecidos de antemão: visto de Alpha Centauri o Sol é uma estrela de magnitude 0,4
+   em Cassiopeia e Sírius fica colada em Betelgeuse; visto de TRAPPIST-1e a estrela tem 2,2 graus (quatro vezes o Sol daqui),
+   os vizinhos chegam a meio grau, e o Sol é uma estrela fraca no Leão */
+await tenta('r344', 'o céu visto de outro sol', async ()=>{
+  const Gd = 1/D2R, vx = (X, i)=>[Math.cos(X[i][1])*Math.cos(X[i][0]), Math.cos(X[i][1])*Math.sin(X[i][0]), Math.sin(X[i][1])], sepG = (a, b)=>Math.acos(Math.max(-1, Math.min(1, a[0]*b[0] + a[1]*b[1] + a[2]*b[2])))*Gd;
+  ok('r344', 'os nove mundos entram no planetário: os sete de TRAPPIST-1 e os dois de Proxima', ['t1b', 't1c', 't1d', 't1e', 't1f', 't1g', 't1h', 'proximab', 'proximad'].every(k=>LOCAL_MUNDOS[k] && LOCAL_MUNDOS[k].exo && LOCAL_SITIOS[k].length === 5));
+  ok('r344', 'o catálogo grande traz a distância de quase todas as estrelas (a paralaxe do Hipparcos)', typeof CEU6 !== 'undefined' && CEU6.filter(x=>x[5] > 0).length > 4900 && Math.abs(CEU6.find(x=>x[4] === 32349)[5] - 8.6) < 0.1 && Math.abs(CEU6.find(x=>x[4] === 91262)[5] - 25) < 0.5, typeof CEU6 !== 'undefined' ? CEU6.filter(x=>x[5] > 0).length + ' de ' + CEU6.length : 'sem catálogo');
+  /* TRAPPIST-1e */
+  LOCAL.mundo = 't1e'; localAbre(0, 72); await ate(()=>LOCAL.on && !!LOCAL.p6a && !!LOCAL.ceuX, 15000); await dorme(900);
+  { const C = localCalcMundo(SIMT.data, LOCAL.lat, LOCAL.lon), X = LOCAL.ceuX, E = exoCeuOrb('trappist'), sol = [-E.s[0], -E.s[1], -E.s[2]], qS = C.exo.ext[0];
+    ok('r344', 'o título diz de onde é o céu, e a estrela fica a 18 graus de altura no lugar de abertura', /PLANETÁRIO DE TRAPPIST-1E/.test(document.getElementById('localtit').textContent) && Math.abs(C.sol.alt*Gd - 18) < 0.5, document.getElementById('localtit').textContent + ' · ' + (C.sol.alt*Gd).toFixed(1) + '°');
+    perto('r344', 'a estrela TRAPPIST-1 tem 2,17 graus de diâmetro vista do planeta e', C.sol.ang*Gd, 2.17, 0.03, '°');
+    ok('r344', 'o Sol é uma estrela de magnitude 5,3, no Leão (a menos de 8 graus de Denébola)', Math.abs(qS.mag - 5.3) < 0.1 && sepG(vx(X, LOCAL.idxDe.denebola), sol) < 8, 'mag ' + qS.mag.toFixed(2) + ' · ' + sepG(vx(X, LOCAL.idxDe.denebola), sol).toFixed(1) + '° de Denébola');
+    ok('r344', 'Sírius, a 40 anos-luz dali, cai para a magnitude 2, e Canopus passa a ser a mais brilhante', Math.abs(X[LOCAL.idxDe.sirius][2] - 2.1) < 0.25 && X[LOCAL.idxDe.canopus][2] < -0.5, 'Sírius ' + X[LOCAL.idxDe.sirius][2].toFixed(2) + ' · Canopus ' + X[LOCAL.idxDe.canopus][2].toFixed(2));
+    let mx = {}; for(let ms = SIMT.data; ms < SIMT.data + 40*86400000; ms += 900000){ const Cq = localCalcMundo(ms, 0, 0); for(const q of Cq.exo.irm) if(!mx[q.id] || q.ang > mx[q.id]) mx[q.id] = q.ang; }
+    ok('r344', 'os vizinhos passam como discos: d e f chegam a 0,55 grau (a nossa Lua tem 0,52), h não passa de 0,11', Math.abs(mx.t1d*Gd - 0.55) < 0.03 && Math.abs(mx.t1f*Gd - 0.55) < 0.03 && Math.abs(mx.t1h*Gd - 0.11) < 0.02, Object.keys(mx).map(k=>k + ' ' + (mx[k]*Gd).toFixed(2)).join(' · '));
+    ok('r344', 'a fase de um vizinho é a de verdade: iluminado pela estrela DELE, não por uma luz no infinito', C.exo.irm.every(q=>q.ilum >= 0 && q.ilum <= 1) && C.exo.irm.some(q=>q.ilum > 0.5), C.exo.irm.map(q=>Math.round(q.ilum*100)).join(' '));
+    const C2 = localCalcMundo(SIMT.data + 3*86400000, LOCAL.lat, LOCAL.lon);
+    ok('r344', 'preso pela maré: três dias depois a estrela está no mesmo lugar do céu', Math.abs(C2.sol.alt - C.sol.alt)*Gd < 0.05 && Math.abs(C2.sol.az - C.sol.az)*Gd < 0.05, ((C2.sol.alt - C.sol.alt)*Gd).toFixed(3) + '°');
+    ok('r344', 'o céu é desenhado sem ar: as estrelas ficam com a estrela no alto, e o catálogo grande foi refeito para lá', LOCAL.pB.material.opacity > 0.9 && LOCAL.p6a.geometry.index.count < LOCAL.c6ia.length && LOCAL.solDisco.material.color.getHex() === EXOCEU.trappist.cor, 'brilhantes ' + LOCAL.p6a.geometry.index.count + ' de ' + LOCAL.c6ia.length);
+    LOCAL.az = 270; LOCAL.alt = 18; LOCAL.ultimo = 0; await dorme(600);
+    ok('r344', 'o nome da estrela e os dos vizinhos aparecem no céu', [...document.querySelectorAll('#locallbls .llbl')].some(x=>/^TRAPPIST-1( |$)/.test(x.textContent)) && [...document.querySelectorAll('#locallbls .llbl')].some(x=>/^TRAPPIST-1[B-H] · /.test(x.textContent)), [...document.querySelectorAll('#locallbls .llbl')].map(x=>x.textContent).filter(x=>/TRAPPIST/.test(x)).join('|')); }
+  /* Proxima b */
+  LOCAL.mundo = 'proximab'; localAbre(0, 72); await ate(()=>LOCAL.on && LOCAL.ceuDe === 'proxima|1', 9000); await dorme(700);
+  { const C = localCalcMundo(SIMT.data, LOCAL.lat, LOCAL.lon), X = LOCAL.ceuX, E = exoCeuOrb('proxima'), sol = [-E.s[0], -E.s[1], -E.s[2]], ex = C.exo.ext;
+    ok('r344', 'de Proxima b o Sol tem magnitude 0,4 e fica em Cassiopeia, a 4 graus de Segin', Math.abs(ex[0].mag - 0.4) < 0.05 && Math.abs(sepG(vx(X, LOCAL.idxDe.segin), sol) - 4.1) < 0.6, 'mag ' + ex[0].mag.toFixed(2) + ' · ' + sepG(vx(X, LOCAL.idxDe.segin), sol).toFixed(1) + '°');
+    ok('r344', 'Sírius fica colada em Betelgeuse (a menos de 2,5 graus; daqui são 27) e segue a mais brilhante', sepG(vx(X, LOCAL.idxDe.sirius), vx(X, LOCAL.idxDe.betelg)) < 2.5 && X[LOCAL.idxDe.sirius][2] < -1.1, sepG(vx(X, LOCAL.idxDe.sirius), vx(X, LOCAL.idxDe.betelg)).toFixed(1) + '° · mag ' + X[LOCAL.idxDe.sirius][2].toFixed(2));
+    ok('r344', 'Alpha Centauri A e B a uns 13 mil UA: magnitudes -6,6 e -5,3, a poucos minutos de arco uma da outra', Math.abs(ex[1].ua - 12850) < 400 && Math.abs(ex[1].mag + 6.65) < 0.15 && Math.abs(ex[2].mag + 5.3) < 0.15 && ex[2].sepA*Gd*60 < 5.5, Math.round(ex[1].ua) + ' UA · ' + ex[1].mag.toFixed(2) + ' e ' + ex[2].mag.toFixed(2) + " · " + (ex[2].sepA*Gd*60).toFixed(1) + "'");
+    perto('r344', 'Proxima tem 1,69 grau de diâmetro vista do planeta b e', C.sol.ang*Gd, 1.69, 0.03, '°');
+    { const B = exoCeuAcenB(Date.UTC(2026, 0, 1), {}), a = EXOCEU_ACEN.ra*D2R, d = EXOCEU_ACEN.dec*D2R, nN = B.x*(-Math.sin(d)*Math.cos(a)) + B.y*(-Math.sin(d)*Math.sin(a)) + B.z*Math.cos(d), nE = -B.x*Math.sin(a) + B.y*Math.cos(a), k = 206264.8/(EXOCEU_ACEN.ly*63241.077)*4.3653/4.3441;
+      ok('r344', 'a órbita de B em volta de A bate com o catálogo de órbitas: 9,3 segundos de arco no ângulo 11,9 em 2026', Math.abs(Math.hypot(nN, nE)*k - 9.29) < 0.15 && Math.abs(((Math.atan2(nE, nN)*Gd + 360) % 360) - 11.9) < 0.6, (Math.hypot(nN, nE)*k).toFixed(2) + '" · ' + ((Math.atan2(nE, nN)*Gd + 360) % 360).toFixed(1) + '°'); } }
+  /* a porta e a volta */
+  localFecha(); await dorme(300);
+  LOCAL.mundo = 'terra'; localAbre(-23.55, -46.63); await ate(()=>LOCAL.on && LOCAL.ceuDe === '|1', 9000); await dorme(600);
+  { let igual = true; for(let i = 0; i < LOCAL.eq6.length; i += 97) if(LOCAL.eq6[i] !== LOCAL.c6eq[i]){ igual = false; break; }
+    ok('r344', 'de volta à Terra o céu é o de sempre: as estrelas no lugar, o Sol na cor dele', LOCAL.ceuX === null && igual && LOCAL.p6a.geometry.index.count === LOCAL.c6ia.length && LOCAL.pB.geometry.index.count === LOCAL.cIa.length && LOCAL.solDisco.material.color.getHex() === 0xfff6e0, 'catálogo ' + LOCAL.p6a.geometry.index.count + ' de ' + LOCAL.c6ia.length); }
+  localFecha(); await dorme(200);
+  { const n = NOVIDADES.find(x=>x.b === 'r344'); ok('r344', 'a novidade do r344 existe, com três linhas e o botão de ver', !!n && n.ls.length === 3 && typeof n.ver === 'function');
+    if(n){ n.ver(); await ate(()=>LOCAL.on && LOCAL.mundo === 't1e', 9000); await dorme(300); ok('r344', 'o botão da novidade abre o céu de TRAPPIST-1e', LOCAL.on && LOCAL.mundo === 't1e'); localFecha(); await dorme(200); } }
+  LOCAL.mundo = 'terra';
+});
 ok('geral', 'fechar tudo devolve o mapa do Sol', !LOCAL.on && ACT.kind === 'system');

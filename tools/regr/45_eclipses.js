@@ -47,7 +47,7 @@ await tenta('r343', 'a lista dos eclipses', async ()=>{
   const nTodos = document.querySelectorAll('#evtlista .evmapa').length;
   EVTF.tag = 'eclipse'; evtChips(); evtRender(); await dorme(200);
   const linhas = document.querySelectorAll('#evtlista .evrow').length, mapas = document.querySelectorAll('#evtlista .evmapa').length;
-  ok('r343', 'no filtro ECLIPSES cada linha tem o botão MAPA, e a lista passa de 50 eclipses; em TODOS ficam só os do catálogo', linhas > 50 && mapas === linhas && nTodos === EVENTOS.filter(x=>x.g === 'eclipse').length, linhas + ' linhas · ' + mapas + ' mapas · ' + nTodos + ' em TODOS');
+  ok('r343', 'no filtro ECLIPSES cada linha tem o botão MAPA, e a lista passa de 50 eclipses; em TODOS ficam só os do catálogo (e, desde o r344, os trânsitos)', linhas > 50 && mapas === linhas && nTodos === EVENTOS.filter(x=>x.g === 'eclipse' || x.g === 'transito').length, linhas + ' linhas · ' + mapas + ' mapas · ' + nTodos + ' em TODOS');
   ok('r343', 'a nota do filtro explica a lista e o botão', /2024 a 2039/.test(txt('evtnota')) && /MAPA/.test(txt('evtnota')));
   const bm = [...document.querySelectorAll('#evtlista .evmapa')].find(x=>/^2026-08-12/.test(x.dataset.eclmapa));
   const relogio0 = SIMT.data; clica(bm); await ate(()=>!!EMAPA.e, 8000); await dorme(200);
@@ -157,4 +157,47 @@ await tenta('r343', 'a novidade', async ()=>{
   ok('r343', 'a novidade do r343 existe, com três linhas e o botão de ver', !!n && n.ls.length === 3 && typeof n.ver === 'function');
   if(n){ n.ver(); await ate(()=>!!EMAPA.e, 9000); await dorme(200);
     ok('r343', 'o botão da novidade abre o mapa do próximo eclipse do Sol', aberto('eclpop') && !!EMAPA.e && EMAPA.e.solar && EMAPA.e.max > Date.now() - 86400000, EMAPA.e ? txt('ecltit').slice(0, 60) : 'sem eclipse'); emapaFecha(); }
+});
+
+/* r344 · OS TRÂNSITOS DE MERCÚRIO E DE VÊNUS. Os contatos vistos do centro da Terra contra o catálogo de trânsitos da NASA
+   (Espenak), e os vistos de quatro cidades contra o JPL Horizons (posições do planeta e do Sol vistas do lugar, de minuto
+   em minuto, baixadas antes do código): Honolulu e Sydney em 2012, São Paulo em 2019, Lisboa em 2032 */
+await tenta('r344', 'os trânsitos de Mercúrio e de Vênus', async ()=>{
+  const hm = x=>new Date(x).toISOString().slice(11, 19), Tr = ms=>transDe(ms), seg = (a, b)=>Math.abs(a - Date.parse(b))/1000;
+  ok('r344', 'a tabela tem os doze trânsitos de 2003 a 2125 (oito de Mercúrio, quatro de Vênus)', TRANSITOS.length === 12 && TRANSITOS.filter(x=>x.p === 'venus').length === 4);
+  { const c = transContatos(Tr(Date.UTC(2019, 10, 11, 15)), null, 0), d = [seg(c.c1, '2019-11-11T12:35:27Z'), seg(c.c2, '2019-11-11T12:37:08Z'), seg(c.max, '2019-11-11T15:19:48Z'), seg(c.c3, '2019-11-11T18:02:33Z'), seg(c.c4, '2019-11-11T18:04:14Z')];
+    ok('r344', 'Mercúrio em 11 NOV 2019: os quatro contatos e o máximo a 2 s do catálogo, a 75,9 segundos de arco do centro', Math.max.apply(null, d) <= 2 && Math.abs(c.sep - 75.9) < 0.2, d.map(x=>x.toFixed(0)).join(' ') + ' s · ' + c.sep.toFixed(1) + '"'); }
+  { const c = transContatos(Tr(Date.UTC(2012, 5, 6, 1)), null, 0), d = [seg(c.c1, '2012-06-05T22:09:38Z'), seg(c.c2, '2012-06-05T22:27:34Z'), seg(c.max, '2012-06-06T01:29:36Z'), seg(c.c3, '2012-06-06T04:31:39Z'), seg(c.c4, '2012-06-06T04:49:35Z')];
+    ok('r344', 'Vênus em 6 JUN 2012: os contatos a 2 s do catálogo, a 554 segundos de arco do centro', Math.max.apply(null, d) <= 2 && Math.abs(c.sep - 554.4) < 0.3, d.map(x=>x.toFixed(0)).join(' ') + ' s · ' + c.sep.toFixed(1) + '"'); }
+  { const c = transContatos(Tr(Date.UTC(2004, 5, 8, 8)), null, 0), d = [seg(c.c1, '2004-06-08T05:13:29Z'), seg(c.c4, '2004-06-08T11:25:59Z')];
+    ok('r344', 'Vênus em 8 JUN 2004 a 2 s do catálogo', Math.max.apply(null, d) <= 2, d.map(x=>x.toFixed(0)).join(' ') + ' s'); }
+  { const REF = {"honolulu_venus":{"lat":21.31,"lon":-157.86,"c1":1338934207716,"c2":1338935266685,"c3":1338956798332,"c4":1338957877655},"sydney_venus":{"lat":-33.87,"lon":151.21,"c1":1338934564225,"c2":1338935648851,"c3":1338956777894,"c4":1338957858440},"saopaulo_mercurio":{"lat":-23.55,"lon":-46.63,"c1":1573475745324,"c2":1573475846489,"c3":1573495323777,"c4":1573495424953},"lisboa_mercurio":{"lat":38.72,"lon":-9.14,"c1":1983940900975,"c2":1983941025394,"c3":1983956759505,"c4":1983956883658}}; let pior = 0; const det = [];
+    for(const k in REF){ const R = REF[k], c = transContatos(Tr(R.c1), R.lat*D2R, R.lon*D2R), e = Math.max(Math.abs(c.c1 - R.c1), Math.abs(c.c2 - R.c2), Math.abs(c.c3 - R.c3), Math.abs(c.c4 - R.c4))/1000; pior = Math.max(pior, e); det.push(k.split('_')[0] + ' ' + e.toFixed(1)); }
+    ok('r344', 'vistos do lugar (a paralaxe): os contatos de Honolulu, Sydney, São Paulo e Lisboa a 3 s do JPL', pior <= 3, det.join(' · ') + ' s');
+    const h = transContatos(Tr(REF.honolulu_venus.c1), 21.31*D2R, -157.86*D2R), y = transContatos(Tr(REF.sydney_venus.c1), -33.87*D2R, 151.21*D2R);
+    ok('r344', 'em 2012 Vênus entrou no disco quase 6 minutos antes para Honolulu do que para Sydney', Math.abs((y.c1 - h.c1)/1000 - 357) < 6, ((y.c1 - h.c1)/1000).toFixed(0) + ' s'); }
+  /* a lista e o mapa */
+  EVTF.tag = 'transito'; EVTF.tempo = 'tud'; EVTF.q = ''; evtChips(); evtRender(); document.getElementById('evtpop').classList.add('on'); await dorme(200);
+  { const linhas = [...document.querySelectorAll('#evtlista .evrow')];
+    ok('r344', 'o filtro TRÂNSITOS lista os doze, cada um com o botão do mapa', linhas.length === 12 && linhas.every(r=>!!r.querySelector('.evmapa')) && /13 NOV 2032 · 08:54 UTC/.test(linhas[6].textContent), linhas.length + ' linhas · ' + (linhas[6] ? linhas[6].textContent.slice(0, 50) : ''));
+    const bm = [...document.querySelectorAll('#evtlista .evmapa')].find(x=>/^2032-11-13/.test(x.dataset.eclmapa)); clica(bm); }
+  await ate(()=>!!EMAPA.e && !!EMAPA.e.trans, 6000); await dorme(250);
+  ok('r344', 'o MAPA do trânsito de 13 NOV 2032 abre com o título e as horas', aberto('eclpop') && /TRÂNSITO DE MERCÚRIO · 13 NOV 2032/.test(txt('ecltit')) && /toca a borda do Sol às 06:41 UTC, passa mais perto do centro às 08:54 e sai às 11:07 UTC: 4 h 26 min/.test(txt('ecltit')) && /MAPA DO TRÂNSITO/.test(txt('eclcab')) && getComputedStyle(document.getElementById('eclterra')).display === 'none', txt('ecltit').slice(0, 150));
+  { const e = EMAPA.e, at = (la, lo)=>e.cob[Math.round((la + 88)/2)*e.NLO + Math.round((lo + 180)/2)];
+    ok('r344', 'a mancha: o Cairo vê inteiro (3), Tóquio e São Paulo um pedaço, Honolulu nada; o Sol a pino perto de Madagascar', at(30, 32) === 3 && at(36, 140) > 0 && at(36, 140) < 3 && at(-24, -46) > 0 && at(-24, -46) < 3 && at(22, -158) === 0 && Math.abs(e.ge.lat/D2R + 18.1) < 0.6 && Math.abs(e.ge.lon/D2R - 42.5) < 1.5, [at(30, 32), at(36, 140), at(-24, -46), at(22, -158)].join(' ') + ' · ' + (e.ge.lat/D2R).toFixed(1) + ' ' + (e.ge.lon/D2R).toFixed(1)); }
+  const toca = (la, lo)=>{ EMAPA.lat = la; EMAPA.lon = lo; emapaDesenha(); emapaLocal(); return txt('ecllocal'); };
+  { const cairo = toca(30.04, 31.24), lis = toca(38.72, -9.14), hon = toca(21.31, -157.86);
+    ok('r344', 'o lugar tocado: Cairo inteiro, Lisboa em parte (o Sol nasce com o trânsito andando), Honolulu sem', /INTEIRO DAQUI/.test(cairo) && /com o Sol a 4\d° de altura/.test(cairo) && /EM PARTE DAQUI/.test(lis) && /o Sol só está no céu das 07:1\d às 11:08 UTC/.test(lis) && /não aparece/.test(hon) && EMAPA.circ === null, lis.slice(0, 170)); }
+  /* no planetário, com a luneta no Sol */
+  { toca(30.04, 31.24); const lugar0 = store.get('carto:local', '');
+    clica(document.getElementById('eclplan')); await ate(()=>LOCAL.on && LOCAL.segue === 'sol', 9000); await dorme(1500);
+    const C = localCalcMundo(SIMT.data, LOCAL.lat, LOCAL.lon), rot = [...document.querySelectorAll('#locallbls .llbl')].map(x=>x.textContent);
+    ok('r344', 'VER DAQUI NO PLANETÁRIO: o céu do Cairo no meio do trânsito, a luneta no Sol e a silhueta de Mercúrio no disco', LOCAL.on && LOCAL.segue === 'sol' && LOCAL.fov < 2.6 && Math.abs(SIMT.data - Date.UTC(2032, 10, 13, 8, 54, 40)) < 90000 && LOCAL.transD.visible && !LOCAL.plan.mercurio.visible && rot.some(x=>/SOL · MERCÚRIO NA FRENTE/.test(x)) && /LUNETA NO SOL/.test(txt('localinfo')), rot.filter(x=>/SOL/.test(x)).join('|') + ' · campo ' + LOCAL.fov.toFixed(2));
+    { const dS = localDir(C.sol.alt, C.sol.az), dT = LOCAL.transD.position.clone().normalize(), sep = dS.angleTo(dT)*206265, o = {}; transPos(transDe(SIMT.data), SIMT.data, LOCAL.lat*D2R, LOCAL.lon*D2R, o);
+      ok('r344', 'a silhueta fica a 572 segundos de arco do centro do Sol, dentro do disco, onde a conta do lugar manda', Math.abs(sep - o.sep) < 3 && o.sep < o.rs && Math.abs(o.sep - 572) < 6, sep.toFixed(0) + '" (a conta: ' + o.sep.toFixed(0) + '", o raio do Sol: ' + o.rs.toFixed(0) + '")'); }
+    ok('r344', 'o lugar guardado do planetário não muda', store.get('carto:local', '') === lugar0);
+    SIMT.data += 4*3600000; await dorme(900);
+    ok('r344', 'quatro horas depois o planeta já saiu: a silhueta some e o ponto de Mercúrio volta', !LOCAL.transD.visible);
+    localFecha(); await dorme(200); SIMT.data = Date.now(); SIMT.vel = 'real'; }
+  document.getElementById('evtpop').classList.remove('on');
 });

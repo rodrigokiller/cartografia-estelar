@@ -3,18 +3,39 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r343 a r325**, o que entrou nesta rodada (108 itens).
+1. **r344 a r325**, o que entrou nesta rodada (124 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 888 conferências em 13 sondas (384 no r325; as outras entraram do r326 ao r343) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 967 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r344) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
 - próximos eventos: 2027-01-03 QUADRÂNTIDAS · pico, ~80 por hora, do  | 2027-01-03 TERRA NO PERIÉLIO · o mais perto do So | 2027-02-06 ECLIPSE ANULAR DO SOL | 2027-02-11 OPOSIÇÃO DE JÚPITER | 2027-02-19 OPOSIÇÃO DE MARTE · o melhor Marte do 
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
+
+---
+
+## r344 · o zoom nos corpos pequenos, o céu visto de outro sol, a escala 1:1 nos sistemas do censo e o mapa dos trânsitos
+
+- [ ] **O zoom no 2024 YR4.** Abra o link que você mandou (#corpo=yr4&escala=real): a câmera agora chega a uns 200 m da pedra, e ela aparece como um corpo, não como um ponto. Gire a roda para dentro até encher a tela e para fora: no meio do caminho o zoom salta sozinho o trecho em que nada mudava. É isso que você queria?
+- [ ] **Outros corpos pequenos.** Pelo registro de bordo, clique em Deimos, Pan, Bennu, Apophis, no Halley e numa nave (Voyager 1, James Webb): todos chegam de perto. Algum ficou estranho?
+- [ ] **O salto do zoom.** O pulo automático entre o ponto e o corpo de perto: está bom, rápido demais ou você preferia girar a roda o caminho todo?
+- [ ] **O corpo no centro.** Trave a Terra de perto e acelere o relógio (1 s = 1 hora): ela não sai mais do centro da tela.
+- [ ] **No celular.** O zoom nos corpos pequenos com a pinça.
+- [ ] **O céu de TRAPPIST-1e.** Entre em TRAPPIST-1, toque num planeta e use ◎ O CÉU VISTO DE. A estrela vermelha parada, o céu preto, os vizinhos passando como discos (acelere o relógio). O céu preto, sem ar, é a escolha certa?
+- [ ] **Trocar de lugar lá.** No minimapa do dia e da noite, toque no lado da noite: a estrela some e os planetas de fora aparecem cheios.
+- [ ] **O céu de Proxima b.** Em Alpha Centauri, na ficha de Proxima b: o par de Alpha Centauri como duas estrelas muito brilhantes, e o Sol em Cassiopeia (procure o rótulo SOL).
+- [ ] **As constelações de lá.** Compare Órion visto de Proxima (Sírius colada em Betelgeuse) com o daqui. Dá para perceber a diferença, ou falta alguma marca do que mudou?
+- [ ] **A escala 1:1 num sistema do censo.** Com o 1:1 ligado, entre em 51 Pegasi, Kepler-452 ou HD 80606 (o de órbita de cometa): os tamanhos e as distâncias medidos. Depois numa estrela qualquer do censo (ligue EXOPLANETAS no filtro e escolha uma).
+- [ ] **O aviso da fase.** Nesses sistemas o aviso diz se os planetas estão no lugar certo da órbita (trânsito medido) ou se a posição é de desenho. Está claro?
+- [ ] **O mapa de um trânsito.** Nos eventos, filtro TRÂNSITOS: o de Mercúrio de 13 NOV 2032 tem o ◐ MAPA. Toque em lugares diferentes (Cairo, Lisboa, São Paulo, Tóquio).
+- [ ] **A luneta no Sol.** No mapa do trânsito, VER DAQUI NO PLANETÁRIO: o Sol grande com o pontinho preto do planeta. No de Vênus de 2012 o disco é bem maior. Mercúrio está pequeno demais?
+- [ ] **O trânsito de Vênus de 2117.** Está na lista: a data está certa para você deixar anotado para os bisnetos.
+- [ ] **A busca de cidades em inglês.** No /en, o mapa grande do planetário acha London, Tokyo, Lisbon.
+- [ ] **A pasta temporária.** Sobraram 56 GB de perfis de sonda na sua pasta temporária, que eu apaguei. Se o disco estava apertado, era isso.
 
 ---
 

@@ -15,7 +15,7 @@ const CHROMES = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pr
 const chrome = CHROMES.find(p=>fs.existsSync(p));
 if(!chrome){ console.error('nao achei o Chrome'); process.exit(1); }
 const PORTA = 9700 + Math.floor(Math.random()*100);
-const perfil = path.join(require('os').tmpdir(), 'universatlas-sonda-cel-' + process.pid);
+const perfil = require('./perfil').novo('universatlas-sonda-cel-');   /* r344 */
 const dorme = ms=>new Promise(ok=>setTimeout(ok, ms));
 function esperaJson(tent){ return new Promise((ok, erro)=>{ const tenta = ()=>{ http.get('http://127.0.0.1:' + PORTA + '/json', res=>{ let s = ''; res.on('data', d=>s += d); res.on('end', ()=>{ try{ const pg = JSON.parse(s).find(x=>x.type === 'page'); if(pg) return ok(pg); }catch(e){} if(tent-- > 0) setTimeout(tenta, 300); else erro(new Error('sem pagina')); }); }).on('error', ()=>{ if(tent-- > 0) setTimeout(tenta, 300); else erro(new Error('CDP nao respondeu')); }); }; tenta(); }); }
 class CDP { constructor(url){ this.ws = new WebSocket(url); this.id = 0; this.pend = new Map(); this.pronto = new Promise(ok=>{ this.ws.addEventListener('open', ok); }); this.ws.addEventListener('message', ev=>{ const m = JSON.parse(ev.data); if(m.id && this.pend.has(m.id)){ const {ok, erro} = this.pend.get(m.id); this.pend.delete(m.id); m.error ? erro(new Error(m.error.message)) : ok(m.result); } }); }
@@ -172,12 +172,32 @@ let codigo = 0;
     await print('65-casa-cenico', "ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(3500); await print('65b-cometa-botao', "ACTION('focus', 'mcnaught'); if(typeof folhaPoe === 'function') folhaPoe(2);");
     await print('66-fecha-r343', "fecharFicha();");
+    /* r344 · o zoom nos corpos pequenos, o mapa de um trânsito, a luneta no Sol, a cena 1:1 de um sistema do censo e o céu de outro sol */
+    await print('67-yr4-1para1', "ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); gotoSystem('sol');");
+    await dorme(4500); await print('67b-yr4-voo', "irAoCorpo('yr4');");
+    await dorme(6500); await print('67c-yr4-de-perto', '');
+    await print('68-transito-lista', "fecharFicha(); EVTF.tag = 'transito'; EVTF.tempo = 'tud'; EVTF.q = ''; evtChips(); evtRender(); document.getElementById('evtpop').classList.add('on');");
+    await print('68b-transito-mapa', "emapaAbre(Date.UTC(2032, 10, 13, 8, 54), 30.04, 31.24);");
+    await dorme(1200); await print('68c-transito-mapa', '');
+    await print('68d-transito-planetario', "document.getElementById('eclplan').click();");
+    await dorme(3500); await print('68e-transito-luneta', '');
+    await print('69-censo-cenico', FECHA + " SIMT.data = Date.now(); SIMT.vel = 'real'; VOOLONGE = null; DE11 = null; gotoSystem('pegasi51');");
+    await dorme(6000); await print('69b-censo-1para1', '');
+    await print('69c-censo-planeta', "irAoCorpo('dimidium');");
+    await dorme(4500); await print('69d-censo-de-perto', '');
+    await print('70-ceu-trappist-ficha', "fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('trappist');");
+    await dorme(3500); await print('70b-ceu-botao', "ACTION('focus', 't1e'); if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('70c-ceu-trappist', "document.getElementById('btnlocal').click();");
+    await dorme(3500); await print('70d-ceu-estrela', "LOCAL.az = 270; LOCAL.alt = 16; LOCAL.fov = 40; LOCAL.cam.fov = 40; LOCAL.cam.updateProjectionMatrix(); LOCAL.ultimo = 0;");
+    await dorme(1200); await print('70e-ceu-proxima', "LOCAL.mundo = 'proximab'; localAbre(0, 72); LOCAL.az = 0; LOCAL.alt = 30; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix();");
+    await dorme(2500); await print('70f-ceu-proxima', '');
+    await print('71-fecha-r344', FECHA + " LOCAL.mundo = 'terra'; fecharFicha(); gotoSystem('sol');");
     await dorme(800);
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
     codigo = achados.length ? 1 : 0;
   }catch(e){ console.log('FALHA: ' + e.message); }
-  if(cdp) cdp.fecha(); proc.kill();
+  if(cdp) cdp.fecha(); require('./perfil').fecha(proc, perfil);   /* r344 */
   await dorme(800);
   try{ fs.rmSync(perfil, {recursive:true, force:true}); }catch(e){}
   process.exitCode = codigo;

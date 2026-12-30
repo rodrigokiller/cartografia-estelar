@@ -8,7 +8,8 @@
      dia            a data da geracao
      met[k]         os nomes dos metodos de descoberta
      h[i]  = [nome, RA em horas, Dec em graus, distancia em anos-luz, n planetas, temperado 0/1, tipo espectral, Teff K, raio Sois, massa Sois]  (r313: os tres ultimos podem ser null)
-     p[j]  = [i da estrela, nome, raio em Terras, massa em Terras, periodo em dias, Teq em K, ano, k do metodo]
+     p[j]  = [i da estrela, nome, raio em Terras, massa em Terras, periodo em dias, Teq em K, ano, k do metodo, semi-eixo em UA, excentricidade, transito (dia juliano - 2400000)]
+             (r344: os tres ultimos, para a cena 1:1 de cada sistema; podem ser null, e os null do fim da linha sao cortados)
    Temperado = tem ao menos um planeta com raio < 1,8 Terras e Teq entre 180 e 320 K
    (a faixa em que agua liquida e concebivel; e um filtro, nao uma promessa).
    r325 · OS NUMEROS NAO MUDAM DE DONO: o indice da estrela (exo_N) e a ordem dos planetas dela (exo_N_k) estao
@@ -17,7 +18,7 @@
    so o que e NOVO entra no fim. Estrela que sumiu do arquivo (rarissimo: planeta desmentido) continua na lista com
    zero planetas, para o numero dela nao passar para outra.   */
 const fs = require('fs'), path = require('path');
-const COLS = 'hostname,ra,dec,sy_dist,pl_name,pl_rade,pl_bmasse,pl_orbper,pl_eqt,disc_year,discoverymethod,st_spectype,st_teff,st_rad,st_mass';   /* r313: a estrela medida (temperatura, raio, massa) para o sistema gerado */
+const COLS = 'hostname,ra,dec,sy_dist,pl_name,pl_rade,pl_bmasse,pl_orbper,pl_eqt,disc_year,discoverymethod,st_spectype,st_teff,st_rad,st_mass,pl_orbsmax,pl_orbeccen,pl_tranmid';   /* r313: a estrela medida (temperatura, raio, massa) para o sistema gerado */
 const URL = 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+' + COLS + '+from+pscomppars&format=csv';
 function csv(txt){
   /* o CSV do arquivo poe aspas so nos campos com virgula ou espaco: parser simples com aspas */
@@ -52,7 +53,7 @@ const num = (s, d) => { const n = parseFloat(s); return isFinite(n) ? +n.toFixed
   }
   const nAntesH = hosts.size, nAntesP = velho ? velho.p.length : 0;
   for(const c of rows){
-    const [host, ra, dec, dist, pl, rade, masse, per, teq, ano, metodo, spec, teff, srad, smass] = c;
+    const [host, ra, dec, dist, pl, rade, masse, per, teq, ano, metodo, spec, teff, srad, smass, sma, ecc, tran] = c;
     const dpc = parseFloat(dist); if(!isFinite(dpc) || dpc <= 0) continue;
     if(!hosts.has(host)) hosts.set(host, {i:hosts.size, nome:host, ra:num(+ra/15, 3), dec:num(dec, 2), ly:num(dpc*3.26156, 1), n:0, temp:0, spec:(spec || '').trim(), teff:num(teff, 0), srad:num(srad, 2), smass:num(smass, 2)});
     const H = hosts.get(host); H.n++;
@@ -60,7 +61,11 @@ const num = (s, d) => { const n = parseFloat(s); return isFinite(n) ? +n.toFixed
     let k = met.indexOf(metodo); if(k < 0){ met.push(metodo); k = met.length - 1; }
     const R = num(rade, 2), T = num(teq, 0);
     if(R !== null && R < 1.8 && T !== null && T >= 180 && T <= 320) H.temp = 1;
-    p.push([H.i, pl, R, num(masse, 1), num(per, 2), T, parseInt(ano) || null, k]);
+    /* r344 · o periodo com seis casas (a fase de um transito de anos atras depende dele), o semi-eixo com quatro algarismos, o transito ao minuto */
+    const aU = parseFloat(sma), eX = parseFloat(ecc), tJ = parseFloat(tran);
+    const lin = [H.i, pl, R, num(masse, 1), num(per, per && parseFloat(per) < 400 ? 6 : 2), T, parseInt(ano) || null, k, (isFinite(aU) && aU > 0) ? +aU.toPrecision(4) : null, (isFinite(eX) && eX > 0.005) ? +eX.toFixed(3) : null, (isFinite(tJ) && tJ > 2400000) ? +(tJ - 2400000).toFixed(3) : null];
+    while(lin.length > 8 && lin[lin.length - 1] === null) lin.pop();
+    p.push(lin);
   }
   /* dentro de cada estrela: os planetas que ja existiam na ordem de antes, os novos depois (ordenacao estavel) */
   { const porEstrela = new Map();

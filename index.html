@@ -1447,7 +1447,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
     <div class="tpn">Os pontos vêm do catálogo CelesTrak, na posição de agora. Desmarcar um grupo esconde os pontos, os nomes e as órbitas dele. Afastando o zoom, os satélites somem por ordem de altitude, os mais baixos primeiro.</div>
   </div>
   <div id="eclpop">
-    <div class="tphead"><span>◐ MAPA DO ECLIPSE</span><button id="eclpopx">✕</button></div>
+    <div class="tphead"><span id="eclcab">◐ MAPA DO ECLIPSE</span><button id="eclpopx">✕</button></div>
     <div class="popscroll">
       <div id="ecltit"></div>
       <div id="eclmapa"><canvas id="eclcv"></canvas><div id="eclzoom"><button id="eclzin">+</button><button id="eclzout">−</button></div></div>
@@ -1603,14 +1603,14 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <button id="helpnovo">✦ O QUE MUDOU NESTA VERSÃO</button>
       <p><b>Toque</b> em um corpo para catalogar. Toque de novo (ou use o botão ► do card) para entrar.</p>
       <p><b>Arraste</b> para girar<span class="kb"> · <b>scroll</b> para aproximar</span><span class="touchonly"> · <b>pinça</b> para aproximar</span>.</p>
-      <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até Andrômeda num zoom só. O botão no topo, ao lado do nome, alterna. <b>TRAPPIST-1</b> e <b>Alpha Centauri</b> também têm o 1:1 por dentro, com os tamanhos, as distâncias e a posição de cada mundo na data; de dentro dos outros sistemas, o 1:1 abre o mapa no lugar em que o sistema fica, e o ENTRAR volta para dentro. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega. Nos dois, os planetas e as luas ficam onde estão de verdade na data do relógio, com os eixos e os anéis apontando para o lugar certo do céu, e as sombras também: a de uma lua no planeta, a da Lua na Terra num eclipse do Sol, a da Terra apagando a Lua.</p>
+      <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até Andrômeda num zoom só. O botão no topo, ao lado do nome, alterna. <b>TRAPPIST-1</b>, <b>Alpha Centauri</b> e os sistemas do censo de exoplanetas também têm o 1:1 por dentro, com os tamanhos e as distâncias medidos e, quando o trânsito foi medido, a posição de cada mundo na data; de dentro dos outros (nebulosas, aglomerados), o 1:1 abre o mapa no lugar em que o sistema fica, e o ENTRAR volta para dentro. No 1:1 o zoom vai até o corpo escolhido encher a tela, mesmo uma pedra de 60 metros. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega. Nos dois, os planetas e as luas ficam onde estão de verdade na data do relógio, com os eixos e os anéis apontando para o lugar certo do céu, e as sombras também: a de uma lua no planeta, a da Lua na Terra num eclipse do Sol, a da Terra apagando a Lua.</p>
       <p><b>Botões ‹ ›</b> saltam entre planetas ou luas vizinhas<span class="kb">, assim como as setas do teclado</span>.</p>
       <p><b>≋ Camadas do mapa</b> (o ≋ do topo): cada classe numa linha só, com dois botões, LINHA (a órbita ou a rota) e OBJETO (o corpo inteiro, que leva a linha junto), e as camadas ao vivo da Terra na escala 1:1: satélites de verdade (CelesTrak), terremotos das últimas 24 h (USGS), a aurora (NOAA), os próximos lançamentos de foguete e, no zoom galáctico, o censo dos exoplanetas confirmados (NASA Exoplanet Archive), cada estrela com ENTRAR. Todas nascem desligadas.</p>
-      <p><b>◎ Planetário:</b> no card da Terra, de Marte ou da Lua: o céu daquele lugar na data do relógio, com 5 mil estrelas, o Sol, a Lua na fase certa, os planetas e os eclipses. Tocar num planeta abre a <b>LUNETA</b>: as luas de Júpiter, os anéis de Saturno com Titã, a fase de Vênus e de Mercúrio, o disco de Marte, Urano e Netuno com Tritão. Em época de chuva de meteoros o <b>RADIANTE</b> aparece no céu e os meteoros riscam na taxa estimada: tocar nele diz o pico, quantos esperar por hora e tem o <b>VER CHOVER</b>, que acelera o relógio. Os cometas do atlas aparecem como manchas com cauda quando chegam perto do Sol, inclusive os grandes de uma passagem só (McNaught, Hyakutake, Tsuchinshan-ATLAS): na ficha de cada cometa, <b>VER A PASSAGEM</b> abre o céu daquela vez. De Marte, Fobos e Deimos cruzam o céu. <b>ESTA NOITE</b> lista o que vale a pena olhar nas próximas horas, inclusive a Lua escondendo um planeta ou uma estrela, com o <b>VER SUMIR NA LUNETA</b> (em Marte, também as próximas vezes em que as luas passam na frente do Sol); dentro dela, a <b>AGENDA</b> traz os próximos 12 meses daquele lugar: eclipses (cada um com o <b>MAPA</b>), conjunções, chuvas de meteoros, oposições, ocultações e cometas. <b>ISS</b> lista as passagens da estação, <b>⛶</b> abre o mapa grande com busca de lugares<span class="touchonly">, <b>APONTAR</b> dirige o olhar pelos sensores do celular e <b>GPS</b> usa a sua posição</span>. <b>⧉</b> copia o link deste céu: lugar, direção do olhar e data.</p>
+      <p><b>◎ Planetário:</b> no card da Terra, de Marte, da Lua, dos planetas de TRAPPIST-1 e dos de Proxima: o céu daquele lugar na data do relógio, com 5 mil estrelas, o Sol, a Lua na fase certa, os planetas e os eclipses. Tocar num planeta abre a <b>LUNETA</b>: as luas de Júpiter, os anéis de Saturno com Titã, a fase de Vênus e de Mercúrio, o disco de Marte, Urano e Netuno com Tritão. Em época de chuva de meteoros o <b>RADIANTE</b> aparece no céu e os meteoros riscam na taxa estimada: tocar nele diz o pico, quantos esperar por hora e tem o <b>VER CHOVER</b>, que acelera o relógio. Os cometas do atlas aparecem como manchas com cauda quando chegam perto do Sol, inclusive os grandes de uma passagem só (McNaught, Hyakutake, Tsuchinshan-ATLAS): na ficha de cada cometa, <b>VER A PASSAGEM</b> abre o céu daquela vez. De Marte, Fobos e Deimos cruzam o céu. De outro sol, as estrelas vizinhas mudam de lugar, o Sol vira mais uma estrela e os planetas vizinhos passam como discos com fase. <b>ESTA NOITE</b> lista o que vale a pena olhar nas próximas horas, inclusive a Lua escondendo um planeta ou uma estrela, com o <b>VER SUMIR NA LUNETA</b> (em Marte, também as próximas vezes em que as luas passam na frente do Sol); dentro dela, a <b>AGENDA</b> traz os próximos 12 meses daquele lugar: eclipses (cada um com o <b>MAPA</b>), conjunções, chuvas de meteoros, oposições, ocultações e cometas. <b>ISS</b> lista as passagens da estação, <b>⛶</b> abre o mapa grande com busca de lugares<span class="touchonly">, <b>APONTAR</b> dirige o olhar pelos sensores do celular e <b>GPS</b> usa a sua posição</span>. <b>⧉</b> copia o link deste céu: lugar, direção do olhar e data.</p>
       <p><b>O Sol de hoje:</b> o card do Sol mostra os raios X das últimas 24 h medidos pelo satélite GOES, com cada explosão marcada: tocar numa delas leva o relógio ao pico. Abaixo vêm o ciclo solar e o radar de 27 dias, e ENTRAR no Sol mostra as manchas de hoje. Quando o Sol está agitado (tempestade geomagnética, de radiação ou uma explosão forte agora), um aviso aparece no fim do carregamento com <b>▸ VER O SOL</b>.</p>
       <p><b>◫ Comparar:</b> toque no botão do card, abra outro corpo e toque de novo: os dois lado a lado em escala real. <b>◉ Bancada:</b> até doze mundos girando juntos em escala, com grupos prontos, busca para acrescentar qualquer corpo, e ⧉ para copiar o link da sua bancada.</p>
       <p><b>▤ Registro de bordo:</b> a lista completa do catálogo, o que você já visitou, sua patente e as <b>⬡ conquistas</b>: cada uma vale 2 corpos na carreira. Busca e filtros por habitáveis, planetas, luas, estrelas, regiões, missões e onde já chegamos.</p>
-      <p><b>Relógio do sistema:</b> a data real corre no canto inferior esquerdo, com pause, a velocidade no » (do tempo real a 1 s = 1 mês) e o disquinho com a fase da Lua. O <b>◈</b> vai a qualquer data ou a um <b>evento do céu</b>: eclipses (o <b>MAPA</b> de cada um mostra a faixa da sombra na Terra, onde é total e onde é parcial, e a hora no lugar que você tocar; de lá dá para ver a sombra atravessar o globo ou abrir o planetário daquele lugar), oposições, conjunções (escolher uma abre o planetário na melhor hora do seu lugar), estações, chuvas de meteoros, os lançamentos e os fenômenos das luas de Júpiter, com as sombras duplas até 2032 (escolher um leva a câmera até lá). Tudo no mapa segue o relógio, das órbitas ao planetário.</p>
+      <p><b>Relógio do sistema:</b> a data real corre no canto inferior esquerdo, com pause, a velocidade no » (do tempo real a 1 s = 1 mês) e o disquinho com a fase da Lua. O <b>◈</b> vai a qualquer data ou a um <b>evento do céu</b>: eclipses (o <b>MAPA</b> de cada um mostra a faixa da sombra na Terra, onde é total e onde é parcial, e a hora no lugar que você tocar; de lá dá para ver a sombra atravessar o globo ou abrir o planetário daquele lugar), trânsitos de Mercúrio e de Vênus (com <b>MAPA</b> também, e a luneta no Sol), oposições, conjunções (escolher uma abre o planetário na melhor hora do seu lugar), estações, chuvas de meteoros, os lançamentos e os fenômenos das luas de Júpiter, com as sombras duplas até 2032 (escolher um leva a câmera até lá). Tudo no mapa segue o relógio, das órbitas ao planetário.</p>
       <p><b>≋ Linha do tempo</b> (o ≋ dentro do card): sondas, cometas, visitantes e o Apophis de 2029 seguem a trajetória real do JPL; as Apollo, as Luna e a Chang’e 4 refazem a viagem pela física, com os horários e os lugares dos relatórios oficiais, e Artemis I e II e a SLIM seguem a rota medida. Os planetas ficam na data certa, os marcos são clicáveis e a nave é acompanhada de perto. O <b>◉</b> da barra põe você dentro da nave: arraste para olhar em volta.</p>
       <p><b>Trava de centro:</b> selecionar um corpo no mapa faz a câmera orbitá-lo: dá para chegar perto de Saturno sem trocar de escala. ESC ou ✕ soltam.</p>
       <p><b>⌗ Modo foto:</b> esconde o painel inteiro para uma captura limpa<span class="touchonly">. Um toque longo na tela faz o mesmo</span><span class="kb"> (ou a tecla <b>P</b>)</span>.</p>
@@ -6332,7 +6332,62 @@ const ESCR_SIS = {
 /* o período em anos e a âncora (o trânsito) dos que transitam; todos no eixo x (o rumo do Sol), como manda o trânsito */
 for(const kS in ESCR_SIS){ const cS = ESCR_SIS[kS]; if(!cS.dias) continue; cS.T = {}; cS.anc = {}; cS.lonperi = {}; cS.dia = cS.dia || {};
   for(const kP in cS.dias){ cS.T[kP] = cS.dias[kP]/365.25; cS.anc[kP] = {ma:0, ep:(cS.transito[kP] - 2440587.5)*86400000 - 69184}; cS.lonperi[kP] = 0; cS.dia[kP] = cS.dias[kP]; } }   /* presos pela maré: um dia igual a um ano */
-function escrDe(sid){ return sid === 'sol' || !!ESCR_SIS[sid]; }
+/* r344 · A ESCALA 1:1 EM TODO SISTEMA DO CENSO (a sugestão 2 do r343). O NASA Exoplanet Archive traz, por planeta, o raio, o
+   período, o semi-eixo, a excentricidade e a hora de um trânsito (ou da conjunção, nos que só a velocidade radial mostra):
+   é o que a tabela de TRAPPIST-1 tem, e a cena 1:1 passa a valer para os 4.842 sistemas com distância medida de todos os
+   planetas. escrCfg(sid) monta a tabela na primeira vez e guarda em ESCR_SIS (null = este sistema não dá). Vale para o
+   sistema montado do censo (exo_N) e para o sistema do ATLAS que o censo conhece (51 Pegasi, Kepler-452, HD 80606...): aí
+   cada planeta do atlas é casado com o do arquivo pela letra do nome, e basta um sem par para o sistema ficar como estava.
+   O QUE É MEDIDO: os tamanhos (o raio pela massa quando o arquivo só tem a massa, como a ficha já diz), as distâncias e o
+   período. A FASE: quem tem trânsito na tabela está no eixo +x (o rumo do Sol) na hora dele, como em TRAPPIST-1; a hora é
+   de anos atrás e o período tem erro, então a posição de hoje vale mais para os de período longo ou bem medido. Sem
+   trânsito, o lugar na órbita é de desenho. A elipse tem a excentricidade medida, com o periastro no rumo do Sol (o
+   argumento do periastro não entra: a convenção muda de artigo para artigo). Planeta com ano de menos de 15 dias gira
+   preso pela maré (um dia igual a um ano), como se espera; os outros giram no enfeite de sempre */
+const ESCR_CENSO = ['kepler452', 'cnc55', 'hd189', 'wasp12', 'psr1257', 'toi700', 'gliese581', 'pegasi51', 'barnard', 'lhs1140', 'k218', 'kepler186', 'hd80606', 'wasp76', 'psrj1719'];   /* os sistemas do atlas que o censo conhece (a sonda confere contra o EXO.sysDe) */
+const ESCR_LETRA = {dimidium:'b', draugr:'b', poltergeist:'c', phobetor:'d'};   /* planeta do atlas com nome próprio: a letra dele no arquivo */
+function exoRaioT(q){ return q[2] !== null ? q[2] : (q[3] !== null ? (q[3] < 2 ? Math.pow(q[3], 0.3) : (q[3] < 130 ? 2.6*Math.pow(q[3]/10, 0.45) : 11)) : 1); }   /* o raio em Terras: medido, ou pela massa */
+function escrPode(sid){ return !!sid && sid !== 'sol' && (!!ESCR_SIS[sid] || (ESCR_SIS[sid] === undefined && (/^exo_\d+$/.test(sid) || ESCR_CENSO.indexOf(sid) >= 0))); }
+function escrCfg(sid){
+  if(!sid || sid === 'sol') return null;
+  if(ESCR_SIS[sid] !== undefined) return ESCR_SIS[sid];
+  if(typeof EXO === 'undefined' || !EXO.pronto || !EXO.dados || !SYS[sid]) return null;   /* ainda não dá para saber: não guarda */
+  let i = -1;
+  if(SYS[sid].exo) i = parseInt(sid.slice(4), 10);
+  else if(EXO.sysDe){ for(const k in EXO.sysDe) if(EXO.sysDe[k] === sid){ i = +k; break; } }
+  if(!(i >= 0) || !EXO.dados.h[i]) return (ESCR_SIS[sid] = null);
+  const D = EXO.dados, h = D.h[i], tipo = exoTipo(h[6], h[0], h[7], h[8], h[9]), pls = D.p.filter(q=>q[0] === i);
+  const cfg = {censo:i, raioKm:tipo.r*695700, real:{}, el:{}, T:{}, anc:{}, lonperi:{}, luas:{}, dia:{}};
+  let aMax = 0, nTr = 0, n = 0;
+  for(const b of SYS[sid].bodies){
+    let q = b._q || null;
+    if(!q){
+      const nm = String(b.name || '').trim(), let1 = ESCR_LETRA[b.id] || ((/ [B-I]$/.test(nm) || /[0-9][B-I]$/.test(nm)) ? nm.slice(-1).toLowerCase() : '');
+      if(let1) q = pls.find(x=>x[1].slice(-2) === ' ' + let1) || null;
+    }
+    if(!q) return (ESCR_SIS[sid] = null);
+    const P = q[4], a = (q[8] !== null && q[8] !== undefined) ? q[8] : (P ? Math.cbrt(tipo.m*Math.pow(P/365.25, 2)) : null);
+    if(!a) return (ESCR_SIS[sid] = null);
+    const e = Math.min(0.97, q[9] || 0);
+    cfg.real[b.id] = [a, exoRaioT(q)*6371]; cfg.el[b.id] = [a*(1 - e), a*(1 + e)];
+    cfg.T[b.id] = P ? P/365.25 : Math.sqrt(a*a*a/Math.max(0.05, tipo.m));
+    if(q[10] !== null && q[10] !== undefined && P){ cfg.anc[b.id] = {ma:0, ep:(q[10] + 2400000 - 2440587.5)*86400000 - 69184}; nTr++; }
+    else cfg.anc[b.id] = {ma:(n*137.508) % 360, ep:Date.UTC(2000, 0, 1, 12)};
+    cfg.lonperi[b.id] = 0;
+    if(P && P < 15) cfg.dia[b.id] = P;
+    aMax = Math.max(aMax, a*(1 + e)); n++;
+  }
+  if(!n) return (ESCR_SIS[sid] = null);
+  cfg.k = Math.max(0.004, Math.min(1, aMax/2));
+  if(tipo.teff && tipo.letra !== 'PSR'){ const lum = tipo.r*tipo.r*Math.pow(tipo.teff/5772, 4); cfg.hz = [0.95*Math.sqrt(lum), 1.67*Math.sqrt(lum)]; }
+  if(nTr) cfg.rumoSol = h[3];
+  cfg.nTr = nTr; cfg.n = n;
+  cfg.hint = t('ESCALA 1:1 · AS MEDIDAS DO CENSO') + ' · ' + SYS[sid].name + ' · ' + t(nTr === n ? 'cada planeta onde o trânsito medido diz' : (nTr ? 'tamanhos e distâncias medidos; só quem tem trânsito medido está no lugar certo da órbita' : 'tamanhos e distâncias medidos; o lugar de cada planeta na órbita é de desenho'));
+  return (ESCR_SIS[sid] = cfg);
+}
+/* o censo a caminho, para quem vai precisar dele (a cena 1:1 de um sistema que não tem tabela escrita à mão) */
+function escrPrepara(sid){ if(typeof EXO !== 'undefined' && !EXO.pronto && escrPode(sid) && !ESCR_SIS[sid] && typeof exoGarante === 'function') return exoGarante().catch(()=>{}); return Promise.resolve(); }
+function escrDe(sid){ return sid === 'sol' || !!escrCfg(sid); }
 function checaEscalaReal(){
   store.set('carto:escrexp', (ESCR_EXP.terra?'1':'0')+(ESCR_EXP.teto?'1':'0'));
   if(ESCR_EXP.terra && ESCR_EXP.teto && typeof feito === 'function') feito('escalareal');
@@ -7394,6 +7449,134 @@ const LOCAL_SITIOS = {
   lua:[['Mar da Tranquilidade · Apollo 11', 0.67, 23.47], ['Cratera Tycho', -43.31, -11.36], ['Cratera Copérnico', 9.62, -20.08], ['Mar das Chuvas · Luna 17', 38.24, -35.0],
        ['Taurus-Littrow · Apollo 17', 20.19, 30.77], ['Oceano das Tempestades · Apollo 12', -3.01, -23.42], ['Polo sul · Shackleton', -89.9, 0], ['Von Kármán · Chang e 4, lado oculto', -45.44, 177.6], ['Mare Moscoviense · lado oculto', 27.3, 148.0]],
 };
+/* r344 · O CÉU VISTO DE OUTRO SOL (a sugestão 1 do r343). O planetário abre nos sete planetas de TRAPPIST-1 e nos dois de
+   Proxima. O QUE É DE VERDADE: o lugar de cada estrela do céu (a direção e a distância, pela paralaxe do Hipparcos, vistas
+   de 40,7 ou de 4,2 anos-luz daqui: as vizinhas mudam de lugar e de brilho, as distantes quase não saem), o Sol como mais
+   uma estrela (magnitude 0,4 em Cassiopeia visto de Proxima; 5,3 no Leão visto de TRAPPIST-1), Alpha Centauri A e B vistas
+   de Proxima (a 13 mil UA, magnitudes -6,6 e -5,3, com B no lugar que a órbita medida dá), o tamanho da estrela no céu, e os
+   planetas vizinhos de TRAPPIST-1 no tamanho, na distância e na fase da data (os trânsitos medidos, como na cena 1:1).
+   O QUE É ESCOLHA: os planetas giram presos pela maré (a estrela não sai do lugar no céu: longitude 0 é o ponto que a tem
+   a pino); o plano das órbitas é de perfil para nós, como os trânsitos mandam, mas o giro dele em volta da nossa visada
+   ninguém mediu (o polo fica no norte celeste projetado); os planetas de Proxima não transitam, então o plano e a fase
+   deles são de desenho; o céu é preto, sem ar (ninguém sabe se esses mundos têm atmosfera). Só entram as estrelas que se
+   veem a olho nu DA TERRA: uma estrela fraca daqui que fique brilhante vista de lá não aparece */
+const EXOCEU = {
+  trappist:{nome:'TRAPPIST-1', ra:346.6224, dec:-5.0414, ly:40.66, raioKm:82927, cor:0xff7848, mundos:['t1b', 't1c', 't1d', 't1e', 't1f', 't1g', 't1h']},
+  proxima:{nome:'PROXIMA', ra:217.4289, dec:-62.6795, ly:4.2465, raioKm:107277, cor:0xff8858, mundos:['proximad', 'proximab']}
+};
+const EXOCEU_ACEN = {ra:219.9021, dec:-60.8340, ly:4.3653,   /* a distância de Kervella et al. 2017 (o estudo da órbita de Proxima): dá os 13 mil UA entre Proxima e o par */
+   a:23.299, e:0.51947, i:79.243, no:205.073, w:231.519, t0:1955.564, P:79.762, magA:4.38, magB:5.71};   /* Akeson et al. 2021 */
+const LOCAL_SITIOS_PRESO = [['Terminador · a estrela baixa no céu, para sempre', 0, 72], ['Ponto subestelar · a estrela a pino, para sempre', 0, 0], ['Meio caminho · a estrela a 45 graus', 0, 45],
+  ['Lado da noite · a estrela nunca nasce', 0, 180], ['Polo norte · a estrela raspando o horizonte', 88, 0]];
+const _xcA = {}, _xcB = {}, _xcC = {};
+function exoCeuDir(ra, dec){ const a = ra*D2R, d = dec*D2R; return [Math.cos(d)*Math.cos(a), Math.cos(d)*Math.sin(a), Math.sin(d)]; }
+/* a moldura do sistema: X para o Sol, Z o polo das órbitas (o norte celeste projetado), Y = Z x X; e os planetas */
+function exoCeuOrb(est){
+  const E = EXOCEU[est]; if(E.X) return E;
+  const sd = exoCeuDir(E.ra, E.dec), X = [-sd[0], -sd[1], -sd[2]], k = X[2];
+  let Z = [-k*X[0], -k*X[1], 1 - k*X[2]]; const nz = Math.hypot(Z[0], Z[1], Z[2]); Z = [Z[0]/nz, Z[1]/nz, Z[2]/nz];
+  const Y = [Z[1]*X[2] - Z[2]*X[1], Z[2]*X[0] - Z[0]*X[2], Z[0]*X[1] - Z[1]*X[0]];
+  E.s = sd; E.X = X; E.Y = Y; E.Z = Z; E.w = {};
+  const cT = ESCR_SIS.trappist, cA = ESCR_SIS.alphacen;
+  E.mundos.forEach((id, n)=>{
+    if(est === 'trappist') E.w[id] = {a:cT.real[id][0], P:cT.dias[id], ep:(cT.transito[id] - 2440587.5)*86400000 - 69184, th0:0, rKm:cT.real[id][1]};
+    else E.w[id] = {a:cA.luas[id][0]/149597870.7, P:cA.luas[id][1], ep:Date.UTC(2000, 0, 1, 12), th0:n*2.4, rKm:id === 'proximab' ? 6560 : 5160};   /* raios pela massa mínima (Faria 2022): não transitam */
+  });
+  return E;
+}
+/* o planeta em volta da estrela dele, em UA, nos eixos J2000 */
+function exoCeuPos(est, id, ms, o){
+  const E = exoCeuOrb(est), W = E.w[id], th = W.th0 + 2*Math.PI*((ms - W.ep)/86400000)/W.P, c = Math.cos(th)*W.a, sn = Math.sin(th)*W.a;
+  o.x = c*E.X[0] + sn*E.Y[0]; o.y = c*E.X[1] + sn*E.Y[1]; o.z = c*E.X[2] + sn*E.Y[2]; return o;
+}
+/* Alpha Centauri B em volta de A (UA, J2000): a órbita medida, na convenção das binárias visuais (o norte e o leste conferidos
+   contra a efeméride do catálogo de órbitas: 9,3 segundos de arco no ângulo 11,9 em 2026; o sinal na nossa visada é o da convenção) */
+function exoCeuAcenB(ms, o){
+  const Q = EXOCEU_ACEN, ano = 2000 + (ms - Date.UTC(2000, 0, 1, 12))/31557600000, M = 2*Math.PI*((((ano - Q.t0)/Q.P) % 1 + 1) % 1);
+  let En = M; for(let k = 0; k < 40; k++) En = M + Q.e*Math.sin(En);
+  const nu = 2*Math.atan2(Math.sqrt(1 + Q.e)*Math.sin(En/2), Math.sqrt(1 - Q.e)*Math.cos(En/2)), r = Q.a*(1 - Q.e*Math.cos(En)), u = nu + Q.w*D2R, ci = Math.cos(Q.i*D2R), si = Math.sin(Q.i*D2R), cO = Math.cos(Q.no*D2R), sO = Math.sin(Q.no*D2R);
+  const nN = r*(Math.cos(u)*cO - Math.sin(u)*sO*ci), nE = r*(Math.cos(u)*sO + Math.sin(u)*cO*ci), nL = r*Math.sin(u)*si;
+  const a = Q.ra*D2R, d = Q.dec*D2R, sd = exoCeuDir(Q.ra, Q.dec);
+  o.x = nN*(-Math.sin(d)*Math.cos(a)) + nE*(-Math.sin(a)) + nL*sd[0]; o.y = nN*(-Math.sin(d)*Math.sin(a)) + nE*Math.cos(a) + nL*sd[1]; o.z = nN*Math.cos(d) + nL*sd[2]; o.r = r;
+  return o;
+}
+/* os mundos entram na tabela do planetário: o polo é o das órbitas, e o meridiano zero olha a estrela (preso pela maré) */
+for(const est in EXOCEU){ const E = exoCeuOrb(est);
+  E.mundos.forEach(id=>{ const W = E.w[id], a0 = Math.atan2(E.Z[1], E.Z[0]), no = [-Math.sin(a0), Math.cos(a0), 0], pb = [E.Z[1]*no[2] - E.Z[2]*no[1], E.Z[2]*no[0] - E.Z[0]*no[2], E.Z[0]*no[1] - E.Z[1]*no[0]];
+    const q = exoCeuPos(est, id, Date.UTC(2000, 0, 1, 12), {});
+    LOCAL_MUNDOS[id] = {idx:2, exo:est, nome:id.toUpperCase(), tit:'◎ PLANETÁRIO', diaH:W.P*24, raio:W.rKm, a0:a0/D2R, d0:Math.asin(E.Z[2])/D2R,
+      w0:Math.atan2(-(q.x*pb[0] + q.y*pb[1] + q.z*pb[2]), -(q.x*no[0] + q.y*no[1] + q.z*no[2]))/D2R, w1:360/W.P, sitio:[0, 72]};
+    LOCAL_SITIOS[id] = LOCAL_SITIOS_PRESO; }); }
+const EXOCEU_LY_UA = 63241.077;
+/* tudo que aparece no céu de um desses mundos na data ms */
+function localCalcExo(ms, lat, lon){
+  const id = LOCAL.mundo, m = LOCAL_MUNDOS[id], E = exoCeuOrb(m.exo), R = localRotMundo(m, ms), lst = R.W + lon*D2R, φ = lat*D2R;
+  const hzV = (x, y, z)=>localAltAzPrec(Math.atan2(y, x), Math.asin(Math.max(-1, Math.min(1, z/Math.hypot(x, y, z)))), lst, φ, R.P);
+  const eu = exoCeuPos(m.exo, id, ms, _xcA), dE = Math.hypot(eu.x, eu.y, eu.z), hs = hzV(-eu.x, -eu.y, -eu.z), angS = 2*Math.asin(E.raioKm/(dE*149597870.7));
+  const irm = [];
+  for(const k of E.mundos){ if(k === id) continue;
+    const q = exoCeuPos(m.exo, k, ms, _xcB), x = q.x - eu.x, y = q.y - eu.y, z = q.z - eu.z, d = Math.hypot(x, y, z), rq = Math.hypot(q.x, q.y, q.z), a = hzV(x, y, z), lz = hzV(-q.x, -q.y, -q.z);
+    const ang = 2*Math.asin(E.w[k].rKm/(d*149597870.7)), sepS = Math.acos(Math.max(-1, Math.min(1, -(x*eu.x + y*eu.y + z*eu.z)/(d*dE))));
+    const b = ALLBODIES[k];
+    irm.push({id:k, nome:b ? b.name : k.toUpperCase(), alt:a.alt, az:a.az, ang, d, ilum:(1 + (q.x*x + q.y*y + q.z*z)/(rq*d))/2, lalt:lz.alt, laz:lz.az, sepS,
+      tras:d > dE && sepS < (angS - ang)/2, frente:d < dE && sepS < (angS + ang)/2, cor:(b && b.visual && b.visual.c1) ? parseInt(String(b.visual.c1).replace('#', ''), 16) : 0xb0a090});
+  }
+  /* o Sol, uma estrela como as outras; e, de Proxima, o par de Alpha Centauri */
+  const ext = [], k = E.ly*EXOCEU_LY_UA, ox = E.s[0]*k + eu.x, oy = E.s[1]*k + eu.y, oz = E.s[2]*k + eu.z, dS = Math.hypot(ox, oy, oz), aS = hzV(-ox, -oy, -oz);
+  ext.push({id:'sol', nome:'SOL', alt:aS.alt, az:aS.az, mag:4.83 + 5*Math.log10(dS/2062648.06), cor:0xfff2d0});
+  if(m.exo === 'proxima'){
+    const Q = EXOCEU_ACEN, sa = exoCeuDir(Q.ra, Q.dec), kA = Q.ly*EXOCEU_LY_UA, ax = sa[0]*kA - ox, ay = sa[1]*kA - oy, az = sa[2]*kA - oz, dA = Math.hypot(ax, ay, az), hA = hzV(ax, ay, az);
+    const B = exoCeuAcenB(ms, _xcC), bx = ax + B.x, by = ay + B.y, bz = az + B.z, dB = Math.hypot(bx, by, bz), hB = hzV(bx, by, bz);
+    const sA = SYS.alphacen && SYS.alphacen.star ? SYS.alphacen.star.id : 'sol';
+    ext.push({id:sA, nome:'ALPHA CENTAURI A', alt:hA.alt, az:hA.az, mag:Q.magA + 5*Math.log10(dA/2062648.06), cor:0xfff4dc, ua:dA});
+    ext.push({id:'acenb', nome:'ALPHA CENTAURI B', alt:hB.alt, az:hB.az, mag:Q.magB + 5*Math.log10(dB/2062648.06), cor:0xffd8a0, ua:dB, sepA:Math.acos(Math.max(-1, Math.min(1, (ax*bx + ay*by + az*bz)/(dA*dB))))});
+  }
+  return {lst, eps:23.4392911*D2R, PM:R.P, sol:{alt:hs.alt, az:hs.az, ang:angS, ra:0, dec:0}, lua:{alt:-1, az:0, ang:0, ilum:0, eclLunar:null, eclSolar:null, sepSL:0, nome:null},
+    planetas:[], mundo:id, luas:null, exo:{est:m.exo, irm, ext, dE}};
+}
+/* AS ESTRELAS VISTAS DE LÁ: cada estrela com distância anda para onde a paralaxe manda, e o brilho muda com a distância nova.
+   As 166 do catálogo pequeno (nomes e linhas) usam a distância da gêmea no catálogo grande quando ela existe, e a gêmea
+   descansa, senão as duas se separariam. De volta à Terra, a Marte ou à Lua, tudo volta ao lugar */
+function localCeuMundo(){
+  if(!LOCAL.pB) return;
+  const mm = LOCAL_MUNDOS[LOCAL.mundo || 'terra'], est = mm && mm.exo ? mm.exo : '', chave = est + '|' + (LOCAL.p6a ? 1 : 0);
+  if(LOCAL.ceuDe === chave) return; LOCAL.ceuDe = chave;
+  const n = ESTRELAS_CEU.length;
+  if(LOCAL.p6a && !LOCAL.c6De){   /* a gêmea de cada estrela do catálogo pequeno, uma vez */
+    LOCAL.c6De = new Int32Array(n).fill(-1); LOCAL.c6Dup = new Uint8Array(CEU6.length);
+    ESTRELAS_CEU.forEach((st, i)=>{ const v = exoCeuDir(st[2]*15, st[3]); let bi = -1, bd = 0.9999905;   /* um quarto de grau */
+      for(let j = 0; j < CEU6.length; j++){ const c = CEU6[j]; if(Math.abs(c[1] - st[3]) > 0.3 || Math.abs(c[2] - st[4]) > 1.2) continue; const w = exoCeuDir(c[0], c[1]), dp = v[0]*w[0] + v[1]*w[1] + v[2]*w[2]; if(dp > bd){ bd = dp; bi = j; } }
+      LOCAL.c6De[i] = bi; if(bi >= 0) LOCAL.c6Dup[bi] = 1; });
+    LOCAL.c6ia = LOCAL.p6a.geometry.index.array.slice(); LOCAL.c6ib = LOCAL.p6b.geometry.index.array.slice(); LOCAL.c6eq = LOCAL.eq6.slice(); LOCAL.c6col = LOCAL.p6a.geometry.attributes.color.array.slice();
+  }
+  if(!LOCAL.cIa){ LOCAL.cIa = LOCAL.pB.geometry.index.array.slice(); LOCAL.cIb = LOCAL.pF.geometry.index.array.slice(); }
+  if(!est){
+    LOCAL.ceuX = null; LOCAL.pB.geometry.setIndex(Array.from(LOCAL.cIa)); LOCAL.pF.geometry.setIndex(Array.from(LOCAL.cIb));
+    if(LOCAL.p6a && LOCAL.c6eq){ LOCAL.eq6.set(LOCAL.c6eq); LOCAL.p6a.geometry.attributes.color.array.set(LOCAL.c6col); LOCAL.p6a.geometry.attributes.color.needsUpdate = true; LOCAL.p6a.geometry.setIndex(Array.from(LOCAL.c6ia)); LOCAL.p6b.geometry.setIndex(Array.from(LOCAL.c6ib)); }
+    LOCAL.ultimo = 0; return;
+  }
+  const E = exoCeuOrb(est), O = [E.s[0]*E.ly, E.s[1]*E.ly, E.s[2]*E.ly];
+  const de = (v, d, mag)=>{ if(!(d > 0)) return [v[0], v[1], v[2], mag]; const x = v[0]*d - O[0], y = v[1]*d - O[1], z = v[2]*d - O[2], dn = Math.hypot(x, y, z); if(dn < 0.02) return [v[0], v[1], v[2], 99]; return [x/dn, y/dn, z/dn, mag + 5*Math.log10(dn/d)]; };
+  const X = [], ia = [], ib = [];
+  ESTRELAS_CEU.forEach((st, i)=>{ const g = (LOCAL.c6De && LOCAL.c6De[i] >= 0) ? CEU6[LOCAL.c6De[i]][5] : 0, d = g > 0 ? g : (CEU_LY[st[0]] || 0), q = de(exoCeuDir(st[2]*15, st[3]), d, st[4]);
+    if(Math.hypot(exoCeuDir(st[2]*15, st[3])[0]*d - O[0], exoCeuDir(st[2]*15, st[3])[1]*d - O[1], exoCeuDir(st[2]*15, st[3])[2]*d - O[2]) < 0.6) q[3] = 99;   /* a estrela de casa (Alpha Centauri vista de Proxima) entra à parte */
+    X.push([Math.atan2(q[1], q[0]), Math.asin(Math.max(-1, Math.min(1, q[2]))), q[3]]);
+    if(q[3] < 2.2) ia.push(i); else if(q[3] < 6.6) ib.push(i); });
+  LOCAL.ceuX = X; LOCAL.pB.geometry.setIndex(ia); LOCAL.pF.geometry.setIndex(ib);
+  if(LOCAL.p6a && LOCAL.c6eq){
+    const eq = LOCAL.eq6, col = LOCAL.p6a.geometry.attributes.color.array, c0 = LOCAL.c6col, a6 = [], b6 = [], cc = new THREE.Color();
+    for(let j = 0; j < CEU6.length; j++){ const c = CEU6[j], q = de([LOCAL.c6eq[j*3], LOCAL.c6eq[j*3 + 1], LOCAL.c6eq[j*3 + 2]], c[5], c[2]);
+      eq[j*3] = q[0]; eq[j*3 + 1] = q[1]; eq[j*3 + 2] = q[2];
+      if(LOCAL.c6Dup[j] || q[3] > 6.6) continue;
+      cc.setHex(localCorBV(c[3])); const kb = q[3] < 1.5 ? 1 : (q[3] < 3.5 ? 0.85 : 0.6); col[j*3] = cc.r*kb; col[j*3 + 1] = cc.g*kb; col[j*3 + 2] = cc.b*kb;
+      (q[3] < 3.6 ? a6 : b6).push(j); }
+    LOCAL.p6a.geometry.attributes.color.needsUpdate = true; LOCAL.p6a.geometry.setIndex(a6); LOCAL.p6b.geometry.setIndex(b6);
+  }
+  LOCAL.ultimo = 0;
+}
+/* r344 · o nome de um lugar (cidade, cratera, sítio) no idioma de quem lê: um dicionário à parte no en.js (lugares), porque
+   nome de cidade bate com palavra comum (Natal, Lima, Vitória) e não pode passar pelo tradutor geral */
+function tLugar(nome){ return (typeof I18N !== 'undefined' && I18N && I18N.lugares && I18N.lugares[nome]) || nome; }
 /* a rotação do mundo: a base equatorial dele nas coordenadas J2000 do catálogo (linhas = eixos x, y, z do corpo) */
 function localRotMundo(m, ms){
   const d = localJD(ms) - 2451545.0;
@@ -7864,6 +8047,7 @@ function localTransitos(ms0, lat, lon, dias, porLua){
 function localCalcMundo(ms, lat, lon){
   const mundo = LOCAL.mundo || 'terra';
   if(mundo === 'terra') return localCalc(ms, lat, lon);
+  if(LOCAL_MUNDOS[mundo].exo) return localCalcExo(ms, lat, lon);   /* r344 · o céu de outro sol */
   const m = LOCAL_MUNDOS[mundo], R = localRotMundo(m, ms), lst = R.W + lon*D2R, φ = lat*D2R, eps = 23.4392911*D2R;
   const hz = (vx, vy, vz)=>{ const q = localEquat(Math.atan2(vy, vx), Math.asin(vz/Math.hypot(vx, vy, vz)), eps); return localAltAzPrec(q.ra, q.dec, lst, φ, R.P); };
   const eu = localKepler(mundo, ms);
@@ -7990,7 +8174,7 @@ function localCalc(ms, lat, lon){
   const hzE = (x, y, z)=>{ const d = Math.hypot(x, y, z), q = localEquat(Math.atan2(y, x), Math.asin(z/d), 23.4392911*D2R); return localAltAzPrec(q.ra, q.dec, lst, φ, PM); };
   const jup = (terra && (LOCAL.segue === 'jupiter' || LOCAL.fov < 3 || LOCAL.querJup)) ? localJupLuas(ms, terra, hzE) : null;
   /* r335 · o planeta que está na luneta (Saturno, Vênus, Marte, Mercúrio): só enquanto ela está nele, ou por pedido */
-  const idLun = LOCAL.querLun || ((LOCAL.segue && LOCAL.segue !== 'jupiter' && LOCAL.segue !== 'lua') ? LOCAL.segue : null);
+  const idLun = LOCAL.querLun || ((LOCAL.segue && LOCAL.segue !== 'jupiter' && LOCAL.segue !== 'lua' && LOCAL.segue !== 'sol') ? LOCAL.segue : null);
   const lun = (terra && idLun && LUNETA_P[idLun]) ? localPlanLuneta(idLun, ms, terra, hzE, (x, y, z)=>localAltAzPrec(Math.atan2(y, x), Math.asin(z/Math.hypot(x, y, z)), lst, φ, PM)) : null;
   const cometas = terra ? cometasCeu(ms, terra, hzE) : [];   /* r338 · os cometas do atlas, com as caudas */
   return {lst, eps, PM, sol:{alt:hs.alt, az:hs.az, ang:angSol, ra:qs.ra, dec:qs.dec}, lua:{alt:hl.alt, az:hl.az, ang:angLua, ilum:(1 - Math.cos(sepSL))/2, eclLunar, eclSolar, sepSL, sepAnti, umbra, angG:angLuaG}, planetas, jup, lun, cometas};
@@ -8038,18 +8222,23 @@ function localMontaCat6(){
   const mk = (idx, size, op)=>{ const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(idx); const m = new THREE.PointsMaterial({size, sizeAttenuation:false, vertexColors:true, transparent:true, opacity:op, map:TEX_DOT, blending:THREE.AdditiveBlending, depthWrite:false}); const p = new THREE.Points(g, m); p.frustumCulled = false; LOCAL.sc.add(p); return p; };
   LOCAL.eq6 = eq; LOCAL.pos6 = pos; LOCAL.p6a = mk(ia, QLOW ? 3.2 : 2.7, 0.9); LOCAL.p6b = mk(ib, QLOW ? 2.0 : 1.7, 0.6);
   LOCAL.ultimo = 0;
+  localCeuMundo();   /* r344 · o catálogo grande chegou: se o céu é o de outro sol, ele já entra no lugar de lá */
 }
 function localAbre(lat, lon){
   LOCAL._hh = null; LOCAL._bz = null; LOCAL._info = null;   /* r293 · reabrir redesenha */
   if(!LOCAL.mundo) LOCAL.mundo = 'terra';
-  { const tt = document.getElementById('localtit'); if(tt) tt.textContent = t(LOCAL_MUNDOS[LOCAL.mundo].tit); }   /* r308 */
+  { const tt = document.getElementById('localtit'), mmT = LOCAL_MUNDOS[LOCAL.mundo]; if(tt) tt.textContent = mmT.exo ? t('◎ PLANETÁRIO DE') + ' ' + (ALLBODIES[LOCAL.mundo] ? ALLBODIES[LOCAL.mundo].name : mmT.nome) : t(mmT.tit); }   /* r308; r344 */
+  if(LOCAL_MUNDOS[LOCAL.mundo].exo) LOCAL.zoomMapa = 1;
   if(isFinite(lat) && isFinite(lon)) localVaiPara(lat, lon);
   localMonta();
   if(LOCAL.domeUni) LOCAL.domeUni.uMundo.value = LOCAL_MUNDOS[LOCAL.mundo].idx;   /* r308 · a cor do céu */
   if(LOCAL.luaMat) LOCAL.luaMat.color.setHex(LOCAL.mundo === 'lua' ? 0x6f9fe8 : 0xcfcac0);   /* r308 · da Lua o astro grande é a Terra, azul */
   if(typeof feito === 'function') feito('planetario');   /* r307 */
   if(typeof CEU6 !== 'undefined') localMontaCat6();
-  else if(!LOCAL.cat6){ LOCAL.cat6 = 'carregando'; satVivoScript('ceu6.js').then(()=>{ LOCAL.cat6 = 'ok'; localMontaCat6(); }).catch(()=>{ LOCAL.cat6 = 'erro'; }); }
+  { const estA = LOCAL_MUNDOS[LOCAL.mundo].exo;   /* r344 · a estrela de lá no lugar do Sol, e as estrelas vistas de lá */
+    if(LOCAL.solDisco){ LOCAL.solDisco.material.color.setHex(estA ? EXOCEU[estA].cor : 0xfff6e0); LOCAL.solGlow.material.color.setHex(estA ? 0xff9a66 : 0xffe0a0); }
+    localCeuMundo(); }
+  if(typeof CEU6 === 'undefined' && !LOCAL.cat6){ LOCAL.cat6 = 'carregando'; satVivoScript('ceu6.js').then(()=>{ LOCAL.cat6 = 'ok'; localMontaCat6(); }).catch(()=>{ LOCAL.cat6 = 'erro'; }); }
   LOCAL.on = true; document.getElementById('localpop').classList.add('on');
   anlEvento('planetario', {acao:'abriu', mundo:LOCAL.mundo}); anlPagina();   /* r318 · depois do LOCAL.on, senão a página virtual ainda é a do mapa */
   document.getElementById('localpop').classList.toggle('semhud', !LOCAL.hud);
@@ -8061,7 +8250,9 @@ function localAbre(lat, lon){
     {tx:'O mapa no canto mostra onde você está: toque nele para mudar de lugar, + e − dão zoom, ⛶ abre o mapa grande com a busca de lugares. O botão ◈ muda a data: eclipses, a Lua e os planetas obedecem. HUD esconde a bússola e o mapa.', alvo:'#localmapa'}
   ]), 600);
 }
-function localFecha(){ if(LOCAL.sens) localSensores(false); if(LOCAL.lapso) localLapso(false); if(LOCAL.segue){ LOCAL.segue = null; LOCAL.fov = 70; if(LOCAL.cam){ LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); } } LOCAL.on = false; document.getElementById('localpop').classList.remove('on'); localCardFecha(); localMapaGrande(false); anlPagina(); }
+function localFecha(){ if(LOCAL.sens) localSensores(false); if(LOCAL.lapso) localLapso(false); if(LOCAL.segue){ LOCAL.segue = null; LOCAL.fov = 70; if(LOCAL.cam){ LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); } } LOCAL.on = false; document.getElementById('localpop').classList.remove('on'); localCardFecha(); localMapaGrande(false); anlPagina();
+  /* r344 · fechado o céu de outro mundo, o planetário volta a ser o da Terra, no lugar guardado: as portas que abrem direto (o VER de uma novidade, de uma conjunção) abriam o céu do último mundo visitado, com a latitude de lá */
+  if(LOCAL.mundo && LOCAL.mundo !== 'terra'){ LOCAL.mundo = 'terra'; const gT = String(store.get('carto:local', '')).split(',').map(Number), sT = (gT.length === 2 && gT.every(isFinite)) ? gT : LOCAL_MUNDOS.terra.sitio; LOCAL.lat = sT[0]; LOCAL.lon = sT[1]; LOCAL.tz = undefined; LOCAL.nuvem = null; LOCAL.nuvemErro = false; } }
 /* r289 · o mini card dentro do céu: Sol, Lua, planetas (a ficha do atlas), estrelas famosas (fichaEstrela) e constelações (CEU_FICHA) */
 function localCardFecha(){ const el = document.getElementById('localcard'); if(el) el.classList.remove('on'); }
 function localFicha(id, tipo){
@@ -8110,8 +8301,8 @@ function localMapaBusca(){
   const q = document.getElementById('lmgq'), lista = document.getElementById('lmglista'); if(!q || !lista) return;
   const n = norm(q.value || '');
   const lugares = (LOCAL.mundo && LOCAL.mundo !== 'terra') ? (LOCAL_SITIOS[LOCAL.mundo] || []) : LOCAL_CIDADES;   /* r308 */
-  const achados = (n ? lugares.filter(c=>norm(c[0]).indexOf(n) >= 0) : lugares.slice(0, 9)).slice(0, 9);
-  lista.innerHTML = achados.map(c=>'<div class="satrow" data-lat="' + c[1] + '" data-lon="' + c[2] + '"><span>' + esc(c[0]) + '</span><b>' + Math.abs(c[1]).toFixed(1) + '° ' + (c[1] >= 0 ? 'N' : 'S') + ' · ' + Math.abs(c[2]).toFixed(1) + '° ' + (c[2] >= 0 ? t('L') : t('O')) + '</b></div>').join('');
+  const achados = (n ? lugares.filter(c=>norm(c[0]).indexOf(n) >= 0 || norm(tLugar(c[0])).indexOf(n) >= 0) : lugares.slice(0, 9)).slice(0, 9);   /* r344 · a busca acha pelo nome nos dois idiomas (London e Londres) */
+  lista.innerHTML = achados.map(c=>'<div class="satrow" data-lat="' + c[1] + '" data-lon="' + c[2] + '"><span>' + esc(tLugar(c[0])) + '</span><b>' + Math.abs(c[1]).toFixed(1) + '° ' + (c[1] >= 0 ? 'N' : 'S') + ' · ' + Math.abs(c[2]).toFixed(1) + '° ' + (c[2] >= 0 ? t('L') : t('O')) + '</b></div>').join('');
 }
 function localMonta(){
   if(LOCAL.r) return;
@@ -8201,6 +8392,19 @@ function localMonta(){
     luasM[idL] = {mesh:mL, sp:sL, cor:corL};
   }
   LOCAL.luasM = luasM;
+  /* r344 · o céu de outro sol: os planetas vizinhos (uma esfera cada, com a luz vinda da estrela DELES: num sistema apertado a
+     fase não é a de uma luz no infinito) e três pontos de luz para o Sol e o par de Alpha Centauri */
+  { const irm = [], ext = [];
+    for(let i = 0; i < 7; i++){
+      const mI = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), new THREE.ShaderMaterial({uniforms:{uL:{value:new THREE.Vector3(0, 1, 0)}, uCor:{value:new THREE.Color(0xb0a090)}},
+        vertexShader:'varying vec3 vN; void main(){ vN = normal; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }',
+        fragmentShader:'uniform vec3 uL; uniform vec3 uCor; varying vec3 vN; void main(){ float d = dot(normalize(vN), normalize(uL)); float lit = smoothstep(-0.05, 0.14, d); gl_FragColor = vec4(uCor*(0.025 + 0.975*lit*(0.5 + 0.5*clamp(d, 0.0, 1.0))), 1.0); }'}));
+      mI.visible = false; sc.add(mI);
+      const sI = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_DOT, color:0xf2e6d4, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})); sI.visible = false; sc.add(sI);
+      irm.push({mesh:mI, sp:sI});
+    }
+    for(let i = 0; i < 3; i++){ const sE = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_DOT, color:0xffffff, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})); sE.visible = false; sc.add(sE); ext.push(sE); }
+    LOCAL.irm = irm; LOCAL.ext = ext; }
   /* r334 · Júpiter na luneta: o disco com as faixas (um degradê pintado uma vez), as quatro luas e as sombras delas */
   { const cj = document.createElement('canvas'); cj.width = 8; cj.height = 64; const gj = (typeof ctx2dCPU === 'function') ? ctx2dCPU(cj) : cj.getContext('2d');
     const faixas = ['#b9a98f', '#d9cdb6', '#c9b79a', '#a8866a', '#e6dcc8', '#d8c9ac', '#9c7a5e', '#e2d6c0', '#cdbb9c', '#b39a7c', '#dccfb8', '#bfae93'];
@@ -8252,6 +8456,7 @@ function localMonta(){
   }
   LOCAL.r = r; LOCAL.sc = sc; LOCAL.cam = cam; LOCAL.dome = dome; LOCAL.domeUni = domeUni; LOCAL.pos = pos; LOCAL.pB = pB; LOCAL.pF = pF; LOCAL.linhas = linhas;
   LOCAL.solDisco = solDisco; LOCAL.solGlow = solGlow; LOCAL.lua = lua; LOCAL.luaMat = luaMat; LOCAL.luz = luz; LOCAL.plan = plan;
+  { const trD = new THREE.Mesh(new THREE.CircleGeometry(1, 28), new THREE.MeshBasicMaterial({color:0x000000, transparent:true, depthTest:false})); trD.renderOrder = 60; trD.visible = false; sc.add(trD); LOCAL.transD = trD; }   /* r344 · a silhueta do planeta num trânsito */
   /* arrastar gira o olhar; a roda muda o campo */
   const wrap = document.getElementById('localwrap');
   let drag = null;
@@ -9366,6 +9571,7 @@ function emapaDur(lat, lon, tc){
 }
 /* o eclipse mais perto de ms, com tudo que o mapa desenha. Guardado por lunação */
 function emapaCalc(ms){
+  { const Tq = transDe(ms); if(Tq) return transCalc(Tq); }   /* r344 · perto de um trânsito, o mapa é o dele */
   let r = null;
   for(const cheia of [false, true]){
     const T0 = emapaSizigia(ms, cheia); if(Math.abs(T0 - ms) > 4*86400000) continue;
@@ -9516,7 +9722,8 @@ function emapaDesenha(){
 function emapaLocal(){
   const e = EMAPA.e, el = document.getElementById('ecllocal'); if(!e || !el) return;
   let nome = ''; { let dm = 1.6; for(const c of LOCAL_CIDADES){ const d = Math.hypot(c[1] - EMAPA.lat, (c[2] - EMAPA.lon)*Math.cos(EMAPA.lat*D2R)); if(d < dm){ dm = d; nome = c[0]; } } }
-  const onde = '<b>' + (nome ? esc(nome) + ' · ' : '') + emapaGraus(EMAPA.lat, EMAPA.lon) + '</b>';
+  const onde = '<b>' + (nome ? esc(tLugar(nome)) + ' · ' : '') + emapaGraus(EMAPA.lat, EMAPA.lon) + '</b>';
+  if(e.trans){ transLocal(e, onde, el); return; }   /* r344 */
   const L = agEclipses(e.max - 5*3600000, e.max + 5*3600000, EMAPA.lat, EMAPA.lon).filter(x=>x.solar === e.solar), c = L[0] || null, pct = f=>Math.max(1, Math.min(100, Math.round(f*100)));
   EMAPA.circ = c;
   if(!c){ el.innerHTML = onde + '<span>' + t(e.solar ? 'Daqui este eclipse não aparece: a sombra não passa por aqui, ou o Sol está abaixo do horizonte.' : 'Daqui este eclipse não aparece: a Lua está abaixo do horizonte.') + '</span>'; return; }
@@ -9535,7 +9742,16 @@ function emapaLocal(){
 }
 function emapaTextos(){
   const e = EMAPA.e; if(!e) return;
+  { const cab = document.getElementById('eclcab'); if(cab) cab.textContent = t(e.trans ? '◐ MAPA DO TRÂNSITO' : '◐ MAPA DO ECLIPSE'); }   /* r344 */
   const d = new Date(e.max), dia = d.getUTCDate() + ' ' + MESES_N[d.getUTCMonth()] + ' ' + d.getUTCFullYear(), pc = f=>Math.max(1, Math.min(100, Math.round(f*100)));
+  if(e.trans){   /* r344 · o trânsito */
+    const subT = t('Visto do centro da Terra, o planeta toca a borda do Sol às {i} UTC, passa mais perto do centro às {h} e sai às {f} UTC: {d} de travessia. No máximo ele fica a {p}% do caminho entre o centro e a borda, e o Sol está a pino sobre {g}.').replace('{i}', emapaHM(e.u1)).replace('{h}', emapaHM(e.max)).replace('{f}', emapaHM(e.u4)).replace('{d}', transHoras(e.dur)).replace('{p}', pc(e.sep/e.rs)).replace('{g}', emapaGraus(e.ge.lat/D2R, e.ge.lon/D2R));
+    document.getElementById('ecltit').innerHTML = '<b>' + esc(t(e.trans.p === 'venus' ? 'TRÂNSITO DE VÊNUS' : 'TRÂNSITO DE MERCÚRIO')) + '</b> · ' + dia + '<span>' + esc(subT) + '</span>';
+    document.getElementById('eclleg').textContent = t('Claro: de onde se vê o trânsito inteiro. Meio-tom: só um pedaço, com o Sol nascendo ou se pondo. Sem cor: o Sol fica abaixo do horizonte. O losango é onde o Sol está a pino no meio do trânsito. Toque num lugar para ver as horas de lá.');
+    const btT = document.getElementById('eclterra'); if(btT) btT.style.display = 'none';
+    return;
+  }
+  { const btT = document.getElementById('eclterra'); if(btT) btT.style.display = ''; }
   let sub;
   if(!e.solar) sub = t('Máximo às {h} UTC, com {p}% do diâmetro da Lua na sombra escura da Terra, que vai das {i} às {f} UTC. A Lua fica a pino sobre {g}.').replace('{h}', emapaHM(e.max)).replace('{p}', pc(e.mg)).replace('{i}', emapaHM(e.u1)).replace('{f}', emapaHM(e.u4)).replace('{g}', emapaGraus(e.ge.lat/D2R, e.ge.lon/D2R))
     + (e.dur ? ' ' + t('A totalidade dura {d}.').replace('{d}', emapaDurTxt(e.dur)) : '');
@@ -9545,6 +9761,101 @@ function emapaTextos(){
   document.getElementById('eclleg').textContent = t(e.solar ? (e.P.length > 1 ? 'Faixa clara: onde o eclipse é total ou anular, com as horas em UTC. Mancha âmbar: onde é parcial; as linhas marcam 20, 40, 60 e 80% do Sol coberto. O losango é o ponto de maior eclipse. Toque num lugar para ver o eclipse de lá.' : 'Mancha âmbar: onde o eclipse aparece; as linhas marcam 20, 40, 60 e 80% do Sol coberto. O losango é o ponto de maior eclipse. Toque num lugar para ver o eclipse de lá.')
     : 'Claro: de onde se vê a parte escura inteira. Meio-tom: só um pedaço, com a Lua nascendo ou se pondo. Sem cor: a Lua está abaixo do horizonte. O losango é onde ela fica a pino. Toque num lugar para ver o eclipse de lá.');
   const bt = document.getElementById('eclterra'); if(bt) bt.textContent = t(e.solar ? '► VER A SOMBRA ATRAVESSAR A TERRA' : '► VER A LUA NA SOMBRA DA TERRA');
+}
+/* r344 · OS TRÂNSITOS DE MERCÚRIO E DE VÊNUS (a sugestão 3 do r343: 'o mesmo mapa dos eclipses para os trânsitos'). Aqui a conta
+   NÃO sai das elipses médias do app: elas erram uns 20 segundos de arco, e a 4 minutos de arco por hora isso são 5 minutos
+   de erro na hora do contato. Cada trânsito leva a posição do planeta em relação ao centro do Sol, vista do centro da Terra,
+   tirada do JPL Horizons de 5 em 5 minutos (astrométrica, em UT) e ajustada por um polinômio do terceiro grau nas horas
+   contadas de t0 (o resíduo do ajuste fica abaixo de um milésimo de segundo de arco): x a leste e y ao norte, em segundos
+   de arco; dp e ds = as distâncias do planeta e do Sol em UA; c = os contatos de fora e o máximo vistos do centro da Terra,
+   em ms a partir de t0. O lugar entra pela paralaxe (o planeta está mais perto que o Sol: Vênus anda até 22 segundos de arco
+   no disco conforme o lugar, Mercúrio 4). Conferido contra o catálogo de trânsitos da NASA: os contatos de 2004, 2012, 2016
+   e 2019 a 2 segundos. Os de 2117 e 2125 dependem de quanto a rotação da Terra vai frear até lá (a previsão do JPL) */
+const TRANSITOS = [
+  {p:'mercurio', t0:1052293920000, x:[-319.643519,-215.81766,-0.03521575,0.000405619], y:[632.097951,-109.76349,0.02728513,0.000229682], dp:[0.559075183,-0.0001153361,0.0000010852], ds:[1.00901315,0.000009761161], c:[-9543398,24328,9587119]},
+  {p:'venus', t0:1086682800000, x:[147.642262,-233.6815,-0.01525707,0.000178485], y:[-609.257013,-57.031128,0.06919675,0.0000337423], dp:[0.288883093,7.450425e-7,2.727e-7], ds:[1.01508625,0.000005341428], c:[-11189936,-15289,11159194]},
+  {p:'mercurio', t0:1163022060000, x:[-179.151949,-319.63404,-0.0002487437,0.00164438], y:[-383.095199,149.84876,-0.08070215,-0.000747431], dp:[0.675350777,0.0001155418,0.000002658], ds:[0.990615208,-0.000009833191], c:[-8935653,4137,8948704]},
+  {p:'venus', t0:1338946200000, x:[-141.668773,-232.60497,-0.01584528,0.000178305], y:[535.964369,-60.782764,0.06685505,0.0000368964], dp:[0.288703361,8.859458e-7,2.7383e-7], ds:[1.01474197,0.000005613184], c:[-12022405,-23355,11975579]},
+  {p:'mercurio', t0:1462805820000, x:[142.564604,-215.62662,-0.03664642,0.000401182], y:[-284.86009,-106.50049,0.0349669,0.00022028], dp:[0.55705309,-0.0001053141,0.0000010675], ds:[1.00973143,0.000009500148], c:[-13482351,25096,13524308]},
+  {p:'mercurio', t0:1573485600000, x:[30.25178,-322.97948,-0.005683105,0.0016844], y:[69.6589206,146.22173,-0.08799374,-0.000738288], dp:[0.675901677,0.0001069563,0.000002681], ds:[0.990032986,-0.000009803743], c:[-9872827,-11885,9854289]},
+  {p:'mercurio', t0:1983948840000, x:[229.841075,-326.26723,-0.01095006,0.0017231], y:[523.884067,142.24983,-0.09539493,-0.000726102], dp:[0.676426238,0.00009818214,0.0000027013], ds:[0.989512905,-0.000009675863], c:[-7971274,13287,8001131]},
+  {p:'mercurio', t0:2204268360000, x:[-351.975051,-316.80105,0.004175688,0.00160985], y:[-743.1461,152.58038,-0.0748091,-0.000752592], dp:[0.674831586,0.0001226053,0.0000026363], ds:[0.991139261,-0.000009979994], c:[-5271378,54791,5383089]},
+  {p:'mercurio', t0:2504010240000, x:[-229.163278,-215.81928,-0.03559739,0.000405199], y:[457.643884,-109.29179,0.02862567,0.000228497], dp:[0.558740858,-0.0001140442,0.0000010828], ds:[1.00906854,0.000009692327], c:[-11999154,34353,12060668]},
+  {p:'mercurio', t0:2614732200000, x:[-132.654238,-320.18229,-0.001219973,0.00165089], y:[-289.779612,149.21236,-0.08211233,-0.00074573], dp:[0.67543236,0.000114333,0.0000026616], ds:[0.990536573,-0.000009795394], c:[-9351406,22067,9400679]},
+  {p:'venus', t0:4668634380000, x:[173.574793,-239.20733,-0.02021042,0.000189813], y:[702.582021,62.010495,-0.07462141,-0.0000404087], dp:[0.264499059,-5.059132e-7,2.621e-7], ds:[0.984979409,-0.000005117133], c:[-10311936,-120904,10070530]},
+  {p:'venus', t0:4920883560000, x:[-203.169575,-237.48033,-0.02128724,0.000185247], y:[-707.804765,66.238762,-0.07125223,-0.0000438268], dp:[0.264614503,-0.000001064068,2.6197e-7], ds:[0.985259633,-0.000005806622], c:[-10074947,-80678,9913986]}
+];
+const TRANS_RP = {mercurio:3.3629, venus:8.41};   /* o raio a 1 UA, em segundos de arco (o de Vênus com as nuvens, o dos almanaques); o do Sol: 959,63 */
+const _trO = {}, _trK = {}, _trF = {};
+function transPol(c, h){ let v = 0; for(let i = c.length - 1; i >= 0; i--) v = v*h + c[i]; return v; }
+/* o trânsito a menos de 12 h de ms */
+function transDe(ms){ let m = null, dm = 12*3600000; for(const Tq of TRANSITOS){ const d = Math.abs(Tq.t0 + Tq.c[1] - ms); if(d < dm){ dm = d; m = Tq; } } return m; }
+function transSolEq(ms, o){ const S = localSol(ms), Tj = (localJDT(ms) - 2451545)/36525, eps = (23.4392911 - 0.0130042*Tj)*D2R; o.ra = Math.atan2(Math.cos(eps)*Math.sin(S.lamM), Math.cos(S.lamM)); o.dec = Math.asin(Math.sin(eps)*Math.sin(S.lamM)); return o; }
+/* o planeta em relação ao centro do Sol (x a leste, y ao norte, sep, e os raios rs e rp, tudo em segundos de arco), visto do
+   centro da Terra (lat nulo) ou de um lugar (radianos); e a altura e o azimute do Sol lá */
+function transPos(Tq, ms, lat, lon, o){
+  const h = (ms - Tq.t0)/3600000, dp = transPol(Tq.dp, h), ds = transPol(Tq.ds, h);
+  let x = transPol(Tq.x, h), y = transPol(Tq.y, h);
+  o.rs = 959.63/ds; o.rp = TRANS_RP[Tq.p]/dp; o.alt = Math.PI/2; o.az = 0;
+  if(lat !== null && lat !== undefined){
+    transSolEq(ms, _trK); const lst = localGMST(ms)*D2R + lon, O = localObsKm(lat, lst, _trO), sa = Math.sin(_trK.ra), ca = Math.cos(_trK.ra), sd = Math.sin(_trK.dec), cd = Math.cos(_trK.dec);
+    const k = (1/dp - 1/ds)/149597870.7*206264.806;   /* segundos de arco por km de deslocamento de quem olha */
+    x -= (-O.x*sa + O.y*ca)*k; y -= (-O.x*sd*ca - O.y*sd*sa + O.z*cd)*k;
+    const H = lst - _trK.ra, sf = Math.sin(lat), cf = Math.cos(lat);
+    o.alt = Math.asin(Math.max(-1, Math.min(1, sf*sd + cf*cd*Math.cos(H)))); o.az = Math.atan2(-cd*Math.sin(H), sd*cf - cd*Math.cos(H)*sf);
+  }
+  o.x = x; o.y = y; o.sep = Math.hypot(x, y); return o;
+}
+/* os quatro contatos e o máximo, do centro da Terra ou de um lugar: c1 e c4 (a borda de fora), c2 e c3 (o planeta inteiro dentro) */
+function transContatos(Tq, lat, lon){
+  const o = {}, fn = (ms, sn)=>{ transPos(Tq, ms, lat, lon, o); return o.sep - o.rs - sn*o.rp; };
+  let a = Tq.t0 + Tq.c[1] - 2400000, b = Tq.t0 + Tq.c[1] + 2400000;
+  for(let i = 0; i < 42; i++){ const m1 = a + (b - a)/3, m2 = b - (b - a)/3; if(transPos(Tq, m1, lat, lon, o).sep < transPos(Tq, m2, lat, lon, o).sep) b = m2; else a = m1; }
+  const max = (a + b)/2; transPos(Tq, max, lat, lon, o);
+  const r = {max, sep:o.sep, rs:o.rs, rp:o.rp, c2:null, c3:null};
+  const raiz = (x, y, sn)=>{ let fx = fn(x, sn); for(let i = 0; i < 42; i++){ const m = (x + y)/2, fm = fn(m, sn); if((fm > 0) === (fx > 0)){ x = m; fx = fm; } else y = m; } return (x + y)/2; };
+  const ini = Tq.t0 + Tq.c[0] - 1800000, fim = Tq.t0 + Tq.c[2] + 1800000;
+  r.c1 = raiz(ini, max, 1); r.c4 = raiz(fim, max, 1);
+  if(r.sep < r.rs - r.rp){ r.c2 = raiz(ini, max, -1); r.c3 = raiz(fim, max, -1); }
+  return r;
+}
+/* o que o mapa desenha: de onde o Sol está acima do horizonte no começo, no meio e no fim (3 = o trânsito inteiro) */
+function transCalc(Tq){
+  const chave = 't' + Tq.t0; if(EMAPA.cache[chave]) return EMAPA.cache[chave];
+  const Gc = transContatos(Tq, null, 0), NLA = 89, NLO = 180, vis = new Float32Array(NLA*NLO), K = {};
+  const e = {trans:Tq, solar:false, tipo:'transito', max:Gc.max, ini:Gc.c1, fim:Gc.c4, u1:Gc.c1, u4:Gc.c4, c2:Gc.c2, c3:Gc.c3, sep:Gc.sep, rs:Gc.rs, rp:Gc.rp, P:[], largura:0, dur:Gc.c4 - Gc.c1, NLA, NLO, mg:0};
+  for(const tt of [Gc.c1, Gc.max, Gc.c4]){
+    transSolEq(tt, K); const sd = Math.sin(K.dec), cd = Math.cos(K.dec), lonS = K.ra - localGMST(tt)*D2R;
+    if(tt === Gc.max) e.ge = {lat:K.dec, lon:Math.atan2(Math.sin(lonS), Math.cos(lonS))};
+    for(let i = 0; i < NLA; i++){ const la = (-88 + 2*i)*D2R, sf = Math.sin(la), cf = Math.cos(la);
+      for(let j = 0; j < NLO; j++) if(sf*sd + cf*cd*Math.cos((-180 + 2*j)*D2R - lonS) > -0.0145) vis[i*NLO + j] += 1; }   /* a borda de cima do Sol no horizonte, com a refração */
+  }
+  e.cob = vis;
+  return (EMAPA.cache[chave] = e);
+}
+const transHoras = ms=>{ const mn = Math.round(ms/60000); return Math.floor(mn/60) + ' h ' + String(mn % 60).padStart(2, '0') + ' min'; };
+/* o trânsito visto do lugar marcado no mapa */
+function transLocal(e, onde, el){
+  const Tq = e.trans, la = EMAPA.lat*D2R, lo = EMAPA.lon*D2R, C = transContatos(Tq, la, lo), o = {}, LIM = -0.0145;
+  let pri = null, ult = null, n = 0, up = 0;
+  for(let ms = C.c1; ms <= C.c4 + 1; ms += (C.c4 - C.c1)/48){ n++; if(Math.sin(transPos(Tq, ms, la, lo, o).alt) > LIM){ up++; if(pri === null) pri = ms; ult = ms; } }
+  if(!up){ EMAPA.circ = null; el.innerHTML = onde + '<span>' + t('Daqui este trânsito não aparece: o Sol fica abaixo do horizonte o tempo todo.') + '</span>'; return; }
+  { /* o nascer e o pôr do Sol ao minuto, entre duas amostras */
+    const pas = (C.c4 - C.c1)/48, cima = ms=>Math.sin(transPos(Tq, ms, la, lo, o).alt) > LIM, afina = (dentro, fora)=>{ for(let i = 0; i < 9; i++){ const mm = (dentro + fora)/2; if(cima(mm)) dentro = mm; else fora = mm; } return dentro; };
+    if(pri > C.c1 + 1) pri = afina(pri, pri - pas); if(ult < C.c4 - pas/2) ult = afina(ult, ult + pas); }
+  const noMax = Math.sin(transPos(Tq, C.max, la, lo, o).alt) > LIM, ver = noMax ? C.max : (pri + ult)/2;
+  transPos(Tq, ver, la, lo, o);
+  EMAPA.circ = {trans:1, max:ver, alt:o.alt, az:o.az, ini:C.c1, fim:C.c4, dur:0};
+  let tx;
+  if(up === n) tx = t('INTEIRO DAQUI. O planeta toca a borda do Sol às {i} UTC ({r} no seu relógio), passa mais perto do centro às {h}, com o Sol a {a}° de altura, e sai às {f} UTC.').replace('{i}', emapaHM(C.c1)).replace('{r}', emapaHMaqui(C.c1)).replace('{h}', emapaHM(C.max)).replace('{a}', Math.round(transPos(Tq, C.max, la, lo, o).alt/D2R)).replace('{f}', emapaHM(C.c4));
+  else tx = t('EM PARTE DAQUI. O planeta toca a borda do Sol às {i} UTC e sai às {f} UTC, mas daqui o Sol só está no céu das {v} às {w} UTC ({r} no seu relógio).').replace('{i}', emapaHM(C.c1)).replace('{f}', emapaHM(C.c4)).replace('{v}', emapaHM(pri)).replace('{w}', emapaHM(ult)).replace('{r}', t('{x} às {y}').replace('{x}', emapaHMaqui(pri)).replace('{y}', emapaHMaqui(ult)));
+  el.innerHTML = onde + '<span>' + esc(tx) + '</span>';
+}
+/* a luneta no Sol (para ver a silhueta do planeta): o Sol ocupa pouco mais da metade do lado menor da tela, e o olhar fica preso nele */
+function localLunetaSol(){
+  if(LOCAL.sens) localSensores(false);
+  LOCAL.segue = 'sol'; LOCAL.fov = 0.95*Math.max(1, Math.min(2.6, (LOCAL.H || 1)/(LOCAL.W || 1))); LOCAL.fovMin = 0.3;
+  if(LOCAL.cam){ LOCAL.cam.fov = LOCAL.fov; LOCAL.cam.updateProjectionMatrix(); } LOCAL.ultimo = 0;
 }
 /* A PORTA: o botão MAPA de cada eclipse (eventos e agenda do planetário) */
 function emapaAbre(ms, lat, lon){
@@ -9560,7 +9871,7 @@ function emapaAbre(ms, lat, lon){
     if(!pop.classList.contains('on')) return;
     if(!e){ document.getElementById('ecltit').innerHTML = '<b>' + t('MAPA DO ECLIPSE') + '</b><span>' + t('Não achei eclipse perto dessa data.') + '</span>'; return; }
     EMAPA.e = e; emapaTextos(); emapaDesenha(); emapaLocal();
-    if(typeof anlEvento === 'function') anlEvento('eclipse', {acao:'mapa', tipo:(e.solar ? 'sol-' : 'lua-') + e.tipo});
+    if(typeof anlEvento === 'function') anlEvento('eclipse', {acao:'mapa', tipo:e.trans ? 'transito-' + e.trans.p : (e.solar ? 'sol-' : 'lua-') + e.tipo});
   }, 40);
 }
 function emapaFecha(){ const p = document.getElementById('eclpop'); if(p) p.classList.remove('on'); }
@@ -9574,12 +9885,14 @@ function emapaZoom(d){ EMAPA.z = Math.max(1, Math.min(8, d > 0 ? EMAPA.z*2 : EMA
 /* o eclipse do lugar marcado, no planetário (o lugar guardado do planetário não muda) */
 function emapaPlanetario(){
   const e = EMAPA.e, c = EMAPA.circ; if(!e) return;
-  if(!c){ showHint(t('DESTE LUGAR O ECLIPSE NÃO APARECE: TOQUE EM OUTRO PONTO DO MAPA')); return; }
+  if(!c){ showHint(t(e.trans ? 'DESTE LUGAR O TRÂNSITO NÃO APARECE: TOQUE EM OUTRO PONTO DO MAPA' : 'DESTE LUGAR O ECLIPSE NÃO APARECE: TOQUE EM OUTRO PONTO DO MAPA')); return; }
   emapaFecha(); document.getElementById('evtpop').classList.remove('on');
   LOCAL.mundo = 'terra'; LOCAL.lat = EMAPA.lat; LOCAL.lon = EMAPA.lon; LOCAL.tz = undefined; LOCAL.nuvem = null; LOCAL.nuvemErro = false; LOCAL.agCache = null;
   if(LOCAL.on){ localMapa(); localCardFecha(); } else localAbre(NaN, NaN);
   SIMT.data = c.max - (c.dur ? c.dur/2 + 20000 : 0); SIMT.vel = 'seg'; SIMT.pausado = false; if(typeof simClockUI === 'function') simClockUI();
-  LOCAL.ultimo = 0; localOlha(localDir(c.alt, c.az), e.solar ? 6 : 8);
+  LOCAL.ultimo = 0;
+  if(e.trans){ LOCAL.az = c.az/D2R; LOCAL.alt = c.alt/D2R; localLunetaSol(); showHint(t('O TRÂNSITO VISTO DAQUI NA LUNETA · SÓ OLHE O SOL DE VERDADE COM FILTRO') + ' · ' + t('arrastar solta a luneta')); return; }   /* r344 */
+  localOlha(localDir(c.alt, c.az), e.solar ? 6 : 8);
   showHint(e.solar ? t('O ECLIPSE VISTO DAQUI · SÓ OLHE O SOL DE VERDADE COM FILTRO') : t('O ECLIPSE DA LUA VISTO DAQUI'));
 }
 /* a sombra na Terra do mapa: o relógio vai ao começo, anda depressa até o fim e volta ao máximo; a faixa fica desenhada no globo */
@@ -9746,13 +10059,14 @@ function localFrame(){
   /* as estrelas do catálogo giram com o tempo sideral */
   const pos = LOCAL.pos; let vis = 0;
   const PM = C.PM;
-  ESTRELAS_CEU.forEach((s, i)=>{ const hz = localAltAzPrec(s[2]*15*D2R, s[3]*D2R, lst, φ, PM); const d = localDir(hz.alt, hz.az).multiplyScalar(700); pos[i*3] = d.x; pos[i*3+1] = d.y; pos[i*3+2] = d.z; if(hz.alt > 0) vis++; });
+  const ceuX = (C.exo && LOCAL.ceuX) ? LOCAL.ceuX : null;   /* r344 · de outro sol, cada estrela no lugar que tem vista de lá */
+  ESTRELAS_CEU.forEach((s, i)=>{ const hz = ceuX ? localAltAzPrec(ceuX[i][0], ceuX[i][1], lst, φ, PM) : localAltAzPrec(s[2]*15*D2R, s[3]*D2R, lst, φ, PM); const d = localDir(hz.alt, hz.az).multiplyScalar(700); pos[i*3] = d.x; pos[i*3+1] = d.y; pos[i*3+2] = d.z; if(hz.alt > 0) vis++; });
   LOCAL.pB.geometry.attributes.position.needsUpdate = true; LOCAL.pF.geometry.attributes.position.needsUpdate = true; LOCAL.linhas.geometry.attributes.position.needsUpdate = true;
   let sunAlt = Math.sin(C.sol.alt);
   /* r343 · ECLIPSE DO SOL: com mais de nove décimos do disco cobertos o dia começa a apagar, e na totalidade o céu vira um
      crepúsculo fundo, com os planetas e as estrelas brilhantes à vista (era o céu azul de sempre com um disco preto no meio) */
   if(C.lua.eclSolar && C.sol.alt > 0){ const kE = Math.max(0, (agObscura(C.sol.ang/2, C.lua.ang/2, C.lua.sepSL) - 0.9)/0.1); if(kE > 0) sunAlt += (Math.min(sunAlt, -0.10) - sunAlt)*kE*kE*kE; }
-  const noite = 1 - Math.min(1, Math.max(0, (sunAlt + 0.14)/0.16));
+  const noite = C.exo ? 1 : 1 - Math.min(1, Math.max(0, (sunAlt + 0.14)/0.16));   /* r344 · num mundo desenhado sem ar o céu é preto com a estrela no alto: as estrelas e os nomes ficam os da noite */
   document.getElementById('localpop').classList.toggle('dia', noite < 0.25);   /* r294 · de dia os rótulos escurecem para ler no azul */
   if(LOCAL.via){   /* r298 · a faixa gira com o ceu: matriz das imagens da base equatorial (precessao, tempo sideral, latitude) */
     const PMv = C.PM, cLv = Math.cos(lst), sLv = Math.sin(lst), cφv = Math.cos(φ), sφv = Math.sin(φ);
@@ -9788,6 +10102,34 @@ function localFrame(){
   for(const p of C.planetas){ const sp = LOCAL.plan[p.id]; const d = localDir(p.alt, p.az); sp.position.copy(d).multiplyScalar(700); const mag = p.id === 'venus' ? 5.5 : ((p.id === 'jupiter' || p.id === 'terra') ? 5 : (p.id === 'marte' ? 4 : (p.id === 'saturno' ? 3.6 : (p.id === 'urano' ? 1.9 : (p.id === 'netuno' ? 1.5 : 3.2)))));
     /* r336 · o ponto do planeta encolhe com o zoom (a 6 graus de campo ele era uma bola de 50 px: dois planetas lado a lado viravam um borrão só); Urano e Netuno só com o céu escuro */
     sp.scale.setScalar(mag*(0.55 + 0.45*noite)*Math.pow(Math.min(1, LOCAL.fov/70), 0.75)); sp.visible = p.fraco ? (p.alt > 0 && noite > 0.6) : (p.alt > -0.01 && (noite > 0.05 || p.id === 'venus')); }
+  /* r344 · O CÉU DE OUTRO SOL: os planetas vizinhos (o mais perto na frente; o que passa atrás da estrela some) e as estrelas à parte */
+  if(LOCAL.irm){
+    const L7 = (C.exo ? C.exo.irm.slice().sort((a, b)=>b.d - a.d) : []);
+    LOCAL.irm.forEach((M, i)=>{ const q = L7[i];
+      if(!q || q.alt < -0.03 || q.tras){ M.mesh.visible = M.sp.visible = false; return; }
+      const dq = localDir(q.alt, q.az), dm = 600 - i*7, pxR = (q.ang/2)/(LOCAL.fov*D2R)*Math.max(200, LOCAL.H);
+      M.mesh.visible = true; M.mesh.position.copy(dq).multiplyScalar(dm); M.mesh.scale.setScalar(dm*Math.tan(q.ang/2));
+      M.mesh.material.uniforms.uL.value.copy(localDir(q.lalt, q.laz)); M.mesh.material.uniforms.uCor.value.setHex(q.cor);
+      M.sp.visible = pxR < 2.2 && q.ilum > 0.03 && !q.frente; M.sp.position.copy(dq).multiplyScalar(700); M.sp.scale.setScalar(4.4*Math.pow(Math.min(1, LOCAL.fov/70), 0.75)*(0.4 + 0.6*q.ilum)); M.sp.material.opacity = Math.min(1, 0.3 + 0.7*q.ilum); });
+    const X3 = C.exo ? C.exo.ext : [];
+    LOCAL.ext.forEach((sp, i)=>{ const q = X3[i]; if(!q || q.alt < 0){ sp.visible = false; return; }
+      sp.visible = true; sp.position.copy(localDir(q.alt, q.az)).multiplyScalar(690); sp.material.color.setHex(q.cor); sp.scale.setScalar((q.mag < -3 ? 9 - 1.1*q.mag : Math.max(2.2, 4 - 0.9*q.mag))*Math.pow(Math.min(1, LOCAL.fov/70), 0.75)); sp.material.opacity = 0.97; });
+    if(C.exo) for(const kP in LOCAL.plan) LOCAL.plan[kP].visible = false;
+  }
+  /* r344 · TRÂNSITO DE MERCÚRIO OU DE VÊNUS: a silhueta do planeta no disco do Sol, na posição do JPL vista do lugar (o ponto
+     de brilho do planeta descansa). O disco tem o tamanho de verdade, com um piso de 1,6 px de raio (Mercúrio mede 1/160 do Sol) */
+  let trT = null;
+  if(LOCAL.transD){
+    const Tq = (!LOCAL.mundo || LOCAL.mundo === 'terra') ? transDe(ms) : null; let visT = false;
+    if(Tq && C.sol.alt > 0.005){ transPos(Tq, ms, φ, LOCAL.lon*D2R, _trF);
+      if(_trF.sep < _trF.rs + _trF.rp){ visT = true; trT = Tq;
+        const polo = localDir(φ, 0), eL = polo.cross(dS).normalize(), nL = dS.clone().cross(eL), kA = 1/206264.806;
+        const dT = dS.clone().addScaledVector(eL, _trF.x*kA).addScaledVector(nL, _trF.y*kA).normalize();
+        LOCAL.transD.position.copy(dT).multiplyScalar(795); LOCAL.transD.scale.setScalar(Math.max(795*Math.tan(_trF.rp*kA), 795*(LOCAL.fov*D2R)/Math.max(200, LOCAL.H)*1.6)); LOCAL.transD.lookAt(0, 0, 0);
+        if(LOCAL.plan[Tq.p]) LOCAL.plan[Tq.p].visible = false; } }
+    LOCAL.transD.visible = visT;
+  }
+  if(LOCAL.segue === 'sol' || (trT && LOCAL.fov < 8)){ LOCAL.solGlow.scale.setScalar(30); LOCAL.solGlow.material.opacity = 0.4; }   /* na luneta o clarão recua para o disco aparecer */
   /* r332 · Fobos e Deimos (só no céu de Marte): a esfera no tamanho de verdade e o ponto de brilho, que tem tamanho
      fixo NA TELA (encolhe com o zoom, para o disco e a fase aparecerem) e some na sombra de Marte e no clarão do Sol */
   let trM = null;
@@ -9821,7 +10163,8 @@ function localFrame(){
   /* r335 · a luneta nos outros planetas: o globo na pose da data (o polo e o meridiano zero como rumos do céu), a luz do
      Sol de lá, os anéis e as luas */
   if(LOCAL.segue === 'lua'){ if(C.lua.alt < 0 || LOCAL.fov > 12) LOCAL.segue = null; else { LOCAL.az = C.lua.az/D2R; LOCAL.alt = C.lua.alt/D2R; } }   /* r338 · a luneta na Lua, para as ocultações */
-  if(LOCAL.segue && LOCAL.segue !== 'jupiter' && LOCAL.segue !== 'lua'){ const Aq = C.lun; if(!Aq || Aq.id !== LOCAL.segue || Aq.alt < 0 || LOCAL.fov > 8) LOCAL.segue = null; else { LOCAL.az = Aq.az/D2R; LOCAL.alt = Aq.alt/D2R; } }
+  if(LOCAL.segue === 'sol'){ if(C.sol.alt < 0 || LOCAL.fov > 12) LOCAL.segue = null; else { LOCAL.az = C.sol.az/D2R; LOCAL.alt = C.sol.alt/D2R; } }   /* r344 · a luneta no Sol, para os trânsitos */
+  if(LOCAL.segue && LOCAL.segue !== 'jupiter' && LOCAL.segue !== 'lua' && LOCAL.segue !== 'sol'){ const Aq = C.lun; if(!Aq || Aq.id !== LOCAL.segue || Aq.alt < 0 || LOCAL.fov > 8) LOCAL.segue = null; else { LOCAL.az = Aq.az/D2R; LOCAL.alt = Aq.alt/D2R; } }
   const lunP = !!(LOCAL.lun && C.lun && LOCAL.fov < 3 && C.lun.alt > 0);
   if(LOCAL.lun){
     const U = LOCAL.lun; U.grp.visible = lunP;
@@ -9891,7 +10234,11 @@ function localFrame(){
   /* r332 · ra: o raio do disco (radianos). Com o zoom fundo o nome sobe para a borda de cima do astro, em vez de ficar escrito em cima dele */
   const rot = (dir, txt, cls, id, tipo, ra)=>{ const q = proj(dir); if(!q) return; if(id) LOCAL.alvos.push({id, tipo, x:q.x, y:q.y}); hh += '<div class="llbl ' + cls + '"' + (id ? ' data-id="' + id + '" data-tipo="' + tipo + '"' : '') + ' style="left:' + q.x.toFixed(0) + 'px;top:' + (q.y - (ra ? ra/(LOCAL.fov*D2R)*LOCAL.H : 0)).toFixed(0) + 'px">' + txt + '</div>'; };
   [['N', 0], ['L', 90], ['S', 180], ['O', 270]].forEach(c=>rot(localDir(0.004, c[1]*D2R), t(c[0]), 'hz'));
-  if(C.sol.alt > -0.02) rot(dS, t('SOL') + (C.lua.eclSolar ? ' · ' + t('ECLIPSE') + ' ' + t(C.lua.eclSolar.toUpperCase()) : '') + (trM ? ' · ' + trM.nome + ' ' + t('NA FRENTE') : ''), 'sol', 'sol', 'corpo', C.sol.ang/2);
+  if(C.exo){   /* r344 · os nomes do céu de outro sol */
+    for(const q of C.exo.irm) if(q.alt > 0.004 && !q.tras) rot(localDir(q.alt, q.az), q.nome + ' · ' + (q.frente ? t('NA FRENTE DA ESTRELA') : Math.round(q.ilum*100) + '%'), 'lua', q.id, 'corpo', q.ang/2);
+    for(const q of C.exo.ext) if(q.alt > 0.004) rot(localDir(q.alt, q.az), t(q.nome) + ' · ' + t('MAG') + ' ' + cometaMag(q.mag), q.id === 'acenb' ? 'pla emb' : 'pla', q.id, 'corpo');
+  }
+  if(C.sol.alt > -0.02) rot(dS, (C.exo ? EXOCEU[C.exo.est].nome : t('SOL')) + (C.lua.eclSolar ? ' · ' + t('ECLIPSE') + ' ' + t(C.lua.eclSolar.toUpperCase()) : '') + (trM ? ' · ' + trM.nome + ' ' + t('NA FRENTE') : '') + ((trT && ALLBODIES[trT.p]) ? ' · ' + ALLBODIES[trT.p].name + ' ' + t('NA FRENTE') : ''), 'sol', 'sol', 'corpo', C.sol.ang/2);
   if(C.lua.alt > -0.02) rot(dL, t(C.lua.nome || 'LUA') + ' · ' + Math.round(C.lua.ilum*100) + '%' + (C.lua.eclLunar ? ' · ' + t('ECLIPSE') + ' ' + t(C.lua.eclLunar.toUpperCase()) : ''), C.lua.eclSolar ? 'lua emb' : 'lua', 'lua', 'corpo', C.lua.ang/2);   /* r343 · no eclipse do Sol o nome da Lua desce: caía em cima do nome do Sol */
   { /* r336 · dois planetas colados (uma conjunção), ou um planeta colado na Lua: o segundo nome desce para baixo do ponto em vez de cair em cima do primeiro */
     const postosP = [], qLua = (C.lua.alt > -0.02) ? proj(dL) : null;
@@ -9935,7 +10282,7 @@ function localFrame(){
   if(LOCAL.com) for(const v of LOCAL.com.vis) rot(v.dir, v.c.nome + ' · ' + t('MAG') + ' ' + cometaMag(v.c.mag), v.c.mag > 6.5 ? 'pla fraco emb' : 'pla emb', v.c.id, 'corpo', -Math.max(v.c.coma, 6*(LOCAL.fov*D2R)/Math.max(200, LOCAL.H)));   /* r338 · o nome embaixo da coma: de noite a cauda aponta para cima */
   if(LOCAL.radVis) for(const rv of LOCAL.radVis) rot(rv.dir, t('RADIANTE') + ' · ' + t(rv.c.nome) + (LOCAL.lapso ? ' · ' + t('1 S = 1 MIN') : ''), 'rad', rv.c.id, 'chuva', 17*(LOCAL.fov*D2R)/Math.max(200, LOCAL.H));   /* r335 */
   {   /* r293 · os nomes das brilhantes e das constelações aparecem de dia também */
-    ESTRELAS_CEU.forEach((s, i)=>{ if(s[4] > 1.0 || !s[1]) return; const hz = localAltAzPrec(s[2]*15*D2R, s[3]*D2R, lst, φ, PM); if(hz.alt > 0.01) rot(localDir(hz.alt, hz.az), t(s[1]), 'est', s[0], 'estrela'); });
+    ESTRELAS_CEU.forEach((s, i)=>{ if((ceuX ? ceuX[i][2] : s[4]) > 1.0 || !s[1]) return; const hz = ceuX ? localAltAzPrec(ceuX[i][0], ceuX[i][1], lst, φ, PM) : localAltAzPrec(s[2]*15*D2R, s[3]*D2R, lst, φ, PM); if(hz.alt > 0.01) rot(localDir(hz.alt, hz.az), t(s[1]), 'est', s[0], 'estrela'); });
     /* r289 · o nome de cada constelação no centroide das estrelas dela (só as acima do horizonte) */
     const cv3 = new THREE.Vector3();
     for(const k in LOCAL.consIdx){ const ids = LOCAL.consIdx[k]; if(!ids.length) continue; cv3.set(0, 0, 0); for(const i of ids) cv3.x += pos[i*3], cv3.y += pos[i*3+1], cv3.z += pos[i*3+2]; cv3.normalize(); if(cv3.y > 0.03) rot(cv3, t(CEU_LINHAS[k].nome), 'con', k, 'constel'); }
@@ -9961,6 +10308,16 @@ function localMapa(){
   const c = document.getElementById('localmapacv'); if(!c) return;
   const g = c.getContext('2d'), W = c.width, H = c.height;
   g.fillStyle = '#0a1224'; g.fillRect(0, 0, W, H);
+  if(LOCAL_MUNDOS[LOCAL.mundo] && LOCAL_MUNDOS[LOCAL.mundo].exo){   /* r344 · mundo preso pela maré: o mapa é o do dia e da noite, que não mudam de lugar */
+    const cx = W/2, cy = H/2, gr = g.createRadialGradient(cx, cy, 0, cx, cy, W/4);
+    gr.addColorStop(0, 'rgba(255,170,110,.95)'); gr.addColorStop(0.75, 'rgba(190,90,60,.55)'); gr.addColorStop(1, 'rgba(60,30,40,.15)');
+    g.fillStyle = '#070a14'; g.fillRect(0, 0, W, H); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(160,190,240,.22)'; g.lineWidth = 1; for(const lo of [-90, 0, 90]){ const x = (lo + 180)/360*W; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } g.beginPath(); g.moveTo(0, cy); g.lineTo(W, cy); g.stroke();
+    g.font = '9px "Share Tech Mono", monospace'; g.textAlign = 'center'; g.fillStyle = 'rgba(20,10,6,.85)'; g.fillText(t('DIA'), cx, cy + 3); g.fillStyle = 'rgba(170,195,235,.8)'; g.fillText(t('NOITE'), W*0.07, cy + 3); g.fillText(t('NOITE'), W*0.93, cy + 3);
+    const px = (LOCAL.lon + 180)/360*W, py = (90 - LOCAL.lat)/180*H;
+    g.strokeStyle = '#6fb7ff'; g.lineWidth = 2; g.beginPath(); g.arc(px, py, 5, 0, Math.PI*2); g.stroke(); g.beginPath(); g.moveTo(px - 9, py); g.lineTo(px + 9, py); g.moveTo(px, py - 9); g.lineTo(px, py + 9); g.stroke();
+    return;
+  }
   try{
     const tex = (LOCAL.mundo === 'marte') ? texturaMarte() : (LOCAL.mundo === 'lua' ? texturaLua() : texturaTerra()), img = tex && tex.image;   /* r308 · o minimapa do mundo */
     if(img){
@@ -9981,7 +10338,7 @@ function localInfo(C, ms, vis){
   const el = {set innerHTML(v){ if(LOCAL._info !== v){ LOCAL._info = v; elI.innerHTML = v; } }};   /* r293 · só reescreve quando muda */
   const d = new Date(ms), la = LOCAL.lat, lo = LOCAL.lon;
   const rumo = ['N', 'NE', 'L', 'SE', 'S', 'SO', 'O', 'NO'][Math.round((((LOCAL.az % 360) + 360) % 360)/45) % 8];
-  const solTxt = C.sol.alt > 0 ? t('DIA') + ' · ' + t('SOL A') + ' ' + Math.round(C.sol.alt/D2R) + '°' : (C.sol.alt > -6*D2R ? t('CREPÚSCULO') : (C.sol.alt > -18*D2R ? t('CREPÚSCULO ASTRONÔMICO') : t('NOITE')));
+  const solTxt = C.sol.alt > 0 ? t('DIA') + ' · ' + t(C.exo ? 'ESTRELA A' : 'SOL A') + ' ' + Math.round(C.sol.alt/D2R) + '°' : (C.sol.alt > -6*D2R ? t('CREPÚSCULO') : (C.sol.alt > -18*D2R ? t('CREPÚSCULO ASTRONÔMICO') : t('NOITE')));
   el.innerHTML = 'LAT ' + Math.abs(la).toFixed(2) + '° ' + (la >= 0 ? 'N' : 'S') + ' · LON ' + Math.abs(lo).toFixed(2) + '° ' + (lo >= 0 ? t('L') : t('O'))
     + ' · ' + d.getUTCDate() + ' ' + MESES_N[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ' · ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0') + ' UTC<br>'
     + t('OLHANDO PARA') + ' ' + t(rumo) + ' · ' + Math.round(LOCAL.alt) + '° ' + t('ACIMA DO HORIZONTE') + ' · ' + solTxt + (C.lua && C.lua.ang > 0 ? ' · ' + t(C.lua.nome || 'LUA') + ' ' + Math.round(C.lua.ilum*100) + '%' : '') + ((LOCAL.mundo && LOCAL.mundo !== 'terra') ? ' · ' + t('HORÁRIO DA TERRA') : '')
@@ -9989,7 +10346,8 @@ function localInfo(C, ms, vis){
         + C.jup.luas.filter(q=>q.bits).map(q=>' · ' + q.nome + ' ' + t((q.bits & 1) ? 'COM A SOMBRA NO DISCO' : ((q.bits & 4) ? 'NA FRENTE DO DISCO' : ((q.bits & 2) ? 'NA SOMBRA DE JÚPITER' : 'ATRÁS DO DISCO')))).join('') : '')
     + ((LOCAL.met && LOCAL.met.taxa >= 1) ? ' · ' + t(LOCAL.met.nome) + ' ~' + Math.round(LOCAL.met.taxa) + ' ' + t('por hora') + (LOCAL.lapso ? ' · <b>' + t('1 S = 1 MIN') + '</b>' : '') : '')   /* r336 */
     + (LOCAL.segue === 'lua' ? ' · <b>' + t('LUNETA NA LUA') + '</b>' : '')   /* r338 */
-    + ((LOCAL.segue && LOCAL.segue !== 'jupiter' && C.lun) ? ' · <b>' + t('LUNETA EM') + ' ' + (ALLBODIES[C.lun.id] ? ALLBODIES[C.lun.id].name : '') + '</b> · ' + localLunetaEstado(C.lun).join(' · ') : '')   /* r335 */
+    + (LOCAL.segue === 'sol' ? ' · <b>' + t('LUNETA NO SOL') + '</b>' : '')   /* r344 */
+    + ((LOCAL.segue && LOCAL.segue !== 'jupiter' && LOCAL.segue !== 'sol' && C.lun) ? ' · <b>' + t('LUNETA EM') + ' ' + (ALLBODIES[C.lun.id] ? ALLBODIES[C.lun.id].name : '') + '</b> · ' + localLunetaEstado(C.lun).join(' · ') : '')   /* r335 */
     + (C.luas ? C.luas.filter(q=>q.alt > 0).map(q=>' · ' + q.nome + ' ' + Math.round(q.alt/D2R) + '°' + (q.ecl > 0.5 ? ' ' + t('NA SOMBRA') : '')).join('') : '')
     + (C.luas && C.luas.some(q=>q.trans) ? ' · <b>' + C.luas.find(q=>q.trans).nome + ' ' + t('PASSA NA FRENTE DO SOL') + '</b>' : '')
     + (C.lua.eclSolar ? ' · <b>' + t('ECLIPSE SOLAR') + ' ' + t(C.lua.eclSolar.toUpperCase()) + '</b>' : '') + (C.lua.eclLunar ? ' · <b>' + t('ECLIPSE LUNAR') + ' ' + t(C.lua.eclLunar.toUpperCase()) + '</b>' : '');
@@ -10956,9 +11314,10 @@ function exoTipo(spec, nome, teff, srad, smass){
   return {letra:L + (m[2] || ''), c:t0.c, m:+ms.toFixed(2), r:+r.toFixed(2), nome:t0.nome, medido:!!(srad && smass), teff};
 }
 function exoPlaneta(sid, host, tipo, q, k, orbit){
-  const R0 = q[2] !== null ? q[2] : (q[3] !== null ? (q[3] < 2 ? Math.pow(q[3], 0.3) : (q[3] < 130 ? 2.6*Math.pow(q[3]/10, 0.45) : 11)) : 1);
+  const R0 = exoRaioT(q);
   const T = q[5], P = q[4], ano = q[6], met = EXO.dados.met[q[7]];
-  const aUA = P ? Math.cbrt(tipo.m*Math.pow(P/365.25, 2)) : null;
+  const aMed = (q[8] !== null && q[8] !== undefined) ? q[8] : null;   /* r344 · o semi-eixo do arquivo, quando ele tem */
+  const aUA = aMed !== null ? aMed : (P ? Math.cbrt(tipo.m*Math.pow(P/365.25, 2)) : null);
   const temp = T !== null && T >= 180 && T <= 320, quente = T !== null && T > 320;
   const seed = +(3.7 + k*11.3 + (host.length % 7)).toFixed(2);
   let classe, visual, desig, hab = 0;
@@ -10980,10 +11339,11 @@ function exoPlaneta(sid, host, tipo, q, k, orbit){
   const quick = [['RAIO', q[2] !== null ? exoNum(q[2], 2) + ' R⊕' : '~' + exoNum(R0, 1) + ' R⊕ (' + t('pela massa') + ')']];
   if(q[3] !== null) quick.push(['MASSA', exoNum(q[3], 1) + ' M⊕']);
   if(P) quick.push(['PERÍODO', P < 2 ? exoNum(P*24, 1) + ' h' : exoNum(P, 2) + ' d']);
-  if(aUA) quick.push(['DISTÂNCIA DA ESTRELA', '~' + exoNum(aUA, aUA < 0.1 ? 3 : 2) + ' UA']);
+  if(aUA) quick.push(['DISTÂNCIA DA ESTRELA', (aMed !== null ? '' : '~') + exoNum(aUA, aUA < 0.1 ? 3 : 2) + ' UA']);
+  if(q[9]) quick.push(['EXCENTRICIDADE', exoNum(q[9], 2)]);
   if(T !== null) quick.push(['TEMP. DE EQUILÍBRIO', exoNum(T - 273, 0) + ' °C']);
   quick.push(['DESCOBERTA', (ano || '?') + ' · ' + t(met)]);
-  return {id:sid + '_' + k, name:q[1].toUpperCase(), desig:desig + ' · CONFIRMADO', kind:t(classe), hab, gbar:+(R0*1.2).toFixed(2), pop:'0', exo:true,
+  return {id:sid + '_' + k, name:q[1].toUpperCase(), desig:desig + ' · CONFIRMADO', kind:t(classe), hab, gbar:+(R0*1.2).toFixed(2), pop:'0', exo:true, _q:q,
     quick, sys:{orbit, size:+Math.max(0.28, Math.min(1.5, 0.22 + 0.17*Math.sqrt(R0))).toFixed(2), speed:+Math.max(0.6, Math.min(3, 6/orbit)).toFixed(2), angle:+((k*2.39996) % (Math.PI*2)).toFixed(3)},
     visual, sections:[{t:t('MEDIDO E ESTIMADO'), rows:[[t('Medido'), t('o que o arquivo tem: raio, massa, período, temperatura de equilíbrio, ano e método')],[t('Estimado'), t('a distância da estrela pela terceira lei de Kepler com a massa pelo tipo espectral; a cara do planeta pela classe de raio e temperatura; a órbita desenhada é comprimida')]]}],
     facts:[t(EXO_FATO[classe])]};
@@ -10992,7 +11352,7 @@ function exoSistema(i){
   const sid = 'exo_' + i; if(SYS[sid]) return sid;
   if(!EXO.pronto || !EXO.dados || !EXO.dados.h[i]) return null;
   const D = EXO.dados, h = D.h[i], host = h[0], tipo = exoTipo(h[6], host, h[7], h[8], h[9]);
-  const pls = D.p.filter(q=>q[0] === i).map(q=>({q, a:q[4] ? Math.cbrt(tipo.m*Math.pow(q[4]/365.25, 2)) : null}));
+  const pls = D.p.filter(q=>q[0] === i).map(q=>({q, a:(q[8] !== null && q[8] !== undefined) ? q[8] : (q[4] ? Math.cbrt(tipo.m*Math.pow(q[4]/365.25, 2)) : null)}));
   pls.sort((x, y)=>(x.a === null ? 1e9 : x.a) - (y.a === null ? 1e9 : y.a));
   const n = pls.length, com = pls.filter(x=>x.a !== null);
   const aMin = com.length ? com[0].a : 1, aMax = com.length ? com[com.length - 1].a : 1;
@@ -11046,7 +11406,7 @@ function exoAbreLink(k, v){
   exoGarante().then(()=>{
     const sid = exoSistema(i); if(!sid) return;
     gotoSystem(sid);
-    if(k === 'corpo' && ALLBODIES[v]) setTimeout(()=>{ if(ST.sys === sid) gotoFocus(v); }, 1900);
+    if(k === 'corpo' && ALLBODIES[v]) setTimeout(()=>{ if(ST.sys === sid) irAoCorpo(v); }, 1900);   /* r344 · no 1:1 o corpo abre dentro do mapa do sistema */
   }).catch(e=>showHint(t('EXOPLANETAS: NÃO CARREGOU') + ' · ' + e.message));
 }
 /* os contadores do atlas não contam o que foi gerado do censo */
@@ -11286,7 +11646,7 @@ function buildSystem(sysId, spin0){
   const S = SYS[sysId];
   /* r343 · a escala 1:1 vale no Sol e nos sistemas com tabela própria (ESCR_SIS). escrSol guarda o que é só de casa (o céu
      de verdade, a galáxia, a heliopausa, a Oort, a régua em disco); o resto do motor serve a qualquer sistema */
-  const cfgE = (typeof ESCR_SIS !== 'undefined' && ESCR_SIS[sysId]) || null;
+  const cfgE = (typeof escrCfg === 'function' && ESCR.on && escrCfg(sysId)) || null;   /* r344 · a tabela escrita à mão, ou a montada do censo */
   const escrAtivo = ESCR.on && (sysId === 'sol' || !!cfgE), escrSol = escrAtivo && sysId === 'sol', escrOutro = escrAtivo && !escrSol;
   const T_ER = escrOutro ? cfgE.real : ESCALA_REAL, T_EL = escrOutro ? cfgE.el : ESCALA_REAL_EL, T_T = escrOutro ? cfgE.T : ESCALA_REAL_T, T_ANC = escrOutro ? cfgE.anc : ESCALA_REAL_ANC;
   const T_NODO = escrOutro ? (cfgE.nodo || {}) : ESCALA_REAL_NODO, T_LONP = escrOutro ? (cfgE.lonperi || {}) : ESCALA_REAL_LONPERI, T_LUAS = escrOutro ? (cfgE.luas || {}) : ESCALA_REAL_LUAS;
@@ -11306,6 +11666,7 @@ function buildSystem(sysId, spin0){
 
   const starSizeEf = escrAtivo ? escrTam(escrOutro ? cfgE.raioKm : 696000) : S.starSize;
   const navesAng = [];   /* r283 · modelos simbólicos com tamanho angular no 1:1 (declarado no topo: TDZ) */
+  const graos = [], _grV = new THREE.Vector3();   /* r344 · corpos desenhados maiores que o real (declarado no topo: TDZ) */
   const star = makeBodyGroup(S.star, starSizeEf, 48);
   const starGlow = star.group.children.find(c=>c.isSprite) || null;
   scene.add(star.group);
@@ -11660,6 +12021,19 @@ function buildSystem(sysId, spin0){
     const pick = new THREE.Mesh(new THREE.SphereGeometry(Math.max(p.sys.size + (p.satOf?0.15:0.75), p.satOf?0.35:1.25), 8, 8),
       new THREE.MeshBasicMaterial({visible:false}));
     pick.position.set(obX, 0, obZ); pick.userData = {act:'focus', id:p.id, r:p.sys.size};
+    /* r344 · O ZOOM NOS CORPOS PEQUENOS (pedido dele, com o link do 2024 YR4: 'tem corpos tão pequeninos, eu queria poder
+       dar mais zoom neles'). No 1:1 o corpo pequeno é desenhado com um PISO de tamanho para não sumir (2 mil km de raio
+       nos planetas anões, 40 km nos asteroides, quatro milésimos do raio do dono nas luas), e o zoom parava a 4 mil km
+       de qualquer um: o YR4, de 60 metros, era um ponto de 9 px para sempre. Agora quem tem o tamanho de verdade na
+       tabela é um GRÃO: de longe segue no piso de sempre (nada muda no que já se via), e com a câmera chegando ele
+       encolhe até o tamanho real sem nunca ficar menor que GRAO_ANG de raio na tela; o piso do zoom, a chegada do
+       ENTRAR, o alvo do toque e o nome passam a valer pelo raio de verdade (rReal) */
+    let grP = null;
+    const ehNaveP = !!(p.sonda || p.satelite || p.foguete || p.nave);
+    if(escrAtivo && !ehNaveP && (T_ER[p.id] || T_EL[p.id])){ const dRp = T_ER[p.id] ? null : parseDia(p);   /* sem raio na tabela (Plutão, Éris, Sedna, os cometas), vale o diâmetro da ficha */
+      const rRp = (T_ER[p.id] ? T_ER[p.id][1] : (dRp && dRp.km ? dRp.km/2 : 0))/149597870*ESCR_UA; if(rRp > 0 && rRp < p.sys.size*0.98){ grP = {g:bg.group, rB:p.sys.size, rR:rRp, pk:pick, cur:p.sys.size}; graos.push(grP); pick.userData.rReal = rRp; } }
+    /* a nave é um modelo simbólico de tamanho angular (r283) que para de encolher a 1e-7 un: o zoom vai até ele */
+    if(escrAtivo && ehNaveP){ pick.userData.rReal = 6e-8; pick.userData.rG = 1e-7; pick.userData.nave = 1; }
     if(elip) elip.pick = pick;
     if(RSm){ const fR = {id:p.id, grupo:bg.group, pick, E:efemResumoE(RSm)}; fugasReais.push(fR); posFuga(fR, SIMT.data); }   /* r315 · o corpo na posição real da data */
     holder.add(pick); pickables.push(pick);
@@ -11674,7 +12048,8 @@ function buildSystem(sysId, spin0){
       escrOrb:(escrAtivo ? (p.orbita ? (p.orbita.peri+p.orbita.afel)/2 : p.sys.orbit) : 0),
       /* r156: perto do corpo o desvio passa a ser o TAMANHO DELE, senão o
          nome flutua longe demais (o piso fixo de 0.0015 era 2 raios da Terra) */
-      get:v=>{ gp.getWorldPosition(v); v.y += p.sys.size + (escrAtivo ? Math.min(0.4, Math.max(p.sys.size*0.35, CAM.dist*0.012)) : 0.55); }});
+      get:v=>{ gp.getWorldPosition(v); const szL = grP ? grP.cur : ((escrAtivo && ehNaveP) ? p.sys.size*gp.scale.x : p.sys.size);   /* r344 · o nome desce com o grão */
+        v.y += szL + (escrAtivo ? Math.min(0.4, Math.max(szL*0.35, CAM.dist*0.012)) : 0.55); }});
     labelDe[p.id] = labels[labels.length-1];
     objReg.push({id:p.id, cls, holder, pick, lbl:labels[labels.length-1],
       corpo:bg.group, sempreOculto:!!p.foguete,
@@ -11719,6 +12094,8 @@ function buildSystem(sysId, spin0){
           solLuz.push({mesh:mg2.mesh, grupo:mg2.group, mats:[mg2.mesh.material]});
         const mpk = new THREE.Mesh(new THREE.SphereGeometry(escrAtivo ? Math.max(0.012, mr*0.22) : 0.30, 6, 6), new THREE.MeshBasicMaterial({visible:false}));
         mpk.position.x = mr; mpk.userData = {act:'focus', id:m.id, r:ms};
+        let grM = null;   /* r344 · a lua miúda (Pan, Deimos, as pequenas de Plutão) também é um grão */
+        if(escrAtivo && luaKm(m.id)){ const dL2 = parseDia(m), rRm = dL2 ? dL2.km/2/149597870*ESCR_UA : 0; if(rRm > 0 && rRm < ms*0.98){ grM = {g:mg2.group, rB:ms, rR:rRm, pk:mpk, cur:ms}; graos.push(grM); mpk.userData.rReal = rRm; } }
         mh.add(mpk); pickables.push(mpk);
         /* período real da lua, lido da ficha: com 1 s = 1 dia, a Lua dá a
            volta em 27 s e Io em 1,8 s. Sem dado, fica o balé simbólico. */
@@ -11755,7 +12132,7 @@ function buildSystem(sysId, spin0){
         labels.push({el:makeLabel(m.name, 'faint mini', ()=>ACTION('focus', m.id)),
           /* r158: o piso fixo de 0.001 deixava o nome da Lua boiando bem
              acima dela (print dele); agora o desvio é do tamanho do corpo */
-          mini:true, lid:m.id, lidPai:p.id, escrMr:(escrAtivo ? mr : 0), get:v=>{ mgp.getWorldPosition(v); v.y += ms + (escrAtivo ? Math.min(0.2, Math.max(ms*0.35, CAM.dist*0.012)) : 0.28); }});
+          mini:true, lid:m.id, lidPai:p.id, escrMr:(escrAtivo ? mr : 0), get:v=>{ mgp.getWorldPosition(v); const szM = grM ? grM.cur : ms; v.y += szM + (escrAtivo ? Math.min(0.2, Math.max(szM*0.35, CAM.dist*0.012)) : 0.28); }});
         objReg.push({id:m.id, cls:'lua', holder:mh, pick:mpk, lbl:labels[labels.length-1], tails:[anelLua]});
         kidCount[p.id] = (kidCount[p.id]||0) + 1;
       });
@@ -11865,6 +12242,8 @@ function buildSystem(sysId, spin0){
         hPe.add(dot);
         const pick = new THREE.Mesh(new THREE.SphereGeometry(escrAtivo ? 0.35 : 1.0, 6, 6), new THREE.MeshBasicMaterial({visible:false}));
         pick.userData = {act:'focus', id:a.id, r:rAst};
+        let grA = null;   /* r344 · a pedra no tamanho de verdade quando a câmera chega */
+        if(escrAtivo){ const rRa = ESCALA_REAL_AST[a.id][1]/149597870*ESCR_UA; if(rRa > 0 && rRa < rAst*0.98){ grA = {g:dot, rB:rAst, rR:rRa, pk:pick, cur:rAst}; graos.push(grA); pick.userData.rReal = rRa; } }
         hPe.add(pick); pickables.push(pick);
         const eN = {th:0, a2:a2A, ex:exA, esp:-1, T:TA, warp:wF, grupo:dot, pick:pick, extras:[]};
         elipSalta(eN, eA.ma/360*TA + (SIM_HOJE - ELA_EP)/MS_ANO);
@@ -11881,8 +12260,9 @@ function buildSystem(sysId, spin0){
         hPe.add(linA);
         selReg.orbits.push({id:a.id, mat:linA.material, obj:linA, cls:clsA, c:estA.cor, o:estA.op});
         const lblA = {el:makeLabel(a.name, 'faint', ()=>ACTION('focus', a.id)),
+          lid:a.id,   /* r344 · a pedra escolhida fica com o nome no zoom fundo, como um planeta */
           escrOrb:(escrAtivo ? aW : 0),
-          get:v=>{ dot.getWorldPosition(v); v.y += escrAtivo ? Math.min(0.02, Math.max(rAst*1.4, CAM.dist*0.012)) : 0.5; }};   /* r330 · de perto o nome desce junto (0,02 un fixos são 300 mil km: na passagem do Apophis o nome saía da tela) */
+          get:v=>{ dot.getWorldPosition(v); v.y += escrAtivo ? Math.min(0.02, Math.max((grA ? grA.cur : rAst)*1.4, CAM.dist*0.012)) : 0.5; }};   /* r330 · de perto o nome desce junto (0,02 un fixos são 300 mil km: na passagem do Apophis o nome saía da tela) */
         labels.push(lblA);
   
         objReg.push({id:a.id, cls:clsA, holder:hNo, pick:pick, lbl:lblA});
@@ -12833,7 +13213,7 @@ function buildSystem(sysId, spin0){
     scene.add(fade(new THREE.Line(gR, new THREE.LineBasicMaterial({color:0x4a6b7a, transparent:true, opacity:0.4, depthWrite:false}))));
     labels.push({el:makeLabel(t('RUMO DO SOL') + ' · ' + String(cfgE.rumoSol).replace('.', LANG === 'en' ? '.' : ',') + ' ' + t('ANOS-LUZ') + ' ►', 'faint zona', ()=>showHint(t('DAQUI O SOL FICA NESTE RUMO: UM PLANETA EM CIMA DA LINHA ESTÁ EM TRÂNSITO, VISTO DA TERRA'))), escrOrb:xr, get:v=>v.set(xr, 0, 0)});
   }
-  return {kind:'system', scene, sceneCeu, eclLinha, aneisMira, labels, pickables, sel:selReg, objs:objReg, rastros, escr:escrAtivo, escrSol, escrK:KE, fundoR:0, liveGiro, peles, solLuz, sombras:sombraD, spinners, navesAng, ceuPicks, ceuAlvos, galCentro, galPolo, reguaAneis, hzRing, hzLbl, ceuLinhas, ceuLbls, ceuCruzDir, get ceuSelFn(){ return ceuSelFn; },
+  return {kind:'system', scene, sceneCeu, eclLinha, aneisMira, labels, pickables, sel:selReg, objs:objReg, rastros, escr:escrAtivo, escrSol, escrK:KE, fundoR:0, liveGiro, peles, solLuz, sombras:sombraD, spinners, navesAng, graos, ceuPicks, ceuAlvos, galCentro, galPolo, reguaAneis, hzRing, hzLbl, ceuLinhas, ceuLbls, ceuCruzDir, get ceuSelFn(){ return ceuSelFn; },
     zoomMini:camMaxDin*0.33,
     get spin(){ return spinAcc; },
     /* posiciona cada planeta em função dos anos decorridos (Kepler, Terra = 1 ano).
@@ -13018,6 +13398,17 @@ function buildSystem(sysId, spin0){
       /* escala real: os alvos de clique RESPIRAM com o zoom (longe: generosos;
          perto: justos). Com raio fixo a Terra engolia a Lua, e a câmera
          entrava DENTRO do alvo e o clique morria (bug que o Rodrigo achou) */
+      /* r344 · os GRÃOS: o raio desenhado é o real, com o piso de GRAO_ANG na tela e o teto do piso antigo. Fora de
+         mergulho e de troca de cena, que mexem na mesma escala (dim) */
+      if(escrAtivo && graos.length && !DIVE && !TRANSITO && !FADEIN){
+        for(const gr of graos){
+          gr.g.getWorldPosition(_grV);
+          const dG = (SEG_PK === gr.pk) ? CAM.dist : _grV.distanceTo(camera.position)/CAM.tele;   /* o corpo que a câmera segue mede pela distância do zoom (a câmera deste quadro ainda não andou) */
+          const rG = Math.min(gr.rB, Math.max(gr.rR, dG*GRAO_ANG)), sG = rG/gr.rB;
+          if(Math.abs(gr.g.scale.x - sG) > sG*1e-4) gr.g.scale.setScalar(sG);
+          gr.cur = rG; gr.pk.userData.rG = rG;
+        }
+      }
       if(escrAtivo){
         for(const pk of pickables){
           const g0 = (pk.geometry && pk.geometry.parameters) ? pk.geometry.parameters.radius : 0;
@@ -13026,7 +13417,7 @@ function buildSystem(sysId, spin0){
              base de lançamento) respira só até uma fração do raio do corpo: sem o teto ela ficava do mesmo tamanho na
              tela para sempre, maior que a Terra inteira no zoom out */
           if(pk.userData.fixo) continue;
-          let alvoR = Math.max((pk.userData.r || 0)*1.6, CAM.dist*0.035);
+          let alvoR = Math.max((pk.userData.rG || pk.userData.r || 0)*1.6, CAM.dist*0.035);   /* r344 · o alvo do grão é do tamanho que ele tem agora (com o raio do piso a câmera ficava dentro do alvo) */
           if(pk.userData.teto) alvoR = Math.min(alvoR, Math.max(pk.userData.teto, g0));
           pk.scale.setScalar(alvoR/g0);
         }
@@ -18015,7 +18406,7 @@ function vistaCamera(V){
      anéis de Saturno) voltava a milhões de km do corpo, com o giro certo e a distância errada */
   if(isFinite(V.dist) && V.dist > 0){
     let piso = CAM.min || 0;
-    if(ACT && ACT.kind === 'system' && ACT.escr){ const pkV = (V.corpo && typeof acharPick === 'function') ? acharPick(V.corpo) : null; piso = pkV ? (pkV.userData.r || 0.0002)*1.02 : Math.min(piso, 0.02); }
+    if(ACT && ACT.kind === 'system' && ACT.escr){ const pkV = (V.corpo && typeof acharPick === 'function') ? acharPick(V.corpo) : null; piso = pkV ? (pkV.userData.rReal || pkV.userData.r || 0.0002)*1.02 : Math.min(piso, 0.02); }
     CAM.dist = Math.min(CAM.max || V.dist, Math.max(piso, V.dist));
   }
   if(V.piv && V.piv.length === 3 && V.piv.every(x=>isFinite(x))) CAM.pivot.set(V.piv[0], V.piv[1], V.piv[2]);
@@ -18651,7 +19042,14 @@ function navRestore(s){
 function navBack(){ if(NAVH.i>0){ NAVH.i--; navRestore(NAVH.stack[NAVH.i]); } }
 function navFwd(){ if(NAVH.i<NAVH.stack.length-1){ NAVH.i++; navRestore(NAVH.stack[NAVH.i]); } }
 
+const ESCR_TENTOU = {};
 function gotoSystem(sysId, flavor, deCorpo, continuo){
+  /* r344 · sistema que o censo conhece, com a escala 1:1 ligada e o arquivo do censo ainda fora: ele desce primeiro, para a
+     cena já nascer nas medidas (uma tentativa só por sistema: sem rede, a cena cênica de sempre) */
+  if(ESCR.on && !deCorpo && !continuo && typeof escrPode === 'function' && escrPode(sysId) && ESCR_SIS[sysId] === undefined && typeof EXO !== 'undefined' && !EXO.pronto && !ESCR_TENTOU[sysId]){
+    ESCR_TENTOU[sysId] = 1; const segueG = ()=>gotoSystem(sysId, flavor, deCorpo, continuo);
+    escrPrepara(sysId).then(segueG, segueG); return;
+  }
   const troca = ()=>{
     const spin = (deCorpo && ACT && ACT.kind==='focus') ? ACT.spin : 0;
     ST.level='system'; ST.sys=sysId; ST.body=null; ST.mapCard=null;
@@ -18659,7 +19057,7 @@ function gotoSystem(sysId, flavor, deCorpo, continuo){
     swapScene(buildSystem(sysId, spin), !!deCorpo || !!continuo);
     if(deCorpo) riseFrom(deCorpo);
     uiSync(); pushNav(); syncHash();
-    if(!deCorpo) showHint(SYS[sysId].hint);
+    if(!deCorpo){ const cfgH = (ESCR.on && typeof escrCfg === 'function' && sysId !== 'sol') ? escrCfg(sysId) : null; showHint((cfgH && ACT && ACT.escr) ? cfgH.hint : SYS[sysId].hint); }   /* r344 · na cena 1:1 o aviso é o das medidas (o do censo dizia ÓRBITAS COMPRIMIDAS) */
   };
   if(deCorpo || continuo) blinkSwap(troca);
   else fadeSwap(flavor || ('TRAVANDO ROTA · '+SYS[sysId].name), troca);
@@ -18894,6 +19292,9 @@ function aproximarNoMapa(id){
   const alvo = new THREE.Vector3();
   pk.getWorldPosition(alvo);
   const r = pk.userData.r || 0.001;
+  /* r344 · a chegada é a 7,5 raios DE VERDADE. O voo de sempre para a 6 mil km (a distância encolhe em linha reta, e
+     até lá o corpo fica à vista o caminho inteiro); o resto, até o corpo pequeno, é um deslize em escala de zoom */
+  const rCheg = (pk.userData.rReal || r)*7.5, dVoo = Math.max(rCheg, 0.0006);
   ST.mapCard = {type:'body', id, act:'focus', t:performance.now(), entrou:true};   /* r283 · entrou: a trava pode seguir um satélite */
   markVisited(id);
   pushNav();   /* r277 · o corpo entra no registro « » */
@@ -18902,8 +19303,9 @@ function aproximarNoMapa(id){
     /* r162 · a chegada era colada demais (ele pediu uns três níveis de zoom
        para fora): 2,6 raios enchia a tela, 7,5 deixa o corpo inteiro com folga
        e ainda sobra caminho até o piso de 1,45 raios */
-    t:{yaw:CAM.yaw, pitch:Math.max(-0.6, Math.min(0.6, CAM.pitch*0.5)), dist:Math.max(r*7.5, 0.0006)},
-    p0:CAM.pivot.clone(), p1:alvo.clone(), segue:id};
+    t:{yaw:CAM.yaw, pitch:Math.max(-0.6, Math.min(0.6, CAM.pitch*0.5)), dist:dVoo},
+    p0:CAM.pivot.clone(), p1:alvo.clone(), segue:id,
+    done:(rCheg < dVoo*0.98) ? ()=>{ if(ST.mapCard && ST.mapCard.id === id && ACT && ACT.escr) ZOOM = {d1:rCheg, k:3.5}; } : null};
   uiSync();
   syncHash();   /* o corpo escolhido entra no endereço também no voo (r174) */
   showHint('APROXIMANDO DE ' + (b ? b.name : '') + ' · O ZOOM CONTINUA LIVRE DAQUI');
@@ -18939,6 +19341,7 @@ function enterTarget(act, id){
     flyThen(id, ()=>gotoFocus(id));
   }
   else if(act==='starsys'){
+    if(ESCR.on && typeof escrPrepara === 'function') escrPrepara(id);   /* r344 · o censo desce durante o voo, para a cena de chegada nascer no 1:1 */
     /* r313 · uma estrela do censo: o sistema é montado agora e a viagem é a mesma dos sistemas do atlas */
     if(/^exo_\d+$/.test(id) && typeof exoSistema === 'function'){
       const iE = parseInt(id.slice(4), 10);
@@ -19190,7 +19593,8 @@ function reguaBarra(){
     if(redondo >= 1e6) txt = fmtNum(+(redondo/1e6).toFixed(2)) + t(' MILHÕES DE ANOS-LUZ · ') + fmtNum(+(pc/1e6).toFixed(2)) + ' Mpc';
     else if(redondo >= 1000) txt = fmtNum(redondo/1000) + t(' MIL ANOS-LUZ · ') + fmtNum(+(pc/1000).toFixed(1)) + ' kpc';
     else txt = fmtNum(redondo) + (redondo === 1 ? t(' ANO-LUZ') : t(' ANOS-LUZ')) + ' · ' + fmtNum(+pc.toFixed(1)) + ' pc';
-  } else txt = fmtNum(redondo) + (emUAagora ? (redondo === 1 ? t(' UNIDADE ASTRONÔMICA') : ' UA') : t(' KM'));   /* r291 · a régua traduz */
+  } else if(!emUAagora && redondo < 1) txt = fmtNum(Math.round(redondo*1000)) + ' M';   /* r344 · colado numa pedra a barra conta em metros */
+  else txt = fmtNum(redondo) + (emUAagora ? (redondo === 1 ? t(' UNIDADE ASTRONÔMICA') : ' UA') : t(' KM'));   /* r291 · a régua traduz */
   if(REGUA._txt !== txt){ REGUA._txt = txt; $('#rbtxt').textContent = txt; }
 }
 function fmtNum(v){
@@ -20896,7 +21300,8 @@ function cardRender(){
   /* ENTRAR agora mora no TOPO do card, como o Rodrigo pediu */
   if(navRot && !mob) h += '<button class="xbtn primary" id="navgo">'+navRot+'</button>';
   { const bT = (cur.type==='body') ? cur.b : ((cur.navKind==='body' && ALLBODIES[cur.navId]) ? ALLBODIES[cur.navId] : null);
-    if(bT && LOCAL_MUNDOS[bT.id] && ACT && (ACT.kind === 'system' || ACT.kind === 'focus') && ST.sys === 'sol') h += '<button class="xbtn" id="btnlocal" data-mundo="' + bT.id + '">'+t(bT.id === 'terra' ? (LOCAL.sel ? '✕ CANCELAR A ESCOLHA DO LUGAR' : '◎ ABRIR O PLANETÁRIO') : (bT.id === 'marte' ? '◎ O CÉU VISTO DE MARTE' : '◎ O CÉU VISTO DA LUA'))+'</button>'; }   /* r287; r308 · Marte e a Lua */
+    if(bT && LOCAL_MUNDOS[bT.id] && LOCAL_MUNDOS[bT.id].exo && ACT && (ACT.kind === 'system' || ACT.kind === 'focus')) h += '<button class="xbtn" id="btnlocal" data-mundo="' + bT.id + '">' + t('◎ O CÉU VISTO DE') + ' ' + esc(bT.name) + '</button>';   /* r344 · o céu de outro sol */
+    else if(bT && LOCAL_MUNDOS[bT.id] && ACT && (ACT.kind === 'system' || ACT.kind === 'focus') && ST.sys === 'sol') h += '<button class="xbtn" id="btnlocal" data-mundo="' + bT.id + '">'+t(bT.id === 'terra' ? (LOCAL.sel ? '✕ CANCELAR A ESCOLHA DO LUGAR' : '◎ ABRIR O PLANETÁRIO') : (bT.id === 'marte' ? '◎ O CÉU VISTO DE MARTE' : '◎ O CÉU VISTO DA LUA'))+'</button>'; }   /* r287; r308 · Marte e a Lua */
   { const bHab = (cur.type==='body') ? cur.b : ((cur.navKind==='body' && ALLBODIES[cur.navId]) ? ALLBODIES[cur.navId] : null);
     if(bHab && bHab.visual && MODEMAP[bHab.visual.mode] === 4)
       h += '<button class="xbtn" id="btnhab">'+t('◉ MUNDOS HABITÁVEIS LADO A LADO')+'</button>';
@@ -21231,6 +21636,13 @@ function uiSync(){
 }
 let SELFX = null, SIMCLK_T = 0;
 const SEGV = new THREE.Vector3();   /* alvo da trava de centro no mapa */
+/* r344 · a trava de centro CARREGA o corpo: o pivô ia atrás dele por aproximação (uns 0,2 s de atraso), e o corpo só
+   andava DEPOIS, no ACT.update do mesmo quadro. Num planeta visto de longe não se nota; a 200 metros de uma pedra que
+   anda 12 km por segundo ela nem aparecia na tela (e com o relógio acelerado a própria Terra travada ficava para trás).
+   Agora o que o corpo andou no quadro é somado ao pivô depois do update: a aproximação só cuida do desvio que sobra */
+let SEG_PK = null;
+const SEG_A = new THREE.Vector3();
+const GRAO_ANG = 0.012;   /* o raio mínimo de um grão na tela, em radianos (uns 10 px) */
 /* aplica o filtro de objetos: some com corpo, rótulo, rota e cauda */
 /* pulso de camada: ao ligar um filtro de linha, a camada recém-ligada brilha
    por um segundo, para o olho achar o que acabou de nascer (vale no celular) */
@@ -21521,7 +21933,7 @@ function zoomPasso(dt){
   if(CAMTW || DIVE){ ZOOM = null; return; }
   const l1 = Math.log(Math.max(1e-12, ZOOM.d1));
   const l0 = Math.log(Math.max(1e-12, CAM.dist));
-  const l = l0 + (l1 - l0)*(1 - Math.exp(-Math.min(0.1, dt)*18));
+  const l = l0 + (l1 - l0)*(1 - Math.exp(-Math.min(0.1, dt)*(ZOOM.k || 18)));   /* r344 · k: o deslize longo (o salto do vazio) vai mais devagar */
   CAM.dist = Math.exp(l);
   if(Math.abs(l1 - l) < 0.003){ CAM.dist = ZOOM.d1; ZOOM = null; }
 }
@@ -21595,9 +22007,22 @@ function dolly(f){
       /* r157: dá para chegar bem mais perto (era 3,2 raios, agora 1,45): o
          contínuo para dentro precisa do corpo enchendo a tela */
       const ladrPerto = LADR.on && LADR.grupo && LADR.grupo.children.length && pkSel && (LADR_CORPOS[ST.mapCard.id] || tipoSel === 'satlive' || tipoSel === 'sismo' || tipoSel === 'lanc');   /* r295 · com os ladrilhos na tela o zoom desce a 1,02 raios (~130 km) */
-      minEf = (pkSel && pkSel.userData.r) ? Math.max(ladrPerto ? 0.00003 : 0.0004, pkSel.userData.r*(ladrPerto ? 1.02 : 1.45)) : ((tipoSel && tipoSel !== 'body' && tipoSel !== 'satlive' && tipoSel !== 'sismo' && tipoSel !== 'lanc') ? Math.min(0.02, CAM.dist) : 0.02);   /* r291 · CAM.min é 14 un no Sol: a ficha do céu travava o zoom a 1 UA */
+      /* r344 · o piso é o do corpo: 1,45 raio DE VERDADE (o piso fixo de 0,0004 un parava a 4 mil km de qualquer
+         corpo com menos de 2.750 km de raio: a Lua, todas as luas, os asteroides) */
+      const uSel = pkSel ? pkSel.userData : null;
+      const naveSolta = !!(uSel && uSel.nave && !(ST.mapCard && ST.mapCard.entrou));   /* a nave só com a câmera NELA (sem o ENTRAR o pivô fica na Terra) */
+      const rSel = uSel ? ((naveSolta ? 0 : uSel.rReal) || uSel.r || 0) : 0;
+      minEf = rSel ? Math.max(ladrPerto ? 0.00003 : (naveSolta ? 0.0004 : 0), rSel*(ladrPerto ? 1.02 : 1.45)) : ((tipoSel && tipoSel !== 'body' && tipoSel !== 'satlive' && tipoSel !== 'sismo' && tipoSel !== 'lanc') ? Math.min(0.02, CAM.dist) : 0.02);   /* r291 · CAM.min é 14 un no Sol: a ficha do céu travava o zoom a 1 UA */
       if(ST.mapCard && ST.mapCard.type === 'satlive' && ST.mapCard.entrou) minEf = 0.00009;   /* r277 · no satélite o zoom vai até o desenho (como nas missões); r290 · só com a câmera NELE (com o pivô na Terra o zoom entrava no planeta) */
       if(pkSel && pkSel.userData.vivo && ST.mapCard && ST.mapCard.entrou) minEf = 0.00009;   /* r280 · a ISS pelo card de sempre também (o alvo vivo travava o zoom a 4 mil km); r290 · só depois do ENTRAR */
+      /* r344 · O VAZIO SE ATRAVESSA SOZINHO: entre o piso de desenho e o tamanho real o grão é um ponto que não muda
+         (do YR4 são mil vezes de zoom sem nada acontecer na tela). Girar para dentro nessa faixa leva direto a 7,5
+         raios do corpo, e girar para fora, saindo de perto, devolve ao ponto em que o desenho de sempre recomeça */
+      if(uSel && uSel.rReal && !naveSolta && uSel.r > uSel.rReal*4 && ST.mapCard && ST.mapCard.type === 'body'){
+        const gIn = uSel.nave ? 2.9e-5 : uSel.rReal/GRAO_ANG, gOut = uSel.nave ? 0.0004 : uSel.r/GRAO_ANG;
+        if(f < 1 && alvo < gOut && base > gIn*1.001){ ZOOM = {d1:uSel.rReal*7.5, k:3.5}; ZLIM.over = 0; return; }
+        if(f > 1 && base <= gIn*1.001 && alvo > gIn){ ZOOM = {d1:gOut*1.15, k:3.5}; ZLIM.over = 0; return; }
+      }
     } else if(ST.mapCard) minEf = Math.min(CAM.min, 4.2);
   }
   ZOOM = {d1:clamp(alvo, minEf, CAM.max)};
@@ -21966,7 +22391,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r343';
+const BUILD = 'r344';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -22040,6 +22465,11 @@ resize();
       setTimeout(()=>TUT.v.add('boasvindas'), 0);   /* quem chega por um link de vista não leva tutorial na cara. O setTimeout é obrigatório: TUT é const MAIS ABAIXO neste mesmo bloco, e chamar aqui derruba o boot inteiro por TDZ (o tombo do r232 e do r291, pego de novo pela sonda) */
       setTimeout(()=>vistaCamera(V), 260);
     } else swapScene(buildSystem('sol'));
+  } else if(ESCR.on && typeof escrPode === 'function' && !trajLink && ((k==='sistema' && SYS[v] && escrPode(v) && ESCR_SIS[v] === undefined) || (k==='corpo' && ALLBODIES[v] && escrPode(ALLBODIES[v]._sys) && ESCR_SIS[ALLBODIES[v]._sys] === undefined))){
+    /* r344 · sistema do atlas que o censo conhece, no 1:1: o mapa de casa embaixo, o censo desce e a cena dele abre nas medidas */
+    ST.sys='sol'; swapScene(buildSystem('sol'));
+    const vA = v, kA = k, sA = k === 'sistema' ? v : ALLBODIES[v]._sys;
+    setTimeout(()=>{ TUT.v.add('boasvindas'); gotoSystem(sA); if(kA === 'corpo') quandoCena(()=>ACT && ACT.kind === 'system' && ST.sys === sA && !FADEIN, ()=>irAoCorpo(vA)); }, 900);
   } else if(k==='corpo' && ALLBODIES[v]){
     /* r188 · na ESCALA 1:1 o corpo abre DENTRO do mapa único, voando até ele:
        o link caindo na cena de foco era o que dava as 'partes de transição'
@@ -22633,6 +23063,7 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'30 DEZ 2026', l:"No mapa 1:1 o zoom parava a 4 mil km de qualquer corpo pequeno, e uma pedra de 60 metros como o 2024 YR4 nunca passava de um ponto. Agora o zoom chega até eles, no tamanho de verdade: luas miúdas, asteroides, núcleos de cometa e as naves enchem a tela. E o corpo escolhido fica parado no centro, mesmo com o relógio acelerado."},
   {d:'30 DEZ 2026', l:"Na agenda do planetário, um lugar a poucos quilômetros da faixa de um eclipse total (Madri, em 12 de agosto de 2026) saía como eclipse total; agora só quem fica dentro da faixa. E durante um eclipse do Sol o nome da Lua caía em cima do nome do Sol."},
   {d:'28 DEZ 2026', l:"Trocar para a escala 1:1 de dentro de outro sistema (no centro da galáxia, por exemplo) só virava a chave, e a tela continuava igual. Agora o mapa 1:1 abre no lugar em que aquele sistema fica, com a ficha dele e o ENTRAR; de um sistema que o mapa não tem, abre em casa."},
   {d:'28 DEZ 2026', l:"No celular, Vênus, Mercúrio, as luas e os mundos de outros sistemas apareciam pretos no modo desenho: uma sombra de raio zero ficava ligada neles. Voltaram a ter luz."},
@@ -22669,6 +23100,11 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r344', d:'30 DEZ 2026', t:"O CÉU VISTO DE OUTRO SOL, A ESCALA 1:1 EM MILHARES DE SISTEMAS E O MAPA DOS TRÂNSITOS", ls:[
+    "O planetário abre em outros sóis. Dos sete planetas de TRAPPIST-1 e dos dois de Proxima dá para ver o céu de lá: as constelações quase iguais, com as estrelas vizinhas fora do lugar; o Sol como mais uma estrela (em Cassiopeia, visto de Proxima); a estrela de lá, vermelha e parada no céu; e, em TRAPPIST-1, os planetas vizinhos passando como discos do tamanho da nossa Lua, com fases. Na ficha de cada um desses planetas, O CÉU VISTO DE. O botão abaixo abre o de TRAPPIST-1e.",
+    "A escala 1:1 vale agora para os sistemas do censo de exoplanetas, quase 5 mil estrelas: os planetas no tamanho e na distância medidos, e no lugar certo da órbita quando o trânsito foi medido. Entre num sistema (51 Pegasi, Kepler-452, HD 80606 ou qualquer estrela do censo) e toque no botão de modo, ao lado do nome.",
+    "Os trânsitos de Mercúrio e de Vênus ganharam MAPA, como os eclipses: de onde se vê, a hora em cada lugar, e o planetário daquele lugar com a luneta no Sol e o planeta passando na frente. Estão nos eventos, no filtro TRÂNSITOS, de 2003 até os de Vênus de 2117 e 2125."],
+   ver:()=>{ if(typeof localAbrirPara === 'function') localAbrirPara('t1e', true); }},
   {b:'r343', d:'30 DEZ 2026', t:"O MAPA DE CADA ECLIPSE, TRAPPIST-1 E ALPHA CENTAURI NA ESCALA 1:1 E OS GRANDES COMETAS NO CÉU", ls:[
     "Cada eclipse ganhou um MAPA: a faixa por onde a sombra da Lua passa na Terra, a mancha onde ele é parcial e a hora em qualquer lugar que você tocar. Abra pelos eventos (o filtro ECLIPSES agora lista todos, de 2024 a 2039) ou pela agenda do planetário. Do mapa dá para ver a sombra atravessar o globo, ou abrir o planetário naquele lugar: na totalidade o céu escurece e os planetas aparecem. O botão abaixo abre o mapa do próximo eclipse do Sol.",
     "A escala 1:1 entrou em dois sistemas além do nosso. Em TRAPPIST-1 os sete planetas estão no tamanho, na distância e na posição de verdade (a dos trânsitos medidos), e o sistema inteiro cabe dentro da órbita de Mercúrio. Em Alpha Centauri, A e B seguem a órbita de 80 anos e Proxima fica onde fica: 700 vezes mais longe. Entre num dos dois e toque no botão de modo, ao lado do nome.",
@@ -22906,13 +23342,11 @@ const EVENTOS = [
   {t:'EUROPA CLIPPER PASSA PELA TERRA · a catapulta para Júpiter', d:'2026-12-03T20:13:00Z', g:'marco', c:'clipper'},
   {t:'ECLIPSE TOTAL DA LUA', d:'2028-12-31T16:52:00Z', g:'eclipse', ap:1},
   {t:'ECLIPSE TOTAL DA LUA', d:'2029-06-26T03:22:00Z', g:'eclipse', ap:1},
-  {t:'TRÂNSITO DE MERCÚRIO', d:'2032-11-13T08:54:00Z', g:'transito'},
   /* r335 · as duas sombras TRIPLAS em Júpiter até 2032 (a anterior foi em 24 JAN 2015). d é o começo do trecho com as
      três, visto da Terra; ver é o meio dele na hora de lá (menos a luz), para onde o relógio vai. Moram no grupo PLANETAS:
      o grupo jup é o da lista calculada na hora, que não entra em TODOS (são dezenas por semana) */
   {t:'TRÊS SOMBRAS EM JÚPITER · Io, Ganimedes e Calisto ao mesmo tempo, por mais de duas horas', d:'2032-03-20T10:50:00Z', g:'planetas', c:'jupiter', ver:'2032-03-20T11:12:00Z', tau:46, dupla:1},
   {t:'TRÊS SOMBRAS EM JÚPITER · Io, Europa e Calisto, com Júpiter baixo no crepúsculo', d:'2032-12-30T09:44:00Z', g:'planetas', c:'jupiter', ver:'2032-12-30T09:35:00Z', tau:49, dupla:1},
-  {t:'TRÂNSITO DE MERCÚRIO', d:'2039-11-07T08:46:00Z', g:'transito', ap:1},
   {t:'OPOSIÇÃO DE MARTE · o melhor Marte do céu', d:'2027-02-19T12:00:00Z', g:'planetas', ap:1},
   {t:'OPOSIÇÃO DE MARTE', d:'2029-03-25T12:00:00Z', g:'planetas', ap:1},
   {t:'OPOSIÇÃO DE JÚPITER', d:'2027-02-11T12:00:00Z', g:'planetas', ap:1},
@@ -22955,6 +23389,8 @@ function apsideISO(afelio, ano){
   const jde = 2451547.507 + 365.2596358*k + 0.0000000156*k*k;
   return new Date((jde - 2440587.5)*86400000).toISOString().replace(/\.\d+Z$/, 'Z');
 }
+/* r344 · os trânsitos de Mercúrio e de Vênus saem da tabela do JPL (TRANSITOS), com a hora do máximo visto do centro da Terra */
+if(typeof TRANSITOS !== 'undefined') TRANSITOS.forEach(Tq=>EVENTOS.push({t:Tq.p === 'venus' ? 'TRÂNSITO DE VÊNUS' : 'TRÂNSITO DE MERCÚRIO', d:new Date(Math.round((Tq.t0 + Tq.c[1])/60000)*60000).toISOString().replace(/\.\d+Z$/, 'Z'), g:'transito'}));
 /* as estações e os extremos da órbita da Terra, ano a ano em volta de agora */
 {
   const a0 = new Date().getFullYear();
@@ -23080,8 +23516,8 @@ function evtRender(){
   { const nt = $('#evtnota'); if(nt){ const txt = (ehJup && JUPL.nota) ? JUPL.nota : (EVTF.tag === 'conj' ? t('A distância é a vista do centro da Terra, em UTC; a Lua pode ficar até um grau diferente conforme o lugar. Escolher uma abre o planetário na melhor hora do seu lugar.') : EVTF.tag === 'eclipse' ? t('Todos os eclipses do Sol e da Lua de 2024 a 2039, calculados pelo app (os penumbrais da Lua ficam de fora). O botão MAPA mostra por onde a sombra passa e a hora em cada lugar.') : t('Escolher um evento leva o relógio do sistema para o instante dele. Datas com ·aprox são aproximadas.')); if(nt.innerHTML !== txt) nt.innerHTML = txt; } }
   const el = $('#evtlista');
   if(!lista.length){ el.innerHTML = '<div class="evvazio">' + ((EVTF.tag === 'lanc' && !LANC.pronto) ? t(LANC.erro ? 'OS LANÇAMENTOS NÃO CARREGARAM.' : 'BUSCANDO OS PRÓXIMOS LANÇAMENTOS...') : t('NADA ENCONTRADO COM ESSES FILTROS.')) + '</div>'; return; }
-  el.innerHTML = lista.map(ev=>(ev.g === 'eclipse' ? '<div class="evrow">' : '') + '<button class="evx' + (evtData(ev) < agora ? ' past' : '') + (ev.dupla ? ' dup' : '') + '" data-evt="' + ev.d + '" data-g="' + ev.g + '"' + (ev.c ? ' data-corpo="' + ev.c + '"' : '') + (ev.li !== undefined ? ' data-lanc="' + ev.li + '"' : '') + (ev.conj ? ' data-conj="' + ev.conj + '"' : '') + (ev.ver ? ' data-ver="' + ev.ver + '" data-tau="' + ev.tau + '"' : '') + '>'
-    + '<span class="evd">' + evtRotuloData(ev) + (evtData(ev) < agora ? '<i class="evpast">' + t(' · JÁ PASSOU') + '</i>' : '') + '</span>' + esc(t(ev.t)) + '</button>' + (ev.g === 'eclipse' ? '<button class="evmapa" data-eclmapa="' + ev.d + '">' + t('◐ MAPA') + '</button></div>' : '')).join('');   /* r290 · os eventos traduzem; r343 · o MAPA de cada eclipse */
+  el.innerHTML = lista.map(ev=>((ev.g === 'eclipse' || ev.g === 'transito') ? '<div class="evrow">' : '') + '<button class="evx' + (evtData(ev) < agora ? ' past' : '') + (ev.dupla ? ' dup' : '') + '" data-evt="' + ev.d + '" data-g="' + ev.g + '"' + (ev.c ? ' data-corpo="' + ev.c + '"' : '') + (ev.li !== undefined ? ' data-lanc="' + ev.li + '"' : '') + (ev.conj ? ' data-conj="' + ev.conj + '"' : '') + (ev.ver ? ' data-ver="' + ev.ver + '" data-tau="' + ev.tau + '"' : '') + '>'
+    + '<span class="evd">' + evtRotuloData(ev) + (evtData(ev) < agora ? '<i class="evpast">' + t(' · JÁ PASSOU') + '</i>' : '') + '</span>' + esc(t(ev.t)) + '</button>' + ((ev.g === 'eclipse' || ev.g === 'transito') ? '<button class="evmapa" data-eclmapa="' + ev.d + '">' + t('◐ MAPA') + '</button></div>' : '')).join('');   /* r290 · os eventos traduzem; r343 · o MAPA de cada eclipse */
 }
 function evtChips(){
   $('#evttags').innerHTML = EVT_TAGS.map(tg=>'<button data-tag="' + tg[0] + '"' + (EVTF.tag === tg[0] ? ' class="on"' : '') + '>' + t(tg[1]) + '</button>').join('');
@@ -23144,6 +23580,7 @@ $('#localvista').addEventListener('click', ()=>{
   else showHint(url);
 });
 $('#localnoite').addEventListener('click', ()=>{
+  if(LOCAL_MUNDOS[LOCAL.mundo] && LOCAL_MUNDOS[LOCAL.mundo].exo){ showHint(t('AQUI O CÉU NÃO GIRA: A ESTRELA FICA PARADA E SÓ OS PLANETAS VIZINHOS PASSAM · TROQUE DE LUGAR NO MAPA')); return; }   /* r344 */
   if(LOCAL.mundo === 'terra') localNuvemBusca();
   localNoiteCard();
   if(typeof tutInicia === 'function') tutInicia('noite', [{tx:'<b>HOJE À NOITE:</b> a lista do que vale a pena olhar deste lugar nas próximas horas, do mais alto no céu para o mais baixo. A barrinha mostra quanto o céu deve ficar limpo hora a hora (barra alta = mais limpo), e o <b>► VER NO CÉU</b> leva o relógio ao melhor momento e vira o olhar para o astro. Os horários são os do lugar, não os seus.'}]);
@@ -23357,19 +23794,29 @@ function trocaEscala(){
   if(!ESCR.on) VOOLONGE = null;
   cfgSync();
   syncHash();
-  if(sisFora && ESCR_SIS[sisFora]){
-    /* r343 · este sistema tem cena 1:1 própria: o botão troca a cena DELE, como no Sol. Com um corpo na ficha (ou de dentro
-       de um planeta), o mapa novo já voa até ele */
+  /* r344 · a cena 1:1 do próprio sistema: a tabela escrita à mão (TRAPPIST-1, Alpha Centauri) ou a do censo, que pode
+     precisar de buscar o arquivo antes */
+  const comCena = ()=>{
     DE11 = null; if(TOUR.on) tourStop();
     const corpoF = vinhaDe === 'focus' ? ST.body : ((ST.mapCard && ST.mapCard.type === 'body' && ST.mapCard.entrou) ? ST.mapCard.id : null);
+    const cfgS = escrCfg(sisFora);
     gotoSystem(sisFora, ESCR.on ? t('ESCALA 1:1 · AS MEDIDAS DE VERDADE') : t('ESCALA CÊNICA · DE VOLTA AO MAPA'));
     quandoCena(()=>ACT && ACT.kind === 'system' && ST.sys === sisFora && !!ACT.escr === ESCR.on, ()=>{
       if(ESCR.on && corpoF && acharPick(corpoF)) irAoCorpo(corpoF);
-      showHint(ESCR.on ? ESCR_SIS[sisFora].hint : 'ESCALA CÊNICA RESTAURADA');
+      showHint(ESCR.on ? cfgS.hint : 'ESCALA CÊNICA RESTAURADA');
     });
-    return;
+  };
+  if(sisFora && escrPode(sisFora)){
+    if(ESCR_SIS[sisFora] || (typeof EXO !== 'undefined' && EXO.pronto)){ if(escrCfg(sisFora)){ comCena(); return; } }
+    else if(ESCR.on){
+      showHint(t('ESCALA 1:1 · BUSCANDO AS MEDIDAS DO CENSO'));
+      const depois = ()=>{ if(!ESCR.on || ST.sys !== sisFora) return; if(escrCfg(sisFora)) comCena(); else semCena(); };
+      escrPrepara(sisFora).then(depois, depois);
+      return;
+    }
   }
-  if(sisFora){
+  if(sisFora){ semCena(); return; }
+  function semCena(){
     DE11 = null;
     if(!ESCR.on){ showHint('MAPA CÊNICO · ESTE SISTEMA É DESENHADO NOS DOIS MODOS'); return; }
     if(TOUR.on) tourStop();
@@ -24170,6 +24617,7 @@ function loop(){
     const est = estacaoDoAno(SIMT.data);
     for(const m of ANIM_MATS) if(m.uniforms && m.uniforms.uEst) m.uniforms.uEst.value = est;
   }
+  SEG_PK = null;
   if(CAMTW){
     const k = Math.min(1, (now-CAMTW.t0)/CAMTW.ms), e = easeIO(k);
     CAM.yaw   = CAMTW.f.yaw   + (CAMTW.t.yaw  -CAMTW.f.yaw  )*e;
@@ -24180,7 +24628,7 @@ function loop(){
     if(CAMTW.p1){
       if(CAMTW.segue && ACT && ACT.pickables){
         const pk2 = ACT.pickables.find(x=>x.userData && x.userData.id === CAMTW.segue);
-        if(pk2) pk2.getWorldPosition(CAMTW.p1);
+        if(pk2){ pk2.getWorldPosition(CAMTW.p1); SEG_PK = pk2; SEG_A.copy(CAMTW.p1); }
       }
       CAM.pivot.lerpVectors(CAMTW.p0, CAMTW.p1, e);
     }
@@ -24287,7 +24735,7 @@ function loop(){
       /* r277 · com um satélite na ficha a trava segue O SATÉLITE (como qualquer corpo escolhido, pedido dele) */
       if(ST.mapCard.type === 'satlive' && ST.mapCard.entrou && typeof SATV !== 'undefined' && SATV.foco && SATV.focoAnc){ SATV.focoAnc.getWorldPosition(SEGV); CAM.pivot.lerp(SEGV, Math.min(1, dt*5.2)); }
       else { const pk = ACT.pickables.find(x=>x.userData.id===(naTerra ? 'terra' : ST.mapCard.id));
-      if(pk){ pk.getWorldPosition(SEGV); CAM.pivot.lerp(SEGV, Math.min(1, dt*5.2)); } }
+      if(pk){ pk.getWorldPosition(SEGV); SEG_PK = pk; SEG_A.copy(SEGV); CAM.pivot.lerp(SEGV, Math.min(1, dt*5.2)); } }
     } else if(ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === 'vialactea'
               && ACT.galCentro && ACT.escr){
       /* r194 · o CENTRO DA GALÁXIA é um ponto FIXO da cena (nada do runaway
@@ -24297,7 +24745,7 @@ function loop(){
     } else if(ACT.escr && ACT.pivoSegue && CAM.dist < 20*(ACT.escrK || 1)){
       /* r280 · ficha fechada de perto no 1:1: o pivô continua no último corpo até o zoom out */
       const pkS = ACT.pickables.find(x=>x.userData.id === ACT.pivoSegue);
-      if(pkS){ pkS.getWorldPosition(SEGV); CAM.pivot.lerp(SEGV, Math.min(1, dt*5.2)); } else ACT.pivoSegue = null;
+      if(pkS){ pkS.getWorldPosition(SEGV); SEG_PK = pkS; SEG_A.copy(SEGV); CAM.pivot.lerp(SEGV, Math.min(1, dt*5.2)); } else ACT.pivoSegue = null;
     } else if(!VOOLONGE){
       ACT.pivoSegue = null;
       /* sem seleção o pivô volta ao centro, que agora é o próprio corpo.
@@ -24310,6 +24758,7 @@ function loop(){
   if(TOUR.on && TOUR.ms && !TOUR.pausado) $('#tourprog').style.width = Math.min(100, (now-TOUR.t0)/TOUR.ms*100).toFixed(1)+'%';
   if(ACT){
     if(ACT.update){ try{ ACT.update(dt, t); }catch(eU){ if(!ACT._erroUpd){ ACT._erroUpd = true; RLOG.push('upd-erro: ' + (eU && eU.message ? eU.message.slice(0, 60) : eU)); } } }   /* r291 · um corpo com erro não congela o quadro */
+    if(SEG_PK && ACT.escr && ACT.kind === 'system' && !TRAJ && !DIVE){ SEG_PK.getWorldPosition(SEGV); CAM.pivot.add(SEGV).sub(SEG_A); }   /* r344 · o pivô anda o que o corpo andou neste quadro */
     /* r332 · a luneta só vale com o corpo dela na ficha, no mapa, fora de viagem e de mergulho; fora disso desfaz sozinha */
     if(CAM.teleAlvo > 1 && !(ACT.kind === 'system' && ST.mapCard && ST.mapCard.id === CAM.teleId && !TRAJ && !DIVE && (CAMTW || CAM.dist <= CAM.teleMax))) CAM.teleAlvo = 1;
     if(CAM.tele !== CAM.teleAlvo){ const la = Math.log(CAM.teleAlvo), lt = Math.log(CAM.tele); CAM.tele = Math.exp(lt + (la - lt)*Math.min(1, dt*2.6)); if(Math.abs(CAM.tele - CAM.teleAlvo) < CAM.teleAlvo*0.003) CAM.tele = CAM.teleAlvo; }
@@ -24320,7 +24769,7 @@ function loop(){
     if(!window.__crono1q){ window.__crono1q = 1; try{ RLOG.push('crono 1oquadro ' + Math.round(performance.now()) + 'ms'); }catch(e){} }
     /* escala real: perto de um grão de planeta o plano de corte encolhe
        junto, senão a câmera atravessa o corpo antes de conseguir vê-lo */
-    const nearAlvo = (DENTRO.on && TRAJ) ? DENTRO.near : (ACT && ACT.escr && CAM.dist < 2) ? Math.max((LADR.grupo && LADR.grupo.children.length) ? 0.000002 : 0.00004, CAM.dist*CAM.tele*0.018)
+    const nearAlvo = (DENTRO.on && TRAJ) ? DENTRO.near : (ACT && ACT.escr && CAM.dist < 2) ? Math.max(Math.min((LADR.grupo && LADR.grupo.children.length) ? 0.000002 : 0.00004, CAM.dist*0.1), CAM.dist*CAM.tele*0.018)   /* r344 · abaixo de 4 mil km o piso do corte desce com a câmera (um décimo da distância) */
       : ((ACT && ACT.escr && CAM.dist > 20000) ? CAM.dist*0.004 : 0.05);
     /* longe de casa o alcance da câmera cresce junto, senão o próprio sistema
        sai pela frente do plano de corte */

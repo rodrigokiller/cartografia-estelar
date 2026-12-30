@@ -139,3 +139,39 @@ await tenta('r343', 'Alpha Centauri nas medidas de verdade', async ()=>{
   ok('r343', 'o zoom out além do teto volta ao mapa 1:1 parado em Alpha Centauri, a 4,4 anos-luz', ST.sys === 'sol' && VOOLONGE && VOOLONGE.sis === 'alphacen' && Math.abs(CAM.pivot.length()/AL - 4.36) < 0.15, (CAM.pivot.length()/AL).toFixed(2) + ' al');
   clica(document.getElementById('modebtn')); await dorme(1500);
 });
+
+/* r344 · A ESCALA 1:1 EM TODO SISTEMA DO CENSO: a tabela montada do NASA Exoplanet Archive */
+await tenta('r344', 'a escala 1:1 nos sistemas do censo', async ()=>{
+  await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !FADEIN, 30000); await dorme(600);
+  if(!ESCR.on){ ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); }
+  const dentro = async sid=>{ await ate(()=>ST.sys === sid && ACT.kind === 'system' && !FADEIN && !PREP.hold, 40000); await dorme(1100); };
+  /* um sistema do atlas com o censo ainda fora: ele desce sozinho */
+  const antes = EXO.pronto;
+  gotoSystem('pegasi51'); await dentro('pegasi51');
+  { const c = ESCR_SIS.pegasi51, d = P('dimidium').length()/ESCR_UA, r = acharPick('dimidium').userData.r/KM;
+    ok('r344', '51 Pegasi com a escala 1:1 ligada: o censo desce e a cena já nasce nas medidas', EXO.pronto && !!ACT.escr && !ACT.escrSol && !!c, 'censo antes: ' + antes + ' · escr ' + !!ACT.escr);
+    ok('r344', 'Dimidium a 0,052 UA da estrela, com 14 raios da Terra', Math.abs(d - 0.052) < 0.002 && Math.abs(r/6371 - 14.1) < 0.4, d.toFixed(4) + ' UA · ' + (r/6371).toFixed(1) + ' R');
+    ok('r344', 'o aviso diz que são as medidas do censo', /ESCALA 1:1 · AS MEDIDAS DO CENSO · 51 PEGASI/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 90)); }
+  { const faltam = Object.keys(EXO.sysDe).map(i=>EXO.sysDe[i]).filter(x=>!escrCfg(x) && x !== 'kepler16'), semTab = ESCR_CENSO.filter(x=>!escrCfg(x));
+    ok('r344', 'todo sistema do atlas que o censo conhece ganha a tabela (menos Kepler-16, de dois sóis), e a lista ESCR_CENSO confere com o censo', faltam.length === 0 && semTab.length === 0 && ESCR_CENSO.every(x=>Object.keys(EXO.sysDe).some(i=>EXO.sysDe[i] === x)), 'sem tabela: ' + faltam.concat(semTab).join(',')); }
+  gotoSystem('hd80606'); await dentro('hd80606');
+  { const c = ESCR_SIS.hd80606, id = SYS.hd80606.bodies[0].id, d = P(id).length()/ESCR_UA;
+    ok('r344', 'HD 80606 b na elipse medida: de 0,03 a 0,89 UA', !!c && Math.abs(c.el[id][0] - 0.031) < 0.003 && Math.abs(c.el[id][1] - 0.889) < 0.01 && d > 0.029 && d < 0.9, c ? c.el[id].map(x=>x.toFixed(3)).join(' a ') + ' · hoje ' + d.toFixed(3) : 'sem tabela'); }
+  /* um sistema montado do censo: os oito planetas de Kepler-90 */
+  { const i = EXO.dados.h.findIndex(h=>h[0] === 'KOI-351' || h[0] === 'Kepler-90'), sid = exoSistema(i);
+    gotoSystem(sid); await dentro(sid);
+    const c = escrCfg(sid), bs = SYS[sid].bodies, pior = Math.max.apply(null, bs.map(b=>{ const d = P(b.id).length()/ESCR_UA; return (d < c.el[b.id][0]*0.995 || d > c.el[b.id][1]*1.005) ? 1 : 0; }));
+    ok('r344', 'Kepler-90 (do censo): os oito planetas, cada um entre o periastro e o apoastro medidos, de 0,07 a 1 UA', !!ACT.escr && bs.length === 8 && pior === 0 && Math.abs(c.real[bs[0].id][0] - 0.074) < 0.004 && c.real[bs[7].id][0] > 0.9 && c.real[bs[7].id][0] < 1.1, bs.map(b=>(P(b.id).length()/ESCR_UA).toFixed(2)).join(' '));
+    ok('r344', 'a estrela no raio medido (1,2 Sol) e a zona habitável calculada da luz dela', Math.abs(acharPick(sid + '_s').userData.r/KM/695700 - 1.2) < 0.15 && !!c.hz && c.hz[0] > 0.9 && c.hz[1] < 2.6, (acharPick(sid + '_s').userData.r/KM/695700).toFixed(2) + ' R · zona ' + (c.hz ? c.hz.map(x=>x.toFixed(2)).join(' a ') : 'sem'));
+    { const b0 = bs[0], ep = c.anc[b0.id].ep, T = c.T[b0.id]*365.25*86400000, ms0 = SIMT.data; SIMT.vel = 'seg'; SIMT.data = ep + Math.round((ms0 - ep)/T)*T; await dorme(700);
+      const p = P(b0.id); ok('r344', 'na hora de um trânsito o planeta b fica no eixo do rumo do Sol', Math.abs(Math.atan2(-p.z, p.x)/G) < 0.6 && p.x > 0, (Math.atan2(-p.z, p.x)/G).toFixed(2) + '°'); SIMT.data = ms0; await dorme(300); }
+    const alvo = bs[2].id; ACTION('focus', alvo); await dorme(300); enterTarget('focus', alvo); await pousou(); await ate(()=>!ZOOM, 6000); await dorme(400);
+    ok('r344', 'ENTRAR num planeta do censo voa no mesmo mapa e chega a 7,5 raios', ACT.kind === 'system' && ST.sys === sid && ST.mapCard && ST.mapCard.id === alvo && Math.abs(CAM.dist/acharPick(alvo).userData.r - 7.5) < 0.4, (CAM.dist/acharPick(alvo).userData.r).toFixed(1) + ' raios');
+    ok('r344', 'a ficha do planeta diz a distância MEDIDA (sem o til)', /DISTÂNCIA DA ESTRELA\s*0,12 UA/.test(document.getElementById('panelbody').textContent.replace(/\s+/g, ' ')), (document.getElementById('panelbody').textContent.match(/DISTÂNCIA DA ESTRELA.{0,14}/) || [''])[0]);
+    fecharFicha(); await dorme(300);
+    for(let k = 0; k < 16 && ST.sys === sid; k++){ for(let j = 0; j < 6; j++) dolly(1.6); await dorme(450); }
+    await ate(()=>ST.sys === 'sol' && !!ACT.escrSol && !!VOOLONGE && !FADEIN, 30000); await dorme(1000);
+    ok('r344', 'o zoom out além do teto volta ao mapa 1:1 parado no lugar de Kepler-90, a uns 2.800 anos-luz', ST.sys === 'sol' && VOOLONGE && VOOLONGE.sis === sid && Math.abs(CAM.pivot.length()/AL - 2767) < 120, Math.round(CAM.pivot.length()/AL) + ' al'); }
+  ok('r344', 'as tabelas do censo não entram nas do Sol', !ESCALA_REAL.dimidium && !ESCALA_REAL_EL.hd80606b && !ESCALA_REAL_T.dimidium);
+  clica(document.getElementById('modebtn')); await dorme(1500);
+});

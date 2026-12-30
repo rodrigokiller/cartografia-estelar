@@ -51,7 +51,7 @@ class CDP {
 }
 const dorme = ms=>new Promise(ok=>setTimeout(ok, ms));
 (async ()=>{
-  const perfil = path.join(require('os').tmpdir(), 'universatlas-sonda-' + process.pid);
+  const perfil = require('./perfil').novo('universatlas-sonda-');   /* r344 · nome único e varredura dos antigos (o perfil pelo número do processo era reaproveitado) */
   const extra = (process.env.SONDA_FLAGS || '').split(' ').filter(Boolean);   /* ex.: SONDA_FLAGS=--disable-gpu (swiftshader, quando a GPU esta disputada) */
   const proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1', ...extra,
     '--user-data-dir=' + perfil, '--window-size=' + (process.env.SONDA_WIN || '1000,760'), 'file:///' + pagina.replace(/\\/g, '/') + '#' + HASH], {stdio:'ignore'});
@@ -70,8 +70,8 @@ const dorme = ms=>new Promise(ok=>setTimeout(ok, ms));
   }catch(e){ saida = 'FALHA: ' + e.message; }
   if(saida === 'TIMEOUT' && cdp){ try{ const ult = await Promise.race([cdp.eval('document.title + " | erros=" + JSON.stringify((window.__err || []).slice(0, 3)) + " | fase=" + window.__fase'), dorme(3000).then(()=>'(pagina nao respondeu: pendurada)')]); saida += ' · ultimo: ' + ult; }catch(e){ saida += ' · ' + e.message; } }
   console.log(saida + ' · ' + ((Date.now() - t0)/1000).toFixed(1) + 's');
-  if(cdp) cdp.fecha(); proc.kill();
+  if(cdp) cdp.fecha();
   try{ fs.unlinkSync(pagina); }catch(e){}
-  try{ fs.rmSync(perfil, {recursive:true, force:true}); }catch(e){}
+  require('./perfil').fecha(proc, perfil);   /* r344 · mata a árvore do Chrome e só então apaga o perfil */
   process.exit(saida === 'TIMEOUT' || /^ERRO|^FALHA/.test(saida) ? 1 : 0);
 })();

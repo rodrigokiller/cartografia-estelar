@@ -161,19 +161,19 @@ await tenta('r338', 'o r338 em inglês', async ()=>{
 await tenta('r339', 'o r339 em inglês', async ()=>{
   const aviso = ()=>document.getElementById('hint').textContent;
   if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); }
-  /* r343 · TRAPPIST-1 ganhou cena 1:1 própria: o exemplo de sistema sem ela passa a ser Kepler-452 */
-  gotoSystem('kepler452'); await ate(()=>ST.sys === 'kepler452' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
+  /* r343 · TRAPPIST-1 ganhou cena 1:1 própria; r344 · os sistemas do censo também: o exemplo de sistema sem ela passa a ser Kepler-16 (dois sóis) */
+  gotoSystem('kepler16'); await ate(()=>ST.sys === 'kepler16' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
   trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !!VOOLONGE && !FADEIN, 30000); await dorme(900);
-  ok('r339', 'o aviso do mapa 1:1 aberto no lugar do sistema está em inglês', /^KEPLER-452 · 1,400 LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
+  ok('r339', 'o aviso do mapa 1:1 aberto no lugar do sistema está em inglês', /^KEPLER-16 · 245 LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
   document.getElementById('navgo').dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true}));
-  await ate(()=>ST.sys === 'kepler452' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); await dorme(600);
+  await ate(()=>ST.sys === 'kepler16' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); await dorme(600);
   trocaEscala(); await dorme(700);
   ok('r339', 'dentro do sistema, o aviso do cênico está em inglês', /^SCENIC MAP · THIS SYSTEM IS DRAWN IN BOTH MODES$/.test(aviso()), aviso());
   gotoSystem('m51uls'); await ate(()=>ST.sys === 'm51uls' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
   trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !FADEIN, 30000); await dorme(1500);
   ok('r339', 'o aviso do sistema sem lugar no mapa está em inglês', /HAS NO PLACE ON THE 1:1 MAP · YOU ARE IN THE SOLAR SYSTEM$/.test(aviso()), aviso());
   { const linha = (CORRECOES.find(c=>/de dentro de outro sistema/.test(c.l)) || {}).l; ok('r339', 'a linha das correções tem a versão em inglês', !!linha && /from inside another system/.test(t(linha)), linha ? t(linha).slice(0, 80) : 'sem linha'); }
-  { const p = [...document.querySelectorAll('#helpcard p')].find(e=>/Two maps/.test(e.textContent)); ok('r339', 'o parágrafo dos dois mapas do manual segue em inglês com a frase nova', !!p && /from inside the other systems, 1:1 opens the map at the place where the system is/.test(p.textContent), p ? p.textContent.slice(0, 90) : 'parágrafo em português ou ausente'); }
+  { const p = [...document.querySelectorAll('#helpcard p')].find(e=>/Two maps/.test(e.textContent)); ok('r339', 'o parágrafo dos dois mapas do manual segue em inglês com a frase nova', !!p && /from inside the others \(nebulae, clusters\), 1:1 opens the map at the place where the system is/.test(p.textContent), p ? p.textContent.slice(0, 90) : 'parágrafo em português ou ausente'); }
   ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null;
   gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); await dorme(500);
 });
@@ -206,6 +206,63 @@ await tenta('r343', 'o r343 em inglês', async ()=>{
   trocaEscala(); await ate(()=>!ESCR.on && ACT.kind === 'system' && !ACT.escr && ST.sys === 'trappist' && !FADEIN, 30000); await dorme(1200);
   ok('r343', 'o aviso da volta ao desenho em inglês', !ptq(aviso()) && aviso().length > 5, aviso());
   { const ps = [...document.querySelectorAll('#helpcard p')].map(e=>e.textContent), a = ps.find(x=>/Two maps/.test(x)), b = ps.find(x=>/Planetarium:/.test(x)), c = ps.find(x=>/System clock/.test(x));
-    ok('r343', 'os três parágrafos do manual seguem em inglês com as frases novas', !!a && /TRAPPIST-1 and Alpha Centauri also have 1:1 on the inside/.test(a) && !!b && /SEE THE PASSAGE opens the sky of that visit/.test(b) && /each with its MAP/.test(b) && !!c && /the MAP of each one shows the path of the shadow on Earth/.test(c), (a ? 'ok' : 'sem Two maps') + ' · ' + (b ? 'ok' : 'sem Planetarium') + ' · ' + (c ? 'ok' : 'sem System clock')); }
+    ok('r343', 'os três parágrafos do manual seguem em inglês com as frases novas', !!a && /TRAPPIST-1, Alpha Centauri and the systems of the exoplanet census also have 1:1 on the inside/.test(a) && !!b && /SEE THE PASSAGE opens the sky of that visit/.test(b) && /each with its MAP/.test(b) && !!c && /the MAP of each one shows the path of the shadow on Earth/.test(c), (a ? 'ok' : 'sem Two maps') + ' · ' + (b ? 'ok' : 'sem Planetarium') + ' · ' + (c ? 'ok' : 'sem System clock')); }
   gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); await dorme(500);
+});
+
+const clicaI = el=>el && el.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true}));
+/* 12 · r344 · o céu de outro sol, a escala 1:1 do censo, o mapa dos trânsitos e o zoom, em inglês */
+await tenta('r344', 'o r344 em inglês', async ()=>{
+  const aviso = ()=>document.getElementById('hint').textContent, tx = id=>document.getElementById(id).textContent;
+  { const n = NOVIDADES.find(x=>x.b === 'r344'), pt = n ? [n.t].concat(n.ls).map(x=>t(x)).filter(ptq) : ['sem a entrada'];
+    ok('r344', 'a novidade do r344 está em inglês', !!n && pt.length === 0 && /THE SKY SEEN FROM ANOTHER SUN/.test(t(n.t)), amostra(pt)); }
+  { const l = CORRECOES.find(c=>/2024 YR4 nunca passava de um ponto/.test(c.l)); ok('r344', 'a linha das correções (o zoom nos corpos pequenos) tem a versão em inglês', !!l && /a 60-meter rock like 2024 YR4/.test(t(l.l))); }
+  { clicaI(document.getElementById('btnhelp')); await dorme(300); const ps = [...document.querySelectorAll('#helpcard p')].map(e=>e.textContent);
+    ok('r344', 'os três parágrafos do manual seguem em inglês com as frases novas', ps.some(x=>/systems of the exoplanet census also have 1:1 on the inside/.test(x) && /even a 60-meter rock/.test(x)) && ps.some(x=>/From another sun, the neighboring stars change place/.test(x)) && ps.some(x=>/transits of Mercury and Venus \(with a MAP too/.test(x)), ps.filter(x=>/Two maps|Planetarium:|System clock/.test(x)).map(x=>x.slice(0, 40)).join(' | '));
+    document.getElementById('help').classList.remove('on'); }
+  /* o mapa de um trânsito */
+  emapaAbre(Date.UTC(2032, 10, 13, 8, 54), 30.04, 31.24); await ate(()=>!!EMAPA.e && !!EMAPA.e.trans && tx('ecllocal').length > 5, 9000); await dorme(200);
+  { const todos = [tx('eclcab'), tx('ecltit'), tx('ecllocal'), tx('eclleg'), tx('eclplan')], pt = todos.filter(ptq);
+    ok('r344', 'o mapa do trânsito inteiro em inglês', pt.length === 0 && /TRANSIT MAP/.test(todos[0]) && /TRANSIT OF MERCURY · 13 NOV 2032/.test(todos[1]) && /touches the edge of the Sun at 06:41 UTC/.test(todos[1]) && /ALL OF IT FROM HERE/.test(todos[2]) && /where the whole transit can be seen/.test(todos[3]), amostra(pt) || todos[2].slice(0, 120)); }
+  EMAPA.lat = 35.68; EMAPA.lon = 139.69; emapaLocal();
+  ok('r344', 'de Tóquio, só o começo: a frase em inglês', /PART OF IT FROM HERE/.test(tx('ecllocal')) && /\d\d:\d\d to \d\d:\d\d on your clock/.test(tx('ecllocal')) && !ptq(tx('ecllocal')), tx('ecllocal').slice(0, 160));
+  emapaFecha();
+  EVTF.tag = 'transito'; EVTF.tempo = 'tud'; EVTF.q = ''; evtChips(); evtRender(); document.getElementById('evtpop').classList.add('on'); await dorme(200);
+  { const linhas = [...document.querySelectorAll('#evtlista .evrow')].map(e=>e.textContent), pt = linhas.filter(ptq);
+    ok('r344', 'a lista dos trânsitos em inglês (' + linhas.length + ' linhas)', linhas.length === 12 && pt.length === 0 && linhas.some(x=>/TRANSIT OF VENUS/.test(x)) && linhas.every(x=>/◐ MAP$/.test(x)), amostra(pt) || linhas[0]); }
+  document.getElementById('evtpop').classList.remove('on');
+  /* a cena 1:1 de um sistema do censo */
+  if(!ESCR.on){ ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); }
+  gotoSystem('pegasi51'); await ate(()=>ST.sys === 'pegasi51' && ACT.kind === 'system' && !!ACT.escr && !FADEIN && !PREP.hold, 40000); await dorme(700);
+  ok('r344', 'o aviso da cena 1:1 do censo em inglês', /^1:1 SCALE · THE CENSUS MEASUREMENTS · 51 PEGASI · each planet where its measured transit puts it$/.test(aviso()), aviso());
+  /* o céu de outro sol */
+  ESCR.on = false; store.set('carto:escr', '0'); cfgSync();
+  gotoSystem('trappist'); await ate(()=>ST.sys === 'trappist' && ACT.kind === 'system' && !ACT.escr && !FADEIN && !PREP.hold, 40000); await dorme(500);
+  ACTION('focus', 't1e'); await dorme(500);
+  { const b = document.getElementById('btnlocal'); ok('r344', 'o botão do céu visto de TRAPPIST-1e em inglês', !!b && /^◎ THE SKY SEEN FROM TRAPPIST-1E$/.test(b.textContent), b ? b.textContent : 'sem botão');
+    if(b) clicaI(b); else localAbrirPara('t1e'); }
+  await ate(()=>LOCAL.on && !!LOCAL.ceuX, 15000); await dorme(1200);
+  { LOCAL.az = 270; LOCAL.alt = 18; LOCAL.ultimo = 0; await dorme(700);
+    const rot = [...document.querySelectorAll('#locallbls .llbl')].map(x=>x.textContent), todos = [tx('localtit'), tx('localinfo')].concat(rot), pt = todos.filter(ptq);
+    ok('r344', 'o planetário de TRAPPIST-1e em inglês: o título, a linha de estado e os nomes', pt.length === 0 && /PLANETARIUM OF TRAPPIST-1E/.test(todos[0]) && /STAR AT 18°/.test(todos[1]) && rot.some(x=>/^TRAPPIST-1/.test(x)), amostra(pt) || todos[1].slice(0, 120));
+    clicaI(document.getElementById('localnoite')); await dorme(300);
+    ok('r344', 'o aviso do ESTA NOITE num mundo preso pela maré em inglês', /THE SKY DOES NOT TURN HERE/.test(aviso()), aviso()); }
+  localFecha(); await dorme(300); fecharFicha();
+  gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(500);
+});
+
+/* 13 · r344 · os lugares do planetário em inglês (a varredura que a pergunta dele pediu: 'como estamos no inglês?') */
+await tenta('r344', 'os lugares em inglês', async ()=>{
+  const sitios = LOCAL_SITIOS.marte.concat(LOCAL_SITIOS.lua, LOCAL_SITIOS.t1e), pt = sitios.map(c=>tLugar(c[0])).filter(ptq);
+  ok('r344', 'as cidades com nome próprio em inglês e os sítios de Marte, da Lua e dos mundos presos têm tradução; Natal continua Natal', tLugar('Londres') === 'London' && tLugar('Tóquio') === 'Tokyo' && tLugar('Cidade do Cabo') === 'Cape Town' && tLugar('Natal') === 'Natal' && pt.length === 0, amostra(pt));
+  localAbre(-23.55, -46.63); await ate(()=>LOCAL.on, 6000); await dorme(300);
+  localMapaGrande(true); await dorme(250);
+  { const q = document.getElementById('lmgq'); q.value = 'lond'; q.dispatchEvent(new Event('input', {bubbles:true})); await dorme(250);
+    ok('r344', 'a busca do mapa grande acha London (e também por Londres)', /London/.test(document.getElementById('lmglista').textContent), document.getElementById('lmglista').textContent.slice(0, 60));
+    q.value = 'toquio'; q.dispatchEvent(new Event('input', {bubbles:true})); await dorme(250);
+    ok('r344', 'quem digita o nome em português acha a cidade com o nome em inglês', /Tokyo/.test(document.getElementById('lmglista').textContent), document.getElementById('lmglista').textContent.slice(0, 60)); }
+  localMapaGrande(false); localFecha(); await dorme(250);
+  emapaAbre(Date.UTC(2032, 10, 13, 8, 54), 38.72, -9.14); await ate(()=>!!EMAPA.e && document.getElementById('ecllocal').textContent.length > 5, 9000); await dorme(150);
+  ok('r344', 'o lugar tocado no mapa de um eclipse ou de um trânsito diz Lisbon', /^Lisbon · /.test(document.getElementById('ecllocal').textContent), document.getElementById('ecllocal').textContent.slice(0, 40));
+  emapaFecha();
 });

@@ -123,7 +123,7 @@ async function mede(rotulo, B){
 }
 let proc = null;
 (async ()=>{
-  const perfil = path.join(os.tmpdir(), 'universatlas-sonda-trava-' + process.pid);
+  const perfil = require('./perfil').novo('universatlas-sonda-trava-');   /* r344 */
   let falhou = false;
   try{
     proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1',
@@ -139,7 +139,7 @@ let proc = null;
     if(process.env.TRAVA_QUENTE){ await dorme(1500); await mede('SEGUNDA VISITA (mesmo perfil)', B); }
     B.fecha();
   }catch(e){ console.log('FALHA: ' + e.message); falhou = true; }
-  try{ proc.kill(); }catch(e){}
+  try{ require('./perfil').fecha(proc, null); }catch(e){}   /* r344 · a árvore inteira */
   await dorme(600);
   try{ fs.unlinkSync(pagina); }catch(e){}
   try{ fs.unlinkSync(outra); }catch(e){}
