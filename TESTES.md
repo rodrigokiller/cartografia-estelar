@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r345 a r325**, o que entrou nesta rodada (148 itens).
+1. **r346 a r325**, o que entrou nesta rodada (163 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1047 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r345) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1096 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r346) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -18,6 +18,24 @@ O que a bateria anotou sem ser falha:
 
 ---
 
+## r346 · a ficha da nossa casa, as estrelas de cada céu, as galáxias vizinhas no mapa e Sírius no tamanho real
+
+- [ ] **O nome SISTEMA SOLAR abre a ficha.** No 1:1, afaste até uns 50 anos-luz e toque no nome SISTEMA SOLAR: a ficha do sistema abre, com ENTRAR, TOUR e ✕, e a câmera fica onde está. O ENTRAR (ou um segundo toque no nome) fecha o zoom até o sistema. Era isso que você esperava?
+- [ ] **A mesma ficha de longe.** Voe até uma estrela pela busca (ALGOL, por exemplo), gire até achar o nome SISTEMA SOLAR e toque: a ficha abre, e o ENTRAR faz o voo de volta para casa.
+- [ ] **A viagem até Andrômeda.** No 1:1, afaste até ver ANDRÔMEDA, toque nela e use o ENTRAR: a câmera voa até a galáxia no mesmo mapa. O desenho dela de perto (o disco inclinado, o anel, o bojo) serve?
+- [ ] **Os nomes por zoom lá dentro.** Parado em Andrômeda: na chegada aparecem ANDRÔMEDA e MAYALL II; aproximando, o nome da galáxia sai e entram o NÚCLEO e o PA-99-N2. Toque num deles, ENTRAR, e depois o zoom out: você volta ao mapa parado no lugar dele, com o rastro UNIVERSO, ANDRÔMEDA e o sistema.
+- [ ] **As Nuvens de Magalhães.** O mesmo com a GRANDE NUVEM (a Tarântula na chegada, a supernova de 1987 com mais zoom) e com a PEQUENA (NGC 346). O desenho delas, com a barra, serve?
+- [ ] **De lá para o cênico e para casa.** Parado numa dessas galáxias, o botão de modo cai na cena cênica dela, e o ESC traz para casa. A ficha dela, parado lá, não tem mais o ENTRAR: faz falta?
+- [ ] **A galáxia atrás da ficha.** Na chegada a galáxia fica no centro da tela, e no computador a ficha cobre a metade direita dela. Incomoda?
+- [ ] **Sírius no 1:1.** Entre em Sírius com a escala 1:1: as duas estrelas em lados opostos do centro comum. Acelere o relógio (1 s = 1 mês) para ver a volta de 50 anos. Procyon igual, em 41 anos.
+- [ ] **Betelgeuse no tamanho real.** Entre em Betelgeuse no 1:1: a estrela enorme, com as órbitas de Júpiter e de Saturno do nosso Sol em volta para dar a medida. Os anéis ajudam ou confundem? Vale também para Antares, Rigel, Deneb, Aldebaran, Polaris e Altair (esta sem anel: é pequena demais).
+- [ ] **Vega e Fomalhaut ficaram de fora** de propósito (o disco e o candidato a planeta não têm órbita medida): no 1:1 o botão diz MAPA CÊNICO lá. Concorda?
+- [ ] **O céu de Kepler-452b.** Pelo VER da novidade: agora com 3,5 mil estrelas, do catálogo Gaia (eram menos de 600, as que sobravam do nosso céu).
+- [ ] **O céu de TOI-700.** Na ficha de um planeta de TOI-700, a porta do céu: a estrela mais forte é Alpha Pictoris, a 9 anos-luz de lá, mais brilhante que a nossa Sírius.
+- [ ] **O céu de Lich.** No pulsar PSR B1257+12 o catálogo mostra só umas 600 estrelas: ele fica 1.900 anos-luz acima do disco da galáxia. E Kepler-90 (KOI-351 na busca) mostra 1,5 mil, menos do que deve haver de verdade, porque a poeira e a distância escondem parte. O aviso diz quantas o catálogo mostra; é honesto o bastante?
+- [ ] **A ficha de Betelgeuse.** Ela dizia que, no lugar do Sol, a estrela engoliria até Júpiter; pelo raio que a própria ficha dá (760 vezes o do Sol) ela passa de Marte e do cinturão de asteroides e para a dois terços do caminho até Júpiter. Corrigi as fichas e a fala do tour. Se você preferir o raio maior das medidas antigas (uns mil do Sol, que chega a Júpiter), é uma linha.
+- [ ] **No celular**: a ficha do Sistema Solar pelo nome (o ENTRAR ao lado do nome), a chegada a Andrômeda e o céu de Kepler-452b.
+
 ## r345 · o planetário em qualquer sistema, os dois sóis de Kepler-16, as anãs vizinhas e a pasta temporária
 
 - [ ] **O céu de Kepler-16b.** Pelo VER da novidade, ou na ficha do planeta: os dois sóis. Acelere o relógio (1 s = 1 hora) para ver os dois nascerem e se porem, e (1 s = 1 dia) para ver um chegar perto do outro e passar na frente.
@@ -25,7 +43,7 @@ O que a bateria anotou sem ser falha:
 - [ ] **Kepler-16 no 1:1.** Entre em Kepler-16 com a escala 1:1 e acelere o relógio (1 s = 1 dia): as duas estrelas giram em volta do centro comum, e a estrela A também anda.
 - [ ] **O céu de perto de Sírius.** Na ficha de Sirius A, ◎ O CÉU VISTO DE PERTO DE. A companheira anã branca aparece como um ponto muito forte, e o Sol com magnitude 1,9. O posto imaginado em volta da estrela está claro, ou confunde?
 - [ ] **De perto de outras estrelas.** Vega, Betelgeuse, Procyon e Alpha Centauri A (a estrela B fortíssima e Proxima bem fraca).
-- [ ] **O céu de um planeta do censo.** Entre num sistema do censo (51 Pegasi, Kepler-452, ou uma estrela qualquer com a camada EXOPLANETAS ligada) e use a porta na ficha do planeta. Longe de casa o céu fica quase vazio e o aviso explica. É honesto o bastante, ou você preferia que a porta nem abrisse nos muito distantes?
+- [ ] **O céu de um planeta do censo.** Entre num sistema do censo (51 Pegasi, Kepler-10, ou uma estrela qualquer com a camada EXOPLANETAS ligada) e use a porta na ficha do planeta. Longe de casa, num sistema que não tem a lista do Gaia (r346), o céu fica quase vazio e o aviso explica. É honesto o bastante, ou você preferia que a porta nem abrisse nos muito distantes?
 - [ ] **O dia de 24 horas.** Nos mundos que não ficam presos pela maré o dia de 24 horas é escolha minha, e a tela diz. Concorda, ou prefere outro critério?
 - [ ] **As anãs vizinhas no mapa.** No 1:1, afaste o zoom até uns 10 anos-luz: os pontos avermelhados acendem. Toque num deles.
 - [ ] **Os nomes delas.** Com NOMES DAS ESTRELAS ligado no filtro, só as 26 mais conhecidas mostram o nome sozinhas. Faltou alguma, ou você quer todas?

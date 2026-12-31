@@ -21,3 +21,6 @@ _aud.html
 
 # os arquivos crus das faixas, como vieram do Suno (o que vai para o git e o audio/ gravado pelo tools/trilha.js)
 _audio/
+
+# a copia do catalogo Gaia que o tools/ceuviz.js baixa (o que vai para o git e a pasta ceuviz/ assada)
+_gaia/

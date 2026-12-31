@@ -206,7 +206,7 @@ await tenta('r343', 'o r343 em inglês', async ()=>{
   trocaEscala(); await ate(()=>!ESCR.on && ACT.kind === 'system' && !ACT.escr && ST.sys === 'trappist' && !FADEIN, 30000); await dorme(1200);
   ok('r343', 'o aviso da volta ao desenho em inglês', !ptq(aviso()) && aviso().length > 5, aviso());
   { const ps = [...document.querySelectorAll('#helpcard p')].map(e=>e.textContent), a = ps.find(x=>/Two maps/.test(x)), b = ps.find(x=>/Planetarium:/.test(x)), c = ps.find(x=>/System clock/.test(x));
-    ok('r343', 'os três parágrafos do manual seguem em inglês com as frases novas', !!a && /TRAPPIST-1, Alpha Centauri, Kepler-16 \(the two stars circling their common center\) and the systems of the exoplanet census also have 1:1 on the inside/.test(a) && !!b && /SEE THE PASSAGE opens the sky of that visit/.test(b) && /each with its MAP/.test(b) && !!c && /the MAP of each one shows the path of the shadow on Earth/.test(c), (a ? 'ok' : 'sem Two maps') + ' · ' + (b ? 'ok' : 'sem Planetarium') + ' · ' + (c ? 'ok' : 'sem System clock')); }
+    ok('r343', 'os três parágrafos do manual seguem em inglês com as frases novas', !!a && /TRAPPIST-1, Alpha Centauri, Kepler-16 \(the two stars circling their common center\), Sirius and Procyon \(each with its white dwarf on the measured orbit\) and the systems of the exoplanet census also have 1:1 on the inside/.test(a) && !!b && /SEE THE PASSAGE opens the sky of that visit/.test(b) && /each with its MAP/.test(b) && !!c && /the MAP of each one shows the path of the shadow on Earth/.test(c), (a ? 'ok' : 'sem Two maps') + ' · ' + (b ? 'ok' : 'sem Planetarium') + ' · ' + (c ? 'ok' : 'sem System clock')); }
   gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); await dorme(500);
 });
 
@@ -282,4 +282,13 @@ await tenta('r345', 'o r345 em inglês', async ()=>{
   ACTION('focus', 'siriusa'); await dorme(400);
   ok('r345', 'a porta do céu na ficha de uma estrela está em inglês', /THE SKY SEEN FROM NEAR/.test((document.getElementById('btnlocal') || {textContent:''}).textContent), (document.getElementById('btnlocal') || {textContent:'sem botão'}).textContent);
   fecharFicha(); await dorme(200);
+});
+
+/* r346 · os textos novos em inglês: a cena 1:1 das estrelas, a chegada a uma galáxia vizinha e o céu com o catálogo Gaia */
+await tenta('r346', 'os textos do r346 em inglês', async ()=>{
+  ok('r346', 'o aviso da cena 1:1 de Sírius tem tradução', /^1:1 SCALE · SIRIUS AT TRUE MEASURE/.test(t(ESCR_SIS.sirius.hint)) && /^1:1 SCALE · PROCYON AT TRUE MEASURE/.test(t(ESCR_SIS.procyon.hint)), t(ESCR_SIS.sirius.hint).slice(0, 60));
+  { const h = escrCfg('betelgeuse').hint; ok('r346', 'o aviso de Betelgeuse no tamanho de verdade sai em inglês, com os planetas pelo nome inglês', /^1:1 SCALE · BETELGEUSE AT TRUE SIZE · THE RINGS ARE ORBITS OF PLANETS OF OUR SUN, FOR COMPARISON · THE ORBITS THAT WOULD FIT INSIDE IT: MERCURY, VENUS, EARTH, MARS$/.test(h), h); }
+  ok('r346', 'o rótulo do anel de comparação e a explicação dele', t('ÓRBITA DE') === 'ORBIT OF' && t('NO NOSSO SOL') === 'AT OUR SUN' && !ptq(t('ESTE ANEL NÃO EXISTE AQUI: É A ÓRBITA DE UM PLANETA DO NOSSO SISTEMA, DESENHADA EM VOLTA DESTA ESTRELA PARA DAR A MEDIDA')));
+  ok('r346', 'a chegada a uma galáxia vizinha e o céu com o catálogo Gaia', !ptq(t('{n} · {d} ANOS-LUZ DE CASA · APROXIME O ZOOM: OS LUGARES DO ATLAS APARECEM PELO NOME · ESC VOLTA PARA O SOL')) && /GAIA CATALOG/.test(t('O CATÁLOGO GAIA MOSTRA {n} ESTRELAS A OLHO NU DAQUI')) && !ptq(t('AS FIGURAS DO NOSSO CÉU NÃO VALEM AQUI')));
+  { const n = NOVIDADES.find(x=>x.b === 'r346'); ok('r346', 'a novidade do r346 está em inglês', !!n && !ptq(t(n.t)) && n.ls.every(l=>!ptq(t(l))), n ? t(n.t) : 'sem novidade'); }
 });

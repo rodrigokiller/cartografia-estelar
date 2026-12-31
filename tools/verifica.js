@@ -246,5 +246,18 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
           if(!f.title || f.title !== f.title.toUpperCase()) erros.push(`a faixa ${f.file} está sem título em maiúsculas`); } }
       console.log(AL.length + ' álbuns · ' + nF + ' faixas no player'); } } }
 
+/* 11. r346 · O CÉU ASSADO. Todo sistema da lista CEUVIZ_TEM tem o arquivo ceuviz/<chave>.js, e cada arquivo traz as
+       estrelas que diz (cinco bytes cada). Sem o arquivo o pedido falha calado e o céu de lá volta a ficar quase vazio. */
+{ const m = todo.match(/const CEUVIZ_TEM = '([^']+)'/);
+  if(!m) erros.push('o CEUVIZ_TEM sumiu do index.html');
+  else { let nV = 0;
+    for(const k of m[1].split(' ')){ const arq = path.join(RAIZ, 'ceuviz', k + '.js');
+      if(!fs.existsSync(arq)){ erros.push('o céu assado de "' + k + '" não existe: ceuviz/' + k + '.js (rode node tools/ceuviz.js ' + k + ')'); continue; }
+      const w = {}; try{ new Function('window', fs.readFileSync(arq, 'utf8'))(w); }catch(e){ erros.push('ceuviz/' + k + '.js não executa: ' + e.message); continue; }
+      const V = w.CEUVIZ && w.CEUVIZ[k];
+      if(!V || !(V.n > 500) || Buffer.from(V.d, 'base64').length !== V.n*5) erros.push('ceuviz/' + k + '.js está truncado ou com a conta errada');
+      else nV++; }
+    console.log(nV + ' céus de outros sóis assados do Gaia'); } }
+
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

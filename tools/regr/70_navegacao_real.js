@@ -208,12 +208,12 @@ await tenta('r339', 'troca de modo de dentro de outro sistema', async ()=>{
     if(!eraOn){ EXO.on = false; store.set('carto:exo', '0'); cfgSync(); } }
   await noCenico('fomalhaut', 'fomalhautb'); trocaEscala(); await noMapa();
   ok('r339', 'de dentro de um corpo (Dagon, em Fomalhaut): o mapa para no sistema dele', CAM.pivot.length()/AL > 23 && CAM.pivot.length()/AL < 27 && ST.mapCard && ST.mapCard.id === 'fomalhaut', (CAM.pivot.length()/AL).toFixed(1) + ' al');
-  await noCenico('sirius'); trocaEscala(); await noMapa();
-  ok('r339', 'Sirius: o mapa para a 8,6 anos-luz com a ficha da estrela do céu', Math.abs(CAM.pivot.length()/AL - 8.6) < 0.3 && ST.mapCard && ST.mapCard.type === 'estrela' && ST.mapCard.id === 'sirius' && !!document.getElementById('navgo'), (CAM.pivot.length()/AL).toFixed(2) + ' al');
+  await noCenico('vega'); trocaEscala(); await noMapa();   /* r346 · Sírius ganhou cena 1:1 própria: o exemplo de estrela do céu sem cena passou a ser Vega (disco e candidato a planeta, sem órbita medida) */
+  ok('r339', 'Vega: o mapa para a 25 anos-luz com a ficha da estrela do céu', Math.abs(CAM.pivot.length()/AL - 25) < 0.5 && ST.mapCard && ST.mapCard.type === 'estrela' && ST.mapCard.id === 'vegaceu' && !!document.getElementById('navgo'), (CAM.pivot.length()/AL).toFixed(2) + ' al');
   await noCenico('pa99'); trocaEscala(); await noMapa();
-  ok('r339', 'um sistema de Andrômeda: o mapa para na galáxia, a 2,5 milhões de anos-luz, com a ficha dela', CAM.pivot.length()/AL > 2.4e6 && ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === 'andromeda' && /\[ANDRÔMEDA/.test(rastro()) && !/VIA LÁCTEA/.test(rastro()), Math.round(CAM.pivot.length()/AL) + ' al · ' + rastro());
-  trocaEscala(); await ate(()=>!ESCR.on && ACT.kind === 'galaxy' && !FADEIN, 25000); await dorme(600);
-  ok('r339', 'e de lá o cênico cai na cena de Andrômeda', ST.level === 'galaxy' && ST.gal === 'andromeda', ST.level + ' · ' + ST.gal);
+  ok('r346', 'um sistema de Andrômeda: o mapa para no lugar DELE dentro da galáxia, a 2,5 milhões de anos-luz, com a ficha do sistema', CAM.pivot.length()/AL > 2.4e6 && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'pa99' && /ANDRÔMEDA/.test(rastro()) && !/VIA LÁCTEA/.test(rastro()) && CAM.dist/AL < 110000, Math.round(CAM.pivot.length()/AL) + ' al · zoom ' + Math.round(CAM.dist/AL) + ' al · ' + rastro());
+  trocaEscala(); await ate(()=>!ESCR.on && ACT.kind === 'system' && ST.sys === 'pa99' && !FADEIN, 25000); await dorme(600);
+  ok('r346', 'e de lá o cênico volta para dentro do sistema', ST.level === 'system' && ST.sys === 'pa99', ST.level + ' · ' + ST.sys);
   await noCenico('m51uls'); trocaEscala(); await noMapa();
   ok('r339', 'um sistema que o mapa não tem (o do Redemoinho): o 1:1 abre em casa e diz por quê', ST.sys === 'sol' && !!ACT.escr && CAM.pivot.length() < 1 && !VOOLONGE && /NÃO TEM LUGAR NO MAPA 1:1/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent);
   { const sem = Object.keys(SYS).filter(k=>k !== 'sol' && !/^exo_/.test(k) && !lugarNoMapa(k));
@@ -326,8 +326,10 @@ await tenta('r345', 'o nome da casa, o núcleo da galáxia, o botão de modo e o
   fecharFicha(); VOOLONGE = null; ZOOM = null; CAMTW = null; CAM.pivot.set(0, 0, 0); CAM.dist = 60*AL; await dorme(900);
   { const lb = ACT.labels.find(l=>l.sisCasa);
     ok('r345', 'a 60 anos-luz de zoom o nome SISTEMA SOLAR está à vista', !!lb && lb._vis === true);
-    cl(lb.el); await dorme(200); await ate(()=>!CAMTW, 6000); await dorme(300);
-    ok('r345', 'tocar no nome SISTEMA SOLAR com a câmera em casa fecha o zoom até o sistema e avisa', CAM.dist < 600 && CAM.pivot.length() < 1 && /DE VOLTA AO SISTEMA SOLAR/.test(aviso()), 'zoom ' + Math.round(CAM.dist) + ' un · ' + aviso()); }
+    cl(lb.el); await dorme(600);
+    ok('r346', 'tocar no nome SISTEMA SOLAR abre a ficha do sistema, com o ENTRAR, o TOUR e o ✕, sem mexer na câmera', ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'sol' && /SISTEMA SOLAR/.test((document.querySelector('#headmini .bodyname') || {textContent:''}).textContent) && !!document.getElementById('navgo') && !!document.getElementById('btntoursis') && !!document.getElementById('cardx2') && Math.abs(CAM.dist - 60*AL) < AL, (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha') + ' · zoom ' + Math.round(CAM.dist/AL) + ' al');
+    cl(document.getElementById('navgo')); await dorme(200); await ate(()=>!CAMTW, 6000); await dorme(300);
+    ok('r346', 'e o ENTRAR da ficha fecha o zoom até o sistema e avisa', !ST.mapCard && CAM.dist < 600 && CAM.pivot.length() < 1 && /DE VOLTA AO SISTEMA SOLAR/.test(aviso()), 'zoom ' + Math.round(CAM.dist) + ' un · ' + aviso()); }
   await ate(()=>!CAMTW, 6000); ZOOM = null; CAM.dist = 60000*AL; { const zg = ACT.galPolo; CAM.yaw = Math.atan2(zg.x, zg.z); CAM.pitch = Math.asin(Math.max(-1, Math.min(1, zg.y))); }   /* de cima do disco: o centro fica a 26 mil anos-luz de casa na tela */
   await dorme(1200);
   { const lb = ACT.labels.find(l=>l.sisId === 'sgra'), cp = ACT.ceuPicks.find(c=>c.obj.userData.id === 'centro');
@@ -355,4 +357,44 @@ await tenta('r345', 'o nome da casa, o núcleo da galáxia, o botão de modo e o
   gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && !!ACT.escrSol && !FADEIN && !PREP.hold, 40000); await dorme(700);
   { const b = document.getElementById('modebtn'); ok('r345', 'e de volta ao mapa do Sol ele volta a dizer ESCALA 1:1', b.textContent === 'ESCALA 1:1' && b.classList.contains('real') && !b.classList.contains('armado'), b.textContent + ' · ' + b.className); }
   VOOLONGE = null; DE11 = null; location.hash = '#sistema=sol&escala=real'; await dorme(300);
+});
+
+/* r346 · A FICHA DA CASA DE LONGE, E AS GALÁXIAS VIZINHAS NO MESMO MAPA: o ENTRAR de Andrômeda e das Nuvens de Magalhães voa
+   até a galáxia sem trocar de cena; parado nela, o zoom mostra os lugares do atlas que moram lá (os maiores primeiro), e
+   cada um abre a própria ficha, entra no sistema e devolve ao mapa no lugar dele */
+await tenta('r346', 'a ficha da nossa casa de longe e o voo até as galáxias vizinhas', async ()=>{
+  const cl = el=>el && el.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true})), aviso = ()=>document.getElementById('hint').textContent, rastro = ()=>[...document.querySelectorAll('#crumbs a, #crumbs .here')].map(e=>(e.className === 'here' ? '[' + e.textContent + ']' : e.textContent)).join(' › '), rot = ()=>ACT.labels.filter(L=>L._vis === true).map(L=>L.el.textContent);
+  if(!ESCR.on || ST.sys !== 'sol' || !ACT.escrSol){ ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && !!ACT.escrSol && !FADEIN && !PREP.hold, 40000); await dorme(900); }
+  fecharFicha(); VOOLONGE = null; DE11 = null; ZOOM = null; CAMTW = null; CAM.pivot.set(0, 0, 0); CAM.dist = 48; await dorme(600);
+  estacionaNoMapa(ACT.ceuAlvos.trappist.clone(), 5*AL, 'TRAPPIST-1', null, 'trappist'); await dorme(300); ACTION('sys', 'sol'); await dorme(700);
+  ok('r346', 'parado longe de casa, a ficha do Sistema Solar abre do mesmo jeito', ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'sol' && CAM.pivot.length()/AL > 30 && !!document.getElementById('navgo'), (CAM.pivot.length()/AL).toFixed(1) + ' al de casa');
+  enterTarget('starsys', 'sol'); await ate(()=>!VOOCEU && CAM.pivot.length() < 1, 14000); await dorme(400);
+  ok('r346', 'e o ENTRAR traz a câmera para casa', CAM.pivot.length() < 1 && !VOOLONGE && !ST.mapCard, 'pivô a ' + CAM.pivot.length().toFixed(2) + ' un');
+  /* Andrômeda */
+  ZOOM = null; CAMTW = null; ACTION('galviz', 'andromeda'); await dorme(900);
+  ok('r346', 'de casa, a ficha de Andrômeda no mapa 1:1 tem o ENTRAR', !!document.getElementById('navgo'));
+  cl(document.getElementById('navgo')); await ate(()=>!VOOCEU && !!VOOLONGE, 16000); await dorme(900);
+  ok('r346', 'o ENTRAR de Andrômeda voa até ela no mesmo mapa e para a 3,2 raios do centro', ST.sys === 'sol' && !!ACT.escrSol && CAM.pivot.distanceTo(ACT.ceuAlvos.andromeda) < AL && Math.abs(CAM.dist/AL - 352000) < 3000 && VOOLONGE.gal === 'andromeda' && ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === 'andromeda', 'zoom ' + Math.round(CAM.dist/AL) + ' al · ' + (ST.mapCard ? ST.mapCard.type : 'sem ficha'));
+  ok('r346', 'o rastro diz UNIVERSO e ANDRÔMEDA, sem a Via Láctea, e o aviso manda aproximar', /UNIVERSO/.test(rastro()) && /\[ANDRÔMEDA/.test(rastro()) && !/VIA LÁCTEA/.test(rastro()) && /2\.537\.000 ANOS-LUZ DE CASA · APROXIME O ZOOM/.test(aviso()), rastro() + ' · ' + aviso().slice(0, 70));
+  ok('r346', 'parado nela a ficha não oferece o ENTRAR, e o botão de modo segue dizendo ESCALA 1:1', !document.getElementById('navgo') && document.getElementById('modebtn').textContent === 'ESCALA 1:1', document.getElementById('modebtn').textContent);
+  { const r = rot(); ok('r346', 'na chegada aparecem o nome da galáxia e o aglomerado Mayall II, e o núcleo ainda não', r.some(x=>/^ANDRÔMEDA/.test(x)) && r.some(x=>/MAYALL/.test(x)) && !r.some(x=>/NÚCLEO/.test(x)), r.join(' | ')); }
+  { const pk = ACT.pickables.find(p=>p.userData && p.userData.id === 'nucleoM31'); ok('r346', 'o alvo de toque do núcleo não vale enquanto o nome não aparece', !!pk && pk.userData.escondido === true); }
+  ZOOM = null; CAM.dist = 110000*AL*1.3; await dorme(900);
+  { const r = rot(), pk = ACT.pickables.find(p=>p.userData && p.userData.id === 'nucleoM31');
+    ok('r346', 'com o zoom dentro dela o nome da galáxia sai e o núcleo aparece, com o alvo de toque', !r.some(x=>/^ANDRÔMEDA/.test(x)) && r.some(x=>/NÚCLEO/.test(x)) && pk.userData.escondido === false, r.join(' | ')); }
+  ACTION('sys', 'nucleoM31'); await dorme(700);
+  ok('r346', 'tocar no núcleo abre a ficha do sistema, com o ENTRAR', ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'nucleoM31' && !!document.getElementById('navgo'), ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha');
+  cl(document.getElementById('navgo')); await ate(()=>ST.sys === 'nucleoM31' && ACT.kind === 'system' && !FADEIN, 30000); await dorme(900);
+  ok('r346', 'o ENTRAR voa até o lugar e entra no sistema, guardando de onde veio', ST.sys === 'nucleoM31' && !!DE11 && DE11.sis === 'nucleoM31', DE11 ? 'guardado a ' + Math.round(DE11.alvo.length()/AL) + ' al' : 'sem registro');
+  up(); await ate(()=>ST.sys === 'sol' && !!ACT.escrSol && !!VOOLONGE && !FADEIN && !PREP.hold, 40000); await dorme(1300);
+  ok('r346', 'o zoom out devolve ao mapa parado no núcleo, com o rastro UNIVERSO, ANDRÔMEDA e o sistema', VOOLONGE.sis === 'nucleoM31' && VOOLONGE.galDe === 'andromeda' && CAM.pivot.distanceTo(ACT.ceuAlvos.nucleoM31) < 6000*AL && CAM.dist/AL < 110000 && /ANDRÔMEDA/.test(rastro()) && /\[NÚCLEO/.test(rastro()) && !/VIA LÁCTEA/.test(rastro()), rastro() + ' · zoom ' + Math.round(CAM.dist/AL) + ' al');
+  /* a Grande Nuvem de Magalhães */
+  voarAteGalaxia('magalhaes'); await ate(()=>!VOOCEU && VOOLONGE && VOOLONGE.gal === 'magalhaes', 16000); await dorme(900);
+  { const r = rot(); ok('r346', 'na Grande Nuvem de Magalhães a Tarântula aparece na chegada e a supernova de 1987 espera mais zoom', r.some(x=>/TARÂNTULA/.test(x)) && !r.some(x=>/1987/.test(x)), r.join(' | ')); }
+  { const L = lugarNoMapa('sn1987a'); ok('r346', 'o lugar da SN 1987A no mapa é o dela, a 168 mil anos-luz, dentro da Nuvem', !!L && L.card.type === 'starsys' && L.galDe === 'magalhaes' && Math.abs(L.alvo.length()/AL - 168000) < 20, L ? Math.round(L.alvo.length()/AL) + ' al' : 'sem lugar'); }
+  { const a = ACT.ceuAlvos.sn1987a, b = ACT.ceuAlvos.tarantula, sep = Math.acos(Math.max(-1, Math.min(1, a.clone().normalize().dot(b.clone().normalize()))))*180/Math.PI;
+    perto('r346', 'vistas de casa, a Tarântula e a supernova ficam a 0,3 grau uma da outra, como no céu', sep, 0.33, 0.06, '°'); }
+  voltarParaCasa(); await ate(()=>!VOOCEU && CAM.pivot.length() < 1, 16000); await dorme(300); fecharFicha(); ZOOM = null; CAMTW = null; CAM.dist = 300000*AL; await dorme(1000);
+  { const r = rot(); ok('r346', 'de casa, com as Nuvens na tela, os lugares de dentro delas não aparecem (cairiam todos no mesmo ponto)', !r.some(x=>/TARÂNTULA|1987|NGC 346|MAYALL|NÚCLEO DE/.test(x)), r.join(' | ')); }
+  ZOOM = null; CAM.dist = 48; VOOLONGE = null; DE11 = null; location.hash = '#sistema=sol&escala=real'; await dorme(400);
 });

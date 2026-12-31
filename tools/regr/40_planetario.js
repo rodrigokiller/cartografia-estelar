@@ -634,7 +634,7 @@ await tenta('r345', 'o céu de qualquer sistema', async ()=>{
     if(ult){ localAbrirPara(ult, true); await ate(()=>LOCAL.on && LOCAL.mundo === ult && !!LOCAL.p6a && LOCAL.ceuVis > 0 && LOCAL.ceuVis < 4000, 20000); await dorme(700);
       const C = C0(SIMT.data);
       ok('r345', 'de um planeta de Kepler-90, a 2.767 anos-luz: sete vizinhos, o Sol só de telescópio (14,5) e poucas centenas das 5 mil estrelas do nosso céu', LOCAL.on && C.exo.irm.length === 7 && Math.abs(C.exo.solMag - 14.5) < 0.2 && LOCAL.ceuVis > 50 && LOCAL.ceuVis < 900, 'vizinhos ' + C.exo.irm.length + ' · Sol ' + C.exo.solMag.toFixed(1) + ' · ' + LOCAL.ceuVis + ' estrelas');
-      ok('r345', 'longe de casa o desenho das constelações descansa, e o aviso diz o que sobra do nosso céu', LOCAL.linhas.visible === false && /ANOS-LUZ DE CASA/.test(document.getElementById('hint').textContent) && /NÃO ESTÃO NO MAPA/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 110));
+      ok('r345', 'longe de casa o desenho das constelações descansa, e o aviso diz o que sobra do nosso céu', LOCAL.linhas.visible === false && /ANOS-LUZ DE CASA/.test(document.getElementById('hint').textContent) && /O CATÁLOGO GAIA MOSTRA [\d.]+ ESTRELAS A OLHO NU DAQUI/.test(document.getElementById('hint').textContent) && /AS FIGURAS DO NOSSO CÉU NÃO VALEM AQUI/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 150));   /* r346 · Kepler-90 ganhou a lista do Gaia: o aviso conta o céu de lá */
       const cod = planetarioCodifica(); localFecha(); await dorme(250);
       delete LOCAL_MUNDOS[ult];   /* quem abre o link ainda não tem o mundo na tabela do planetário */
       planetarioAbreLink(cod); await ate(()=>LOCAL.on && LOCAL.mundo === ult, 9000);
@@ -658,6 +658,34 @@ await tenta('r345', 'os botões do planetário', async ()=>{
   else ok('r345', 'este navegador tem geolocalização para o teste', false);
   { let solto = false; for(const ss of Array.from(document.styleSheets)){ try{ for(const r of Array.from(ss.cssRules)) if(r.selectorText === '#localpop .lpbtns button:hover') solto = true; }catch(e){} }
     ok('r345', 'o realce do mouse nos botões do planetário não vale no toque (ele grudava no último botão tocado)', !solto); }
+  localFecha(); await dorme(200);
+});
+/* r346 · AS ESTRELAS DE LÁ: para os sistemas da lista o céu de outro sol usa as estrelas do catálogo Gaia que chegam a olho nu
+   vistas daquele lugar (tools/ceuviz.js). Conferido por um fato de fora: a 9 anos-luz de TOI-700 fica Alpha Pictoris */
+await tenta('r346', 'o céu de outro sol com as estrelas do catálogo Gaia', async ()=>{
+  ok('r346', 'os sistemas da lista têm chave, e os que não estão nela não pedem arquivo', CEUVIZ_TEM.length === 25 && ceuVizChave('kepler452') === 'kepler452' && ceuVizChave('sirius') === '' && ceuVizChave('trappist') === '', CEUVIZ_TEM.length + ' sistemas');
+  await escrPrepara('toi700');
+  { const i = EXO.dados.h.findIndex(h=>h[0] === 'KOI-351'); ok('r346', 'um sistema do censo casa pelo nome da estrela no arquivo (Kepler-90 é KOI-351)', i >= 0 && ceuVizChave('exo_' + i) === 'c_koi351', 'exo_' + i); }
+  const idP = SYS.toi700.bodies[0].id;
+  localAbrirPara(idP, true); await ate(()=>LOCAL.on && LOCAL.mundo === idP && !!LOCAL.p6a && !!LOCAL.vizDe, 25000); await dorme(900);
+  const V = LOCAL.vizDe;
+  ok('r346', 'o céu de TOI-700 baixa a lista de lá: mais de 4 mil estrelas até a magnitude 6', !!V && V.n > 4000 && V.n < 6500 && V.mg[V.n - 1] <= 6.01, V ? V.n + ' estrelas, de ' + V.mg[0].toFixed(1) + ' a ' + V.mg[V.n - 1].toFixed(1) : 'sem lista');
+  if(V){
+    let pior = 0, ord = true; for(let i = 0; i < V.n; i += 23) pior = Math.max(pior, Math.abs(Math.hypot(V.eq[i*3], V.eq[i*3 + 1], V.eq[i*3 + 2]) - 1)); for(let i = 1; i < V.n; i++) if(V.mg[i] < V.mg[i - 1] - 0.001){ ord = false; break; }
+    ok('r346', 'as direções são vetores de comprimento 1 e a lista vem da mais brilhante para a mais fraca', pior < 1e-5 && ord, 'pior ' + pior.toExponential(1));
+    /* Alpha Pictoris (AR 102,0477, Dec -61,9414, 96,6 anos-luz, magnitude 3,27) vista de TOI-700 (97,095, -65,58, 101,5 anos-luz) */
+    const u = (ra, de)=>[Math.cos(de*G)*Math.cos(ra*G), Math.cos(de*G)*Math.sin(ra*G), Math.sin(de*G)], a = u(102.0477, -61.9414), p = u(97.095, -65.58);
+    const x = a[0]*96.6 - p[0]*101.5, y = a[1]*96.6 - p[1]*101.5, z = a[2]*96.6 - p[2]*101.5, r = Math.hypot(x, y, z), mEsp = 3.27 + 5*Math.log10(r/96.6);
+    const sep = Math.acos(Math.max(-1, Math.min(1, (V.eq[0]*x + V.eq[1]*y + V.eq[2]*z)/r)))/G;
+    perto('r346', 'a estrela mais brilhante do céu de TOI-700 é Alpha Pictoris, a 9 anos-luz de lá, com magnitude -2 (a conta refeita aqui)', V.mg[0], mEsp, 0.25, '');
+    ok('r346', 'e ela está na direção que a conta manda', sep < 3, sep.toFixed(2) + '° de diferença, a ' + r.toFixed(1) + ' anos-luz');
+    ok('r346', 'com a lista na mão o catálogo grande da Terra descansa, e as estrelas com nome ficam', LOCAL.p6a.geometry.index.count === 0 && LOCAL.p6b.geometry.index.count === 0 && LOCAL.pB.geometry.index.count + LOCAL.pF.geometry.index.count > 100 && LOCAL.pVa.geometry.index.count + LOCAL.pVb.geometry.index.count + LOCAL.pVc.geometry.index.count === V.n, 'com nome ' + (LOCAL.pB.geometry.index.count + LOCAL.pF.geometry.index.count));
+    await dorme(400);
+    { let acima = 0; for(let i = 0; i < V.n; i++) if(LOCAL.posV[i*3 + 1] > 0) acima++; ok('r346', 'perto da metade delas está acima do horizonte', acima > V.n*0.3 && acima < V.n*0.7, acima + ' de ' + V.n); }
+    ok('r346', 'o aviso de chegada conta o céu de lá pelo catálogo Gaia', /O CATÁLOGO GAIA MOSTRA [\d.]+ ESTRELAS A OLHO NU DAQUI/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 130));
+  }
+  localFecha(); await dorme(300); localAbrirPara('terra', true); await ate(()=>LOCAL.on && LOCAL.mundo === 'terra', 9000); await dorme(700);
+  ok('r346', 'de volta ao céu da Terra as estrelas de lá saem e o catálogo grande volta', !LOCAL.pVa && LOCAL.p6a.geometry.index.count + LOCAL.p6b.geometry.index.count > 4500, 'catálogo ' + (LOCAL.p6a.geometry.index.count + LOCAL.p6b.geometry.index.count));
   localFecha(); await dorme(200);
 });
 ok('geral', 'fechar tudo devolve o mapa do Sol', !LOCAL.on && ACT.kind === 'system');

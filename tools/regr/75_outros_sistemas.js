@@ -100,9 +100,9 @@ await tenta('r343', 'a volta ao cênico', async ()=>{
   clica(document.getElementById('modebtn')); await liga('trappist'); await pousou();
   ok('r343', 'de dentro de um planeta, o 1:1 abre o mapa do sistema e já voa até ele', ST.level === 'system' && !!ACT.escr && ST.mapCard && ST.mapCard.id === 't1e' && !!ST.mapCard.entrou && CAM.pivot.distanceTo(P('t1e')) < 1e-4);
   clica(document.getElementById('modebtn')); await desliga('trappist');
-  gotoSystem('sirius'); await ate(()=>ST.sys === 'sirius' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
+  gotoSystem('vega'); await ate(()=>ST.sys === 'vega' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);   /* r346 · Sírius ganhou tabela: o exemplo passou a ser Vega */
   clica(document.getElementById('modebtn')); await ate(()=>ESCR.on && ST.sys === 'sol' && !!ACT.escrSol && !!VOOLONGE && !FADEIN, 30000); await dorme(1300);
-  ok('r343', 'um sistema sem tabela própria (Sirius) segue como era: o 1:1 abre o mapa único no lugar dele', ST.sys === 'sol' && VOOLONGE && VOOLONGE.sis === 'sirius' && Math.abs(CAM.pivot.length()/AL - 8.6) < 0.3, VOOLONGE ? VOOLONGE.sis + ' a ' + (CAM.pivot.length()/AL).toFixed(1) + ' al' : 'sem');
+  ok('r343', 'um sistema sem tabela própria (Vega) segue como era: o 1:1 abre o mapa único no lugar dele', ST.sys === 'sol' && VOOLONGE && VOOLONGE.sis === 'vega' && Math.abs(CAM.pivot.length()/AL - 25) < 0.5, VOOLONGE ? VOOLONGE.sis + ' a ' + (CAM.pivot.length()/AL).toFixed(1) + ' al' : 'sem');
 });
 
 /* 6 · o mapa do Sol não muda */
@@ -205,5 +205,37 @@ await tenta('r345', 'Kepler-16 na escala 1:1', async ()=>{
   { const lb = ACT.labels.find(l=>/KEPLER-16 A/.test(l.el.textContent)); const v0 = new THREE.Vector3(); if(lb && lb.get) lb.get(v0);
     ok('r345', 'o nome da estrela A acompanha a estrela, que anda', !!lb && Math.hypot(v0.x - P('k16a').x, v0.z - P('k16a').z) < 0.02*ESCR_UA, lb ? (Math.hypot(v0.x - P('k16a').x, v0.z - P('k16a').z)/ESCR_UA).toFixed(4) + ' UA' : 'sem rótulo'); }
   SIMT.data = ms0; SIMT.vel = vel0; SIMT.pausado = pa0; await dorme(300);
+  if(ESCR.on){ clica(document.getElementById('modebtn')); await dorme(1500); }
+});
+
+/* r346 · SÍRIUS E PROCYON COM A ANÃ BRANCA NA ÓRBITA MEDIDA (Bond et al. 2017 e 2015), E AS ESTRELAS SOZINHAS NO TAMANHO DE
+   VERDADE, com órbitas de planetas do nosso Sol em volta para dar a medida */
+await tenta('r346', 'Sírius, Procyon e as estrelas sozinhas na escala 1:1', async ()=>{
+  if(!ESCR.on){ ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); }
+  const kep = (Q, ms)=>{ const ano = 2000 + (ms - Date.UTC(2000, 0, 1, 12))/31557600000, M = 2*Math.PI*((((ano - Q.t0)/Q.P) % 1 + 1) % 1); let En = M; for(let k = 0; k < 80; k++) En = M + Q.e*Math.sin(En); return (Q.as*Q.ly/3.26156)*(1 - Q.e*Math.cos(En)); };
+  const ms0 = SIMT.data, vel0 = SIMT.vel, pa0 = SIMT.pausado;
+  for(const [sid, a, b, q, nomeS, rKm] of [['sirius', 'siriusa', 'siriusb', 0.33041, 'Sírius', 5634], ['procyon', 'procyons', 'procyonb', 0.28599, 'Procyon', 8585]]){
+    gotoSystem(sid); await ate(()=>ST.sys === sid && ACT.kind === 'system' && !FADEIN && !PREP.hold, 40000); await dorme(1100);
+    SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = ms0; await dorme(600);
+    const A = P(a), B = P(b), Q = BINARIAS[sid];
+    ok('r346', nomeS + ' tem cena 1:1 própria, e o botão de modo diz ESCALA 1:1', !!ACT.escr && !ACT.escrSol && document.getElementById('modebtn').textContent === 'ESCALA 1:1' && new RegExp('NAS MEDIDAS DE VERDADE').test(document.getElementById('hint').textContent), document.getElementById('modebtn').textContent + ' · ' + document.getElementById('hint').textContent.slice(0, 60));
+    perto('r346', nomeS + ': a distância de hoje entre a estrela e a anã branca é a da órbita do catálogo (Kepler refeito aqui)', A.distanceTo(B)/ESCR_UA, kep(Q, ms0), 0.03, ' UA');
+    ok('r346', nomeS + ': as duas em lados opostos do centro de massa, na razão das massas', A.clone().normalize().dot(B.clone().normalize()) < -0.9999 && Math.abs(A.length()/B.length() - q/(1 - q)) < 0.003, (A.length()/B.length()).toFixed(4) + ' contra ' + (q/(1 - q)).toFixed(4));
+    { const pk = acharPick(b), r = (pk.userData.rReal || pk.userData.r)/KM; ok('r346', nomeS + ': a anã branca tem o raio medido (' + rKm + ' km, o tamanho de um planeta)', Math.abs(r - rKm) < rKm*0.02, Math.round(r) + ' km'); }
+    SIMT.data = Date.UTC(1900, 0, 1) + (Q.t0 - 1900)*365.25*86400000; await dorme(700);
+    perto('r346', nomeS + ': na data do periastro as duas ficam na menor distância da elipse', P(a).distanceTo(P(b))/ESCR_UA, (Q.as*Q.ly/3.26156)*(1 - Q.e), 0.03, ' UA');
+    SIMT.data = ms0; await dorme(400);
+  }
+  SIMT.vel = vel0; SIMT.pausado = pa0;
+  ok('r346', 'a porta do planetário continua sendo a de perto da estrela, e a anã branca não vira mundo', exoCeuPorta(ALLBODIES.procyons) === 'perto' && exoCeuPorta(ALLBODIES.procyonb) === '' && exoCeuPorta(ALLBODIES.siriusa) === 'perto' && exoCeuPorta(ALLBODIES.siriusb) === '', [exoCeuPorta(ALLBODIES.siriusa), exoCeuPorta(ALLBODIES.siriusb), exoCeuPorta(ALLBODIES.procyons), exoCeuPorta(ALLBODIES.procyonb)].join(' · '));
+  gotoSystem('betelgeuse'); await ate(()=>ST.sys === 'betelgeuse' && ACT.kind === 'system' && !FADEIN && !PREP.hold, 40000); await dorme(1100);
+  { const cfg = ESCR_SIS.betelgeuse, pk = acharPick(SYS.betelgeuse.star.id), r = pk.userData.r, lb = rotulos(), av = document.getElementById('hint').textContent;
+    ok('r346', 'Betelgeuse no tamanho de verdade: o raio da ficha, 3,5 vezes a distância da Terra ao Sol', !!ACT.escr && !!cfg && Math.abs(r/KM - cfg.raioKm) < cfg.raioKm*0.01 && r/ESCR_UA > 3.3 && r/ESCR_UA < 3.8, (r/ESCR_UA).toFixed(2) + ' UA');
+    ok('r346', 'em volta dela as órbitas de Júpiter e de Saturno do nosso Sol, para comparar', lb.some(x=>/ÓRBITA DE JÚPITER · NO NOSSO SOL/.test(x)) && lb.some(x=>/ÓRBITA DE SATURNO/.test(x)) && cfg.refs.length === 2 && Math.abs(cfg.refs[0][1] - 5.203) < 0.001, lb.join(' | '));
+    ok('r346', 'o aviso diz o que caberia dentro dela', /BETELGEUSE NO TAMANHO DE VERDADE/.test(av) && /CABERIAM DENTRO DELA AS ÓRBITAS DE MERCÚRIO, VÊNUS, TERRA, MARTE/.test(av), av.slice(0, 150));
+    ok('r346', 'o piso do zoom fica fora da estrela', CAM.min > r*1.5 && CAM.dist > r*3, 'piso a ' + (CAM.min/r).toFixed(2) + ' raios'); }
+  ok('r346', 'as sete estrelas sozinhas têm tabela, e a porta do céu de perto delas continua', ESCR_SOZ.every(k=>!!escrCfg(k) && escrCfg(k).raioKm > 6e5 && exoCeuPorta(SYS[k].star) === 'perto'), ESCR_SOZ.map(k=>k + ' ' + (escrCfg(k) ? (escrCfg(k).raioKm/695700).toFixed(1) : '?')).join(' · '));
+  gotoSystem('vega'); await ate(()=>ST.sys === 'vega' && ACT.kind === 'system' && !FADEIN && !PREP.hold, 40000); await dorme(700);
+  ok('r346', 'Vega, com o disco e o candidato a planeta sem órbita medida, segue no desenho cênico, e o botão diz isso', !ACT.escr && document.getElementById('modebtn').textContent === 'MAPA CÊNICO', document.getElementById('modebtn').textContent);
   if(ESCR.on){ clica(document.getElementById('modebtn')); await dorme(1500); }
 });
