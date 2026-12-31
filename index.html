@@ -17963,6 +17963,7 @@ function swapScene(built, continuo){
   document.body.classList.toggle('focusmode', ACT.kind==='focus');
   document.body.classList.toggle('emsistema', ACT.kind==='system' || ACT.kind==='focus');
   document.body.classList.toggle('escr11', ACT.kind==='system' && !!ACT.escr);   /* r343 · vale para todo sistema no 1:1 (as setas e a barra de escala) */
+  if(typeof modeSync === 'function') modeSync();   /* r347 · o botão de modo diz o que a cena nova é, em toda troca */
   if(typeof folhaPoe === 'function') folhaPoe(0); else $('#panel').classList.remove('expanded', 'mid');   /* r329 · cena nova: a folha recolhe e o mapa aparece; r345 · ou volta à meia altura, no outro jeito */
 }
 
@@ -19706,13 +19707,16 @@ function ACTION(act, id){
     if(act==='sismo' && typeof feito === 'function') feito('tremor');   /* r307 */
     if(act==='constel') marcaConstel(id);
     AUDIO.sfx('sel');
-    if(jaEra){ fecharFicha(); return; }
-    ST.mapCard = {type:act, id, act};
+    /* r347 · a galáxia vizinha do mapa 1:1 é two-step, como todo lugar onde se entra: o segundo toque voa até ela (ele: 'dar dois cliques nao foi pra la tambem') */
+    const galVoa = act === 'galviz' && typeof galEntravel === 'function' && galEntravel(id);
+    if(jaEra){ if(!galVoa) fecharFicha(); else if(performance.now() - (ST.mapCard.t || 0) > 340) enterTarget('galaxy', id); return; }
+    ST.mapCard = {type:act, id, act, t:performance.now()};
     if(act==='satlive'){ SATV.foco = SATV.sats[id] || null; SATV.q = 0; }   /* r264 · a trilha dele acende */
     uiSync(); syncHash();
     if(act==='galviz' || act==='fronteira' || act==='estrela') mirarNoCeu(id);
     if(act==='exo') mirarNoCeu('exo_' + id);   /* r310 */
     if(act==='constel') showHint('CONSTELAÇÃO ' + (CEU_LINHAS[id] ? CEU_LINHAS[id].nome : '') + ' · O DESENHO ESTÁ ACESO NO CÉU');
+    if(galVoa) showHint('TOQUE DE NOVO PARA ENTRAR · OU USE O BOTÃO DO CARD');
     return;
   }
   if(ST.mapCard && ST.mapCard.id===id && ST.mapCard.act===act){
@@ -19771,6 +19775,7 @@ function mirarNoCeu(id){
     if(cp) alvo = cp.alvo;
   }
   if(!alvo) return;
+  if(typeof galTravaAlvo === 'function' && ST.mapCard && ST.mapCard.id === id && galTravaAlvo(ST.mapCard)) return;   /* r347 · quem centraliza a galáxia vizinha e os lugares dela é a trava do pivô: girar junto jogava a câmera para o lado errado */
   if(alvo.distanceTo(CAM.pivot) < Math.max(1e-9, CAM.dist*0.02)) return;   /* r346 · o alvo é o próprio centro da vista: não há para onde virar */
   const d = alvo.clone().sub(CAM.pivot).normalize();
   /* a câmera olha do offset PARA o pivô: mirar = pôr o offset do lado oposto */
@@ -21398,8 +21403,23 @@ function voarAteAncora(sisId, alvoPos){
    lugares do atlas que moram nela. O ESC traz para casa, e o botão de modo cai na cena cênica dela */
 function galEstacionado(gid){
   if(!(ACT && ACT.kind === 'system' && ACT.escrSol && ACT.ceuAlvos && ACT.galRaios && ACT.galRaios[gid]) || gid === 'vialactea' || VOOCEU) return false;
-  const a = ACT.ceuAlvos[gid]; return !!a && CAM.pivot.distanceTo(a) < a.length()*0.05;
+  const a = ACT.ceuAlvos[gid]; return !!a && CAM.pivot.distanceTo(a) < a.length()*0.05 && CAM.dist <= ACT.galRaios[gid]*LY_UA*ESCR_UA*3.6;   /* r347 · parado nela E perto: só centralizada de longe, o ENTRAR ainda leva até ela */
 }
+/* r347 · A TRAVA DE CENTRO NAS GALÁXIAS VIZINHAS (o teste dele no r346: 'cliquei na andromeda e ele nao centralizou... igual nos
+   objetos dentro da via lactea ou no nosso sistema', e os lugares de dentro dela também não). O toque só girava a câmera, e a
+   galáxia ia parar ATRÁS da nossa casa, no mesmo ponto da tela que a Via Láctea. Agora, com a galáxia vizinha (ou um lugar do
+   atlas dentro dela) na ficha, o pivô trava no lugar dela, que é um ponto FIXO da cena (como o centro da Via Láctea no r194):
+   ela vem para o centro e o arrasto orbita em volta. Fechar a ficha devolve o pivô para casa, a não ser que a câmera esteja
+   estacionada lá (o ENTRAR) */
+function galTravaAlvo(mc){
+  if(!mc || VOOCEU || !(ACT && ACT.kind === 'system' && ACT.escrSol && ACT.galRaios && ACT.ceuAlvos)) return null;
+  /* a galáxia só puxa o pivô quando ela é o assunto do zoom (a mesma régua do nome dela na tela): escolhida de perto de casa, pelos atalhos da ficha da Via Láctea, o toque só vira a câmera para ela e o ENTRAR faz a viagem */
+  if(mc.type === 'galviz'){ const a = (mc.id !== 'vialactea' && ACT.galRaios[mc.id]) ? ACT.ceuAlvos[mc.id] : null; return (a && CAM.dist >= CAM.pivot.distanceTo(a)*0.155) ? a : null; }
+  if(mc.type === 'starsys'){ const S = SYS[mc.id]; return (S && S.gal && ACT.galRaios[S.gal] && ACT.ceuAlvos[mc.id]) || null; }
+  return null;
+}
+/* dá para ENTRAR nela pelo mapa (ela está desenhada no 1:1 e a câmera ainda não está parada lá de perto) */
+function galEntravel(gid){ return !!(ACT && ACT.kind === 'system' && ACT.escrSol && gid !== 'vialactea' && ACT.galRaios && ACT.galRaios[gid] && ACT.ceuAlvos && ACT.ceuAlvos[gid] && !galEstacionado(gid)); }
 function voarAteGalaxia(gid){
   if(TRAJ || DIVE || TRANSITO) return;
   const a = ACT && ACT.ceuAlvos && ACT.ceuAlvos[gid], g = GALAXIES.find(x=>x.id === gid), R = ACT && ACT.galRaios && ACT.galRaios[gid]; if(!a || !g || !R) return;
@@ -22953,7 +22973,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r346';
+const BUILD = 'r347';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -23625,6 +23645,7 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'31 DEZ 2026', l:"No mapa 1:1, tocar em Andrômeda ou numa Nuvem de Magalhães abria a ficha mas deixava a galáxia fora do centro, e o segundo toque fechava a ficha em vez de ir até lá. Agora o toque centraliza a galáxia e o segundo toque voa até ela, como em todo lugar do mapa. Os lugares de dentro dela também centralizam ao toque."},
   {d:'31 DEZ 2026', l:"A ficha de Betelgeuse dizia que, no lugar do Sol, ela engoliria até Júpiter. Pelo raio que a própria ficha dá, 760 vezes o do Sol, ela passa da órbita de Marte e do cinturão de asteroides e para a dois terços do caminho até Júpiter: a cena em tamanho real mostrou a conta."},
   {d:'31 DEZ 2026', l:"No mapa 1:1 visto de longe, tocar no nome SISTEMA SOLAR não fazia nada: agora abre a ficha do sistema, e o ENTRAR dela traz de volta para casa. E o centro da galáxia ganhou nome, Sagittarius A*, e um alvo de toque do tamanho dele."},
   {d:'31 DEZ 2026', l:"Dentro de um lugar que só tem desenho cênico, o botão de modo seguia dizendo ESCALA 1:1; agora diz o que a tela mostra. E fechar a ficha de um corpo em que você entrou no mapa 1:1 trocava a ficha e deixava a câmera colada nele: agora ela volta ao panorama."},
@@ -25330,6 +25351,9 @@ function loop(){
          do r151, que perseguia picks reposicionados por quadro): com a Via
          Láctea na ficha o pivô trava nele e o arrasto orbita a galáxia */
       CAM.pivot.lerp(ACT.galCentro, Math.min(1, dt*5.2));
+    } else if(ST.mapCard && typeof galTravaAlvo === 'function' && galTravaAlvo(ST.mapCard)){
+      /* r347 · uma galáxia vizinha (ou um lugar dentro dela) na ficha: o pivô trava no lugar dela, um ponto fixo da cena */
+      CAM.pivot.lerp(galTravaAlvo(ST.mapCard), Math.min(1, dt*5.2));
     } else if(ACT.escr && ACT.pivoSegue && CAM.dist < 20*(ACT.escrK || 1)){
       /* r280 · ficha fechada de perto no 1:1: o pivô continua no último corpo até o zoom out */
       const pkS = ACT.pickables.find(x=>x.userData.id === ACT.pivoSegue);

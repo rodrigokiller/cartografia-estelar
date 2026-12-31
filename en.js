@@ -756,6 +756,8 @@ ui: {
   '► ENTRAR':'► ENTER',
   /* r328 · o parar do tour */
   '■ PARAR TOUR':'■ STOP TOUR',
+  /* r347 · a trava de centro nas galáxias vizinhas */
+  "No mapa 1:1, tocar em Andrômeda ou numa Nuvem de Magalhães abria a ficha mas deixava a galáxia fora do centro, e o segundo toque fechava a ficha em vez de ir até lá. Agora o toque centraliza a galáxia e o segundo toque voa até ela, como em todo lugar do mapa. Os lugares de dentro dela também centralizam ao toque.":"On the 1:1 map, tapping Andromeda or a Magellanic Cloud opened the card but left the galaxy off center, and the second tap closed the card instead of going there. Now the tap centers the galaxy and the second tap flies to it, like every place on the map. The places inside it also center when tapped.",
   /* r346 · as estrelas de lá (Gaia), as galáxias vizinhas no mapa 1:1, Sírius, Procyon e as estrelas sozinhas no 1:1 */
   "A ficha de Betelgeuse dizia que, no lugar do Sol, ela engoliria até Júpiter. Pelo raio que a própria ficha dá, 760 vezes o do Sol, ela passa da órbita de Marte e do cinturão de asteroides e para a dois terços do caminho até Júpiter: a cena em tamanho real mostrou a conta.":"The Betelgeuse card said that, in the Sun’s place, it would swallow everything out to Jupiter. By the radius the card itself gives, 760 times the Sun’s, it reaches past the orbit of Mars and the asteroid belt and stops two thirds of the way to Jupiter: the true-size scene showed the math.",
   "{n} · {d} ANOS-LUZ DE CASA · APROXIME O ZOOM: OS LUGARES DO ATLAS APARECEM PELO NOME · O RASTRO NO TOPO LEVA DE VOLTA":"{n} · {d} LIGHT-YEARS FROM HOME · ZOOM IN: THE PLACES OF THE ATLAS SHOW UP BY NAME · THE TRAIL AT THE TOP TAKES YOU BACK",

@@ -208,6 +208,9 @@ let codigo = 0;
     /* r346 · a ficha da nossa casa pelo nome, Andrômeda no mapa 1:1 com os lugares de dentro, Sírius e Betelgeuse no 1:1 e o céu de Kepler-452b com as estrelas do Gaia */
     await dorme(4500); await print('77-1para1-casa', "ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(5500); await print('77b-casa-ficha', "ZOOM = null; CAMTW = null; CAM.dist = 60*LY_UA*ESCR_UA; ACTION('sys', 'sol');");
+    /* r347 · o toque em Andrômeda, de casa, centraliza a galáxia */
+    await dorme(1200); await print('77c-andromeda-toque', "fecharFicha(); ZOOM = null; CAMTW = null; CAM.dist = 3.4e6*LY_UA*ESCR_UA; ACTION('galviz', 'andromeda');");
+    await dorme(1900); await print('77d-andromeda-centro', "ZOOM = null;");
     await dorme(1200); await print('78-andromeda-voo', "fecharFicha(); voarAteGalaxia('andromeda');");
     await dorme(7000); await print('78b-andromeda-chegada', "ZOOM = null;");
     await print('78c-andromeda-zoom', "ZOOM = null; CAM.dist = 110000*LY_UA*ESCR_UA*1.2;");

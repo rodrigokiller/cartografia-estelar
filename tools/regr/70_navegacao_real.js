@@ -371,9 +371,15 @@ await tenta('r346', 'a ficha da nossa casa de longe e o voo até as galáxias vi
   enterTarget('starsys', 'sol'); await ate(()=>!VOOCEU && CAM.pivot.length() < 1, 14000); await dorme(400);
   ok('r346', 'e o ENTRAR traz a câmera para casa', CAM.pivot.length() < 1 && !VOOLONGE && !ST.mapCard, 'pivô a ' + CAM.pivot.length().toFixed(2) + ' un');
   /* Andrômeda */
-  ZOOM = null; CAMTW = null; ACTION('galviz', 'andromeda'); await dorme(900);
-  ok('r346', 'de casa, a ficha de Andrômeda no mapa 1:1 tem o ENTRAR', !!document.getElementById('navgo'));
-  cl(document.getElementById('navgo')); await ate(()=>!VOOCEU && !!VOOLONGE, 16000); await dorme(900);
+  /* r347 · o toque CENTRALIZA a galáxia (a trava do pivô), fechar devolve para casa, e o segundo toque voa até ela */
+  ZOOM = null; CAMTW = null; CAM.dist = 3.4e6*AL; await dorme(700); ACTION('galviz', 'andromeda'); await dorme(1900);
+  ok('r347', 'tocar em Andrômeda de casa centraliza a galáxia: o pivô vai até ela, o zoom fica e a ficha tem o ENTRAR', CAM.pivot.distanceTo(ACT.ceuAlvos.andromeda) < 3000*AL && Math.abs(CAM.dist/AL - 3.4e6) < 1000 && !VOOLONGE && !!document.getElementById('navgo') && /TOQUE DE NOVO PARA ENTRAR/.test(aviso()), 'pivô a ' + Math.round(CAM.pivot.distanceTo(ACT.ceuAlvos.andromeda)/AL) + ' al dela · zoom ' + Math.round(CAM.dist/AL) + ' al');
+  { const p = ACT.ceuAlvos.andromeda.clone().project(camera); ok('r347', 'e ela fica no centro da tela (antes ia parar atrás da nossa casa, em cima da Via Láctea)', Math.abs(p.x) < 0.02 && Math.abs(p.y) < 0.02 && p.z < 1 && CAM.pivot.length() > 2.4e6*AL, p.x.toFixed(3) + ' · ' + p.y.toFixed(3)); }
+  fecharFicha(); await dorme(2300);
+  ok('r347', 'fechar a ficha sem ter entrado devolve o pivô para casa', CAM.pivot.length() < 3000*AL && !ST.mapCard, 'pivô a ' + Math.round(CAM.pivot.length()/AL) + ' al de casa');
+  ACTION('galviz', 'andromeda'); await dorme(700); ACTION('galviz', 'andromeda'); await dorme(300);
+  ok('r347', 'o segundo toque em Andrômeda voa até ela (antes fechava a ficha)', !!VOOCEU && VOOCEU.gal === 'andromeda', VOOCEU ? 'em voo' : (ST.mapCard ? 'ficha aberta, sem voo' : 'ficha fechada'));
+  await ate(()=>!VOOCEU && !!VOOLONGE, 16000); await dorme(900);
   ok('r346', 'o ENTRAR de Andrômeda voa até ela no mesmo mapa e para a 3,2 raios do centro', ST.sys === 'sol' && !!ACT.escrSol && CAM.pivot.distanceTo(ACT.ceuAlvos.andromeda) < AL && Math.abs(CAM.dist/AL - 352000) < 3000 && VOOLONGE.gal === 'andromeda' && ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === 'andromeda', 'zoom ' + Math.round(CAM.dist/AL) + ' al · ' + (ST.mapCard ? ST.mapCard.type : 'sem ficha'));
   ok('r346', 'o rastro diz UNIVERSO e ANDRÔMEDA, sem a Via Láctea, e o aviso manda aproximar', /UNIVERSO/.test(rastro()) && /\[ANDRÔMEDA/.test(rastro()) && !/VIA LÁCTEA/.test(rastro()) && /2\.537\.000 ANOS-LUZ DE CASA · APROXIME O ZOOM/.test(aviso()), rastro() + ' · ' + aviso().slice(0, 70));
   ok('r346', 'parado nela a ficha não oferece o ENTRAR, e o botão de modo segue dizendo ESCALA 1:1', !document.getElementById('navgo') && document.getElementById('modebtn').textContent === 'ESCALA 1:1', document.getElementById('modebtn').textContent);
@@ -382,10 +388,14 @@ await tenta('r346', 'a ficha da nossa casa de longe e o voo até as galáxias vi
   ZOOM = null; CAM.dist = 110000*AL*1.3; await dorme(900);
   { const r = rot(), pk = ACT.pickables.find(p=>p.userData && p.userData.id === 'nucleoM31');
     ok('r346', 'com o zoom dentro dela o nome da galáxia sai e o núcleo aparece, com o alvo de toque', !r.some(x=>/^ANDRÔMEDA/.test(x)) && r.some(x=>/NÚCLEO/.test(x)) && pk.userData.escondido === false, r.join(' | ')); }
-  ACTION('sys', 'nucleoM31'); await dorme(700);
+  ACTION('sys', 'mayall2'); await dorme(1900);
+  { const p = ACT.ceuAlvos.mayall2.clone().project(camera);
+    ok('r347', 'tocar num lugar de dentro (Mayall II) centraliza nele: o pivô sai do centro da galáxia e vai até o aglomerado', CAM.pivot.distanceTo(ACT.ceuAlvos.mayall2) < 800*AL && Math.abs(p.x) < 0.02 && Math.abs(p.y) < 0.02 && !!document.getElementById('navgo'), 'pivô a ' + Math.round(CAM.pivot.distanceTo(ACT.ceuAlvos.mayall2)/AL) + ' al do aglomerado'); }
+  ACTION('sys', 'nucleoM31'); await dorme(1900);
   ok('r346', 'tocar no núcleo abre a ficha do sistema, com o ENTRAR', ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'nucleoM31' && !!document.getElementById('navgo'), ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha');
   cl(document.getElementById('navgo')); await ate(()=>ST.sys === 'nucleoM31' && ACT.kind === 'system' && !FADEIN, 30000); await dorme(900);
   ok('r346', 'o ENTRAR voa até o lugar e entra no sistema, guardando de onde veio', ST.sys === 'nucleoM31' && !!DE11 && DE11.sis === 'nucleoM31', DE11 ? 'guardado a ' + Math.round(DE11.alvo.length()/AL) + ' al' : 'sem registro');
+  ok('r347', 'lá dentro, que só tem desenho cênico, o botão de modo diz MAPA CÊNICO', !ACT.escr && document.getElementById('modebtn').textContent === 'MAPA CÊNICO' && document.getElementById('modebtn').classList.contains('armado'), document.getElementById('modebtn').textContent);
   up(); await ate(()=>ST.sys === 'sol' && !!ACT.escrSol && !!VOOLONGE && !FADEIN && !PREP.hold, 40000); await dorme(1300);
   ok('r346', 'o zoom out devolve ao mapa parado no núcleo, com o rastro UNIVERSO, ANDRÔMEDA e o sistema', VOOLONGE.sis === 'nucleoM31' && VOOLONGE.galDe === 'andromeda' && CAM.pivot.distanceTo(ACT.ceuAlvos.nucleoM31) < 6000*AL && CAM.dist/AL < 110000 && /ANDRÔMEDA/.test(rastro()) && /\[NÚCLEO/.test(rastro()) && !/VIA LÁCTEA/.test(rastro()), rastro() + ' · zoom ' + Math.round(CAM.dist/AL) + ' al');
   /* a Grande Nuvem de Magalhães */

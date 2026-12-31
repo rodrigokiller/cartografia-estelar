@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r346 a r325**, o que entrou nesta rodada (163 itens).
+1. **r347 a r325**, o que entrou nesta rodada (167 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1096 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r346) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1101 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r347) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,13 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r347 · a galáxia vizinha centraliza e o segundo toque voa
+
+- [ ] **Tocar em Andrômeda de casa.** No 1:1, afaste até ver ANDRÔMEDA e toque no nome: a galáxia vem para o centro da tela, com o zoom que você tinha, e o arrasto gira em volta dela. O ✕ da ficha devolve a vista para casa.
+- [ ] **O segundo toque.** Com a ficha dela aberta, tocar de novo no nome voa até a galáxia, igual ao botão ENTRAR.
+- [ ] **Os lugares de dentro.** Parado em Andrômeda, toque em MAYALL II ou no PA-99-N2: ele vem para o centro. Vale também na Grande Nuvem (a Tarântula, a supernova de 1987).
+- [ ] **O botão de modo ao entrar num lugar de dentro.** Entrando no núcleo ou em Mayall II, a cena passa para o desenho cênico e o botão do topo diz MAPA CÊNICO. Nas minhas medições ele muda na hora; se com você ficou ESCALA 1:1, diga em qual lugar e por onde entrou (botão, segundo toque, busca). Parado na galáxia, antes de entrar num lugar, ele diz ESCALA 1:1 de propósito: ali ainda é o mapa 1:1.
 
 ## r346 · a ficha da nossa casa, as estrelas de cada céu, as galáxias vizinhas no mapa e Sírius no tamanho real
 
