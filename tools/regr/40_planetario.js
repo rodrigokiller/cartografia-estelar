@@ -654,6 +654,13 @@ await tenta('r345', 'os botões do planetário', async ()=>{
     ok('r345', 'depois do GPS o botão fica aceso e o lugar é o do aparelho', bg.classList.contains('on') && Math.abs(LOCAL.lat + 30.03) < 0.01 && Math.abs(LOCAL.lon + 51.23) < 0.01, LOCAL.lat + ', ' + LOCAL.lon);
     localVaiPara(l0[0], l0[1]); await dorme(100);
     ok('r345', 'escolher outro lugar apaga o GPS', !bg.classList.contains('on'));
+    /* r348 · o aparelho que já diz que a posição está bloqueada: o app nem pede; e os três desfechos do pedido deixam o planetário respondendo */
+    if(navigator.permissions && navigator.permissions.query){ const q0 = navigator.permissions.query; let pediu = 0; geo.getCurrentPosition = ()=>{ pediu++; };
+      navigator.permissions.query = ()=>Promise.resolve({state:'denied'}); localGps(); await dorme(250);
+      ok('r348', 'com a posição bloqueada no aparelho o app não faz o pedido e avisa', pediu === 0 && /BLOQUEADA PARA ESTE SITE/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 70));
+      navigator.permissions.query = ()=>Promise.resolve({state:'prompt'}); localGps(); await dorme(250);
+      ok('r348', 'com o pedido pendurado (o aparelho não responde) o planetário segue vivo: o aviso de espera aparece e o ✕ continua lá', pediu === 1 && /PEDINDO A POSIÇÃO/.test(document.getElementById('hint').textContent) && LOCAL.on && !!document.getElementById('localx'), document.getElementById('hint').textContent.slice(0, 50));
+      try{ delete navigator.permissions.query; }catch(e){} if(navigator.permissions.query !== q0){ try{ navigator.permissions.query = q0; }catch(e){} } }
     try{ delete geo.getCurrentPosition; }catch(e){ geo.getCurrentPosition = orig; } }
   else ok('r345', 'este navegador tem geolocalização para o teste', false);
   { let solto = false; for(const ss of Array.from(document.styleSheets)){ try{ for(const r of Array.from(ss.cssRules)) if(r.selectorText === '#localpop .lpbtns button:hover') solto = true; }catch(e){} }

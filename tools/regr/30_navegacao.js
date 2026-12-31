@@ -315,3 +315,13 @@ await tenta('links', 'links', async ()=>{
   ok('r38', 'subir do planeta ao universo passa por sistema e galáxia sem quebrar', ACT.kind === 'universe' && ST.level === 'universe');
   ok('r299', 'o universo tem sete galáxias', ACT.pickables.filter(p=>p.userData && p.userData.act).length >= 7, ACT.pickables.length + ' alvos');
 });
+
+/* r348 · o ✕ sobe um degrau também no mapa cênico: a ficha de uma lua escolhida fecha na do planeta dela */
+await tenta('r348', 'no cênico, a ficha da lua fecha na do planeta', async ()=>{
+  if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); }
+  gotoSystem('sol'); await ate(()=>ACT.kind === 'system' && ST.sys === 'sol' && !ACT.escr && !FADEIN && !PREP.hold, 30000); await dorme(700);
+  ACTION('focus', 'lua'); await dorme(500); fecharFicha(); await dorme(500);
+  ok('r348', 'no mapa cênico, fechar a ficha da Lua dá a ficha da Terra', !!ST.mapCard && ST.mapCard.type === 'body' && ST.mapCard.id === 'terra' && !ST.mapCard.entrou && ACT.kind === 'system', ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha');
+  fecharFicha(); await dorme(400);
+  ok('r348', 'e a da Terra fecha na ficha do sistema', !ST.mapCard && ACT.kind === 'system' && ST.sys === 'sol');
+});

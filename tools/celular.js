@@ -222,6 +222,12 @@ let codigo = 0;
     await print('81-k452-ceu', FECHA + " fecharFicha(); escrPrepara('kepler452').then(function(){ exoCeuVer('kepler452b'); });");
     await dorme(6000); await print('81b-k452-estrelas', "LOCAL.alt = 42; LOCAL.ultimo = 0;");
     await print('82-fecha-r346', FECHA + " LOCAL.mundo = 'terra'; fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    /* r348 · o ✕ sobe um degrau: fechando a ficha da Lua, a Terra e a Lua ficam na mesma vista */
+    await dorme(4500); await print('83-1para1', "ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(5500); await print('83b-lua', "irAoCorpo('lua');");
+    await dorme(7000); await print('83c-fecha-lua', "document.getElementById('cardx2').click();");
+    await dorme(2600); await print('83d-terra-e-lua', "ZOOM = null;");
+    await print('84-fecha-r348', FECHA + " fecharFicha(); fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(800);
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));

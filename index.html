@@ -1619,7 +1619,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <p><b>▤ Registro de bordo:</b> a lista completa do catálogo, o que você já visitou, sua patente e as <b>⬡ conquistas</b>: cada uma vale 2 corpos na carreira. Busca e filtros por habitáveis, planetas, luas, estrelas, regiões, missões e onde já chegamos.</p>
       <p><b>Relógio do sistema:</b> a data real corre no canto inferior esquerdo, com pause, a velocidade no » (do tempo real a 1 s = 1 mês) e o disquinho com a fase da Lua. O <b>◈</b> vai a qualquer data ou a um <b>evento do céu</b>: eclipses (o <b>MAPA</b> de cada um mostra a faixa da sombra na Terra, onde é total e onde é parcial, e a hora no lugar que você tocar; de lá dá para ver a sombra atravessar o globo ou abrir o planetário daquele lugar), trânsitos de Mercúrio e de Vênus (com <b>MAPA</b> também, e a luneta no Sol), oposições, conjunções (escolher uma abre o planetário na melhor hora do seu lugar), estações, chuvas de meteoros, os lançamentos e os fenômenos das luas de Júpiter, com as sombras duplas até 2032 (escolher um leva a câmera até lá). Tudo no mapa segue o relógio, das órbitas ao planetário.</p>
       <p><b>≋ Linha do tempo</b> (o ≋ dentro do card): sondas, cometas, visitantes e o Apophis de 2029 seguem a trajetória real do JPL; as Apollo, as Luna e a Chang’e 4 refazem a viagem pela física, com os horários e os lugares dos relatórios oficiais, e Artemis I e II e a SLIM seguem a rota medida. Os planetas ficam na data certa, os marcos são clicáveis e a nave é acompanhada de perto. O <b>◉</b> da barra põe você dentro da nave: arraste para olhar em volta.</p>
-      <p><b>Trava de centro:</b> selecionar um corpo no mapa faz a câmera orbitá-lo: dá para chegar perto de Saturno sem trocar de escala. ESC ou ✕ soltam.</p>
+      <p><b>Trava de centro:</b> selecionar um corpo no mapa faz a câmera orbitá-lo: dá para chegar perto de Saturno sem trocar de escala. ESC ou ✕ soltam e sobem um degrau: a ficha de uma lua ou de um satélite dá lugar à do planeta dela; a de um planeta em que você entrou, à vista do sistema; a de um lugar dentro de outra galáxia, à galáxia.</p>
       <p><b>⌗ Modo foto:</b> esconde o painel inteiro para uma captura limpa<span class="touchonly">. Um toque longo na tela faz o mesmo</span><span class="kb"> (ou a tecla <b>P</b>)</span>.</p>
       <p><b>► Tour:</b> dentro do registro de bordo<span class="kb"> (ou pela tecla <b>T</b>)</span>, o mapa se guia sozinho por uma rota comentada. Toque na cena para assumir o controle. Para projetar em sala, abra o endereço com <b>?aula=missoes</b> ou <b>?aula=ceu</b>: a rota começa sozinha, sem os botões de configuração.</p>
       <p><b>Compartilhe:</b> o endereço da página acompanha o objeto (#corpo=europa). Em toda ficha, o botão de <b>compartilhar</b> (ao lado do ✕) gera um cartão-imagem do que está nela (um corpo, um sistema, uma galáxia, uma constelação) e manda o link junto: abre o compartilhar do aparelho, ou baixa a imagem e copia o link onde ele não existe. <b>⧉</b> copia o link da vista exata: câmera, data do relógio e camadas ligadas viajam junto.</p>
@@ -10421,11 +10421,24 @@ async function localSensores(liga){
   setTimeout(()=>{ if(LOCAL.sens && !LOCAL.sensN) showHint(t('OS SENSORES NÃO RESPONDEM · este navegador não os libera aqui')); }, 3000);
   if(typeof tutInicia === 'function') tutInicia('sensores', [{tx:'<b>APONTAR:</b> o giroscópio e a bússola do celular dirigem o olhar: aponte a parte de trás do aparelho para um astro e o planetário mostra o que é. A bússola dos celulares erra alguns graus: arraste de lado até a Lua ou uma estrela conhecida bater. Toque em APONTAR de novo para voltar ao arrasto.'}]);
 }
+/* r348 · o pedido de posição com dois cuidados (ele reportou o celular travado depois do GPS, no modo de aplicativo da tela inicial;
+   aqui o pedido pendurado, atendido e recusado deixam o planetário respondendo, então o travamento é do aparelho ao perguntar):
+   se o aparelho já diz que a posição está BLOQUEADA para o site, o app nem pede; e se o pedido fica sem resposta, 14 s depois
+   o aviso manda escolher no mapa */
 function localGps(){
   if(!navigator.geolocation){ showHint(t('ESTE NAVEGADOR NÃO DÁ A POSIÇÃO')); return; }
-  showHint(t('PEDINDO A POSIÇÃO AO APARELHO...'));
-  navigator.geolocation.getCurrentPosition(p=>{ localVaiPara(p.coords.latitude, p.coords.longitude); LOCAL.gps = true; localGpsSync(); LOCAL.ultimo = 0; anlEvento('planetario', {acao:'gps'}); showHint(t('LUGAR: A SUA POSIÇÃO') + ' · ' + p.coords.latitude.toFixed(2) + ', ' + p.coords.longitude.toFixed(2)); },
-    ()=>showHint(t('SEM ACESSO À POSIÇÃO · escolha o lugar no mapa')), {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
+  const pede = ()=>{
+    showHint(t('PEDINDO A POSIÇÃO AO APARELHO...'));
+    let veio = false; const vez = (LOCAL.gpsVez = (LOCAL.gpsVez || 0) + 1), semAcesso = ()=>{ veio = true; showHint(t('SEM ACESSO À POSIÇÃO · escolha o lugar no mapa')); };
+    setTimeout(()=>{ if(!veio && LOCAL.gpsVez === vez && LOCAL.on) showHint(t('O APARELHO NÃO RESPONDEU AO PEDIDO DE POSIÇÃO · escolha o lugar no mapa')); }, 14000);
+    try{ navigator.geolocation.getCurrentPosition(p=>{ veio = true; localVaiPara(p.coords.latitude, p.coords.longitude); LOCAL.gps = true; localGpsSync(); LOCAL.ultimo = 0; anlEvento('planetario', {acao:'gps'}); showHint(t('LUGAR: A SUA POSIÇÃO') + ' · ' + p.coords.latitude.toFixed(2) + ', ' + p.coords.longitude.toFixed(2)); },
+      semAcesso, {enableHighAccuracy:false, timeout:10000, maximumAge:600000}); }
+    catch(e){ semAcesso(); }
+  };
+  try{ if(navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({name:'geolocation'}).then(st=>{ if(st && st.state === 'denied') showHint(t('A POSIÇÃO ESTÁ BLOQUEADA PARA ESTE SITE NO APARELHO · escolha o lugar no mapa')); else pede(); }, pede);
+    return; } }catch(e){}
+  pede();
 }
 function localFrame(){
   if(!LOCAL.on){ LOCAL.laco = false; return; }
@@ -21798,6 +21811,27 @@ function currentEntity(){
 /* r290 · FECHAR A FICHA num lugar só (o ✕, o ESC, o VOLTAR AO PANORAMA e o segundo toque chamam aqui): a trilha do
    satélite apaga, no 1:1 colado num corpo o pivô fica nele, satélite e tremor devolvem a Terra, nave devolve o pai,
    e o endereço acompanha (antes o ESC largava o pivô no Sol e o F5 reabria a ficha fechada) */
+/* r348 · O DEGRAU DE CIMA de um corpo: o planeta que a lua gira, ou o planeta de um satélite ou de uma nave. A lua só sobe para
+   um dono que esteja desenhado na cena (região, como o cinturão, não é dono de ninguém aqui) */
+function donoDaFicha(b){
+  if(!b) return null;
+  if(b.satOf && ALLBODIES[b.satOf]) return ALLBODIES[b.satOf];
+  const p = b._parent ? ALLBODIES[b._parent] : null;
+  return (p && !p.region && p._sys === b._sys && typeof acharPick === 'function' && acharPick(p.id)) ? p : null;
+}
+/* a câmera sobe junto: voa até o dono e para onde ele e o corpo de onde se veio cabem na tela (a distância entre os dois, com 15
+   por cento de folga, no lado mais estreito da tela: 2,2 vezes a distância no computador, 4,8 num celular em pé; se o de
+   onde se veio está longe demais, a mais de 130 raios do dono, vale a chegada de sempre, a 7,5 raios) */
+function sobeAoDono(paiId, filhoId){
+  const pk = acharPick(paiId), pf = acharPick(filhoId); if(!pk) return;
+  const a = new THREE.Vector3(), f = new THREE.Vector3(); pk.getWorldPosition(a);
+  const r = pk.userData.rReal || pk.userData.r || 0.001; let d1 = r*7.5;
+  /* o campo de visão é vertical: num celular em pé o lado estreito é o horizontal, e a 1,7 vez a distância a Lua ficava fora da tela (visto no print) */
+  const kTela = 1.15/(Math.tan(camera.fov*Math.PI/360)*Math.min(1, camera.aspect || 1));
+  if(pf){ pf.getWorldPosition(f); const dO = a.distanceTo(f); if(dO < r*130) d1 = Math.max(d1, dO*kTela); }
+  ZOOM = null; ACT.pivoSegue = null;
+  CAMTW = {t0:performance.now(), ms:1700, f:{yaw:CAM.yaw, pitch:CAM.pitch, dist:CAM.dist}, t:{yaw:CAM.yaw, pitch:CAM.pitch, dist:Math.max(d1, CAM.dist)}, p0:CAM.pivot.clone(), p1:a.clone(), segue:paiId};
+}
 function fecharFicha(){
   if(!ST.mapCard) return;
   const mc = ST.mapCard, tipo = mc.type || 'body';
@@ -21808,11 +21842,26 @@ function fecharFicha(){
   const paraSol = tipo === 'regiao' && ACT && ACT.kind === 'system' && ST.sys === 'sol';   /* r322 · fechar a região devolve o Sol */
   /* r345 · quem ENTROU num corpo no mapa 1:1 e fecha a ficha volta ao panorama (ele reportou, saindo de um tour: a ficha virava a do
      sistema e a câmera ficava colada no corpo; o VOLTAR AO PANORAMA também só trocava a ficha). Quem só escolheu de longe fica onde está */
-  const saiDoCorpo = !!(ACT && ACT.escr && ACT.kind === 'system' && tipo === 'body' && mc.entrou && bFecha && !bFecha.satOf && !(typeof TRAJ !== 'undefined' && TRAJ) && !DIVE);
-  ST.mapCard = (bFecha && bFecha.satOf && ALLBODIES[bFecha.satOf] && ACT && ACT.kind === 'system')
-    ? {type:'body', id:bFecha.satOf, act:'focus', t:performance.now()} : (paraTerra ? {type:'body', id:'terra', act:'focus', t:performance.now()} : (paraSol ? {type:'body', id:'sol', act:'focus', t:performance.now()} : null));
+  /* r348 · O ✕ SOBE UM DEGRAU (a regra dele: 'luas voltam pro corpo que a lua gira', 'um sistema de 2 corpos... ele volta pra
+     visualização dos dois corpos e não pra galáxia acima dele'). A ficha que fecha dá lugar à do DONO: a da lua, do satélite e
+     da nave, à do planeta; a de um lugar dentro de uma galáxia vizinha, à da galáxia. Quem tinha ENTRADO sobe também com a
+     câmera, que para onde o dono e o corpo de onde se veio cabem na tela; quem só abriu a ficha fica com o zoom que tinha.
+     Sem dono vale o r345: o corpo em que se entrou devolve o panorama do sistema. Assim lua, planeta e sistema são três toques */
+  const noMapa = !!(ACT && ACT.kind === 'system'), viajando = !!((typeof TRAJ !== 'undefined' && TRAJ) || DIVE);
+  const dono = (bFecha && noMapa) ? donoDaFicha(bFecha) : null;
+  const galDe = (tipo === 'starsys' && noMapa && ACT.escrSol && ACT.galRaios && ACT.ceuAlvos && SYS[mc.id] && SYS[mc.id].gal && ACT.galRaios[SYS[mc.id].gal] && ACT.ceuAlvos[mc.id] && ACT.ceuAlvos[SYS[mc.id].gal]) ? SYS[mc.id].gal : null;
+  const entrou11 = !!(noMapa && ACT.escr && tipo === 'body' && mc.entrou && bFecha && !viajando);
+  const perto11 = !!(noMapa && ACT.escr && CAM.dist < 5*(ACT.escrK || 1));   /* a ficha do dono nasce como a de quem está nele: o ✕ seguinte sobe mais um degrau */
+  const agora = performance.now();
+  if(dono) ST.mapCard = {type:'body', id:dono.id, act:'focus', t:agora, entrou:!!(mc.entrou || perto11)};
+  else if(galDe) ST.mapCard = {type:'galviz', id:galDe, act:'galviz', t:agora};
+  else if(paraTerra) ST.mapCard = {type:'body', id:'terra', act:'focus', t:agora, entrou:perto11};
+  else if(paraSol) ST.mapCard = {type:'body', id:'sol', act:'focus', t:agora};
+  else ST.mapCard = null;
   uiSync(); syncHash();
-  if(saiDoCorpo && !ST.mapCard && typeof voarNivel === 'function'){ ACT.pivoSegue = null; voarNivel('sistema'); }
+  if(dono && entrou11) sobeAoDono(dono.id, mc.id);
+  else if(galDe && !VOOCEU){ ZOOM = null; CAMTW = {t0:agora, ms:1000, f:{yaw:CAM.yaw, pitch:CAM.pitch, dist:CAM.dist}, t:{yaw:CAM.yaw, pitch:CAM.pitch, dist:CAM.dist}, p0:CAM.pivot.clone(), p1:ACT.ceuAlvos[galDe].clone()}; }   /* a vista volta ao centro da galáxia, com o zoom que tinha */
+  else if(entrou11 && !ST.mapCard && typeof voarNivel === 'function'){ ACT.pivoSegue = null; voarNivel('sistema'); }
 }
 /* r329 · o nome que não cabe ao lado do ENTRAR corre de um lado ao outro, parando nas duas pontas (pedido dele). A
    distância e o tempo saem da medida (28 px por segundo, mais as pausas); com 'reduzir movimento' ligado no aparelho,
@@ -22973,7 +23022,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r347';
+const BUILD = 'r348';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -23645,6 +23694,7 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'31 DEZ 2026', l:"No mapa 1:1, fechar a ficha de uma lua em que você tinha entrado levava ao Sistema Solar inteiro. Agora o ✕ sobe um degrau de cada vez: a lua volta para o planeta dela, com a lua ainda na vista, e o planeta volta para o sistema. Vale também para satélites e naves, e um lugar de dentro de outra galáxia volta para a galáxia."},
   {d:'31 DEZ 2026', l:"No mapa 1:1, tocar em Andrômeda ou numa Nuvem de Magalhães abria a ficha mas deixava a galáxia fora do centro, e o segundo toque fechava a ficha em vez de ir até lá. Agora o toque centraliza a galáxia e o segundo toque voa até ela, como em todo lugar do mapa. Os lugares de dentro dela também centralizam ao toque."},
   {d:'31 DEZ 2026', l:"A ficha de Betelgeuse dizia que, no lugar do Sol, ela engoliria até Júpiter. Pelo raio que a própria ficha dá, 760 vezes o do Sol, ela passa da órbita de Marte e do cinturão de asteroides e para a dois terços do caminho até Júpiter: a cena em tamanho real mostrou a conta."},
   {d:'31 DEZ 2026', l:"No mapa 1:1 visto de longe, tocar no nome SISTEMA SOLAR não fazia nada: agora abre a ficha do sistema, e o ENTRAR dela traz de volta para casa. E o centro da galáxia ganhou nome, Sagittarius A*, e um alvo de toque do tamanho dele."},

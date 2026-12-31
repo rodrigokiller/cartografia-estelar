@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r347 a r325**, o que entrou nesta rodada (167 itens).
+1. **r348 a r325**, o que entrou nesta rodada (175 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1101 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r347) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1113 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r348) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,17 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r348 · o ✕ sobe um degrau, e o GPS do planetário
+
+- [ ] **O ✕ na Lua.** No 1:1, entre na Lua (pelo ENTRAR ou pela busca) e feche a ficha: a vista sobe para a Terra, com a Lua ainda na tela. Fechando de novo, sobe para o sistema. A parada (onde as duas cabem na tela, com 15 por cento de folga) está boa, ou quer mais perto ou mais longe?
+- [ ] **O ✕ nas outras luas.** Titã, Io, Fobos: cada uma fecha no planeta dela.
+- [ ] **A lua só escolhida.** Perto de Saturno, toque em Encélado sem entrar e feche: volta a ficha de Saturno, sem mexer no zoom.
+- [ ] **No cênico.** No mapa, tocar numa lua e fechar dá a ficha do planeta, e a do planeta fecha no sistema.
+- [ ] **Satélite e nave.** Com os satélites ligados, entre na ISS e feche: a Terra inteira na tela.
+- [ ] **Dentro de Andrômeda.** A ficha de Mayall II fecha na ficha de Andrômeda, com a vista de volta ao centro dela.
+- [ ] **O GPS que travou o celular.** Não consegui reproduzir. Preciso de três respostas: qual celular e navegador; se a pergunta de permissão apareceu antes de travar; e se o GPS funciona abrindo o site no navegador comum, fora do atalho da tela inicial.
+- [ ] **Pedir a posição ao abrir o planetário.** Decidir entre: abrir direto só quando a permissão já existe (sem pergunta); perguntar sempre na primeira vez; ou partir do fuso do aparelho, sem perguntar nada.
 
 ## r347 · a galáxia vizinha centraliza e o segundo toque voa
 

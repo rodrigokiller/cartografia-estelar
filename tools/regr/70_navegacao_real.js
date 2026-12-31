@@ -391,6 +391,8 @@ await tenta('r346', 'a ficha da nossa casa de longe e o voo até as galáxias vi
   ACTION('sys', 'mayall2'); await dorme(1900);
   { const p = ACT.ceuAlvos.mayall2.clone().project(camera);
     ok('r347', 'tocar num lugar de dentro (Mayall II) centraliza nele: o pivô sai do centro da galáxia e vai até o aglomerado', CAM.pivot.distanceTo(ACT.ceuAlvos.mayall2) < 800*AL && Math.abs(p.x) < 0.02 && Math.abs(p.y) < 0.02 && !!document.getElementById('navgo'), 'pivô a ' + Math.round(CAM.pivot.distanceTo(ACT.ceuAlvos.mayall2)/AL) + ' al do aglomerado'); }
+  { const z0 = CAM.dist; fecharFicha(); await dorme(1600);
+    ok('r348', 'fechar a ficha de Mayall II devolve a ficha de Andrômeda e o centro dela, com o zoom que estava', ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === 'andromeda' && CAM.pivot.distanceTo(ACT.ceuAlvos.andromeda) < 3000*AL && Math.abs(CAM.dist - z0) < z0*0.02, (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha') + ' · pivô a ' + Math.round(CAM.pivot.distanceTo(ACT.ceuAlvos.andromeda)/AL) + ' al do centro'); }
   ACTION('sys', 'nucleoM31'); await dorme(1900);
   ok('r346', 'tocar no núcleo abre a ficha do sistema, com o ENTRAR', ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'nucleoM31' && !!document.getElementById('navgo'), ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha');
   cl(document.getElementById('navgo')); await ate(()=>ST.sys === 'nucleoM31' && ACT.kind === 'system' && !FADEIN, 30000); await dorme(900);
@@ -407,4 +409,30 @@ await tenta('r346', 'a ficha da nossa casa de longe e o voo até as galáxias vi
   voltarParaCasa(); await ate(()=>!VOOCEU && CAM.pivot.length() < 1, 16000); await dorme(300); fecharFicha(); ZOOM = null; CAMTW = null; CAM.dist = 300000*AL; await dorme(1000);
   { const r = rot(); ok('r346', 'de casa, com as Nuvens na tela, os lugares de dentro delas não aparecem (cairiam todos no mesmo ponto)', !r.some(x=>/TARÂNTULA|1987|NGC 346|MAYALL|NÚCLEO DE/.test(x)), r.join(' | ')); }
   ZOOM = null; CAM.dist = 48; VOOLONGE = null; DE11 = null; location.hash = '#sistema=sol&escala=real'; await dorme(400);
+});
+
+/* r348 · O ✕ SOBE UM DEGRAU (a regra dele): a ficha da lua dá lugar à do planeta que ela gira, com a câmera parando onde os dois
+   cabem na tela; a do planeta, ao panorama do sistema. Quem só escolheu a lua, sem entrar, fica com o zoom que tinha */
+await tenta('r348', 'o ✕ sobe um degrau: lua, planeta, sistema', async ()=>{
+  const cl = el=>el && el.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true})), W = id=>acharPick(id).getWorldPosition(new THREE.Vector3()), mc = ()=>ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha';
+  if(!ESCR.on || ST.sys !== 'sol' || !ACT.escrSol){ ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && !!ACT.escrSol && !FADEIN && !PREP.hold, 40000); await dorme(900); }
+  fecharFicha(); VOOLONGE = null; DE11 = null; ZOOM = null; CAMTW = null; CAM.pivot.set(0, 0, 0); CAM.dist = 48; await dorme(600);
+  irAoCorpo('lua'); await ate(()=>!CAMTW && ST.mapCard && ST.mapCard.entrou, 15000); await ate(()=>!ZOOM, 6000); await dorme(400);
+  cl(document.getElementById('cardx2')); await dorme(200); await ate(()=>!CAMTW, 6000); await dorme(500);
+  { const dO = W('terra').distanceTo(W('lua'));
+    ok('r348', 'fechar a ficha da Lua, depois de entrar nela, dá a ficha da Terra (antes ia para o Sistema Solar inteiro)', mc() === 'body:terra' && !!ST.mapCard.entrou && ST.sys === 'sol', mc());
+    const kT = 1.15/(Math.tan(camera.fov*Math.PI/360)*Math.min(1, camera.aspect || 1)), pL = W('lua').project(camera);
+    ok('r348', 'e a câmera para onde a Terra e a Lua cabem na tela, pelo lado mais estreito dela, com o centro na Terra', Math.abs(CAM.dist/dO - kT) < kT*0.04 && CAM.pivot.distanceTo(W('terra')) < dO*0.02 && Math.abs(pL.x) < 1 && Math.abs(pL.y) < 1 && pL.z < 1, (CAM.dist/dO).toFixed(2) + ' vez a distância da Lua · a Lua em ' + pL.x.toFixed(2) + ', ' + pL.y.toFixed(2) + ' da tela'); }
+  cl(document.getElementById('cardx2')); await dorme(200); await ate(()=>!CAMTW, 6000); await dorme(400);
+  ok('r348', 'o ✕ seguinte, na ficha da Terra, sobe para o panorama do sistema', !ST.mapCard && CAM.dist > 100 && CAM.pivot.length() < 1, mc() + ' · zoom ' + Math.round(CAM.dist) + ' un');
+  irAoCorpo('saturno'); await ate(()=>!CAMTW && ST.mapCard && ST.mapCard.entrou, 15000); await ate(()=>!ZOOM, 6000); await dorme(400);
+  ZOOM = null; CAM.dist = W('saturno').distanceTo(W('tita'))*1.6; await dorme(500);
+  { const z0 = CAM.dist; ACTION('focus', 'tita'); await dorme(1300);
+    ok('r348', 'escolher Titã de perto de Saturno trava o centro nela, sem entrar', mc() === 'body:tita' && !ST.mapCard.entrou && CAM.pivot.distanceTo(W('tita')) < z0*0.05);
+    fecharFicha(); await dorme(1300);
+    ok('r348', 'o ✕ de uma lua só escolhida devolve a ficha e o centro do planeta, e não mexe no zoom', mc() === 'body:saturno' && Math.abs(CAM.dist - z0) < z0*0.02 && CAM.pivot.distanceTo(W('saturno')) < z0*0.05, mc() + ' · zoom ' + (CAM.dist/z0).toFixed(2) + ' do que era'); }
+  fecharFicha(); await dorme(200); await ate(()=>!CAMTW, 6000); await dorme(400);
+  ok('r348', 'e dali o ✕ leva ao panorama', !ST.mapCard && CAM.dist > 100 && CAM.pivot.length() < 1, mc());
+  ok('r348', 'quem tem dono: a lua e o satélite (o planeta deles); planeta e asteroide do cinturão não têm', donoDaFicha(ALLBODIES.lua) === ALLBODIES.terra && donoDaFicha(ALLBODIES.iss) === ALLBODIES.terra && donoDaFicha(ALLBODIES.encelado) === ALLBODIES.saturno && donoDaFicha(ALLBODIES.marte) === null && donoDaFicha(ALLBODIES.ceres) === null);
+  ZOOM = null; CAMTW = null; CAM.dist = 48; location.hash = '#sistema=sol&escala=real'; await dorme(400);
 });
