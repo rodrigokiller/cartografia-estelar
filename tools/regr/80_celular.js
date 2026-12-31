@@ -61,3 +61,23 @@ await ate(()=>ST.level === 'focus' && ST.body === 'marte' && !DIVE, 20000); awai
 ok('r329', 'o ENTRAR do cabeçalho entra no corpo', ST.level === 'focus' && ST.body === 'marte', ST.level + ':' + ST.body);
 ok('r329', 'na cena nova a folha volta recolhida e o ENTRAR some (já entrou)', folhaNivel() === 0 && !document.getElementById('navgo') && Math.abs(pn.offsetHeight - (hd.offsetHeight + 1)) <= 3, 'folha ' + pn.offsetHeight + ' px');
 ok('r329', 'no celular o corpo focado fica mais centrado (a folha recolhida cobre pouco)', Math.abs(CAM.focusOff.y + 0.5) < 1e-6 && CAM.focusOff.x === 0, 'desvio ' + CAM.focusOff.x + ', ' + CAM.focusOff.y);
+
+/* r345 · A FICHA DO CELULAR EM DOIS JEITOS (configuração de teste, pedido dele): recolhida, ou a meia altura como antes */
+await tenta('r345', 'a ficha do celular em dois jeitos', async ()=>{
+  const cl = el=>el && el.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true}));
+  const p = document.getElementById('panel'), row = document.querySelector('#cfgpop [data-folham]'), H = innerHeight;
+  gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
+  ok('r345', 'a configuração de teste existe e aparece no toque', !!row && getComputedStyle(row).display !== 'none' && /RECOLHIDA/.test(row.textContent), row ? row.textContent : 'sem linha');
+  const h0 = p.getBoundingClientRect().height;
+  cl(row); await dorme(700);
+  { const h1 = p.getBoundingClientRect().height;
+    ok('r345', 'A MEIA ALTURA: a ficha sobe para um terço da tela e a escolha fica guardada', FOLHAM.meio && p.classList.contains('mid') && h1 > H*0.3 && h1 < H*0.5 && h1 > h0 + 60 && store.get('carto:folhamodo', '') === 'meio' && /MEIA ALTURA/.test(row.textContent), Math.round(h0) + ' -> ' + Math.round(h1) + ' px de ' + H);
+    ok('r345', 'nesse jeito o corpo da ficha já aparece, e o corpo focado sobe para não ficar atrás dela', getComputedStyle(document.getElementById('panelbody')).visibility === 'visible' && Math.abs(CAM.focusOff.y + 0.95) < 1e-6, 'desvio ' + CAM.focusOff.y); }
+  folhaPoe(2); await dorme(600); ok('r345', 'puxar para cima abre a ficha inteira', folhaNivel() === 2 && p.getBoundingClientRect().height > H*0.6, Math.round(p.getBoundingClientRect().height) + ' px');
+  folhaPoe(0); await dorme(600); ok('r345', 'e para baixo ela volta à meia altura, não some', folhaNivel() === 1 && p.classList.contains('mid'));
+  gotoSystem('trappist'); await ate(()=>ST.sys === 'trappist' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
+  ok('r345', 'numa cena nova ela nasce de novo a meia altura', folhaNivel() === 1, 'nível ' + folhaNivel());
+  cl(row); await dorme(700);
+  ok('r345', 'de volta ao jeito recolhido, e guardado', !FOLHAM.meio && folhaNivel() === 0 && store.get('carto:folhamodo', '') === 'baixa' && Math.abs(CAM.focusOff.y + 0.5) < 1e-6 && /RECOLHIDA/.test(row.textContent), 'nível ' + folhaNivel() + ' · ' + row.textContent);
+  gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(400);
+});

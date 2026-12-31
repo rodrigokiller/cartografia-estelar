@@ -27,6 +27,7 @@ const W = +(process.argv[2] || 1280), H = +(process.argv[3] || 720);
 const SAIDA = process.argv[4] || path.join('midia', 'universatlas-20s' + (H > W ? '-vertical' : '') + '.mp4');
 const FPS = 30, PORTA = 9333 + Math.floor(Math.random()*100);
 const RAIZ = path.join(__dirname, '..');
+require('./perfil').guarda();   /* r345 · os quadros e os perfis saem com o processo, também no erro e na interrupção */
 const TMP = path.join(require('os').tmpdir(), 'universatlas-video-' + process.pid);
 const AMOSTRAS = process.env.VIDEO_AMOSTRAS || '';
 fs.mkdirSync(TMP, {recursive:true});
@@ -83,7 +84,7 @@ const CSS_LIMPO = '#topbar,#topright,#navpod,#simclock,#panel,#hint,.chev,#zoomu
 
 async function abre(hash, nome){
   const perfil = path.join(TMP, 'perfil-' + nome);
-  const proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=pt-BR', '--hide-scrollbars',
+  const proc = require('./perfil').lanca(chrome, ['--headless=new', '--no-sandbox', '--lang=pt-BR', '--hide-scrollbars', '--host-resolver-rules=MAP celestrak.org 127.0.0.1',
     '--remote-debugging-port=' + PORTA, '--user-data-dir=' + perfil, '--window-size=' + W + ',' + H,
     'file:///' + pagina.replace(/\\/g, '/') + '#' + hash], {stdio:'ignore'});
   const pg = await esperaJson(50);
@@ -129,7 +130,7 @@ async function clipeA(pasta){
     await quadro(cdp, path.join(pasta, 'f' + pad(i) + '.png'), 'A', i, N);
     if(i % 30 === 0) process.stdout.write('A' + i + ' ');
   }
-  cdp.fecha(); proc.kill();
+  cdp.fecha(); require('./perfil').fecha(proc, null);   /* r345 · a árvore inteira do Chrome */
   return N;
 }
 /* ---- clipe B: da Terra a Via Lactea num zoom so (escala 1:1) ---- */
@@ -169,7 +170,7 @@ async function clipeB(pasta){
     await quadro(cdp, path.join(pasta, 'f' + pad(i) + '.png'), 'B', i, N);
     if(i % 30 === 0) process.stdout.write('B' + i + ' ');
   }
-  cdp.fecha(); proc.kill();
+  cdp.fecha(); require('./perfil').fecha(proc, null);   /* r345 · a árvore inteira do Chrome */
   return N;
 }
 /* ---- clipe C: a Apollo 11 saindo da Florida (linha do tempo cenica, r250) ---- */
@@ -202,7 +203,7 @@ async function clipeC(pasta){
     await quadro(cdp, path.join(pasta, 'f' + pad(i) + '.png'), 'C', i, N);
     if(i % 30 === 0) process.stdout.write('C' + i + ' ');
   }
-  cdp.fecha(); proc.kill();
+  cdp.fecha(); require('./perfil').fecha(proc, null);   /* r345 · a árvore inteira do Chrome */
   return N;
 }
 
@@ -224,5 +225,5 @@ async function clipeC(pasta){
   const st = fs.statSync(path.join(RAIZ, SAIDA));
   console.log('pronto: ' + SAIDA + ' · ' + (st.size/1048576).toFixed(1) + ' MB');
   try{ fs.unlinkSync(pagina); }catch(e){}
-  try{ fs.rmSync(TMP, {recursive:true, force:true}); }catch(e){}
+  require('./perfil').fecha(null, TMP);   /* r345 · o apagar que insiste */
 })().catch(e=>{ console.error('FALHA: ' + e.message); try{ fs.unlinkSync(pagina); }catch(_){} process.exit(1); });

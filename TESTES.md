@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r344 a r325**, o que entrou nesta rodada (124 itens).
+1. **r345 a r325**, o que entrou nesta rodada (148 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 967 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r344) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1047 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r345) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,33 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r345 · o planetário em qualquer sistema, os dois sóis de Kepler-16, as anãs vizinhas e a pasta temporária
+
+- [ ] **O céu de Kepler-16b.** Pelo VER da novidade, ou na ficha do planeta: os dois sóis. Acelere o relógio (1 s = 1 hora) para ver os dois nascerem e se porem, e (1 s = 1 dia) para ver um chegar perto do outro e passar na frente.
+- [ ] **O chão de um gigante.** Kepler-16b é de gás: o chão que aparece é o de uma lua imaginada, e o aviso diz isso. Serve assim, ou você preferia o céu sem chão nos gigantes?
+- [ ] **Kepler-16 no 1:1.** Entre em Kepler-16 com a escala 1:1 e acelere o relógio (1 s = 1 dia): as duas estrelas giram em volta do centro comum, e a estrela A também anda.
+- [ ] **O céu de perto de Sírius.** Na ficha de Sirius A, ◎ O CÉU VISTO DE PERTO DE. A companheira anã branca aparece como um ponto muito forte, e o Sol com magnitude 1,9. O posto imaginado em volta da estrela está claro, ou confunde?
+- [ ] **De perto de outras estrelas.** Vega, Betelgeuse, Procyon e Alpha Centauri A (a estrela B fortíssima e Proxima bem fraca).
+- [ ] **O céu de um planeta do censo.** Entre num sistema do censo (51 Pegasi, Kepler-452, ou uma estrela qualquer com a camada EXOPLANETAS ligada) e use a porta na ficha do planeta. Longe de casa o céu fica quase vazio e o aviso explica. É honesto o bastante, ou você preferia que a porta nem abrisse nos muito distantes?
+- [ ] **O dia de 24 horas.** Nos mundos que não ficam presos pela maré o dia de 24 horas é escolha minha, e a tela diz. Concorda, ou prefere outro critério?
+- [ ] **As anãs vizinhas no mapa.** No 1:1, afaste o zoom até uns 10 anos-luz: os pontos avermelhados acendem. Toque num deles.
+- [ ] **Os nomes delas.** Com NOMES DAS ESTRELAS ligado no filtro, só as 26 mais conhecidas mostram o nome sozinhas. Faltou alguma, ou você quer todas?
+- [ ] **A busca.** Procure WOLF 359, TEEGARDEN ou LUHMAN 16: o mapa voa até ela.
+- [ ] **A ficha de uma anã.** A conta de quantas vezes ela brilha menos que o Sol; nas que têm planeta, o botão que abre o sistema no censo.
+- [ ] **A Estrela de Kapteyn.** A estrela que o mapa chamava de Lacaille 9352 agora tem o nome certo.
+- [ ] **No celular.** O céu dos dois sóis, o céu de perto de Sírius e as anãs no mapa com a pinça.
+- [ ] **No inglês.** As fichas das anãs e o aviso de chegada num céu de outro sistema.
+- [ ] **A pasta temporária.** Depois de eu rodar as sondas, a pasta Temp não deve ter nenhuma universatlas-sonda-. Ficam só universatlas-luas e universatlas-tle-cache.json, que são cache.
+- [ ] **O nome SISTEMA SOLAR.** No 1:1, afaste até uns 50 anos-luz e toque no nome SISTEMA SOLAR: o zoom fecha de volta até o sistema.
+- [ ] **O núcleo da galáxia.** Afaste até uns 60 mil anos-luz: o nome SAGITTARIUS A* aparece no meio da galáxia. Toque no nome, ou no bojo claro, e use o ENTRAR.
+- [ ] **Os nomes por zoom.** Como ficou na Via Láctea (a galáxia de longe; mais perto, o núcleo e os sistemas): era essa a ideia? Quer o mesmo dentro de Andrômeda e das outras?
+- [ ] **O botão de modo.** Com o 1:1 ligado, entre na Nebulosa da Águia ou em Sírius: o botão passa a dizer MAPA CÊNICO, com o ponto vazado. Está claro que o 1:1 continua ligado?
+- [ ] **Fechar a ficha depois de entrar.** No 1:1, entre na Terra e feche a ficha no ✕: a câmera volta ao panorama. Era isso, ou você prefere que o ✕ só feche a ficha e a câmera fique no corpo?
+- [ ] **O tour abandonado.** O caso que você contou: pare um tour no meio, feche a ficha.
+- [ ] **APONTAR e GPS no celular.** No planetário: APONTAR apaga quando desliga, e o GPS fica aceso enquanto o lugar é o do aparelho.
+- [ ] **A ficha em dois jeitos.** Em ⚙︎, FICHA NO CELULAR · TESTE: compare RECOLHIDA e A MEIA ALTURA por uns dias e me diga qual fica.
+- [ ] **O aviso no celular.** Com a ficha aberta, um aviso não sai mais pelo topo da tela.
 
 ## r344 · o zoom nos corpos pequenos, o céu visto de outro sol, a escala 1:1 nos sistemas do censo e o mapa dos trânsitos
 

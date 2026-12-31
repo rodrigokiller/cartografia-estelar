@@ -42,6 +42,7 @@ if(!window.__run){
 }
 `;
 const dorme = ms=>new Promise(r=>setTimeout(r, ms));
+require('./perfil').guarda();   /* r345 · a sonda montada na pasta temporária sai com este processo, também na interrupção */
 function roda(arq){
   const src = fs.readFileSync(path.join(DIR, arq), 'utf8');
   const cab = k=>{ const m = src.match(new RegExp('^//@ ' + k + '=(.*)$', 'm')); return m ? m[1].trim() : null; };

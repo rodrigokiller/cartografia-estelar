@@ -40,8 +40,12 @@ await tenta('r174', 'setas e histórico', async ()=>{
   navBack(); await pousou();
   ok('r277', 'o « do histórico volta ao corpo anterior voando no mesmo mapa', ACT === cena0 && ST.mapCard && ST.mapCard.id === 'io', ST.mapCard ? ST.mapCard.id : 'sem ficha');
   aproximarNoMapa('terra'); await pousou();
+  fecharFicha(); await dorme(200); await ate(()=>!CAMTW, 6000); await dorme(300);
+  ok('r345', 'fechar a ficha de quem ENTROU na Terra volta ao panorama do sistema (não deixa a câmera no Sol com o zoom fechado)', !ST.mapCard && CAM.dist > 100 && CAM.pivot.length() < 1, 'zoom ' + Math.round(CAM.dist) + ' un · pivô a ' + CAM.pivot.length().toFixed(2));
+  /* r280 · quem só chegou perto pelo zoom, com o corpo escolhido, fecha a ficha e fica onde está */
+  ACTION('focus', 'terra'); await dorme(300); CAMTW = null; ZOOM = null; CAM.dist = raio('terra')*8; await dorme(2600);
   fecharFicha(); await dorme(500);
-  ok('r280', 'fechar a ficha colado na Terra não joga a câmera no Sol', CAM.pivot.distanceTo(P('terra')) < raio('terra')*0.05 && !ST.mapCard, 'pivô a ' + Math.round(CAM.pivot.distanceTo(P('terra'))/KM) + ' km da Terra');
+  ok('r280', 'fechar a ficha de quem só chegou perto pelo zoom não joga a câmera no Sol', CAM.pivot.distanceTo(P('terra')) < raio('terra')*0.05 && !ST.mapCard, 'pivô a ' + Math.round(CAM.pivot.distanceTo(P('terra'))/KM) + ' km da Terra');
   CAMTW = null; ZOOM = null; CAM.dist = 60; await dorme(1500);
   ok('r280', 'afastando além de 20 unidades o centro volta para o Sol', CAM.pivot.length() < 0.5, 'pivô a ' + CAM.pivot.length().toFixed(2) + ' un do Sol');
 });
@@ -179,14 +183,14 @@ await tenta('r339', 'troca de modo de dentro de outro sistema', async ()=>{
   { const cenaS = ACT; trocaEscala(); await dorme(900);
     ok('r339', 'dentro do sistema, o cênico mantém a cena, avisa e esquece o caminho de volta ao mapa', !ESCR.on && ACT === cenaS && ST.sys === 'sgra' && !DE11 && /DESENHADO NOS DOIS MODOS/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent); }
   /* os outros lugares */
-  /* r343 · TRAPPIST-1 ganhou cena 1:1 própria (a sonda 75 confere); r344 · e os sistemas do censo também (Kepler-16 inclusive): o exemplo de sistema SEM cena própria passa a ser Kepler-16, que tem dois sóis e o censo não monta */
-  await noCenico('kepler16'); trocaEscala(); await noMapa();
-  { const ly = CAM.pivot.length()/AL, lb = ACT.labels.find(l=>l.sisId === 'kepler16');
-    ok('r339', 'Kepler-16: o mapa para a 245 anos-luz com a ficha do sistema', ly > 225 && ly < 265 && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'kepler16' && !!document.getElementById('navgo'), ly.toFixed(1) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : ''));
+  /* r343 · TRAPPIST-1 ganhou cena 1:1 própria (a sonda 75 confere); r344 · os sistemas do censo também; r345 · e Kepler-16. O exemplo de sistema SEM cena própria passa a ser Fomalhaut: o único corpo dele é Dagon, o planeta que virou nuvem de poeira, sem órbita medida em lugar nenhum */
+  await noCenico('fomalhaut'); trocaEscala(); await noMapa();
+  { const ly = CAM.pivot.length()/AL, lb = ACT.labels.find(l=>l.sisId === 'fomalhaut');
+    ok('r339', 'Fomalhaut: o mapa para a 25 anos-luz com a ficha do sistema', ly > 23 && ly < 27 && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'fomalhaut' && !!document.getElementById('navgo'), ly.toFixed(1) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : ''));
     ok('r339', 'o sistema que está na ficha aparece no mapa mesmo de perto (o nome dele no centro da tela)', !!lb && lb._vis === true, lb ? 'rótulo ' + (lb._vis ? 'à vista' : 'escondido') : 'sem rótulo'); }
   /* com a ficha fechada o estacionamento ainda lembra de qual sistema é */
-  fecharFicha(); await dorme(400); trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'kepler16' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
-  ok('r339', 'parado em Kepler-16 com a ficha fechada, o cênico ainda cai dentro dele', !ESCR.on && ST.sys === 'kepler16' && ACT.kind === 'system', ST.sys + ' · ' + ST.level);
+  fecharFicha(); await dorme(400); trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'fomalhaut' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
+  ok('r339', 'parado em Fomalhaut com a ficha fechada, o cênico ainda cai dentro dele', !ESCR.on && ST.sys === 'fomalhaut' && ACT.kind === 'system', ST.sys + ' · ' + ST.level);
   /* o Olho de Gato tem duas entradas no atlas e só uma no céu do mapa: vale o lugar da outra */
   await noCenico('gato'); trocaEscala(); await noMapa();
   ok('r339', 'o Olho de Gato (a entrada sem marcador próprio) para no lugar da nebulosa, a uns 3.300 anos-luz', CAM.pivot.length()/AL > 3000 && CAM.pivot.length()/AL < 3600 && ST.mapCard && ST.mapCard.type === 'starsys' && !!document.getElementById('navgo'), Math.round(CAM.pivot.length()/AL) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha'));
@@ -202,8 +206,8 @@ await tenta('r339', 'troca de modo de dentro de outro sistema', async ()=>{
     trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'exo_' + iK && ACT.kind === 'system' && !FADEIN, 25000); await dorme(500);
     ok('r339', 'e de lá o cênico volta para dentro do sistema do censo', ST.sys === 'exo_' + iK, ST.sys);
     if(!eraOn){ EXO.on = false; store.set('carto:exo', '0'); cfgSync(); } }
-  await noCenico('kepler16', 'kepler16b'); trocaEscala(); await noMapa();
-  ok('r339', 'de dentro de um planeta (Kepler-16b): o mapa para no sistema dele', CAM.pivot.length()/AL > 225 && ST.mapCard && ST.mapCard.id === 'kepler16', (CAM.pivot.length()/AL).toFixed(1) + ' al');
+  await noCenico('fomalhaut', 'fomalhautb'); trocaEscala(); await noMapa();
+  ok('r339', 'de dentro de um corpo (Dagon, em Fomalhaut): o mapa para no sistema dele', CAM.pivot.length()/AL > 23 && CAM.pivot.length()/AL < 27 && ST.mapCard && ST.mapCard.id === 'fomalhaut', (CAM.pivot.length()/AL).toFixed(1) + ' al');
   await noCenico('sirius'); trocaEscala(); await noMapa();
   ok('r339', 'Sirius: o mapa para a 8,6 anos-luz com a ficha da estrela do céu', Math.abs(CAM.pivot.length()/AL - 8.6) < 0.3 && ST.mapCard && ST.mapCard.type === 'estrela' && ST.mapCard.id === 'sirius' && !!document.getElementById('navgo'), (CAM.pivot.length()/AL).toFixed(2) + ' al');
   await noCenico('pa99'); trocaEscala(); await noMapa();
@@ -275,4 +279,80 @@ await tenta('r334', 'link de constelação e de estrela', async ()=>{
   ok('r334', 'constelação que não existe não abre nada nem quebra', !ST.mapCard);
   if(!ceu0){ CEUV.on = false; if(ACT.ceuLinhas) ACT.ceuLinhas.visible = false; if(ACT.ceuLbls) ACT.ceuLbls.forEach(l=>{ l.off = true; }); }
   location.hash = '#sistema=sol&escala=real'; await dorme(300);
+});
+
+/* r345 · AS ANÃS VIZINHAS no mapa 1:1: a tabela do SIMBAD, os pontos que acendem ao sair de casa, os nomes, a ficha, a busca, o voo e o link */
+await tenta('r345', 'as anãs vizinhas', async ()=>{
+  if(!ESCR.on || ST.sys !== 'sol' || !ACT.escrSol){ ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && !!ACT.escrSol && !FADEIN && !PREP.hold, 40000); await dorme(900); }
+  fecharFicha(); VOOLONGE = null; ZOOM = null; CAM.pivot.set(0, 0, 0); CAM.dist = 40; await dorme(700);
+  const pk = ACT.pickables.filter(p=>p.userData && /^viz_/.test(String(p.userData.id))), pts = ACT.sceneCeu.children.find(c=>c.isPoints && c.geometry.attributes.position.count === ANAS_VIZ.length);
+  ok('r345', 'a tabela tem 79 vizinhas que não se veem a olho nu, todas a menos de 20 anos-luz e nenhuma mais brilhante que a magnitude 6', ANAS_VIZ.length === 79 && ANAS_VIZ.every(v=>v[4] > 4 && v[4] < 20 && v[12] > 6), ANAS_VIZ.length + ' · ' + ['M', 'K', 'D', 'T'].map(k=>k + ANAS_VIZ.filter(v=>v[7] === k).length).join(' '));
+  ok('r345', 'nenhuma repete uma estrela que o céu do mapa já tinha', ANAS_VIZ.every(v=>!ESTRELAS_CEU.some(e=>{ const dx = (e[2]*15 - v[2])*Math.cos(v[3]*Math.PI/180), dy = e[3] - v[3]; return Math.hypot(dx, dy) < 0.25 && Math.abs((CEU_LY[e[0]] || 900) - v[4]) < 1.5; })));
+  ok('r345', 'de casa elas não aparecem nem respondem ao toque', pk.length === 79 && pk.every(p=>p.userData.escondido === true) && !!pts && (!pts.visible || pts.material.opacity < 0.02), pk.length + ' alvos · ' + (pts ? 'opacidade ' + pts.material.opacity.toFixed(2) : 'sem pontos'));
+  const nomes0 = CEUN.on; CEUN.on = true; ACT.labels.forEach(l=>{ if(l.ceuNome) l.off = false; });
+  CAM.dist = 12*AL; await dorme(900);
+  { const vis = ACT.labels.filter(l=>l.vizId && l._vis === true);
+    ok('r345', 'a 12 anos-luz de zoom os pontos acendem e os alvos valem', pts.visible && pts.material.opacity > 0.8 && pk.every(p=>!p.userData.escondido), 'opacidade ' + pts.material.opacity.toFixed(2));
+    ok('r345', 'com os nomes das estrelas ligados, só as notáveis ao alcance do zoom mostram o nome', vis.length >= 4 && vis.length <= 16 && vis.every(l=>!l.vizSo && l.ly < 15), vis.length + ': ' + vis.map(l=>l.el.textContent).slice(0, 5).join(', ')); }
+  { const w = ACT.ceuPicks.find(c=>c.obj.userData.id === 'viz_wolf359'); perto('r345', 'Wolf 359 a 7,86 anos-luz de casa no mapa', w.alvo.length()/AL, 7.86, 0.03, ' al'); }
+  ACTION('estrela', 'viz_ross128'); await dorme(500);
+  { const e = currentEntity(), b = e && e.b;
+    ok('r345', 'a ficha de Ross 128: anã vermelha a 11 anos-luz, com a conta de quanto ela brilha menos que o Sol', !!b && b.name === 'ROSS 128' && /ANÃ VERMELHA/.test(b.desig) && /11,01 anos-luz/.test(b.quick[0][1]) && b.sections[0].rows.some(r=>/vezes menos que o Sol/.test(r[1])), b ? b.name + ' · ' + b.desig + ' · ' + b.sections[0].rows.map(r=>r[1]).join(' // ').slice(0, 120) : 'sem ficha');
+    ok('r345', 'a que tem planeta no censo ganha o botão de abrir o sistema', !!b && !!b.acoes && b.acoes.length === 1 && !!document.querySelector('#panelbody [data-acao]'));
+    ok('r345', 'o endereço da ficha é o da estrela', /#estrela=viz_ross128/.test(location.hash), location.hash); }
+  fecharFicha(); await dorme(300);
+  ok('r345', 'a estrela que o mapa chamava de Lacaille 9352 é a Estrela de Kapteyn (5h11, -45 graus, 12,8 anos-luz), e a Lacaille de verdade está na lista', fichaEstrela('lacaille').name === 'ESTRELA DE KAPTEYN' && !!VIZ_DE.viz_lacaille9352 && Math.abs(VIZ_DE.viz_lacaille9352[2] - 346.47) < 0.2 && Math.abs(VIZ_DE.viz_lacaille9352[4] - 10.72) < 0.05, fichaEstrela('lacaille').name + ' · ' + (VIZ_DE.viz_lacaille9352 ? VIZ_DE.viz_lacaille9352.slice(2, 5).join(' ') : 'sem'));
+  if(!FINDIDX) buildFindIdx();
+  ok('r345', 'a busca acha as vizinhas pelo nome', ['WOLF 359', 'ESTRELA DE TEEGARDEN', 'LUHMAN 16'].every(n=>FINDIDX.some(x=>x.name === n)), FINDIDX.filter(x=>/ANÃ/.test(x.sub || '')).length + ' na busca');
+  voarAteEstrela('viz_wolf359'); await ate(()=>!VOOCEU && ST.mapCard && ST.mapCard.id === 'viz_wolf359', 12000); await dorme(500);
+  { const lb = ACT.labels.find(l=>l.vizId === 'viz_wolf359');
+    ok('r345', 'o voo da busca chega a Wolf 359 e abre a ficha dela', ST.mapCard && ST.mapCard.type === 'estrela' && Math.abs(CAM.pivot.length()/AL - 7.86*0.92) < 0.2 && !!VOOLONGE, (CAM.pivot.length()/AL).toFixed(2) + ' al');
+    ok('r345', 'a escolhida mostra o nome', !!lb && lb._vis === true, lb ? (lb._vis ? 'à vista' : 'escondido') : 'sem rótulo'); }
+  CEUN.on = false; ACT.labels.forEach(l=>{ if(l.ceuNome) l.off = true; }); await dorme(400);
+  { const lb = ACT.labels.find(l=>l.vizId === 'viz_wolf359'), ou = ACT.labels.find(l=>l.vizId === 'viz_lalande21185');
+    ok('r345', 'com os nomes das estrelas desligados, só a escolhida fica com o nome', !!lb && lb._vis === true && !!ou && ou._vis !== true); }
+  CEUN.on = nomes0; ACT.labels.forEach(l=>{ if(l.ceuNome) l.off = !nomes0; });
+  fecharFicha(); voltarParaCasa(); await ate(()=>!VOOCEU && CAM.pivot.length() < 1, 12000); await dorme(400);
+  location.hash = '#estrela=viz_luhman16&escala=real'; await dorme(1400);
+  ok('r345', 'o link de uma vizinha abre a ficha dela', ST.mapCard && ST.mapCard.type === 'estrela' && ST.mapCard.id === 'viz_luhman16' && /ANÃ MARROM/.test(currentEntity().b.desig), ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha');
+  fecharFicha(); location.hash = '#sistema=sol&escala=real'; await dorme(300);
+});
+
+/* r345 · a lista dele de 31 DEZ: o nome SISTEMA SOLAR que não respondia, o núcleo da galáxia sem toque, o botão de modo que
+   dizia 1:1 numa cena cênica, e a ficha fechada depois de entrar num corpo (o caso do tour abandonado) */
+await tenta('r345', 'o nome da casa, o núcleo da galáxia, o botão de modo e o fechar da ficha', async ()=>{
+  const cl = el=>el && el.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true})), aviso = ()=>document.getElementById('hint').textContent;
+  if(!ESCR.on || ST.sys !== 'sol' || !ACT.escrSol){ ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && !!ACT.escrSol && !FADEIN && !PREP.hold, 40000); await dorme(900); }
+  fecharFicha(); VOOLONGE = null; ZOOM = null; CAMTW = null; CAM.pivot.set(0, 0, 0); CAM.dist = 60*AL; await dorme(900);
+  { const lb = ACT.labels.find(l=>l.sisCasa);
+    ok('r345', 'a 60 anos-luz de zoom o nome SISTEMA SOLAR está à vista', !!lb && lb._vis === true);
+    cl(lb.el); await dorme(200); await ate(()=>!CAMTW, 6000); await dorme(300);
+    ok('r345', 'tocar no nome SISTEMA SOLAR com a câmera em casa fecha o zoom até o sistema e avisa', CAM.dist < 600 && CAM.pivot.length() < 1 && /DE VOLTA AO SISTEMA SOLAR/.test(aviso()), 'zoom ' + Math.round(CAM.dist) + ' un · ' + aviso()); }
+  await ate(()=>!CAMTW, 6000); ZOOM = null; CAM.dist = 60000*AL; { const zg = ACT.galPolo; CAM.yaw = Math.atan2(zg.x, zg.z); CAM.pitch = Math.asin(Math.max(-1, Math.min(1, zg.y))); }   /* de cima do disco: o centro fica a 26 mil anos-luz de casa na tela */
+  await dorme(1200);
+  { const lb = ACT.labels.find(l=>l.sisId === 'sgra'), cp = ACT.ceuPicks.find(c=>c.obj.userData.id === 'centro');
+    ok('r345', 'a 60 mil anos-luz de zoom o centro da galáxia tem nome', !!lb && lb._vis === true && /SAGITTARIUS A\*/.test(lb.el.textContent), lb ? lb.el.textContent + (lb._vis ? ' · à vista' : ' · escondido') : 'sem rótulo');
+    ok('r345', 'e o alvo de toque dele cresce para o tamanho do bojo', !!cp && cp.ang > 0.05, cp ? 'ângulo ' + cp.ang.toFixed(3) : 'sem alvo');
+    const v = cp.alvo.clone().project(camera), x = CRECT.left + (v.x*0.5 + 0.5)*CRECT.width + 30, y = CRECT.top + (-v.y*0.5 + 0.5)*CRECT.height + 12, h = rayHit(x, y);
+    ok('r345', 'tocar no bojo, uns 30 px ao lado do centro, pega o centro da galáxia', !!h && h.act === 'fronteira' && h.id === 'centro', h ? h.act + ':' + h.id : 'nada');
+    cl(lb.el); await dorme(500);
+    ok('r345', 'o nome abre a ficha do centro, com o ENTRAR', ST.mapCard && ST.mapCard.type === 'fronteira' && ST.mapCard.id === 'centro' && !!document.getElementById('navgo'), ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha');
+    fecharFicha(); }
+  await dorme(200); await ate(()=>!CAMTW, 6000); ZOOM = null; CAM.dist = 48; await dorme(900);
+  { const lb = ACT.labels.find(l=>l.sisId === 'sgra'), cp = ACT.ceuPicks.find(c=>c.obj.userData.id === 'centro');
+    ok('r345', 'de casa o nome do centro descansa e o alvo volta ao tamanho de uma estrela', !!lb && lb._vis !== true && cp.ang === 0.02, cp ? 'ângulo ' + cp.ang : ''); }
+  /* entrar num corpo e fechar a ficha: o caso do tour abandonado */
+  CAM.yaw = 0.65; CAM.pitch = 0.55;
+  irAoCorpo('marte'); await ate(()=>!CAMTW && ST.mapCard && ST.mapCard.entrou, 15000); await ate(()=>!ZOOM, 6000); await dorme(400);
+  { const dPerto = CAM.dist; cl(document.getElementById('cardx2')); await dorme(200); await ate(()=>!CAMTW, 6000); await dorme(400);
+    ok('r345', 'fechar a ficha de um corpo em que se entrou leva a câmera de volta ao panorama do sistema', !ST.mapCard && dPerto < 1 && CAM.dist > 100 && CAM.pivot.length() < 1 && !ACT.pivoSegue, 'de ' + dPerto.toPrecision(3) + ' para ' + Math.round(CAM.dist) + ' un · pivô a ' + CAM.pivot.length().toPrecision(2)); }
+  ACTION('focus', 'jupiter'); await dorme(500);
+  { const d0 = CAM.dist; cl(document.getElementById('cardx2')); await dorme(900);
+    ok('r345', 'fechar a ficha de um corpo só escolhido de longe não mexe no zoom', !ST.mapCard && Math.abs(CAM.dist - d0) < d0*0.02, Math.round(d0) + ' -> ' + Math.round(CAM.dist)); }
+  { const b = document.getElementById('modebtn'); ok('r345', 'no mapa do Sol o botão de modo diz ESCALA 1:1', b.textContent === 'ESCALA 1:1' && b.classList.contains('real') && !b.classList.contains('armado'), b.textContent + ' · ' + b.className); }
+  gotoSystem('m16'); await ate(()=>ST.sys === 'm16' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
+  { const b = document.getElementById('modebtn'); ok('r345', 'dentro de um lugar que só tem o cênico, com o 1:1 ligado, o botão diz MAPA CÊNICO e fica armado', ESCR.on && !ACT.escr && b.textContent === 'MAPA CÊNICO' && b.classList.contains('armado') && !b.classList.contains('real'), b.textContent + ' · ' + b.className); }
+  gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && !!ACT.escrSol && !FADEIN && !PREP.hold, 40000); await dorme(700);
+  { const b = document.getElementById('modebtn'); ok('r345', 'e de volta ao mapa do Sol ele volta a dizer ESCALA 1:1', b.textContent === 'ESCALA 1:1' && b.classList.contains('real') && !b.classList.contains('armado'), b.textContent + ' · ' + b.className); }
+  VOOLONGE = null; DE11 = null; location.hash = '#sistema=sol&escala=real'; await dorme(300);
 });

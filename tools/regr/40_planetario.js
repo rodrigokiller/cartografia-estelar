@@ -586,4 +586,78 @@ await tenta('r344', 'o céu visto de outro sol', async ()=>{
     if(n){ n.ver(); await ate(()=>LOCAL.on && LOCAL.mundo === 't1e', 9000); await dorme(300); ok('r344', 'o botão da novidade abre o céu de TRAPPIST-1e', LOCAL.on && LOCAL.mundo === 't1e'); localFecha(); await dorme(200); } }
   LOCAL.mundo = 'terra';
 });
+/* r345 · O PLANETÁRIO EM QUALQUER SISTEMA, DE PERTO DAS ESTRELAS, E OS DOIS SÓIS DE KEPLER-16 */
+await tenta('r345', 'o céu de qualquer sistema', async ()=>{
+  const g = x=>x*180/Math.PI, C0 = ms=>localCalcMundo(ms, 0, 0);
+  ok('r345', 'a porta existe nos planetas com medidas e nas estrelas do atlas, e não existe nos outros', ['kepler16b:mundo', 'siriusa:perto', 'vegastar:perto', 'barnardb:mundo', 't1e:mundo', 'k16b_star:', 'k16a:', 'terra:', 'marte:'].every(s=>{ const p = s.split(':'); return ALLBODIES[p[0]] && exoCeuPorta(ALLBODIES[p[0]]) === p[1]; }), ['kepler16b', 'siriusa', 'vegastar', 'barnardb', 'k16a'].map(id=>id + '=' + exoCeuPorta(ALLBODIES[id])).join(' '));
+  localAbrirPara('kepler16b', true); await ate(()=>LOCAL.on && LOCAL.mundo === 'kepler16b', 9000); await dorme(600);
+  { const C = C0(K16_EP), s2 = C.exo.sol2;
+    ok('r345', 'o planetário de Kepler-16b abre, com um dia de 24 horas (o planeta não fica preso)', LOCAL.on && LOCAL.mundo === 'kepler16b' && LOCAL_MUNDOS.kepler16b.preso === false && /KEPLER-16B/.test(document.getElementById('localtit').textContent), document.getElementById('localtit').textContent);
+    perto('r345', 'a estrela A com 0,45 grau no céu do planeta (quase o Sol do nosso)', g(C.sol.ang), 0.454, 0.01, '°'); perto('r345', 'a estrela B com 0,23 grau', g(s2.ang), 0.234, 0.01, '°');
+    /* a conta à parte, no plano: as estrelas no eixo, a 0,2598 UA uma da outra; o planeta 16,51 graus depois da conjunção a 0,7048 UA (no planetário a órbita do planeta é o círculo médio: a elipse de verdade, 16,9 graus e 0,709 UA, daria 7,7) */
+    const th = 16.51*Math.PI/180, px = 0.7048*Math.cos(th), py = 0.7048*Math.sin(th), q = 0.22701, rr = 0.2598, vA = [-q*rr - px, -py], vB = [(1 - q)*rr - px, -py], sepC = Math.acos((vA[0]*vB[0] + vA[1]*vB[1])/(Math.hypot(vA[0], vA[1])*Math.hypot(vB[0], vB[1])));
+    perto('r345', 'na época as duas a 7,6 graus uma da outra, como a conta no plano manda', g(s2.sep), g(sepC), 0.1, '°');
+    perto('r345', 'o Sol visto de lá: magnitude 9,2', C.exo.solMag, 9.21, 0.05, '');
+    let mn = 9, fr = false, mx = 0; for(let k = 0; k < 60*48; k++){ const c = C0(K16_EP + k*1800000).exo.sol2; if(c.sep < mn){ mn = c.sep; fr = c.frente; } if(c.sep > mx) mx = c.sep; }
+    ok('r345', 'do planeta as duas se eclipsam: em 60 dias B passa na frente de A, e o maior afastamento fica perto de 21 graus', g(mn) < 0.2 && fr === true && g(mx) > 17 && g(mx) < 24, 'menor ' + g(mn).toFixed(3) + '° · maior ' + g(mx).toFixed(1) + '°');
+    const a0 = g(C.sol.alt), a12 = g(C0(K16_EP + 12*3600000).sol.alt), a24 = g(C0(K16_EP + 24*3600000).sol.alt);
+    ok('r345', 'o sol nasce e se põe: meio dia depois a altura troca de sinal, um dia depois volta', Math.abs(a0 + a12) < 4 && Math.abs(a0 - a24) < 4 && Math.abs(a0) > 10, [a0, a12, a24].map(x=>x.toFixed(0)).join(' ')); }
+  SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = K16_EP + 6.2*86400000; exoCeuVer('kepler16b'); await dorme(900);
+  { const C = localCalcMundo(SIMT.data, LOCAL.lat, LOCAL.lon), nomes = Array.from(document.querySelectorAll('#localpop .llbl')).map(e=>e.textContent);
+    ok('r345', 'o VER abre com a estrela a uns 25 graus e o olhar virado para ela, e o segundo sol é um disco à parte', Math.abs(g(C.sol.alt) - 25) < 4 && Math.abs((((LOCAL.az - g(C.sol.az)) % 360) + 540) % 360 - 180) < 2 && !!LOCAL.sol2 && LOCAL.sol2.visible === (C.exo.sol2.alt > -0.03 && !C.exo.sol2.tras), 'altura ' + g(C.sol.alt).toFixed(1) + ' · B ' + g(C.exo.sol2.alt).toFixed(1));
+    ok('r345', 'os nomes das duas estrelas no céu', nomes.some(x=>/KEPLER-16 A/.test(x)) && (C.exo.sol2.alt < 0.01 || nomes.some(x=>/KEPLER-16 B/.test(x))), nomes.filter(x=>/KEPLER/.test(x)).join(' | ')); }
+  localFecha(); await dorme(250);
+  localAbrirPara('siriusa', true); await ate(()=>LOCAL.on && LOCAL.mundo === 'siriusa' && !!LOCAL.ceuX, 9000); await dorme(500);
+  { const C = C0(Date.UTC(2026, 0, 1)), sb = C.exo.ext.find(x=>x.id === 'siriusb'), iP = ESTRELAS_CEU.findIndex(s=>s[0] === 'procyon'), iS = ESTRELAS_CEU.findIndex(s=>s[0] === 'sirius');
+    ok('r345', 'o céu de perto de Sírius: o título, e a estrela com o tamanho do nosso Sol (0,533 grau)', /PERTO DE SIRIUS A/.test(document.getElementById('localtit').textContent) && Math.abs(g(C.sol.ang) - 0.533) < 0.006, document.getElementById('localtit').textContent + ' · ' + g(C.sol.ang).toFixed(3));
+    perto('r345', 'o Sol visto de Sírius: magnitude 1,9', C.exo.solMag, 1.94, 0.04, '');
+    ok('r345', 'Sírius B a uns 29 UA em 2026 (a órbita de 50 anos, perto do ponto mais afastado), brilhando como a Lua cheia', !!sb && sb.ua > 27 && sb.ua < 31.5 && sb.mag < -12 && sb.mag > -13.6, sb ? sb.ua.toFixed(1) + ' UA · mag ' + sb.mag.toFixed(1) : 'sem');
+    ok('r345', 'Sírius some do catálogo (é o sol de lá) e Procyon, a 5,2 anos-luz, fica com magnitude -1,3', LOCAL.ceuX[iS][2] === 99 && Math.abs(LOCAL.ceuX[iP][2] + 1.33) < 0.12, 'Sírius ' + LOCAL.ceuX[iS][2] + ' · Procyon ' + LOCAL.ceuX[iP][2].toFixed(2)); }
+  /* a órbita de Sírius B e de Procyon B contra a efeméride do catálogo de órbitas (2026: 11,163 segundos de arco em 57,1 graus; 5,101 em 353,7) */
+  { const sep = (Q, ano)=>{ const o = exoCeuBin(Q, Date.UTC(2000, 0, 1, 12) + (ano - 2000)*31557600000, {}), a = Q.ra*Math.PI/180, d = Q.dec*Math.PI/180, nN = o.x*(-Math.sin(d)*Math.cos(a)) + o.y*(-Math.sin(d)*Math.sin(a)) + o.z*Math.cos(d), nE = o.x*(-Math.sin(a)) + o.y*Math.cos(a), pc = Q.ly/3.26156; return [Math.hypot(nN, nE)/pc, ((Math.atan2(nE, nN)*180/Math.PI) + 360) % 360]; };
+    const s = sep(BINARIAS.sirius, 2026), p = sep(BINARIAS.procyon, 2026);
+    ok('r345', 'a órbita medida de Sírius B e de Procyon B dá a separação do catálogo de órbitas em 2026', Math.abs(s[0] - 11.163) < 0.01 && Math.abs(s[1] - 57.1) < 0.4 && Math.abs(p[0] - 5.101) < 0.01 && Math.abs(p[1] - 353.7) < 0.4, 'Sírius ' + s[0].toFixed(3) + '" em ' + s[1].toFixed(1) + '° · Procyon ' + p[0].toFixed(3) + '" em ' + p[1].toFixed(1) + '°'); }
+  localFecha(); await dorme(250);
+  localAbrirPara('procyons', true); await ate(()=>LOCAL.on && LOCAL.mundo === 'procyons' && !!LOCAL.ceuX, 9000); await dorme(400);
+  { const C = C0(Date.UTC(2026, 0, 1)), lu = C.exo.ext.find(x=>x.id === 'viz_estreladeluyten'), pb = C.exo.ext.find(x=>x.id === 'procyonb');
+    ok('r345', 'de perto de Procyon: a Estrela de Luyten, invisível daqui, chega a olho nu (a 1,2 ano-luz de lá), e Procyon B aparece', !!lu && lu.mag > 4 && lu.mag < 5.2 && !!pb && pb.mag < -10, (lu ? 'Luyten ' + lu.mag.toFixed(1) : 'sem Luyten') + ' · ' + (pb ? 'B ' + pb.mag.toFixed(1) : 'sem B')); }
+  localFecha(); await dorme(250);
+  localAbrirPara(SYS.alphacen.star.id, true); await ate(()=>LOCAL.on && LOCAL.mundo === SYS.alphacen.star.id, 9000); await dorme(400);
+  { const C = C0(Date.UTC(2026, 0, 1)), b = C.exo.ext.find(x=>x.id === 'acenb'), px = C.exo.ext.find(x=>x.id === 'viz_proximacentauri');
+    ok('r345', 'de perto de Alpha Centauri A: o Sol com magnitude 0,5, B a uns 19 UA com -19,5 e Proxima com 4,5', Math.abs(C.exo.solMag - 0.5) < 0.06 && !!b && b.ua > 17 && b.ua < 21 && Math.abs(b.mag + 19.5) < 0.4 && !!px && Math.abs(px.mag - 4.5) < 0.2, 'Sol ' + C.exo.solMag.toFixed(2) + (b ? ' · B ' + b.mag.toFixed(1) + ' a ' + b.ua.toFixed(1) : '') + (px ? ' · Proxima ' + px.mag.toFixed(2) : ' · sem Proxima')); }
+  localFecha(); await dorme(250);
+  localAbrirPara('barnardb', true); await ate(()=>LOCAL.on && LOCAL.mundo === 'barnardb', 40000); await dorme(600);
+  { const ab = LOCAL.on && LOCAL.mundo === 'barnardb', C = ab ? C0(SIMT.data) : null;
+    ok('r345', 'Barnard b: o censo desce, o céu abre, o planeta fica preso pela maré e o Sol tem magnitude 1,1', ab && LOCAL_MUNDOS.barnardb.preso === true && Math.abs(C.exo.solMag - 1.15) < 0.06 && g(C.sol.ang) > 3 && g(C.sol.ang) < 6, ab ? 'Sol ' + C.exo.solMag.toFixed(2) + ' · estrela ' + g(C.sol.ang).toFixed(2) + '°' : 'não abriu: ' + document.getElementById('hint').textContent.slice(0, 60)); }
+  localFecha(); await dorme(250);
+  { const iK = EXO.dados ? EXO.dados.h.findIndex(h=>h[0] === 'KOI-351' || h[0] === 'Kepler-90') : -1, sid = iK >= 0 ? exoSistema(iK) : null, ids = sid ? SYS[sid].bodies.map(b=>b.id) : [], ult = ids[ids.length - 1];
+    if(ult){ localAbrirPara(ult, true); await ate(()=>LOCAL.on && LOCAL.mundo === ult && !!LOCAL.p6a && LOCAL.ceuVis > 0 && LOCAL.ceuVis < 4000, 20000); await dorme(700);
+      const C = C0(SIMT.data);
+      ok('r345', 'de um planeta de Kepler-90, a 2.767 anos-luz: sete vizinhos, o Sol só de telescópio (14,5) e poucas centenas das 5 mil estrelas do nosso céu', LOCAL.on && C.exo.irm.length === 7 && Math.abs(C.exo.solMag - 14.5) < 0.2 && LOCAL.ceuVis > 50 && LOCAL.ceuVis < 900, 'vizinhos ' + C.exo.irm.length + ' · Sol ' + C.exo.solMag.toFixed(1) + ' · ' + LOCAL.ceuVis + ' estrelas');
+      ok('r345', 'longe de casa o desenho das constelações descansa, e o aviso diz o que sobra do nosso céu', LOCAL.linhas.visible === false && /ANOS-LUZ DE CASA/.test(document.getElementById('hint').textContent) && /NÃO ESTÃO NO MAPA/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 110));
+      const cod = planetarioCodifica(); localFecha(); await dorme(250);
+      delete LOCAL_MUNDOS[ult];   /* quem abre o link ainda não tem o mundo na tabela do planetário */
+      planetarioAbreLink(cod); await ate(()=>LOCAL.on && LOCAL.mundo === ult, 9000);
+      ok('r345', 'o link do planetário reabre o céu desse mundo do censo', LOCAL.on && LOCAL.mundo === ult, cod.slice(0, 40));
+      localFecha(); await dorme(250); }
+    else ok('r345', 'o censo tem Kepler-90', false, 'sem o sistema'); }
+  ok('r345', 'fechando, o planetário volta à Terra', LOCAL.mundo === 'terra');
+  { const n = NOVIDADES.find(x=>x.b === 'r345'); ok('r345', 'a novidade do r345 existe, com três linhas e o botão de ver', !!n && n.ls.length === 3 && typeof n.ver === 'function');
+    if(n){ n.ver(); await ate(()=>LOCAL.on && LOCAL.mundo === 'kepler16b', 9000); await dorme(300); ok('r345', 'o botão da novidade abre o céu de Kepler-16b', LOCAL.on && LOCAL.mundo === 'kepler16b'); localFecha(); await dorme(200); } }
+  SIMT.data = Date.now(); SIMT.vel = 'real'; SIMT.pausado = false; LOCAL.mundo = 'terra';
+});
+/* r345 · os botões do planetário: o GPS fica aceso enquanto o lugar é o do aparelho, e o realce do mouse não vale no toque */
+await tenta('r345', 'os botões do planetário', async ()=>{
+  localAbrirPara('terra', true); await ate(()=>LOCAL.on && LOCAL.mundo === 'terra', 9000); await dorme(300);
+  const bg = document.getElementById('localgps'), l0 = [LOCAL.lat, LOCAL.lon], geo = navigator.geolocation, orig = geo && geo.getCurrentPosition;
+  if(geo){ geo.getCurrentPosition = fn=>fn({coords:{latitude:-30.03, longitude:-51.23}}); localGps(); await dorme(250);
+    ok('r345', 'depois do GPS o botão fica aceso e o lugar é o do aparelho', bg.classList.contains('on') && Math.abs(LOCAL.lat + 30.03) < 0.01 && Math.abs(LOCAL.lon + 51.23) < 0.01, LOCAL.lat + ', ' + LOCAL.lon);
+    localVaiPara(l0[0], l0[1]); await dorme(100);
+    ok('r345', 'escolher outro lugar apaga o GPS', !bg.classList.contains('on'));
+    try{ delete geo.getCurrentPosition; }catch(e){ geo.getCurrentPosition = orig; } }
+  else ok('r345', 'este navegador tem geolocalização para o teste', false);
+  { let solto = false; for(const ss of Array.from(document.styleSheets)){ try{ for(const r of Array.from(ss.cssRules)) if(r.selectorText === '#localpop .lpbtns button:hover') solto = true; }catch(e){} }
+    ok('r345', 'o realce do mouse nos botões do planetário não vale no toque (ele grudava no último botão tocado)', !solto); }
+  localFecha(); await dorme(200);
+});
 ok('geral', 'fechar tudo devolve o mapa do Sol', !LOCAL.on && ACT.kind === 'system');

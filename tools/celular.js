@@ -24,7 +24,7 @@ class CDP { constructor(url){ this.ws = new WebSocket(url); this.id = 0; this.pe
   fecha(){ try{ this.ws.close(); }catch(e){} } }
 let codigo = 0;
 (async ()=>{
-  const proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1', '--user-data-dir=' + perfil, '--window-size=' + W + ',' + H, 'about:blank'], {stdio:'ignore'});
+  const proc = require('./perfil').lanca(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1', '--user-data-dir=' + perfil, '--window-size=' + W + ',' + H, 'about:blank']);   /* r345 */
   let cdp = null; const feitos = [], achados = [];
   const AUDITA = `(function(){
     var W = innerWidth, H = innerHeight, out = [];
@@ -32,6 +32,8 @@ let codigo = 0;
     var vis = function(e){ var r = e.getBoundingClientRect(); if(r.width < 1 || r.height < 1) return false; for(var p = e; p && p.nodeType === 1; p = p.parentElement){ var s = getComputedStyle(p); if(s.display === 'none' || s.visibility === 'hidden' || +s.opacity < 0.05) return false; } return true; };
     var rola = function(e){ for(var p = e.parentElement; p; p = p.parentElement){ var s = getComputedStyle(p); if(/(auto|scroll)/.test(s.overflowY + ' ' + s.overflowX) && (p.scrollHeight > p.clientHeight + 2 || p.scrollWidth > p.clientWidth + 2)) return true; } return false; };
     if(document.documentElement.scrollWidth > W + 1) out.push('a página rola de lado (' + document.documentElement.scrollWidth + ' px)');
+    /* r345 · o aviso (#hint) tem que caber na tela e, com o planetário aberto, ficar abaixo do cabeçalho dele */
+    var hi = document.getElementById('hint'); if(hi && hi.classList.contains('on') && vis(hi)){ var rh0 = hi.getBoundingClientRect(); if(rh0.top < -1 || rh0.bottom > H + 1 || rh0.left < -1 || rh0.right > W + 1) out.push('o aviso sai da tela [' + Math.round(rh0.left) + ',' + Math.round(rh0.top) + ' ' + Math.round(rh0.width) + 'x' + Math.round(rh0.height) + ']'); var lp0 = document.getElementById('localpop'), lh0 = (lp0 && lp0.classList.contains('on')) ? lp0.querySelector('.lphead') : null; if(lh0 && rh0.top < lh0.getBoundingClientRect().bottom - 1) out.push('o aviso cai em cima do cabeçalho do planetário'); }
     var els = Array.prototype.slice.call(document.querySelectorAll('button, a[href], input, select, .mbadge, .xbtn')).filter(vis);
     els.forEach(function(e){ if(e.closest('#labels') || rola(e)) return; var r = e.getBoundingClientRect(); if(r.right > W + 2 || r.left < -2 || r.bottom > H + 2 || r.top < -2) out.push('fora da tela: ' + nome(e) + ' [' + Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ']'); });
     var xs = Array.prototype.slice.call(document.querySelectorAll('.fpx, #cardx2, #localx, #helpx, #missx, #cmpx, #findx, #habpopx, #evtpopx, #novopopx, #playerx, .tphead button, #solalerta .fpx')).filter(vis);
@@ -192,6 +194,17 @@ let codigo = 0;
     await dorme(1200); await print('70e-ceu-proxima', "LOCAL.mundo = 'proximab'; localAbre(0, 72); LOCAL.az = 0; LOCAL.alt = 30; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix();");
     await dorme(2500); await print('70f-ceu-proxima', '');
     await print('71-fecha-r344', FECHA + " LOCAL.mundo = 'terra'; fecharFicha(); gotoSystem('sol');");
+    /* r345 · Kepler-16 no 1:1, o céu dos dois sóis, o céu de perto de Sírius e as anãs vizinhas no mapa */
+    await print('72-k16-1para1', "ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; SIMT.vel = 'seg'; SIMT.data = K16_EP + 9*86400000; SIMT.pausado = true; gotoSystem('kepler16');");
+    await dorme(5500); await print('72b-k16-planeta', "ACTION('focus', 'kepler16b'); if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('73-k16-ceu', "fecharFicha(); SIMT.data = K16_EP + 6.2*86400000; exoCeuVer('kepler16b');");
+    await dorme(3500); await print('73b-k16-dois-sois', "(function(){ var C = localCalcMundo(SIMT.data, LOCAL.lat, LOCAL.lon); LOCAL.az = ((((C.sol.az + C.exo.sol2.az)/2/D2R) % 360) + 360) % 360; LOCAL.alt = 16; LOCAL.fov = 50; LOCAL.cam.fov = 50; LOCAL.cam.updateProjectionMatrix(); LOCAL.ultimo = 0; })();");
+    await print('74-sirius-ceu', FECHA + " SIMT.data = Date.UTC(2027, 0, 1, 3); exoCeuVer('siriusa');");
+    await dorme(3500); await print('74b-sirius-b', "(function(){ var C = localCalcMundo(SIMT.data, LOCAL.lat, LOCAL.lon), sb = C.exo.ext.find(function(x){ return x.id === 'siriusb'; }); if(sb && sb.alt > 0){ LOCAL.az = (((sb.az/D2R) % 360) + 360) % 360; LOCAL.alt = Math.max(5, sb.alt/D2R - 4); LOCAL.ultimo = 0; } })();");
+    await print('75-viz-casa', FECHA + " LOCAL.mundo = 'terra'; SIMT.data = Date.now(); SIMT.pausado = false; SIMT.vel = 'real'; gotoSystem('sol');");
+    await dorme(5000); await print('75b-viz-12al', "CEUN.on = true; ACT.labels.forEach(function(l){ if(l.ceuNome) l.off = false; }); ZOOM = null; CAM.dist = 12*LY_UA*ESCR_UA;");
+    await dorme(1500); await print('75c-viz-ficha', "ACTION('estrela', 'viz_estreladeteegarden'); if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('76-fecha-r345', FECHA + " fecharFicha(); CEUN.on = false; ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(800);
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));

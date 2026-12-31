@@ -44,6 +44,7 @@ try{ new PerformanceObserver(function(l){ l.getEntries().forEach(function(e){ wi
 const iS = html.indexOf('<script');
 const pagina = path.join(RAIZ, '_trava.html');
 fs.writeFileSync(pagina, html.slice(0, iS) + topo + html.slice(iS));
+require('./perfil').guarda();   /* r345 · o que este processo deixar na pasta temporária sai com ele */
 const outra = path.join(os.tmpdir(), 'universatlas-trava-outra-' + process.pid + '.html');
 fs.writeFileSync(outra, `<!doctype html><body style="background:#123"><canvas id=c width=4 height=4></canvas><script>
 const gl = document.getElementById('c').getContext('webgl'); window.amostras = [];
@@ -126,9 +127,9 @@ let proc = null;
   const perfil = require('./perfil').novo('universatlas-sonda-trava-');   /* r344 */
   let falhou = false;
   try{
-    proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1',
+    proc = require('./perfil').lanca(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1',   /* r345 */
       '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
-      '--user-data-dir=' + perfil, '--window-size=1000,760', 'file:///' + outra.replace(/\\/g, '/')], {stdio:'ignore'});
+      '--user-data-dir=' + perfil, '--window-size=1000,760', 'file:///' + outra.replace(/\\/g, '/')]);
     let pg = null;
     for(let k = 0; k < 80 && !pg; k++){ try{ pg = (await lista()).find(x=>x.type === 'page' && /trava-outra/.test(x.url)); }catch(e){} if(!pg) await dorme(300); }
     if(!pg) throw new Error('o Chrome nao abriu');
@@ -139,10 +140,8 @@ let proc = null;
     if(process.env.TRAVA_QUENTE){ await dorme(1500); await mede('SEGUNDA VISITA (mesmo perfil)', B); }
     B.fecha();
   }catch(e){ console.log('FALHA: ' + e.message); falhou = true; }
-  try{ require('./perfil').fecha(proc, null); }catch(e){}   /* r344 · a árvore inteira */
-  await dorme(600);
   try{ fs.unlinkSync(pagina); }catch(e){}
   try{ fs.unlinkSync(outra); }catch(e){}
-  try{ fs.rmSync(perfil, {recursive:true, force:true}); }catch(e){}
+  try{ require('./perfil').fecha(proc, perfil); }catch(e){}   /* r345 · a árvore inteira, e o apagar que insiste */
   process.exit(falhou ? 1 : 0);
 })();

@@ -161,12 +161,12 @@ await tenta('r338', 'o r338 em inglês', async ()=>{
 await tenta('r339', 'o r339 em inglês', async ()=>{
   const aviso = ()=>document.getElementById('hint').textContent;
   if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); }
-  /* r343 · TRAPPIST-1 ganhou cena 1:1 própria; r344 · os sistemas do censo também: o exemplo de sistema sem ela passa a ser Kepler-16 (dois sóis) */
-  gotoSystem('kepler16'); await ate(()=>ST.sys === 'kepler16' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
+  /* r343 · TRAPPIST-1 ganhou cena 1:1 própria; r344 · os sistemas do censo também; r345 · e Kepler-16: o exemplo de sistema sem ela passa a ser Fomalhaut (o corpo dele é uma nuvem de poeira, sem órbita medida) */
+  gotoSystem('fomalhaut'); await ate(()=>ST.sys === 'fomalhaut' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
   trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !!VOOLONGE && !FADEIN, 30000); await dorme(900);
-  ok('r339', 'o aviso do mapa 1:1 aberto no lugar do sistema está em inglês', /^KEPLER-16 · 245 LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
+  ok('r339', 'o aviso do mapa 1:1 aberto no lugar do sistema está em inglês', /^FOMALHAUT · 25(\.\d)? LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
   document.getElementById('navgo').dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true}));
-  await ate(()=>ST.sys === 'kepler16' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); await dorme(600);
+  await ate(()=>ST.sys === 'fomalhaut' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); await dorme(600);
   trocaEscala(); await dorme(700);
   ok('r339', 'dentro do sistema, o aviso do cênico está em inglês', /^SCENIC MAP · THIS SYSTEM IS DRAWN IN BOTH MODES$/.test(aviso()), aviso());
   gotoSystem('m51uls'); await ate(()=>ST.sys === 'm51uls' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
@@ -206,7 +206,7 @@ await tenta('r343', 'o r343 em inglês', async ()=>{
   trocaEscala(); await ate(()=>!ESCR.on && ACT.kind === 'system' && !ACT.escr && ST.sys === 'trappist' && !FADEIN, 30000); await dorme(1200);
   ok('r343', 'o aviso da volta ao desenho em inglês', !ptq(aviso()) && aviso().length > 5, aviso());
   { const ps = [...document.querySelectorAll('#helpcard p')].map(e=>e.textContent), a = ps.find(x=>/Two maps/.test(x)), b = ps.find(x=>/Planetarium:/.test(x)), c = ps.find(x=>/System clock/.test(x));
-    ok('r343', 'os três parágrafos do manual seguem em inglês com as frases novas', !!a && /TRAPPIST-1, Alpha Centauri and the systems of the exoplanet census also have 1:1 on the inside/.test(a) && !!b && /SEE THE PASSAGE opens the sky of that visit/.test(b) && /each with its MAP/.test(b) && !!c && /the MAP of each one shows the path of the shadow on Earth/.test(c), (a ? 'ok' : 'sem Two maps') + ' · ' + (b ? 'ok' : 'sem Planetarium') + ' · ' + (c ? 'ok' : 'sem System clock')); }
+    ok('r343', 'os três parágrafos do manual seguem em inglês com as frases novas', !!a && /TRAPPIST-1, Alpha Centauri, Kepler-16 \(the two stars circling their common center\) and the systems of the exoplanet census also have 1:1 on the inside/.test(a) && !!b && /SEE THE PASSAGE opens the sky of that visit/.test(b) && /each with its MAP/.test(b) && !!c && /the MAP of each one shows the path of the shadow on Earth/.test(c), (a ? 'ok' : 'sem Two maps') + ' · ' + (b ? 'ok' : 'sem Planetarium') + ' · ' + (c ? 'ok' : 'sem System clock')); }
   gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); await dorme(500);
 });
 
@@ -265,4 +265,21 @@ await tenta('r344', 'os lugares em inglês', async ()=>{
   emapaAbre(Date.UTC(2032, 10, 13, 8, 54), 38.72, -9.14); await ate(()=>!!EMAPA.e && document.getElementById('ecllocal').textContent.length > 5, 9000); await dorme(150);
   ok('r344', 'o lugar tocado no mapa de um eclipse ou de um trânsito diz Lisbon', /^Lisbon · /.test(document.getElementById('ecllocal').textContent), document.getElementById('ecllocal').textContent.slice(0, 40));
   emapaFecha();
+});
+
+/* 14 · r345 · as anãs vizinhas, Kepler-16 e o céu de qualquer sistema, em inglês */
+await tenta('r345', 'o r345 em inglês', async ()=>{
+  { const ruins = []; for(const v of ANAS_VIZ){ const f = fichaEstrela(v[0]); const tx = [f.name, f.desig, f.kind].concat(f.quick.map(q=>t(q[0]) + ' : ' + q[1]), f.sections[0].rows.map(r=>r.join(' : ')), f.facts); const pt = tx.filter(ptq); if(pt.length) ruins.push(v[0] + ': ' + pt[0]); }
+    ok('r345', 'as fichas das 79 anãs vizinhas estão em inglês', ruins.length === 0, ruins.length + ' · ' + amostra(ruins, 4)); }
+  { const f = fichaEstrela('viz_estreladeluyten');
+    ok('r345', 'a Estrela de Luyten vira Luyten’s Star, uma red dwarf, com a distância em light-years', f.name === 'LUYTEN’S STAR' && /^RED DWARF/.test(f.desig) && /light-years/.test(f.quick[0][1]) && /times fainter than the Sun/.test(f.sections[0].rows.map(r=>r[1]).join(' ')), f.name + ' · ' + f.desig + ' · ' + f.quick[0][1]); }
+  ok('r345', 'o aviso da cena 1:1 de Kepler-16 tem tradução', /^1:1 SCALE · KEPLER-16 AT TRUE MEASURE/.test(t(ESCR_SIS.kepler16.hint)), t(ESCR_SIS.kepler16.hint).slice(0, 60));
+  localAbrirPara('siriusa', true); await ate(()=>LOCAL.on && LOCAL.mundo === 'siriusa' && !!LOCAL.p6a && !!LOCAL.c6eq, 15000); await dorme(900);
+  { const tit = document.getElementById('localtit').textContent, av = document.getElementById('hint').textContent, lb = Array.from(document.querySelectorAll('#localpop .llbl')).map(e=>e.textContent).filter(ptq);
+    ok('r345', 'o céu de perto de Sírius em inglês: o título, o aviso de chegada e os nomes do céu', /THE SKY FROM NEAR SIRIUS A/.test(tit) && /FROM NEAR SIRIUS A · 8\.6 LIGHT-YEARS FROM HOME · [\d,]+ OF THE [\d,]+ STARS OF OUR SKY CAN BE SEEN FROM HERE · THE SUN HAS MAGNITUDE 1\.9/.test(av) && lb.length === 0, tit + ' | ' + av.slice(0, 120) + ' | ' + amostra(lb, 3)); }
+  localFecha(); await dorme(250);
+  ok('r345', 'os lugares dos mundos que giram têm nome em inglês', tLugar('Equador') === 'Equator' && tLugar('Polo sul') === 'South pole');
+  ACTION('focus', 'siriusa'); await dorme(400);
+  ok('r345', 'a porta do céu na ficha de uma estrela está em inglês', /THE SKY SEEN FROM NEAR/.test((document.getElementById('btnlocal') || {textContent:''}).textContent), (document.getElementById('btnlocal') || {textContent:'sem botão'}).textContent);
+  fecharFicha(); await dorme(200);
 });

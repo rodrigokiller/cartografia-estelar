@@ -56,7 +56,7 @@ if(!chrome){ console.error('nao achei o Chrome'); process.exit(1); }
 
 if(!fs.existsSync(SAIDA)) fs.mkdirSync(SAIDA, {recursive:true});
 const pagina = path.join(RAIZ, '_telas.html');
-const perfil = path.join(require('os').tmpdir(), 'universatlas-telas');
+const perfil = require('./perfil').novo('universatlas-sonda-telas-');   /* r345 · perfil descartável, com dono no nome */
 
 let falhou = 0;
 for(const nome of lista){
@@ -86,7 +86,7 @@ try { ${t.js}; } catch(e){ document.title = 'ERRO: ' + e.message; }
 
   const png = path.join(SAIDA, nome + '.png');
   const r = cp.spawnSync(chrome, [
-    '--headless=new', '--disable-gpu', '--no-sandbox',
+    ...require('./perfil').FLAGS, '--headless=new', '--disable-gpu', '--no-sandbox',
     '--user-data-dir=' + perfil,
     '--window-size=1200,' + t.h,
     '--virtual-time-budget=25000',
@@ -100,5 +100,6 @@ try { ${t.js}; } catch(e){ document.title = 'ERRO: ' + e.message; }
   if(r.error) console.log('        (' + r.error.message + ')');
 }
 try { fs.unlinkSync(pagina); } catch(e){}
+require('./perfil').fecha(null, perfil);   /* r345 */
 console.log(falhou ? falhou + ' tela(s) sem sair. Em maquina carregada o headless pendura: tente de novo.'
                    : 'telas em tools/telas/');

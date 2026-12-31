@@ -64,8 +64,12 @@ await tenta('r343', 'entrar num planeta no 1:1 de TRAPPIST-1', async ()=>{
   ok('r343', 'colado no planeta, só o nome dele fica na tela', rotulos().join('|') === '1E', rotulos().join('|'));
   for(let i = 0; i < 60; i++) dolly(0.8); await dorme(900);
   ok('r343', 'o zoom desce até 1,45 raio do planeta', Math.abs(CAM.dist/pk.userData.r - 1.45) < 0.03, (CAM.dist/pk.userData.r).toFixed(2));
+  fecharFicha(); await dorme(200); await pousou();
+  ok('r345', 'fechar a ficha de um planeta em que se entrou volta à vista do sistema inteiro', !ST.mapCard && !ACT.pivoSegue && CAM.pivot.length() < 0.01 && CAM.dist > 1.4 && ST.sys === 'trappist' && ACT === cena0, 'zoom ' + CAM.dist.toFixed(2));
+  /* r343 · quem só chegou perto pelo zoom, com o planeta escolhido, fecha a ficha e o planeta não escapa */
+  ACTION('focus', 't1e'); await dorme(300); CAMTW = null; ZOOM = null; CAM.dist = pk.userData.r*8; await dorme(2600);
   fecharFicha(); await dorme(600);
-  ok('r343', 'fechar a ficha de perto não solta o planeta', !ST.mapCard && ACT.pivoSegue === 't1e' && CAM.pivot.distanceTo(P('t1e')) < pk.userData.r*0.1);
+  ok('r343', 'fechar a ficha de perto, sem ter entrado, não solta o planeta', !ST.mapCard && ACT.pivoSegue === 't1e' && CAM.pivot.distanceTo(P('t1e')) < pk.userData.r*0.1, 'pivô a ' + (CAM.pivot.distanceTo(P('t1e'))/pk.userData.r).toFixed(2) + ' raio');
   for(let i = 0; i < 18; i++) dolly(1.25); await dorme(2200);
   ok('r343', 'afastando, o centro volta para a estrela', !ACT.pivoSegue && CAM.pivot.length() < 0.01 && ST.sys === 'trappist', 'pivô a ' + CAM.pivot.length().toExponential(1) + ' · zoom ' + CAM.dist.toFixed(2));
   step(1); await pousou(); const s1 = ST.mapCard ? ST.mapCard.id : null; step(1); await pousou();
@@ -153,7 +157,7 @@ await tenta('r344', 'a escala 1:1 nos sistemas do censo', async ()=>{
     ok('r344', 'Dimidium a 0,052 UA da estrela, com 14 raios da Terra', Math.abs(d - 0.052) < 0.002 && Math.abs(r/6371 - 14.1) < 0.4, d.toFixed(4) + ' UA · ' + (r/6371).toFixed(1) + ' R');
     ok('r344', 'o aviso diz que são as medidas do censo', /ESCALA 1:1 · AS MEDIDAS DO CENSO · 51 PEGASI/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 90)); }
   { const faltam = Object.keys(EXO.sysDe).map(i=>EXO.sysDe[i]).filter(x=>!escrCfg(x) && x !== 'kepler16'), semTab = ESCR_CENSO.filter(x=>!escrCfg(x));
-    ok('r344', 'todo sistema do atlas que o censo conhece ganha a tabela (menos Kepler-16, de dois sóis), e a lista ESCR_CENSO confere com o censo', faltam.length === 0 && semTab.length === 0 && ESCR_CENSO.every(x=>Object.keys(EXO.sysDe).some(i=>EXO.sysDe[i] === x)), 'sem tabela: ' + faltam.concat(semTab).join(',')); }
+    ok('r344', 'todo sistema do atlas que o censo conhece ganha a tabela (Kepler-16, de dois sóis, tem a dele escrita à mão), e a lista ESCR_CENSO confere com o censo', faltam.length === 0 && semTab.length === 0 && ESCR_CENSO.every(x=>Object.keys(EXO.sysDe).some(i=>EXO.sysDe[i] === x)), 'sem tabela: ' + faltam.concat(semTab).join(',')); }
   gotoSystem('hd80606'); await dentro('hd80606');
   { const c = ESCR_SIS.hd80606, id = SYS.hd80606.bodies[0].id, d = P(id).length()/ESCR_UA;
     ok('r344', 'HD 80606 b na elipse medida: de 0,03 a 0,89 UA', !!c && Math.abs(c.el[id][0] - 0.031) < 0.003 && Math.abs(c.el[id][1] - 0.889) < 0.01 && d > 0.029 && d < 0.9, c ? c.el[id].map(x=>x.toFixed(3)).join(' a ') + ' · hoje ' + d.toFixed(3) : 'sem tabela'); }
@@ -174,4 +178,32 @@ await tenta('r344', 'a escala 1:1 nos sistemas do censo', async ()=>{
     ok('r344', 'o zoom out além do teto volta ao mapa 1:1 parado no lugar de Kepler-90, a uns 2.800 anos-luz', ST.sys === 'sol' && VOOLONGE && VOOLONGE.sis === sid && Math.abs(CAM.pivot.length()/AL - 2767) < 120, Math.round(CAM.pivot.length()/AL) + ' al'); }
   ok('r344', 'as tabelas do censo não entram nas do Sol', !ESCALA_REAL.dimidium && !ESCALA_REAL_EL.hd80606b && !ESCALA_REAL_T.dimidium);
   clica(document.getElementById('modebtn')); await dorme(1500);
+});
+
+/* r345 · KEPLER-16, O SISTEMA DE DOIS SÓIS: as duas estrelas em volta do centro de massa, o eclipse no eixo do rumo do Sol, o planeta em volta das duas (Doyle et al. 2011) */
+await tenta('r345', 'Kepler-16 na escala 1:1', async ()=>{
+  if(!ESCR.on){ ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); }
+  gotoSystem('kepler16'); await ate(()=>ST.sys === 'kepler16' && ACT.kind === 'system' && !FADEIN && !PREP.hold, 40000); await dorme(1100);
+  const ms0 = SIMT.data, vel0 = SIMT.vel, pa0 = SIMT.pausado, cfg = ESCR_SIS.kepler16, dia = 86400000;
+  const em = async ms=>{ SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = ms; await dorme(700); };
+  ok('r345', 'Kepler-16 tem cena 1:1 própria, com o centro de massa no meio da cena', !!ACT.escr && !ACT.escrSol && !!cfg && !!cfg.bari && /KEPLER-16 NAS MEDIDAS DE VERDADE/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent.slice(0, 80));
+  await em(K16_EP);
+  { const A = P('k16a'), B = P('k16b_star'), Pl = P('kepler16b');
+    ok('r345', 'na época do eclipse principal B está no eixo do rumo do Sol e A do lado oposto', Math.abs(Math.atan2(-B.z, B.x)/G) < 0.3 && B.x > 0 && A.x < 0, (Math.atan2(-B.z, B.x)/G).toFixed(2) + '°');
+    perto('r345', 'as duas a 0,2598 UA uma da outra nesse instante (perto do ponto mais afastado da elipse medida)', A.distanceTo(B)/ESCR_UA, 0.2598, 0.0015, ' UA');
+    perto('r345', 'a estrela A a 29,4% da distância de B ao centro de massa (as massas: 0,20255 para 0,6897 do Sol)', A.length()/B.length(), 0.2937, 0.002, '');
+    perto('r345', 'o planeta a 0,709 UA do centro de massa', Pl.length()/ESCR_UA, 0.709, 0.004, ' UA');
+    perto('r345', 'e 16,9 graus depois da conjunção, como a longitude média da tabela manda', Math.abs(Math.atan2(-Pl.z, Pl.x)/G), 16.9, 0.5, '°'); }
+  await em(K16_EP + 0.4883*41.07922*dia);
+  { const A = P('k16a'), B = P('k16b_star');
+    ok('r345', 'o eclipse secundário cai 48,8% do período depois, com B atrás de A', Math.abs(Math.abs(Math.atan2(-B.z, B.x)/G) - 180) < 0.6, (Math.atan2(-B.z, B.x)/G).toFixed(2) + '°');
+    perto('r345', 'perto do periastro as duas ficam a 0,189 UA', A.distanceTo(B)/ESCR_UA, 0.189, 0.002, ' UA'); }
+  await em(K16_EP + 41.07922*dia);
+  { const B = P('k16b_star'); ok('r345', 'uma volta de 41,079 dias depois B está no mesmo lugar', Math.abs(Math.atan2(-B.z, B.x)/G) < 0.3, (Math.atan2(-B.z, B.x)/G).toFixed(2) + '°'); }
+  { const rA = acharPick('k16a').userData.r/KM/695700, rB = acharPick('k16b_star').userData.r/KM/695700, pkP = acharPick('kepler16b'), rP = (pkP.userData.rReal || pkP.userData.r)/KM/71492;
+    ok('r345', 'os raios medidos: A com 0,649 e B com 0,226 do Sol, o planeta com 0,754 de Júpiter', Math.abs(rA - 0.6489) < 0.01 && Math.abs(rB - 0.2262) < 0.006 && Math.abs(rP - 0.7538) < 0.02, rA.toFixed(3) + ' · ' + rB.toFixed(3) + ' · ' + rP.toFixed(3)); }
+  { const lb = ACT.labels.find(l=>/KEPLER-16 A/.test(l.el.textContent)); const v0 = new THREE.Vector3(); if(lb && lb.get) lb.get(v0);
+    ok('r345', 'o nome da estrela A acompanha a estrela, que anda', !!lb && Math.hypot(v0.x - P('k16a').x, v0.z - P('k16a').z) < 0.02*ESCR_UA, lb ? (Math.hypot(v0.x - P('k16a').x, v0.z - P('k16a').z)/ESCR_UA).toFixed(4) + ' UA' : 'sem rótulo'); }
+  SIMT.data = ms0; SIMT.vel = vel0; SIMT.pausado = pa0; await dorme(300);
+  if(ESCR.on){ clica(document.getElementById('modebtn')); await dorme(1500); }
 });

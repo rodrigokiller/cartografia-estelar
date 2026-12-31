@@ -27,6 +27,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__err.push('pr
 <\/script>\n`;
 const iS = html.indexOf('<script');
 const pagina = path.join(RAIZ, '_sonda.html');
+process.on('exit', ()=>{ try{ fs.unlinkSync(pagina); }catch(e){} });   /* r345 · a página montada sai junto, também no erro e no Ctrl+C */
 fs.writeFileSync(pagina, html.slice(0, iS) + topo + html.slice(iS) + '\n<script>window.__sonda = function(){\n' + corpo + '\n};<\/script>');
 function esperaJson(tent){
   return new Promise((ok, erro)=>{
@@ -53,8 +54,8 @@ const dorme = ms=>new Promise(ok=>setTimeout(ok, ms));
 (async ()=>{
   const perfil = require('./perfil').novo('universatlas-sonda-');   /* r344 · nome único e varredura dos antigos (o perfil pelo número do processo era reaproveitado) */
   const extra = (process.env.SONDA_FLAGS || '').split(' ').filter(Boolean);   /* ex.: SONDA_FLAGS=--disable-gpu (swiftshader, quando a GPU esta disputada) */
-  const proc = cp.spawn(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1', ...extra,
-    '--user-data-dir=' + perfil, '--window-size=' + (process.env.SONDA_WIN || '1000,760'), 'file:///' + pagina.replace(/\\/g, '/') + '#' + HASH], {stdio:'ignore'});
+  const proc = require('./perfil').lanca(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1', ...extra,
+    '--user-data-dir=' + perfil, '--window-size=' + (process.env.SONDA_WIN || '1000,760'), 'file:///' + pagina.replace(/\\/g, '/') + '#' + HASH]);   /* r345 · perfil enxuto, e o processo fica guardado para a limpeza da saída */
   const t0 = Date.now();
   let cdp = null, saida = 'TIMEOUT';
   try{
@@ -73,5 +74,5 @@ const dorme = ms=>new Promise(ok=>setTimeout(ok, ms));
   if(cdp) cdp.fecha();
   try{ fs.unlinkSync(pagina); }catch(e){}
   require('./perfil').fecha(proc, perfil);   /* r344 · mata a árvore do Chrome e só então apaga o perfil */
-  process.exit(saida === 'TIMEOUT' || /^ERRO|^FALHA/.test(saida) ? 1 : 0);
+  process.exit(/^TIMEOUT|^ERRO|^FALHA/.test(saida) ? 1 : 0);   /* r345 · o tempo estourado saía com código 0 quando a página ainda respondia */
 })();
