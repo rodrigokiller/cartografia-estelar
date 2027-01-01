@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r353 a r325**, o que entrou nesta rodada (231 itens).
+1. **r354 a r325**, o que entrou nesta rodada (240 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1389 conferências em 23 sondas (384 no r325; as outras entraram do r326 ao r353) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1434 conferências em 25 sondas (384 no r325; as outras entraram do r326 ao r354) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,18 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r354 · as galáxias satélites da Via Láctea e as correntes de estrelas
+
+- [ ] **A Corrente de Sagitário.** Pelo VER da novidade, ou pela busca (SAGITÁRIO): a fita de estrelas que dá a volta na nossa galáxia, vista de frente. Gire em volta.
+- [ ] **A família inteira.** No 1:1, afaste até uns 700 mil anos-luz: 66 galáxias anãs em volta da nossa. Dá para entender o que é cada ponto, ou precisa de mais ajuda na tela?
+- [ ] **Os nomes.** Nesse zoom aparecem as mais brilhantes e as três correntes. Muitos, poucos?
+- [ ] **A Anã de Sagitário.** Está sendo engolida agora. A ficha conta direito?
+- [ ] **As outras com história.** A Máquina Pneumática II (enorme e quase transparente), Segue 1 (a luz de 300 Sóis), Retículo II (a do ouro), Willman 1. Os textos prendem?
+- [ ] **A Corrente Órfã e a GD-1.** O rastro sem dono, e o fio com as duas falhas.
+- [ ] **A ficha da Via Láctea.** Agora são seis dobras. Comprida demais?
+- [ ] **Os links.** #galaxia=segue1 e #corrente=orfa abrem no lugar.
+- [ ] **No celular.** Com a galáxia, as fitas e as anãs na tela ao mesmo tempo: esquentou ou engasgou?
 
 ## r353 · o modo A BORDO: a vista de dentro das naves, as estações ao vivo e as quatro fotos famosas
 

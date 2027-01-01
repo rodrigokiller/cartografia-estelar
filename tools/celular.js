@@ -354,6 +354,22 @@ let codigo = 0;
     await print('99-fecha-r353', "MISS.q = ''; MISS.filtro = 'tudo'; " + FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(3000);
     });
+    bloco(async ()=>{
+    /* r354 · as galáxias satélites e as correntes de estrelas */
+    await print('99h-1para1', FECHA + " SIMT.vel = 'real'; ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(5500); await print('99i-familia', "VOOLONGE = {nome:'x', ly:1}; CAM.pivot.copy(ACT.galCentro); CAM.dist = 7e5*LY_UA*ESCR_UA;");
+    await print('99j-corrente', "profAbre('co_sagittarius');");
+    await dorme(6500); await print('99k-corrente-chegada', "ZOOM = null;");
+    await print('99l-corrente-folha', "if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('99m-sagitario', "if(typeof folhaPoe === 'function') folhaPoe(0); voarAteGalaxia('an_sagittarius');");
+    await dorme(6500); await print('99n-sagitario-chegada', "ZOOM = null;");
+    await print('99o-maquina', "voarAteGalaxia('an_antlia2');");
+    await dorme(6500); await print('99p-maquina-folha', "if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('99q-via-lactea', "VOOCEU = null; VOOLONGE = null; CAM.pivot.set(0, 0, 0); CAM.dist = 3e5*LY_UA*ESCR_UA; ACTION('galviz', 'vialactea'); if(typeof folhaPoe === 'function') folhaPoe(2); setTimeout(function(){ document.querySelectorAll('#panelbody .mk.dob').forEach(function(e, i){ if(i < 2) e.click(); }); }, 500);");
+    await print('99r-busca', "fecharFicha(); findOpen(); document.getElementById('findin').value = 'satelite'; findRender('satelite');");
+    await print('99-fecha-r354', FECHA + " if(typeof findClose === 'function') findClose(); fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(3000);
+    });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */

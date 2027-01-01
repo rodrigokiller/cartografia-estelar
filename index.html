@@ -1227,6 +1227,8 @@ body.touch .touchonly{display:inline}
 body.touch #solalerta{top:92px}
 body.photo #solalerta{display:none}
 body.touch:has(#panel.expanded) #solalerta{visibility:hidden;pointer-events:none}   /* r350 · com a ficha aberta inteira o aviso caía em cima do ✕ dela: espera a ficha descer */
+/* r354 · e o aviso que já estava na tela caía em cima do ✕ do painel que se abria depois dele: com qualquer painel aberto ele espera */
+body:has(#help.on,#mission.on,#finder.on,#cmp.on,#habpop.on,#evtpop.on,#satpop.on,#tourpop.on,#novopop.on,#eclpop.on,#localpop.on) #solalerta,body.touch:has(#filtpop.on,#cfgpop.on,#velpop.on,#datepop.on,#player.on) #solalerta{visibility:hidden;pointer-events:none}
 #solcicloln{font-family:var(--mono);font-size:8.5px;letter-spacing:1.6px;color:var(--dim);margin-bottom:4px;line-height:1.5}
 #solciclocv{display:block;width:100%;height:64px}
 #solradarln{font-family:var(--mono);font-size:8.5px;letter-spacing:1.6px;color:var(--dim);margin:8px 0 4px;line-height:1.5}
@@ -1675,7 +1677,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <button id="helpnovo">✦ O QUE MUDOU NESTA VERSÃO</button>
       <p><b>Toque</b> em um corpo para catalogar. Toque de novo (ou use o botão ► do card) para entrar.</p>
       <p><b>Arraste</b> para girar<span class="kb"> · <b>scroll</b> para aproximar</span><span class="touchonly"> · <b>pinça</b> para aproximar</span>.</p>
-      <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até 100 milhões de anos-luz num zoom só. O botão no topo, ao lado do nome, alterna. <b>TRAPPIST-1</b>, <b>Alpha Centauri</b>, <b>Kepler-16</b> (as duas estrelas girando em volta do centro comum), <b>Sírius</b> e <b>Procyon</b> (cada uma com a anã branca na órbita medida), <b>Vega</b> e <b>Fomalhaut</b> (com os discos de poeira no tamanho medido) e os sistemas do censo de exoplanetas também têm o 1:1 por dentro, com os tamanhos e as distâncias medidos e, quando o trânsito foi medido, a posição de cada mundo na data; as estrelas sozinhas (Betelgeuse, Antares, Rigel, Deneb, Aldebaran, Polaris, Altair) aparecem no tamanho de verdade, com órbitas de planetas do nosso Sol em volta para dar a medida; as <b>nebulosas</b> e os aglomerados do atlas estão no mapa 1:1 no lugar e na largura de verdade: o primeiro ENTRAR voa até lá, e o segundo abre a cena desenhada; trocar de modo de dentro de um deles abre o mapa no lugar dele. Os <b>restos de supernova</b> (Cassiopeia A, Tycho, Kepler, a de 1006) e os <b>aglomerados abertos</b> (Híades, Presépio, Duplo de Perseu, Caixa de Joias) também estão lá, estes com as estrelas que o satélite Gaia mediu. No 1:1, o ENTRAR de outra galáxia voa até ela no mesmo mapa, e lá o zoom mostra os lugares do atlas que moram nela. Com a galáxia inteira na tela, os pontos amarelados em volta são os <b>aglomerados globulares</b>; mais longe, cada ponto é uma galáxia de verdade. Toque num deles para abrir a ficha; os que têm nome também têm viagem, e a ficha da Via Láctea lista todos. De longe, tocar no nome SISTEMA SOLAR abre a ficha da nossa casa, e o ENTRAR traz de volta. No 1:1 o zoom vai até o corpo escolhido encher a tela, mesmo uma pedra de 60 metros. Saindo de casa pelo zoom, as anãs vizinhas do Sol (as estrelas a menos de 20 anos-luz que não se veem a olho nu) acendem no lugar delas, e a busca também as acha; na ficha das que têm planeta, um botão abre o sistema no censo. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega. Nos dois, os planetas e as luas ficam onde estão de verdade na data do relógio, com os eixos e os anéis apontando para o lugar certo do céu, e as sombras também: a de uma lua no planeta, a da Lua na Terra num eclipse do Sol, a da Terra apagando a Lua.</p>
+      <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até 100 milhões de anos-luz num zoom só. O botão no topo, ao lado do nome, alterna. <b>TRAPPIST-1</b>, <b>Alpha Centauri</b>, <b>Kepler-16</b> (as duas estrelas girando em volta do centro comum), <b>Sírius</b> e <b>Procyon</b> (cada uma com a anã branca na órbita medida), <b>Vega</b> e <b>Fomalhaut</b> (com os discos de poeira no tamanho medido) e os sistemas do censo de exoplanetas também têm o 1:1 por dentro, com os tamanhos e as distâncias medidos e, quando o trânsito foi medido, a posição de cada mundo na data; as estrelas sozinhas (Betelgeuse, Antares, Rigel, Deneb, Aldebaran, Polaris, Altair) aparecem no tamanho de verdade, com órbitas de planetas do nosso Sol em volta para dar a medida; as <b>nebulosas</b> e os aglomerados do atlas estão no mapa 1:1 no lugar e na largura de verdade: o primeiro ENTRAR voa até lá, e o segundo abre a cena desenhada; trocar de modo de dentro de um deles abre o mapa no lugar dele. Os <b>restos de supernova</b> (Cassiopeia A, Tycho, Kepler, a de 1006) e os <b>aglomerados abertos</b> (Híades, Presépio, Duplo de Perseu, Caixa de Joias) também estão lá, estes com as estrelas que o satélite Gaia mediu. No 1:1, o ENTRAR de outra galáxia voa até ela no mesmo mapa, e lá o zoom mostra os lugares do atlas que moram nela. Com a galáxia inteira na tela, os pontos amarelados em volta são os <b>aglomerados globulares</b>; afastando mais, os pontos claros são as <b>galáxias satélites</b> da nossa, e as fitas são as <b>correntes de estrelas</b>, o rastro das que ela já desmanchou; mais longe ainda, cada ponto é uma galáxia de verdade. Toque num deles para abrir a ficha; os que têm nome também têm viagem, e a ficha da Via Láctea lista todos. De longe, tocar no nome SISTEMA SOLAR abre a ficha da nossa casa, e o ENTRAR traz de volta. No 1:1 o zoom vai até o corpo escolhido encher a tela, mesmo uma pedra de 60 metros. Saindo de casa pelo zoom, as anãs vizinhas do Sol (as estrelas a menos de 20 anos-luz que não se veem a olho nu) acendem no lugar delas, e a busca também as acha; na ficha das que têm planeta, um botão abre o sistema no censo. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega. Nos dois, os planetas e as luas ficam onde estão de verdade na data do relógio, com os eixos e os anéis apontando para o lugar certo do céu, e as sombras também: a de uma lua no planeta, a da Lua na Terra num eclipse do Sol, a da Terra apagando a Lua.</p>
       <p><b>Botões ‹ ›</b> saltam entre planetas ou luas vizinhas<span class="kb">, assim como as setas do teclado</span>.</p>
       <p><b>≋ Camadas do mapa</b> (o ≋ do topo): cada classe numa linha só, com dois botões, LINHA (a órbita ou a rota) e OBJETO (o corpo inteiro, que leva a linha junto), e as camadas ao vivo da Terra na escala 1:1: satélites de verdade (CelesTrak), terremotos das últimas 24 h (USGS), a aurora (NOAA), os próximos lançamentos de foguete e, no zoom galáctico, o censo dos exoplanetas confirmados (NASA Exoplanet Archive), cada estrela com ENTRAR. Todas nascem desligadas.</p>
       <p><b>◎ Planetário:</b> no card da Terra, de Marte, da Lua, de qualquer planeta de outro sistema que tenha medidas (os do censo, TRAPPIST-1, Proxima, Kepler-16 com os dois sóis) e das estrelas famosas, de perto (Sírius, Vega, Betelgeuse): o céu daquele lugar na data do relógio, com 5 mil estrelas, o Sol, a Lua na fase certa, os planetas e os eclipses. Na Terra ele abre no lugar do aparelho, se você permitir a posição; sem ela, toque num lugar do globo. Tocar em qualquer <b>estrela</b> diz o nome dela, a distância e o brilho de verdade; no céu de outro sol, também a que distância ela fica de lá. Tocar num planeta abre a <b>LUNETA</b>: as luas de Júpiter, os anéis de Saturno com Titã, a fase de Vênus e de Mercúrio, o disco de Marte, Urano e Netuno com Tritão. Em época de chuva de meteoros o <b>RADIANTE</b> aparece no céu e os meteoros riscam na taxa estimada: tocar nele diz o pico, quantos esperar por hora e tem o <b>VER CHOVER</b>, que acelera o relógio. Os cometas do atlas aparecem como manchas com cauda quando chegam perto do Sol, inclusive os grandes de uma passagem só (McNaught, Hyakutake, Tsuchinshan-ATLAS): na ficha de cada cometa, <b>VER A PASSAGEM</b> abre o céu daquela vez. De Marte, Fobos e Deimos cruzam o céu. De outro sol, as estrelas vizinhas mudam de lugar, o Sol vira mais uma estrela e os planetas vizinhos passam como discos com fase; em 25 sistemas mais distantes (Kepler-452, Kepler-90, Betelgeuse, Rigel, Deneb e outros), as estrelas do céu são as que chegam a olho nu vistas de lá, do catálogo Gaia. <b>ESTA NOITE</b> lista o que vale a pena olhar nas próximas horas, inclusive a Lua escondendo um planeta ou uma estrela, com o <b>VER SUMIR NA LUNETA</b> (em Marte, também as próximas vezes em que as luas passam na frente do Sol); dentro dela, a <b>AGENDA</b> traz os próximos 12 meses daquele lugar: eclipses (cada um com o <b>MAPA</b>), conjunções, chuvas de meteoros, oposições, ocultações e cometas. <b>ISS</b> lista as passagens da estação, <b>⛶</b> abre o mapa grande com busca de lugares<span class="touchonly">, <b>APONTAR</b> dirige o olhar pelos sensores do celular e <b>GPS</b> usa a sua posição</span>. <b>⧉</b> copia o link deste céu: lugar, direção do olhar e data.</p>
@@ -3854,7 +3856,7 @@ const GALAXIES = [
  {id:'vialactea', radec:'17h46m −29°00′', name:'VIA LÁCTEA', nav:true, pos:[0,0,0], hue:0.58, tilt:[0.4,0.2],
   card:{desig:'GALÁXIA · CASA', kind:'Espiral barrada (SBbc)', hab:null,
    quick:[['DIÂMETRO','~100 mil al'],['ESTRELAS','100-400 bi'],['IDADE','13,6 bi anos'],['BURACO NEGRO','Sgr A*']],
-   sections:[{t:'REGISTRO', rows:[['Centro','Sagittarius A*: buraco negro de 4,1 mi de massas solares'],['Nossa posição','Braço de Órion, a 26 mil al do centro'],['Ano galáctico','O Sol leva ~230 mi de anos para dar 1 volta'],['Vizinhança','Grupo Local, ~80 galáxias']]}],
+   sections:[{t:'REGISTRO', rows:[['Centro','Sagittarius A*: buraco negro de 4,1 mi de massas solares'],['Nossa posição','Braço de Órion, a 26 mil al do centro'],['Ano galáctico','O Sol leva ~230 mi de anos para dar 1 volta'],['Vizinhança','Grupo Local, mais de 120 galáxias conhecidas'],['Em volta dela','68 galáxias pequenas no mapa 1:1, com as Nuvens de Magalhães na frente, e os rastros das que ela já desmanchou']]}],
    facts:['Da última volta do Sol na galáxia para cá, os dinossauros surgiram e sumiram.']}},
  {id:'sombrero', radec:'12h40m −11°37′', name:'SOMBRERO · M104', nav:true, pos:[-14,9,-26], hue:0.09, tilt:[1.35,0.1],
   card:{desig:'GALÁXIA · 31 MI AL', kind:'O chapéu mais fotogênico do céu', hab:null,
@@ -4235,6 +4237,131 @@ const CEU_PERTO = [
    facts:['A letra grega kappa do Cruzeiro do Sul foi dada ao conjunto inteiro: a olho nu ele parece uma estrela só.']}}
 ];
 const ceuPerto = id=>CEU_PERTO.find(q=>q.id === id) || null;
+/* r354 · AS GALÁXIAS SATÉLITES DA VIA LÁCTEA (a sugestão 3 do r352): as dezenas de galáxias anãs em volta da nossa, cada uma na posição
+   medida, e três correntes de estrelas, o rastro de quem já foi desmanchado. As tabelas saem do tools/satelites_vl.js (Local Volume
+   Database, Pace 2025; galstreams, Mateu 2023). A ficha de cada anã é calculada da tabela (satgFicha), com a história à mão em 21 */
+const SATG_FATOS = {
+ sagittarius:{kind:'Está sendo engolida agora', sec:{t:'A QUEDA', rows:[['O rastro','A maré da Via Láctea já arrancou dela uma fita de estrelas que dá a volta na galáxia inteira: é a Corrente de Sagitário'],['A órbita','Ela passa quase por cima dos polos da nossa galáxia, e já atravessou o disco algumas vezes'],['O fim','Deve sumir de vez dentro de um bilhão de anos. As estrelas dela vão ficar aqui, misturadas com as nossas']]},
+  facts:['Só foi achada em 1994, por Rodrigo Ibata, Mike Irwin e Gerry Gilmore: fica do outro lado do centro da galáxia, escondida atrás do bojo.','A última passagem ainda ecoa por aqui: em 2018 o Gaia viu estrelas da vizinhança do Sol balançando de um empurrão de centenas de milhões de anos atrás.','O aglomerado M54 mora no coração dela. Messier o catalogou em 1778 sem saber que olhava para outra galáxia.']},
+ sculptor:{kind:'A primeira anã achada em volta da nossa', facts:['Harlow Shapley a achou em 1937, numa chapa tirada na África do Sul. Nenhum catálogo tinha uma galáxia como aquela: pequena, redonda, sem gás e quase sem luz.','Guarda a estrela mais pobre em metais já vista fora da Via Láctea, a AS0039: ela deve ter nascido dos restos de uma das primeiras estrelas do universo.']},
+ fornax:{kind:'Uma anã com aglomerados só dela', facts:['Tem seis aglomerados globulares próprios, um exagero para o tamanho dela. O maior, a NGC 1049, foi descoberto antes da própria galáxia.','Tem gerações jovens no meio das velhas: foi das últimas anãs daqui a parar de fazer estrelas.']},
+ draco:{kind:'Quase só matéria escura', facts:['As estrelas dela andam depressa demais para a pouca luz que dão. Para não se espalharem, é preciso haver muito mais matéria do que se vê.','Em 1961 Walter Baade e Henrietta Swope acharam mais de 260 estrelas variáveis aqui, e foi com elas que se mediu a distância.']},
+ ursaminor:{kind:'Fez tudo de uma vez só', facts:['Quase todas as estrelas dela nasceram numa leva única, no começo do universo. Depois disso, mais nada.','Foi descoberta em 1955, nas chapas do grande levantamento do céu do monte Palomar.']},
+ carina:{kind:'Nasceu em três fornadas', facts:['Ela fez estrelas em ondas, com bilhões de anos de descanso no meio: há uns 13, 7 e 3 bilhões de anos.','Foi achada em 1977 e está perdendo estrelas para a maré da Via Láctea.']},
+ sextans:{kind:'Grande, rala e quase invisível', facts:['Foi a oitava satélite conhecida, em 1990, e só apareceu quando máquinas passaram a contar as estrelas das chapas fotográficas: a olho ninguém a via.','Ela é mais larga do que a Anã do Escultor e dá umas sete vezes menos luz.']},
+ leo1:{kind:'Escondida no clarão de Régulo', facts:['No céu ela fica coladinha em Régulo, a estrela mais brilhante do Leão, e por isso só foi vista com os olhos, num telescópio, nos anos 1990.','A maior parte das estrelas dela nasceu entre 6 e 2 bilhões de anos atrás: é jovem, para uma anã destas.']},
+ leo2:{kind:'A que escapou até agora', facts:['Em duas noites o telescópio Subaru contou 82 mil estrelas nela.','Quase todas são velhas e estão no lugar: a Via Láctea ainda não conseguiu desmanchá-la.']},
+ canesvenatici1:{kind:'Abriu a temporada de descobertas', facts:['Veio em 2006, do levantamento digital do céu do telescópio Sloan. Em poucos anos a lista de satélites da nossa galáxia dobrou.','Uma em cada vinte estrelas dela tem só 1 ou 2 bilhões de anos, e todas essas estão no miolo.']},
+ crater2:{kind:'Enorme e quase transparente', facts:['No céu ela tem o dobro da largura da Lua, e mesmo assim só foi achada em 2016: a luz é rala demais.','As estrelas dela andam devagar como quase nenhuma outra, e isso ainda não tem explicação certa.']},
+ antlia2:{kind:'Do tamanho da Grande Nuvem, com um décimo de milésimo da luz', facts:['Foi achada em 2018 com o Gaia, atrás do disco da nossa galáxia. Era a galáxia mais rala já vista.','O tamanho entrega o fim: a maré da Via Láctea a está esticando, e ela vai virar mais uma corrente de estrelas.']},
+ segue1:{kind:'Uma galáxia com a luz de 300 Sóis', facts:['Uma única gigante vermelha pode brilhar mais do que esta galáxia inteira.','As estrelas dela têm uns 300 vezes menos metais do que o Sol: nasceram quando o universo quase não tinha metal nenhum.']},
+ willman1:{kind:'Tem o nome de quem a achou', facts:['Fora as Nuvens de Magalhães, é a única satélite com nome de gente: Beth Willman, que a encontrou em 2005.','Era a galáxia mais fraca que se conhecia, e por anos se discutiu se era mesmo uma galáxia ou só um aglomerado.']},
+ reticulum2:{kind:'A galáxia do ouro', facts:['Sete em cada dez estrelas dela têm ouro e európio de sobra. Uma única batida de duas estrelas de nêutrons pode ter semeado a galáxia inteira.','Ela chegou de carona: era satélite da Grande Nuvem de Magalhães.']},
+ eridanus2:{kind:'A mais distante de todas', facts:['É a menor galáxia conhecida com um aglomerado de estrelas próprio, e ele fica bem perto do centro dela.','Está tão longe que ainda se discute quantas vezes ela já passou por aqui.']},
+ tucana3:{kind:'Está sendo desfiada', facts:['Dois rabos de estrelas saem dela, um para cada lado: é a maré da nossa galáxia desmanchando uma das menores vizinhas.']},
+ bootes1:{kind:'Uma galáxia mais fraca do que uma estrela', facts:['Rigel, o pé de Órion, brilha sozinha mais do que esta galáxia inteira.']},
+ triangulum2:{kind:'Umas mil estrelas, e mais nada', facts:['Foi achada em 2015, nas fotos do telescópio Pan-STARRS, no Havaí. Quase não se distingue de um punhado de estrelas soltas.']},
+ hercules1:{kind:'Comprida como um charuto', facts:['É umas três vezes mais comprida do que larga. A suspeita é a maré da Via Láctea, mas as medidas ainda não concordam.','Quase todas as estrelas dela têm mais de 12 bilhões de anos.']},
+ bootes3:{kind:'O fantasma de uma galáxia', facts:['Talvez já nem seja uma galáxia: as estrelas estão se soltando umas das outras.','Deve ser dela a corrente Estige, um fio de estrelas que atravessa o halo.']}
+};
+/*SATG:ini*/
+const SATG = [
+ ["draco2","DRAGÃO II","DRACO II",238.174,64.579,70400,61,0.23,76,-0.8,-2.94,0,77800,-160,15.9,0],
+ ["segue1","SEGUE 1","SEGUE 1",151.75,16.076,74700,78,0.33,77,-1.3,-2.52,5.45,90600,101,15.5,0],
+ ["tucana3","TUCANO III","TUCANA III",359.108,-59.583,74700,110,0.2,25,-1.3,-2.42,0,68700,-200,15.5,2],
+ ["sagittarius","ANÃ DE SAGITÁRIO","SAGITTARIUS DWARF",284.095,-30.55,85800,8510,0.64,102,-13.5,-0.53,8.28,60700,174,3.6,0],
+ ["hydrus1","HIDRA MACHO I","HYDRUS I",37.389,-79.309,89800,193,0.21,97,-4.7,-2.52,5.55,83800,-94,12.5,1],
+ ["carina3","CARINA III","CARINA III",114.63,-57.9,90700,97.9,0.55,150,-2.4,99,5.72,94500,47,14.8,1],
+ ["triangulum2","TRIÂNGULO II","TRIANGULUM II",33.322,36.172,92800,67.1,0.3,73,-1.3,-2.24,0,113100,-253,16,0],
+ ["cetus2","BALEIA II","CETUS II",19.47,-17.42,97600,53,0,999,0,99,0,105700,-72,17.4,2],
+ ["reticulum2","RETÍCULO II","RETICULUM II",53.949,-54.047,103100,188,0.6,68,-3.1,-2.65,5.63,107600,-101,14.4,1],
+ ["ursamajor2","URSA MAIOR II","URSA MAJOR II",132.873,63.133,113100,453,0.56,104,-4.4,-2.54,6.53,133100,-32,13.3,0],
+ ["segue2","SEGUE 2","SEGUE 2",34.823,20.162,119000,130,0.22,164,-1.9,-2.27,0,138300,43,15.9,0],
+ ["carina2","CARINA II","CARINA II",114.107,-57.999,121900,307,0.34,170,-4.6,-2.44,5.91,124800,240,13.3,1],
+ ["willman1","WILLMAN 1","WILLMAN 1",162.344,51.05,124000,89.5,0.47,73,-2.5,-2.45,5.6,139400,36,15.4,0],
+ ["bootes2","BOIEIRO II","BOOTES II",209.514,12.855,136000,125,0.25,112,-2.9,-2.51,5.04,128900,-126,15.2,0],
+ ["comaberenices1","CABELEIRA DE BERENICE","COMA BERENICES",186.745,23.907,137900,226,0.37,123,-4.3,-2.44,5.75,141700,76,13.8,0],
+ ["pictor2","PINTOR II","PICTOR II",101.175,-59.901,146300,118,0.22,55,-2.6,-2.99,5.55,148900,99,15.6,1],
+ ["tucana4","TUCANO IV","TUCANA IV",0.717,-60.83,153300,411,0.39,27,-3,-2.49,6.22,145000,-87,15.4,0],
+ ["bootes3","BOIEIRO III","BOOTES III",209.557,26.553,158300,1860,0.33,99,-5.8,-2.34,6.09,154900,237,12.6,0],
+ ["tucana5","TUCANO V","TUCANA V",354.347,-63.266,179200,108,0.51,29,-1.1,-2.84,4.46,169100,-140,17.6,0],
+ ["grus2","GROU II","GRUS II",331.024,-46.451,180100,355,0.25,6,-4.2,-2.51,0,165300,-132,14.5,0],
+ ["tucana2","TUCANO II","TUCANA II",342.98,-58.569,183400,681,0.39,107,-3.8,-2.77,6.32,171200,-204,15,0],
+ ["bootes1","BOIEIRO I","BOOTES I",210.02,14.517,216500,926,0.43,3,-6,-2.43,6.5,208700,112,13.1,0],
+ ["eridanus4","ERÍDANO IV","ERIDANUS IV",76.425,-9.519,227700,213,0.26,75,-3.5,-2.87,6.28,248700,-152,15.7,0],
+ ["ursaminor","ANÃ DA URSA MENOR","URSA MINOR DWARF",227.242,67.222,228800,1220,0.55,50,-8.9,-2.23,7.26,235100,-75,10.4,0],
+ ["delve2","DELVE 2","DELVE 2",28.772,-68.253,232000,69.7,0.03,74,-2.1,-2.85,4.92,226100,-23,17.2,1],
+ ["virgo2","VIRGEM II","VIRGO II",225.059,5.909,236300,50.2,0,999,-1.6,-1.9,0,221300,9999,17.7,2],
+ ["horologium2","RELÓGIO II","HOROLOGIUM II",49.132,-50.009,254300,124,0.23,103,-2.1,99,0,257700,9999,17.4,2],
+ ["horologium1","RELÓGIO I","HOROLOGIUM I",43.876,-54.117,259100,121,0.27,44,-3.4,-2.76,5.85,260000,-35,16.1,1],
+ ["draco","ANÃ DO DRAGÃO","DRACO DWARF",260.065,57.92,266000,838,0.27,92,-8.9,-2.2,7.27,265900,-86,10.7,0],
+ ["leominor1","LEÃO MENOR I","LEO MINOR I",164.261,28.875,266300,83.3,0,999,-2.4,-2.15,0,277900,-34,17.2,0],
+ ["phoenix2","FÊNIX II","PHOENIX II",354.992,-54.402,271300,117,0.44,147,-2.6,-2.51,0,261600,-42,17,1],
+ ["sculptor","ANÃ DO ESCULTOR","SCULPTOR DWARF",15.018,-33.719,273800,889,0.33,92,-10.8,-1.73,7.24,274100,76,8.8,0],
+ ["aquarius3","AQUÁRIO III","AQUARIUS III",357.218,-3.489,278900,168,0.47,119,-2.5,-2.51,0,279700,95,17.2,0],
+ ["sextans","ANÃ DO SEXTANTE","SEXTANS DWARF",153.268,-1.62,280200,1850,0.27,52,-8.7,-1.97,7.45,290000,63,10.9,0],
+ ["pegasus4","PÉGASO IV","PEGASUS IV",328.539,26.62,293400,136,0,115,-4.3,-2.52,5.63,290600,-47,15.5,0],
+ ["virgo1","VIRGEM I","VIRGO I",180.038,-0.681,297500,150,0.59,62,-0.9,99,0,297000,9999,18.9,2],
+ ["reticulum3","RETÍCULO III","RETICULUM III",56.36,-60.45,298800,203,0,999,-3.3,-2.81,0,298800,98,16.5,0],
+ ["ursamajor1","URSA MAIOR I","URSA MAJOR I",158.771,51.948,317300,765,0.59,67,-5.1,-2.56,6.85,332400,-9,14.8,0],
+ ["bootes5","BOIEIRO V","BOOTES V",213.909,32.914,332200,73,0.2,18,-3.2,-2.51,0,328400,66,16.8,0],
+ ["carina","ANÃ DE CARINA","CARINA DWARF",100.406,-50.959,338300,993,0.36,60,-9.4,-1.8,6.99,343400,-6,10.7,0],
+ ["carina4","CARINA IV","CARINA IV",104.046,-63.319,341500,131,0.21,117,-2.8,-2,0,341000,9999,17.3,0],
+ ["aquarius2","AQUÁRIO II","AQUARIUS II",338.481,-9.327,351100,518,0.39,121,-4.4,-2.57,6.39,342900,54,15.8,0],
+ ["bootes6","BOIEIRO VI","BOOTES VI",235.912,40.002,359300,174,0.36,167,-2.7,99,0,353100,9999,17.5,2],
+ ["leo6","LEÃO VI","LEO VI",171.077,24.874,362600,435,0.54,63,-3.6,-2.39,5.76,370800,127,16.7,0],
+ ["pictor1","PINTOR I","PICTOR I",70.948,-50.283,374500,140,0.44,55,-3.1,99,0,379800,9999,17.2,2],
+ ["crater2","TAÇA II","CRATER II",177.31,-18.413,380200,3440,0,999,-8.2,-2.16,6.73,376700,-81,12.2,0],
+ ["centaurus1","CENTAURO I","CENTAURUS I",189.591,-40.904,383900,289,0.36,10,-5.3,-2.57,6.06,372200,-143,15,0],
+ ["antlia2","MÁQUINA PNEUMÁTICA II","ANTLIA II",143.808,-36.699,405000,12300,0.6,156,-9.7,-1.9,7.9,408200,49,10.7,0],
+ ["sextans2","SEXTANTE II","SEXTANS II",156.437,-0.631,410600,497,0.43,163,-3.9,99,0,419100,9999,16.6,2],
+ ["grus1","GROU I","GRUS I",344.166,-50.168,412500,496,0.44,153,-4.1,-2.62,5.81,400200,-191,16.4,0],
+ ["draco3","DRAGÃO III","DRACO III",280.267,75.678,424100,165,0.26,146,-4,99,0,431700,9999,16.6,2],
+ ["hercules1","HÉRCULES","HERCULES",247.772,12.785,426000,695,0.69,107,-5.8,-2.64,5.74,407900,153,14.8,0],
+ ["fornax","ANÃ DA FORNALHA","FORNAX DWARF",39.971,-34.507,465000,2690,0.29,43,-13.4,-1.07,7.98,471600,-40,7.4,0],
+ ["hydra2","HIDRA II","HYDRA II",185.429,-31.973,493700,303,0.3,171,-5.1,-2.41,0,484400,122,15.8,0],
+ ["leo4","LEÃO IV","LEO IV",173.24,-0.545,493700,363,0.17,152,-5,-2.56,6,495500,1,15.9,0],
+ ["virgo3","VIRGEM III","VIRGO III",186.35,4.442,493700,239,0.48,112,-2.7,99,0,491400,9999,18.2,2],
+ ["canesvenatici2","CÃES DE CAÇA II","CANES VENATICI II",194.293,34.323,521700,229,0.4,9,-5.2,-2.85,6.13,523700,-96,15.8,0],
+ ["leo5","LEÃO V","LEO V",172.786,2.219,551300,159,0.43,109,-4.4,-2.29,5.53,553900,50,16.7,0],
+ ["columba1","POMBA I","COLUMBA I",82.857,-28.043,596200,380,0.3,24,-4.2,-2.37,6.5,611100,-31,17.1,0],
+ ["pisces2","PEIXES II","PISCES II",344.636,5.956,596200,231,0.37,98,-4.3,-2.45,5.86,593400,-68,17,0],
+ ["bootes4","BOIEIRO IV","BOOTES IV",233.689,43.726,681400,1490,0.64,3,-5.3,99,0,676700,9999,16.3,2],
+ ["leo2","LEÃO II","LEO II",168.363,22.153,681400,499,0.07,38,-9.5,-1.97,6.89,689700,21,12.1,0],
+ ["canesvenatici1","CÃES DE CAÇA I","CANES VENATICI I",202.009,33.552,687700,1420,0.44,80,-8.7,-2.34,7.25,687000,81,12.9,0],
+ ["pegasus3","PÉGASO III","PEGASUS III",336.107,5.415,700500,338,0.37,83,-4.2,-2.63,5.75,694200,-90,17.5,0],
+ ["leo1","LEÃO I","LEO I",152.115,12.306,842200,894,0.3,78,-11.8,-1.58,7.26,854600,170,10.2,0],
+ ["eridanus2","ERÍDANO II","ERIDANUS II",56.084,-43.534,1206200,809,0.48,73,-7.1,-2.38,6.9,1212200,-76,15.7,0]
+];
+const CORR_TRILHA = {
+ sagittarius:[62.8,16,121700,59.2,14.3,115500,55.7,12.4,110900,52.2,10.6,106700,48.7,8.7,102700,45.3,6.8,98700,41.9,4.9,94900,38.6,2.9,91300,35.2,0.9,88000,31.9,-1,85200,28.5,-3,82700,25.1,-5,80600,21.7,-6.9,78800,18.3,-8.8,77100,14.9,-10.7,75700,11.4,-12.6,74300,7.8,-14.4,73100,4.2,-16.1,72100,0.6,-17.8,71200,356.8,-19.4,70500,353,-21,70000,349.2,-22.4,69800,345.2,-23.8,69900,341.2,-25,70200,337,-26.2,70800,332.8,-27.2,71700,328.6,-28.1,72700,324.2,-28.9,73800,319.8,-29.5,75000,315.4,-30,76100,310.9,-30.3,77200,306.4,-30.4,78300,301.9,-30.5,79400,297.4,-30.3,80600,292.9,-30,82000,288.4,-29.6,83800,284,-29,86000,279.7,-28.3,88800,275.4,-27.4,92300,271.2,-26.4,96400,267,-25.3,101300,263,-24.1,106900,259,-22.7,113100,255.1,-21.3,119800,251.3,-19.8,126900,247.5,-18.2,134200,243.9,-16.5,141500,240.2,-14.8,148500,236.7,-13,154900,233.2,-11.1,160600,229.7,-9.3,165200,226.3,-7.3,168500,222.9,-5.4,170300,219.5,-3.5,170500,216.2,-1.5,168900,212.8,0.5,165700,209.5,2.5,161000,206.1,4.4,155000,202.7,6.4,148100,199.3,8.3,140500,195.9,10.2,132800,192.4,12,125300,188.9,13.9,118400,185.3,15.6,112100,181.6,17.3,106600,177.9,19,101500,174.1,20.5,96600,170.3,22,91200,166.3,23.4,84800,162.3,24.7,77200,158.2,25.9,69200,154,26.9,62900,149.8,27.8,63300],
+ orfa:[327.8,-51,119100,324.7,-54.6,110800,321.2,-58.1,103300,317.4,-61.7,96600,312.7,-65.1,90500,306.7,-68.3,85100,298.6,-71.3,80200,287.9,-73.7,76000,274.1,-75.4,72300,257.9,-76.1,69100,241.4,-75.6,66600,226.9,-74.2,64600,215.2,-72,63000,206.3,-69.3,61500,199.3,-66.2,60100,194,-62.9,58600,189.7,-59.4,57100,186.2,-55.9,55700,183.3,-52.2,54600,180.8,-48.5,53600,178.6,-44.8,52900,176.7,-41,52600,175,-37.2,52600,173.4,-33.4,53100,172,-29.6,53700,170.6,-25.8,54600,169.2,-21.9,55700,167.9,-18.1,56800,166.6,-14.3,58200,165.3,-10.4,59700,164,-6.6,61600,162.6,-2.8,64000,161.3,1,67000,159.9,4.8,70800,158.4,8.6,75200,156.9,12.4,80400,155.4,16.1,86200,153.8,19.9,92500,152.3,23.7,99200,150.7,27.4,106200,149.2,31.2,113600,147.6,35,121900,146.1,38.9,131400,144.6,42.7,142400,143,46.6,155700,141.3,50.5,172000],
+ gd1:[123.3,-10.1,30000,124.7,-6.4,29400,126.2,-2.7,28800,127.7,1,28200,129.3,4.6,27600,130.9,8.2,27000,132.6,11.7,26500,134.4,15.3,26100,136.3,18.8,25700,138.3,22.2,25300,140.5,25.6,25100,142.9,29,24900,145.4,32.2,24800,148.1,35.4,24900,151.2,38.5,25000,154.5,41.5,25200,158.2,44.4,25600,162.3,47.1,26100,166.8,49.6,26800,171.9,51.9,27600,177.5,54,28500,183.7,55.7,29600,190.4,57,30900,197.5,57.9,32400,204.9,58.4,34100,212.5,58.4,36000,219.9,57.9,38100]
+};
+/*SATG:fim*/
+const satgLinha = id=>SATG.find(g=>g[0] === id) || null, satgNome = g=>(LANG === 'en' ? g[2] : g[1]);
+/* quanto o desenho alcança, em raios de meia luz; a de Sagitário é grande demais para quatro (o desenho nasceria com a câmera em casa) */
+const satgK = g=>g[0] === 'sagittarius' ? 2.2 : 4, satgRaio = g=>g[6]*satgK(g);
+/* as correntes: o traçado medido, a largura (o desvio, em anos-luz), quantas estrelas sortear e a cor. A ficha é do tipo das galáxias famosas */
+const CORRENTES = [
+ {id:'co_sagittarius', trilha:'sagittarius', name:'CORRENTE DE SAGITÁRIO', radec:'', desvio:5200, n:3600, cor:[1, 0.80, 0.56], tela:2.5,
+  card:{desig:'CORRENTE DE ESTRELAS · EM VOLTA DA GALÁXIA', kind:'O rastro de uma galáxia sendo engolida', hab:null,
+   quick:[['DE QUEM É','Anã de Sagitário'],['DÁ A VOLTA','na galáxia inteira'],['O MAIS LONGE AQUI','~170 mil al'],['ACHADA EM','2002 e 2003']],
+   sections:[{t:'O RASTRO', rows:[['De onde vem','A cada passagem a maré da Via Láctea arranca estrelas da anã. Elas seguem na mesma órbita, umas na frente e outras atrás, e viram uma fita'],['Em pé','A fita passa quase por cima dos dois polos da galáxia, de lado para o disco'],['O fim','Dentro de um bilhão de anos não sobra a galáxia, só a fita']]},
+    {t:'O DESENHO', rows:[['O caminho','É o medido no céu inteiro com o satélite Gaia'],['As estrelas','São sorteadas em volta do caminho, com a largura da fita: de verdade já se contaram umas 100 mil'],['O que falta','O braço de trás continua até uns 300 mil anos-luz do Sol, num trecho que este traçado não alcança']]}],
+   facts:['Donald Lynden-Bell previu a corrente em 1995, só de olhar para onde alguns aglomerados globulares andavam.','O braço da frente se divide em duas fitas lado a lado, e o motivo ainda não está claro.']}},
+ {id:'co_orfa', trilha:'orfa', name:'CORRENTE ÓRFÃ', radec:'', desvio:1100, n:900, cor:[0.72, 0.86, 1], tela:2.3,
+  card:{desig:'CORRENTE DE ESTRELAS · NO HALO', kind:'Um rastro sem dono', hab:null,
+   quick:[['DE QUEM É','ninguém sabe'],['O PEDAÇO MEDIDO','uns 320 mil al'],['O MAIS PERTO','~53 mil al'],['OUTRO NOME','Órfã e Chenab']],
+   sections:[{t:'O RASTRO', rows:[['O nome','Quando foi achada, em 2006, não havia galáxia nenhuma na ponta dela. Continua não havendo'],['Duas viraram uma','Em 2018 apareceu no sul a corrente Chenab. Era a mesma fita, só que dobrada'],['Quem dobrou','O puxão da Grande Nuvem de Magalhães, que passou por perto. A dobra serviu de balança: por ela se pesou a Nuvem']]}],
+   facts:['Somando a luz da fita inteira, a dona era uma galáxia parecida com a Anã do Dragão. Dela não sobrou mais nada à vista.','A Grou II anda pelo mesmo caminho. Pela conta das órbitas, ela deve ter chegado junto com a dona, e ficou órfã também.']}},
+ {id:'co_gd1', trilha:'gd1', name:'CORRENTE GD-1', radec:'', desvio:150, n:520, cor:[0.86, 0.94, 1], tela:2.1,
+  card:{desig:'CORRENTE DE ESTRELAS · PERTO DO SOL', kind:'Um fio de estrelas com falhas', hab:null,
+   quick:[['DE QUEM É','um aglomerado que acabou'],['NO CÉU','uns 100 graus'],['O MAIS PERTO','~25 mil al'],['ACHADA EM','2006']],
+   sections:[{t:'O FIO', rows:[['O que era','Um aglomerado globular que a maré da galáxia desmanchou por inteiro: não sobrou nem o miolo'],['As falhas','O fio tem buracos e um galho saindo de lado, como se alguma coisa pesada tivesse passado por ele'],['A suspeita','Não há nada visível por perto que explique. Pode ter sido um caroço de matéria escura']]}],
+   facts:['É uma das correntes mais finas que se conhecem, e por isso virou detector: qualquer coisa que passe por perto deixa marca.','Corre ao contrário do resto da galáxia.']}}
+];
+const corrDe = id=>CORRENTES.find(c=>c.id === id) || null;
 
 /* ============================ MONTAGEM ============================ */
 /* ============================ SISTEMAS VIZINHOS (navegação liberada) ============================ */
@@ -6243,6 +6370,8 @@ if(typeof I18N !== 'undefined' && I18N){
   for(const g of GAL_FAMA){ if(I18N.gal[g.id]) g.name = I18N.gal[g.id]; if(DEN.__gal && DEN.__gal[g.id]) Object.assign(g.card, DEN.__gal[g.id]); }
   for(const g of CEU_PERTO){ if(I18N.gal[g.id]) g.name = I18N.gal[g.id]; if(DEN.__gal && DEN.__gal[g.id]) Object.assign(g.card, DEN.__gal[g.id]); }   /* r352 */
   if(DEN.__glob) for(const k in DEN.__glob) if(GLOB_FATOS[k]) Object.assign(GLOB_FATOS[k], DEN.__glob[k]);
+  if(DEN.__satg) for(const k in DEN.__satg) if(SATG_FATOS[k]) Object.assign(SATG_FATOS[k], DEN.__satg[k]);   /* r354 */
+  for(const c of CORRENTES){ if(I18N.gal[c.id]) c.name = I18N.gal[c.id]; if(DEN.__gal && DEN.__gal[c.id]) Object.assign(c.card, DEN.__gal[c.id]); }
 }
 const UNIVERSE_CARD = {
   name:'UNIVERSO OBSERVÁVEL', desig:'ESCALA MÁXIMA', kind:'Tudo o que a luz já nos trouxe', hab:null,
@@ -12941,6 +13070,47 @@ const PROF_RESTO = {
     profEnche(L, q, 520*N, 0.88, 0.88, 0.88, (x, y, z)=>{ const n = profFbm(x*3 + 7, y*3, z*3); if(n < 0.50) return null; return [q() < 0.6 ? 'g' : 'm', 0.44, 0.15, 0.16]; });
     for(let i = 0; i < 260*N; i++){ const a = (22 + 62*q())*Math.PI/180; L.p('h', Math.cos(a)*0.985, Math.sin(a)*0.985, (q() + q() - 1)*0.16, 1, 0.34, 0.40); } }
 };
+/* ---------- r354 · as GALÁXIAS SATÉLITES e as CORRENTES de estrelas ---------- */
+/* uma anã: a lei de Plummer pelo raio de meia luz medido (como ele se vê no céu), esticada no ângulo de posição e achatada na medida do
+   catálogo; a profundidade é suposta igual à largura. Quanto mais luz, mais estrelas */
+const satgLuz = g=>g[9] ? Math.pow(10, 0.4*(4.83 - g[9])) : 0;   /* em Sóis */
+function profAna(L, q, g, N){
+  const a = 1/satgK(g), b = Math.max(0.3, 1 - g[7]), lum = satgLuz(g) || 300, n = Math.round(Math.max(110, Math.min(2600, 120*Math.pow(lum/300, 0.27)))*N), jov = {fornax:0.14, carina:0.10, leo1:0.12, sagittarius:0.05, canesvenatici1:0.04}[g[0]] || 0;
+  const ponto = lim=>{ for(let v = 0; v < 30; v++){ const r = a/Math.sqrt(Math.pow(Math.max(1e-5, q()), -2/3) - 1); if(r > lim) continue; const c = 2*q() - 1, f = q()*PROF_2PI, s = Math.sqrt(1 - c*c); return [r*s*Math.cos(f), r*s*Math.sin(f)*b, r*c*b, r]; } return [0, 0, 0, 0]; };
+  for(let i = 0; i < n; i++){ const p = ponto(1.5), w = q(), k = 0.42 + 0.5*q();
+    if(w < jov) L.p(w < jov*0.3 ? 'e' : 's', p[0]*0.6, p[1]*0.6, p[2]*0.6, 0.66*k + 0.2, 0.80*k + 0.2, 1*k + 0.2);
+    else if(w < jov + 0.10) L.p('e', p[0], p[1], p[2], 0.95, 0.66, 0.42); else if(w < jov + 0.15) L.p('e', p[0], p[1], p[2], 0.62, 0.74, 0.92); else L.p('s', p[0], p[1], p[2], k, k*0.86, k*0.66); }
+  const br = Math.max(0, Math.min(1, (Math.log10(lum) - 3.6)/3)); for(let i = 0; i < 90*br; i++){ const p = ponto(0.8); L.p(i % 3 ? 'm' : 'g', p[0], p[1], p[2], 0.34*br, 0.28*br, 0.20*br); }   /* o brilho das que não se separam, só nas que têm luz para isso */
+}
+/* o traçado de uma corrente em unidades do mapa, e o que se tira dele: o centro, o raio que abraça tudo e o lado de onde se vê a fita aberta */
+function corrPontos(c){
+  if(c._p) return c._p; const T = CORR_TRILHA[c.trilha], P = [], UN = LY_UA*ESCR_UA; for(let i = 0; i < T.length; i += 3) P.push(dirCeu(T[i]/15, T[i+1]).normalize().multiplyScalar(T[i+2]*UN));
+  const bx = new THREE.Box3().setFromPoints(P); c._c = bx.getCenter(new THREE.Vector3()); let R = 0; for(const p of P) R = Math.max(R, p.distanceTo(c._c)); c._R = R/UN;
+  const nz = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), m = c._c; for(let i = 1; i < P.length; i++) nz.add(A.copy(P[i-1]).sub(m).cross(B.copy(P[i]).sub(m)));
+  nz.normalize(); if(nz.y < 0) nz.negate(); c._vista = nz.negate();   /* a câmera fica do lado de cima, olhando a fita de frente */
+  return c._p = P;
+}
+function corrMonta(c, cena){
+  const P = corrPontos(c), UN = LY_UA*ESCR_UA, q = profSorte(c.id), N = Math.round(c.n*(QLOW ? 0.5 : 1)), gs = Math.round(c.desvio > 800 ? N*0.11 : 0);
+  const ac = [0]; for(let i = 1; i < P.length; i++) ac.push(ac[i-1] + P[i].distanceTo(P[i-1])); const tot = ac[ac.length - 1];
+  const em = (f, v)=>{ const s = f*tot; let i = 1; while(i < ac.length - 1 && ac[i] < s) i++; return v.copy(P[i-1]).lerp(P[i], (s - ac[i-1])/Math.max(1e-9, ac[i] - ac[i-1])); };
+  const sg = c.trilha === 'sagittarius' && satgLinha('sagittarius'), cS = sg && dirCeu(sg[3]/15, sg[4]).normalize().multiplyScalar(sg[5]*UN); let fS = 0.5; if(cS){ let md = Infinity; P.forEach((p, i)=>{ const d = p.distanceTo(cS); if(d < md){ md = d; fS = ac[i]/tot; } }); }
+  const falha = f=>c.trilha === 'gd1' ? 1 - 0.92*Math.exp(-Math.pow((f - 0.510)/0.020, 2)) - 0.85*Math.exp(-Math.pow((f - 0.705)/0.018, 2)) : (cS ? 0.34 + 0.66*Math.exp(-Math.abs(f - fS)/0.16) : 1);   /* GD-1: as duas falhas medidas; Sagitário: mais estrelas perto da dona */
+  const pos = [], cor = [], gP = [], gC = [], v = new THREE.Vector3(), g3 = ()=>(q() + q() + q() + q() - 2)*1.73, UP = c.trilha === 'gd1' ? dirCeu(34.5987/15, 29.7331).normalize() : null;
+  for(let i = 0, t2 = 0; i < N + gs && t2 < N*20; t2++){ const f = q(); if(q() > falha(f)*Math.min(1, f/0.05, (1 - f)/0.05)) continue; em(f, v); const s = c.desvio*UN, gas = i >= N;
+    v.x += g3()*s; v.y += g3()*s; v.z += g3()*s; if(UP && f > 0.548 && f < 0.608 && q() < 0.34) v.addScaledVector(UP, (430 + 220*(f - 0.548)/0.06)*UN);   /* o galho da GD-1, de lado */
+    const k = gas ? 0.5 : 0.36 + 0.6*q(), az = q() < 0.12; (gas ? gP : pos).push(v.x, v.y, v.z); (gas ? gC : cor).push(c.cor[0]*k*(az ? 0.75 : 1), c.cor[1]*k, c.cor[2]*k*(az ? 1.5 : 1)); i++; }
+  const faz = (p, k, o)=>{ const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(k), 3)); const pt = new THREE.Points(g, new THREE.PointsMaterial(Object.assign({vertexColors:true, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending}, o))); pt.frustumCulled = false; pt.renderOrder = 2; cena.add(pt); return pt; };
+  c._pt = faz(pos, cor, {size:QLOW ? 2.3 : 1.9, sizeAttenuation:false, map:TEX_DOT}); c._gas = gs ? faz(gP, gC, {size:c.desvio*UN*3.4, sizeAttenuation:true, map:TEX_GAS}) : null; RLOG.push('corr-' + c.trilha);
+}
+/* o quadro: k é quanto a galáxia está acesa (0 a 1). Os pontos das anãs dão lugar ao desenho de cada uma quando ele nasce */
+function satgPasso(pts, acesa, de, k, dVL, cena){
+  const H = CRECT.height || 800, suave = Math.min(1, Math.max(0.06, 400000/Math.max(1, dVL)*H*1.2/110)); k *= Math.max(0, Math.min(1, (7e6 - dVL)/3.5e6));   /* de muito longe a família inteira cabe num ponto: fica só a galáxia */
+  if(pts){ pts.visible = k*suave > 0.02; pts.material.opacity = 0.95*k*suave; pts.material.size = (QLOW ? 9.5 : 10.5)*(0.6 + 0.4*suave);
+    const a = pts.geometry.attributes.color; let mudou = false; SATG.forEach((g, i)=>{ const o = de['an_' + g[0]], v = o ? 1 - Math.min(1, o.f*1.8) : 1; if(Math.abs(v - acesa[i]) < 0.02) return; acesa[i] = v; const b = pts.userData.b[i]*v; a.array[i*3] = b; a.array[i*3+1] = b*0.95; a.array[i*3+2] = b*0.84; mudou = true; }); if(mudou) a.needsUpdate = true; }
+  for(const c of CORRENTES){ const na = !!(ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === c.id), op = k*suave; if(op > 0.02 && c._cena !== cena){ c._cena = cena; corrMonta(c, cena); } if(c._cena !== cena || !c._pt) continue;
+    c._pt.visible = op > 0.02; c._pt.material.opacity = op*(na ? 1 : 0.72)*Math.max(0.3, Math.min(1, 480000/Math.max(1, dVL))); if(c._gas){ let dm = Infinity; for(let i = 0; i < c._p.length; i += 2) dm = Math.min(dm, camera.position.distanceTo(c._p[i])); const kg = Math.max(0, Math.min(1, (dm/(LY_UA*ESCR_UA) - 50000)/130000)); c._gas.visible = op*kg > 0.02; c._gas.material.opacity = op*kg*(na ? 0.17 : 0.11); } }   /* de dentro da fita o brilho vira mancha: ali só as estrelas */
+}
 /* ---------- r352 · os AGLOMERADOS ABERTOS: cada estrela é a do Gaia (abertos.js, montado pelo tools/abertos.js) ---------- */
 let ABERTOS_PED = 0, ABERTOS_FALHOU = false;   /* sem rede: pede de novo em 20 s, e as Plêiades, que têm a poeira, aparecem com o sorteio de antes */
 function abertosPede(){ if(ABERTOS_PED && performance.now() - ABERTOS_PED < 20000) return; ABERTOS_PED = performance.now(); satVivoScript('abertos.js').catch(()=>{ ABERTOS_FALHOU = true; }); }
@@ -13934,7 +14104,7 @@ function buildSystem(sysId, spin0){
   const vizinhas = [];   /* Magalhães e Andrômeda, no contínuo */
   const sisMarcas = [];  /* r175: os sistemas do atlas espalhados pela galáxia */
   const galMarcas = [], galRaios = {};   /* r346 · os lugares do atlas dentro das vizinhas, e o raio de cada vizinha (anos-luz) */
-  const profs = [], profDe = {}, profFamas = []; let globPts = null;   /* r351 · o céu profundo no tamanho de verdade: nebulosas, enxames e galáxias famosas */
+  const profs = [], profDe = {}, profFamas = []; let globPts = null, satPts = null; const satK = [];   /* r351 · o céu profundo no tamanho de verdade: nebulosas, enxames e galáxias famosas */
   const eclLbls = [];
   const ceuLbls = [], ceuPicks = [], ceuDir = {};
   let vizPts = null, vizEsc = true; const vizPk = [];   /* r345 · as anãs vizinhas */
@@ -14654,6 +14824,18 @@ function buildSystem(sysId, spin0){
           for(const o of CEU_PERTO){ const c = lugar[o.id]; if(!c) continue; galRaios[o.id] = o.R;
             poe(o.id, c, o.R, Math.min(60, o.ly/o.R*0.8), profBase(o.ra, o.dec), o.tipo === 'resto' ? PROF_RESTO[o.id] : ((L, r, N)=>profAberto(L, o.id, o.R, N)), o.tipo === 'resto' ? {neb:1, op:1.15} : {dados:1});
             labels.push({el:makeLabel(o.name.split(' · ')[0], '', ()=>ACTION('galviz', o.id)), sempre:true, prof:{id:o.id, c, R:o.R, de:o.ly*0.8, ate:Math.min(o.ly*50, 250000), lim:25}, get:v=>profRotulo(v, c, o.R, 0.89)}); }
+          /* r354 · as galáxias satélites da nossa: um ponto cada, na posição medida, com o desenho quando a câmera chega; e as correntes */
+          { const sp = new Float32Array(SATG.length*3), sb = [], nomes = [];
+            SATG.forEach((g, i)=>{ const id = 'an_' + g[0], c = dirCeu(g[3]/15, g[4]).normalize().multiplyScalar(g[5]*UNAL), R = satgRaio(g); sp[i*3] = c.x; sp[i*3+1] = c.y; sp[i*3+2] = c.z; sb.push(Math.max(0.62, Math.min(1.3, 0.60 + 0.16*Math.log10(Math.max(1, (satgLuz(g) || 300)/300))))); satK.push(2);
+              ceuAlvos[id] = c; galRaios[id] = R; let base = g[8] < 999 ? profBase(g[3]/15, g[4], g[8]) : profBase(g[3]/15, g[4]);
+              if(g[0] === 'sagittarius'){ const P = corrPontos(CORRENTES[0]); let m = 2; P.forEach((p, j)=>{ if(j > 1 && j < P.length - 2 && p.distanceTo(c) < P[m].distanceTo(c)) m = j; }); const u = P[m+2].clone().sub(P[m-2]).normalize(), n = base.n.clone().addScaledVector(u, -base.n.dot(u)).normalize(); base = {u, v:new THREE.Vector3().crossVectors(n, u).normalize(), n}; }   /* esticada ao longo da própria corrente, que é para onde a maré a puxa */
+              poe(id, c, R, Math.min(40, g[5]/R*0.97), base, (L, r, N)=>profAna(L, r, g, N));
+              if(SATG_FATOS[g[0]]) nomes.push({mv:g[9], l:()=>labels.push({el:makeLabel(satgNome(g), '', ()=>ACTION('galviz', id)), sempre:true, prof:{id, c, R, de:Math.max(90000, g[5]*0.55), ate:g[9] < -8 ? 3.2e6 : 7e5, lim:25}, get:v=>profRotulo(v, c, R*0.5, 0.875)})}); });
+            const sg2 = new THREE.BufferGeometry(); sg2.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg2.setAttribute('color', new THREE.BufferAttribute(new Float32Array(SATG.length*3), 3));
+            satPts = new THREE.Points(sg2, new THREE.PointsMaterial({size:9, vertexColors:true, sizeAttenuation:false, transparent:true, opacity:0, depthWrite:false, map:TEX_GAS, blending:THREE.AdditiveBlending})); satPts.userData.b = sb; satPts.frustumCulled = false; sceneCeu.add(satPts);
+            for(const c of CORRENTES){ const P = corrPontos(c), m = P[Math.round((P.length - 1)*(c.trilha === 'sagittarius' ? 0.76 : (c.trilha === 'orfa' ? 0.94 : 0.5)))]; ceuAlvos[c.id] = c._c; galRaios[c.id] = c._R;
+              labels.push({el:makeLabel(c.name, 'faint', ()=>ACTION('galviz', c.id)), sempre:true, prof:{id:c.id, c:m, R:0, perto:0, de:c._R*0.9, ate:c._R*14, lim:25}, get:v=>profRotulo(v, m, c.desvio*1.2, 0.876)}); }
+            nomes.sort((a, b)=>a.mv - b.mv).forEach(n=>n.l());   /* as correntes e depois as mais brilhantes: quando dois nomes disputam o lugar, fica o que veio primeiro */ }
           /* as galáxias famosas de longe e os aglomerados de galáxias */
           for(const f of GAL_FAMA){
             const c = dirCeu(f.ra, f.dec).normalize().multiplyScalar(f.ly*UNAL); ceuAlvos[f.id] = c; galRaios[f.id] = f.R; profFamas.push({id:f.id, c, regiao:!!f.regiao});
@@ -14740,7 +14922,7 @@ function buildSystem(sysId, spin0){
   }
   return {kind:'system', scene, sceneCeu, eclLinha, aneisMira, labels, pickables, sel:selReg, objs:objReg, rastros, escr:escrAtivo, escrSol, escrK:KE, fundoR:0, liveGiro, peles, solLuz, sombras:sombraD, spinners, navesAng, graos, ceuPicks, ceuAlvos, galRaios, galCentro, galPolo, reguaAneis, hzRing, hzLbl, ceuLinhas, ceuLbls, ceuCruzDir, get ceuSelFn(){ return ceuSelFn; },
     zoomMini:camMaxDin*0.33,
-    get prof(){ return {lista:profs, de:profDe, glob:globPts, famas:profFamas, fundo:()=>!!(fundoGal && fundoGal.visible)}; },   /* r351 */
+    get prof(){ return {lista:profs, de:profDe, glob:globPts, sat:satPts, famas:profFamas, fundo:()=>!!(fundoGal && fundoGal.visible)}; },   /* r351 */
     get spin(){ return spinAcc; },
     /* posiciona cada planeta em função dos anos decorridos (Kepler, Terra = 1 ano).
        Pausar congela, e arrastar para trás faz o sistema voltar no tempo junto. */
@@ -14923,6 +15105,7 @@ function buildSystem(sysId, spin0){
           }
           /* r351 · o halo de aglomerados acende com a galáxia, e cada desenho do céu profundo nasce quando a câmera chega perto */
           if(globPts) globPts.material.opacity = 0.95*suaveVL*Math.max(Math.min(1, Math.max(0, (dAL - 900)/3500)), Math.min(1, Math.max(0, (dCam - 4000)/4000)));
+          satgPasso(satPts, satK, profDe, Math.max(Math.min(1, Math.max(0, (dAL - 25000)/45000)), Math.min(1, Math.max(0, (dCam - 30000)/30000))), dVL, sceneCeu);   /* r354 */
           profPasso(profs, sceneCeu);
           /* CONQUISTA: da superfície de um corpo até a galáxia inteira, sem corte */
           if(dAL > 20000 && CONT_VIU.foco && typeof feito === 'function'
@@ -23088,6 +23271,8 @@ function buildFindIdx(){
   /* r351 · as galáxias famosas, os aglomerados de galáxias e os 165 aglomerados globulares: achar e voar até lá */
   for(const g of GAL_FAMA) FINDIDX.push({name:g.name, sub:t(g.regiao ? 'REGIÃO' : 'GALÁXIA') + ' · ' + profLy(g.ly).toUpperCase(), k:norm(g.name + ' galaxia ' + g.id), go:()=>profAbre(g.id)});
   for(const g of CEU_PERTO) FINDIDX.push({name:g.name, sub:t(g.tipo === 'resto' ? 'RESTO DE SUPERNOVA' : 'AGLOMERADO ABERTO') + ' · ' + profLy(g.ly).toUpperCase(), k:norm(g.name + ' ' + g.id + (g.tipo === 'resto' ? ' supernova' : ' aglomerado aberto')), go:()=>profAbre(g.id)});   /* r352 */
+  for(const g of SATG) FINDIDX.push({name:satgNome(g), sub:t('GALÁXIA SATÉLITE') + ' · ' + profLy(g[5]).toUpperCase(), k:norm(g[1] + ' ' + g[2] + ' ' + g[0] + ' galaxia ana satelite'), go:()=>profAbre('an_' + g[0])});   /* r354 */
+  for(const c of CORRENTES) FINDIDX.push({name:c.name, sub:t('CORRENTE DE ESTRELAS'), k:norm(c.name + ' ' + c.id + ' corrente estelar stream'), go:()=>profAbre(c.id)});
   for(const g of AGLOB) if(globVale(g[0])) FINDIDX.push({name:g[2] ? g[2] + ' · ' + g[1] : g[1], sub:t('AGLOMERADO GLOBULAR') + ' · ' + profLy(g[5]).toUpperCase(), k:norm(g[1] + ' ' + g[2] + ' ' + g[0] + ' aglomerado globular'), go:()=>profAbre('gl_' + g[0])});
   /* as estrelas do céu real entram na busca (r143): achar SÍRIUS e IR até lá,
      sem corte, era o sonho que ele descreveu */
@@ -23231,6 +23416,8 @@ function galDe(id){
   const f = GAL_FAMA.find(x=>x.id === s); if(f){ f.nav = true; return f; }
   const p = ceuPerto(s); if(p){ p.nav = true; p.curto = p.name.split(' · ')[0]; return p; }   /* r352 */
   if(s.slice(0, 3) === 'gl_') return globFicha(s.slice(3));
+  if(s.slice(0, 3) === 'an_') return satgFicha(s.slice(3));   /* r354 */
+  const co = corrDe(s); if(co){ co.nav = true; co.curto = co.name; co.vista = co._vista || null; return co; }
   if(s.slice(0, 3) === 'gf_') return galCampoFicha(parseInt(s.slice(3), 10));
   return null;
 }
@@ -23250,6 +23437,25 @@ function globFicha(id){
         ['O desenho', t('As estrelas são sorteadas, mas a largura é a medida: metade da luz dentro do raio do catálogo')]]},
       {t:'O HALO', rows:[['Em volta', t('São uns 170 conhecidos em volta da Via Láctea, e eles formam uma esfera, não um disco: é por isso que aparecem por cima e por baixo da galáxia')],
         ['A lição', t('Em 1918 Harlow Shapley mediu onde eles estavam e viu que se juntam em volta de um ponto longe daqui: foi assim que se soube que o Sol não fica no centro da galáxia')]]}],
+    facts:(F.facts || []).concat([t('A luz que chega hoje saiu de lá há uns {n} anos.').replace('{n}', profAnos(ly))]), fict:F.fict || null}};
+}
+/* r354 · a ficha de uma galáxia satélite (an_<id>, a tabela SATG): tudo calculado do catálogo, com a história de SATG_FATOS quando há */
+function satgFicha(id){
+  const g = satgLinha(id); if(!g) return null;
+  const F = SATG_FATOS[id] || {}, ly = g[5], lum = satgLuz(g), dois = x=>{ const e = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, x))) - 1)); return Math.round(x/e)*e; }, esc = (g[11] && lum) ? dois(Math.pow(10, g[11])/(lum/2)) : 0;
+  const luz = !lum ? t('sem medida') : (lum >= 1e6 ? profSois(lum/1000) : t('{n} Sóis').replace('{n}', profNum(dois(lum)))), nome = satgNome(g), v = g[13];
+  const gal = [['O que é', t('Uma bola rala de estrelas velhas, sem braços e sem gás para fazer outras, presa pela gravidade da nossa galáxia')]];
+  if(esc) gal.push(['O que não se vê', t('No miolo dela há umas {n} vezes mais matéria do que as estrelas explicam: é quase tudo matéria escura').replace('{n}', profNum(esc))]);
+  if(g[15] & 1) gal.push(['De carona', t('Ela não é bem nossa: chegou junto com a Grande Nuvem de Magalhães, de quem era satélite')]);
+  if(g[15] & 2) gal.push(['A dúvida', t('Ainda pode ser só um aglomerado de estrelas: faltam medidas para bater o martelo')]);
+  if(v < 9000) gal.push(['O rumo', t(v < -15 ? 'Descontado o giro do Sol, ela vem para o nosso lado a {n} km por segundo' : (v > 15 ? 'Descontado o giro do Sol, ela se afasta de nós a {n} km por segundo' : 'Descontado o giro do Sol, ela não vem nem vai: está passando de lado')).replace('{n}', profNum(Math.abs(v)))]);
+  gal.push(['O desenho', t('As estrelas são sorteadas. A largura, o achatamento e o rumo são os medidos; a profundidade é suposta igual à largura')]);
+  return {id:'an_' + id, name:nome, curto:nome, nav:true, satg:true, tela:id === 'sagittarius' ? 2.2 : 3.2, radec:'', card:{
+    desig:t('GALÁXIA ANÃ') + ' · ' + profLy(ly).toUpperCase(), kind:F.kind || t((g[15] & 2) ? 'Pequena demais para se ter certeza' : ((g[15] & 1) ? 'Chegou de carona com a Grande Nuvem' : (lum && lum < 5000 ? 'Uma das galáxias mais fracas que se conhecem' : 'Uma galáxia anã em volta da nossa'))), hab:null,
+    quick:[['DISTÂNCIA', profLy(ly)], ['A LUZ DELA TODA', luz], ['METADE DA LUZ', t('em {n} al').replace('{n}', profNum(dois(g[6]*2)))], ['ATÉ O CENTRO DA GALÁXIA', profLy(g[12])]].concat(g[10] < 90 ? [['METAIS', '1/' + profNum(dois(Math.pow(10, -g[10]))) + t(' do Sol')]] : []),
+    sections:[{t:'A GALÁXIA', rows:gal}].concat(F.sec ? [F.sec] : [], [{t:'EM VOLTA DA NOSSA', rows:[
+        ['Quantas são', t('{n} no mapa, fora as duas Nuvens de Magalhães, e devem faltar muitas: cada telescópio novo que varre o céu acha outras').replace('{n}', SATG.length)],
+        ['O plano', t('As onze conhecidas há mais tempo, as Nuvens de Magalhães entre elas, ficam quase num plano só, de pé sobre o disco da galáxia. Ainda se discute por quê')]]}]),
     facts:(F.facts || []).concat([t('A luz que chega hoje saiu de lá há uns {n} anos.').replace('{n}', profAnos(ly))]), fict:F.fict || null}};
 }
 /* uma galáxia qualquer do fundo (galax.js): o que o catálogo diz dela, e o que havia aqui quando a luz saiu de lá */
@@ -23281,6 +23487,7 @@ function profPickPx(x, y, R){
   camCeu.position.copy(camera.position); camCeu.quaternion.copy(camera.quaternion); camCeu.fov = camera.fov; camCeu.aspect = camera.aspect; camCeu.updateProjectionMatrix(); camCeu.updateMatrixWorld();
   const mede = (vx, vy, vz, bonus, id)=>{ _profV.set(vx, vy, vz).project(camCeu); if(_profV.z > 1) return; const d = Math.hypot((_profV.x + 1)/2*W + CRECT.left - x, (1 - _profV.y)/2*H + CRECT.top - y) - bonus; if(d < bd){ bd = d; best = id; } };
   if(P.glob && P.glob.material.opacity > 0.05) AGLOB.forEach((g, i)=>{ const a = P.glob.geometry.attributes.position.array; mede(a[i*3], a[i*3+1], a[i*3+2], GLOB_FATOS[g[0]] ? 3 : 0, GLOB_SIS[g[0]] || 'gl_' + g[0]); });
+  if(P.sat && P.sat.visible && P.sat.material.opacity > 0.05){ const a = P.sat.geometry.attributes.position.array; SATG.forEach((g, i)=>mede(a[i*3], a[i*3+1], a[i*3+2], SATG_FATOS[g[0]] ? 4 : 2, 'an_' + g[0])); if(!best) for(const c of CORRENTES) if(c._pt && c._pt.visible) for(const p of c._p) mede(p.x, p.y, p.z, -3, c.id); }   /* r354 · o ponto de uma anã, e só na falta dele a fita de uma corrente */
   if(P.fundo() ){ for(const f of P.famas) if(!f.regiao) mede(f.c.x, f.c.y, f.c.z, 6, f.id); const G = galCampoLe(); if(G) for(let i = 0; i < G.n; i++) mede(G.pos[i*3], G.pos[i*3+1], G.pos[i*3+2], 0, 'gf_' + i); }
   if(!best) return null;
   if(SYS[best]) return {act:'sys', id:best, d:bd};
@@ -23311,11 +23518,13 @@ function sisIr(sid){ if(ACT && ACT.kind === 'system' && ACT.escrSol && !TRAJ && 
 /* abre um objeto do céu profundo pelo endereço, pela busca ou por um atalho: o mapa 1:1 de pé, e a viagem */
 function profAbre(id){ if(!galDe(id)) return false; noMapa11(()=>voarAteGalaxia(id)); return true; }
 /* o endereço da ficha aberta: #galaxia=m87 ou #aglomerado=ngc6205 */
-function profHash(mc){ if(!mc || mc.type !== 'galviz') return ''; const s = String(mc.id); const p = ceuPerto(s); return p ? (p.tipo === 'resto' ? '#supernova=' : '#aglomerado=') + s : GAL_FAMA.some(f=>f.id === s) ? '#galaxia=' + s : (s.slice(0, 3) === 'gl_' ? '#aglomerado=' + s.slice(3) : ''); }
+function profHash(mc){ if(!mc || mc.type !== 'galviz') return ''; const s = String(mc.id); const p = ceuPerto(s); return p ? (p.tipo === 'resto' ? '#supernova=' : '#aglomerado=') + s : GAL_FAMA.some(f=>f.id === s) ? '#galaxia=' + s : (s.slice(0, 3) === 'gl_' ? '#aglomerado=' + s.slice(3) : (s.slice(0, 3) === 'an_' ? '#galaxia=' + s.slice(3) : (corrDe(s) ? '#corrente=' + s.slice(3) : ''))); }
+/* r354 · do endereço para a ficha: #galaxia=sculptor é uma satélite, #corrente=gd1 um rastro de estrelas; null = não é do céu profundo */
+function profIdDoLink(k, v){ if(k === 'galaxia') return GAL_FAMA.some(x=>x.id === v) ? v : (satgLinha(v) ? 'an_' + v : null); if(k === 'corrente') return corrDe('co_' + v) ? 'co_' + v : null; if(k === 'aglomerado' || k === 'supernova') return ceuPerto(v) ? v : (k === 'aglomerado' && globVale(v) ? 'gl_' + v : null); return null; }
 function voarAteGalaxia(gid){
   if(TRAJ || DIVE || TRANSITO) return;
   const a = ACT && ACT.ceuAlvos && ACT.ceuAlvos[gid], g = galDe(gid), R = ACT && ACT.galRaios && ACT.galRaios[gid]; if(!a || !g || !R) return;
-  const UN = LY_UA*ESCR_UA, dir = a.clone().normalize();
+  const UN = LY_UA*ESCR_UA, dir = g.vista ? g.vista.clone() : a.clone().normalize();   /* r354 · a fita de uma corrente se vê de frente, não de casa */
   CAMTW = null; ZOOM = null;
   ST.mapCard = {type:'galviz', id:gid, act:'galviz', t:performance.now()};
   VOOCEU = {t0:performance.now(), ms:(CAM.pivot.distanceTo(a) < a.length()*0.02 ? 1600 : 5600), p0:CAM.pivot.clone(), p1:a.clone(),
@@ -23389,6 +23598,7 @@ function vooCeuStep(now){
       VOOLONGE = {nome:v.nome, ly:v.ly, gal:v.gal || null, sis:v.neb || null, galDe:(v.neb && SYS[v.neb] && SYS[v.neb].gal && SYS[v.neb].gal !== 'vialactea') ? SYS[v.neb].gal : null};
       if(TOUR.on){ /* r352 · quem fala é a legenda da parada */ }
       else if(v.neb){ const la = profNebRaio(v.neb)*(NEB_CEU[v.neb] ? 2 : 1); showHint(t(NEB_CEU[v.neb] ? '{n} · {w} ANOS-LUZ DE LARGURA, NO TAMANHO DE VERDADE · ENTRAR ABRE A CENA DESENHADA' : '{n} · METADE DA LUZ EM {w} ANOS-LUZ · ENTRAR ABRE A CENA DESENHADA').replace('{n}', v.nome).replace('{w}', profNum(NEB_CEU[v.neb] ? la : la/2, la < 20 ? 1 : 0))); }   /* r351 */
+      else if(v.gal && corrDe(v.gal)) showHint(t(document.body.classList.contains('touch') ? '{n} · A FITA INTEIRA NA TELA, NO LUGAR MEDIDO · ARRASTE PARA GIRAR EM VOLTA · O RASTRO NO TOPO LEVA DE VOLTA' : '{n} · A FITA INTEIRA NA TELA, NO LUGAR MEDIDO · ARRASTE PARA GIRAR EM VOLTA · ESC VOLTA PARA O SOL').replace('{n}', v.nome));   /* r354 · uma fita não tem uma distância só */
       else if(v.gal && !GALAXIES.some(x=>x.id === v.gal)) showHint(t(document.body.classList.contains('touch') ? '{n} · {d} ANOS-LUZ DE CASA · ARRASTE PARA GIRAR EM VOLTA · O RASTRO NO TOPO LEVA DE VOLTA' : '{n} · {d} ANOS-LUZ DE CASA · ARRASTE PARA GIRAR EM VOLTA · ESC VOLTA PARA O SOL').replace('{n}', v.nome).replace('{d}', profNum(v.ly)));
       else if(v.gal) showHint(t(document.body.classList.contains('touch') ? '{n} · {d} ANOS-LUZ DE CASA · APROXIME O ZOOM: OS LUGARES DO ATLAS APARECEM PELO NOME · O RASTRO NO TOPO LEVA DE VOLTA' : '{n} · {d} ANOS-LUZ DE CASA · APROXIME O ZOOM: OS LUGARES DO ATLAS APARECEM PELO NOME · ESC VOLTA PARA O SOL').replace('{n}', v.nome).replace('{d}', Math.round(v.ly).toLocaleString(LANG === 'en' ? 'en-US' : 'pt-BR')));
       else showHint(v.nome + ' · VOCÊ ESTÁ A ' + (v.ly < 100 ? String(v.ly).replace('.', ',') : Math.round(v.ly)) + ' ANOS-LUZ DE CASA. ESTE SISTEMA AINDA NÃO ESTÁ MAPEADO: ESC VOLTA PARA O SOL');
@@ -23540,7 +23750,7 @@ function crumbsRender(){
     const dCasa = CAM.pivot.length();
     const fora = (!corpo && VOOLONGE && VOOLONGE.nome && dCasa > LY_UA*ESCR_UA*0.2 && CAM.dist < dCasa*0.5) ? VOOLONGE : null;
     items.push({t:t('UNIVERSO'), go:(fora || nv !== 'universo') ? ()=>voarNivel('universo') : null});
-    if(!(fora && ((fora.gal && String(fora.gal).slice(0, 3) !== 'gl_' && !ceuPerto(fora.gal)) || fora.galDe))) items.push({t:t('VIA LÁCTEA'), go:(fora || nv !== 'galaxia') ? ()=>voarNivel('galaxia') : null});
+    if(!(fora && ((fora.gal && String(fora.gal).slice(0, 3) !== 'gl_' && !corrDe(fora.gal) && !ceuPerto(fora.gal)) || fora.galDe))) items.push({t:t('VIA LÁCTEA'), go:(fora || nv !== 'galaxia') ? ()=>voarNivel('galaxia') : null});
     if(fora && fora.galDe){ const gD = GALAXIES.find(x=>x.id === fora.galDe); if(gD) items.push({t:gD.name, go:()=>voarAteGalaxia(fora.galDe)}); }   /* r346 */
     if(fora) items.push({t:fora.nome, go:null});
     else if(nv === 'sistema' || corpo)
@@ -23834,7 +24044,9 @@ function cardRender(){
        + '</div>';
     /* r351 · as de mais longe e os enxames do halo, em duas dobras */
     const dobraP = (tit, n, arr)=>'<div class="moonsrow fechado"><div class="mk dob"><span>' + t(tit) + ' <i class="chev2">▾</i></span><span>' + n + '</span></div><div class="dobc"><div class="badges">' + arr.map(q=>'<button class="mbadge" data-galir="' + q[0] + '">' + esc(q[1]) + '</button>').join('') + '</div></div></div>';
-    h += dobraP('GALÁXIAS DE MAIS LONGE', GAL_FAMA.length, GAL_FAMA.map(g=>[g.id, g.name]))
+    h += dobraP('GALÁXIAS SATÉLITES', (SATG.length + 2) + t(' NO MAPA'), ['magalhaes', 'pnm'].map(k=>[k, (GALAXIES.find(g=>g.id === k) || {}).name]).concat(SATG.filter(g=>SATG_FATOS[g[0]]).sort((a, b)=>a[9] - b[9]).map(g=>['an_' + g[0], satgNome(g)])))   /* r354 */
+       + dobraP('CORRENTES DE ESTRELAS', CORRENTES.length, CORRENTES.map(c=>[c.id, c.name]))
+       + dobraP('GALÁXIAS DE MAIS LONGE', GAL_FAMA.length, GAL_FAMA.map(g=>[g.id, g.name]))
        + dobraP('AGLOMERADOS GLOBULARES', AGLOB.length + t(' NO MAPA'), AGLOB.filter(g=>GLOB_FATOS[g[0]]).map(g=>['gl_' + g[0], globNome(g)]))
        + ['aberto', 'resto'].map(k=>{ const q = CEU_PERTO.filter(g=>g.tipo === k); return dobraP(k === 'resto' ? 'RESTOS DE SUPERNOVA' : 'AGLOMERADOS ABERTOS', q.length, q.map(g=>[g.id, g.name])); }).join('');   /* r352 */
   }
@@ -24917,7 +25129,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r353';
+const BUILD = 'r354';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -25019,11 +25231,11 @@ resize();
     ST.sys='sol'; swapScene(buildSystem('sol'));
     const tC = k === 'constelacao' ? 'constel' : 'estrela', vC = v;
     setTimeout(()=>{ TUT.v.add('boasvindas'); ceuAbre(tC, vC); }, 900);
-  } else if((k==='galaxia' && GAL_FAMA.some(x=>x.id===v)) || (k==='aglomerado' && globVale(v)) || ((k==='supernova' || k==='aglomerado') && ceuPerto(v))){
+  } else if(profIdDoLink(k, v)){
     /* r351 · link de uma galáxia de longe ou de um aglomerado globular: eles só existem no mapa 1:1, e a câmera voa até lá */
     ESCR.on = true; store.set('carto:escr', '1');
     ST.sys='sol'; swapScene(buildSystem('sol'));
-    const idP = (k==='aglomerado' && !ceuPerto(v) ? 'gl_' : '') + v;
+    const idP = profIdDoLink(k, v);
     setTimeout(()=>{ TUT.v.add('boasvindas'); profAbre(idP); }, 900);
   } else if(k==='abordo' || k==='foto'){   /* r353 */
     ST.sys='sol'; swapScene(buildSystem('sol'));
@@ -25167,9 +25379,9 @@ window.addEventListener('hashchange', ()=>{
       setTimeout(()=>ceuAbre(tC, v), emCasa ? 0 : 1700);
     }
   }
-  else if((k==='galaxia' && GAL_FAMA.some(x=>x.id===v)) || (k==='aglomerado' && globVale(v)) || ((k==='supernova' || k==='aglomerado') && ceuPerto(v))){
+  else if(profIdDoLink(k, v)){
     /* r351 · o mesmo link colado numa aba aberta */
-    const idP = (k==='aglomerado' && !ceuPerto(v) ? 'gl_' : '') + v;
+    const idP = profIdDoLink(k, v);
     if(!(ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === idP)) profAbre(idP);
   }
   else if(k==='abordo' || k==='foto'){ if(!(DENTRO.on && (k === 'foto' ? (DENTRO.foto && DENTRO.foto.id === v) : (DENTRO.id === v && !DENTRO.foto)))) bordoAbreLink(k, v); }   /* r353 */
@@ -25604,6 +25816,8 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'1 JAN 2027', l:"No celular, o aviso de clima espacial ficava em cima do botão de fechar quando se abria um painel. Agora ele espera o painel fechar."},
+  {d:'1 JAN 2027', l:"A ficha da Via Láctea dizia que o Grupo Local tem umas 80 galáxias. Com as achadas nos últimos anos já são mais de 120."},
   {d:'1 JAN 2027', l:"O James Webb está no lugar de verdade: o ponto L2, na linha do Sol, do lado de fora da Terra. Antes ele girava em volta dela."},
   {d:'1 JAN 2027', l:"No mapa 1:1 algumas marcas estavam numa distância diferente da que a ficha dizia: a Nebulosa da Formiga (4.500 anos-luz, e não 8.000), a da Águia e os aglomerados 47 Tucanae e Ômega Centauri, que agora usam a medida mais nova (14.700 e 17.700 anos-luz)."},
   {d:'1 JAN 2027', l:"No zoom da galáxia, os nomes dos sistemas se empilhavam em cima do Sistema Solar. Agora um nome espera o outro sair do caminho."},
@@ -25655,6 +25869,11 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r354', d:'1 JAN 2027', t:"AS GALÁXIAS QUE GIRAM EM VOLTA DA NOSSA, E UMA QUE ESTÁ SENDO ENGOLIDA", ls:[
+    "No mapa 1:1, afaste o zoom até ver a Via Láctea inteira e continue: em volta dela acendem 66 galáxias anãs, cada uma na posição medida. Há uma com a luz de 300 Sóis, uma do tamanho da Grande Nuvem e quase transparente, e uma em que sete de cada dez estrelas têm ouro de sobra.",
+    "A Anã de Sagitário está sendo engolida agora, e o rastro dela está no mapa: uma fita de estrelas que dá a volta na galáxia inteira. Entraram também a Corrente Órfã, que ninguém sabe de quem é, e a GD-1, um fio com falhas que talvez a matéria escura tenha feito.",
+    "Toque num ponto ou numa fita para abrir a ficha, e de novo para voar até lá. A busca acha todas, e a ficha da Via Láctea ganhou a lista. O botão abaixo mostra a Corrente de Sagitário de frente."],
+   ver:()=>{ profAbre('co_sagittarius'); }},
   {b:'r353', d:'1 JAN 2027', t:"A BORDO: A VISTA DA JANELA DAS NAVES, AS ESTAÇÕES AO VIVO E QUATRO FOTOS FAMOSAS", ls:[
     "Toda viagem do atlas agora pode ser vista de dentro, no mapa cênico e no 1:1: as Apollo, as Artemis, as Voyager, a Cassini, até de pé num cometa. O botão A BORDO está na ficha e na barra da linha do tempo; AUTO escolhe o que olhar, e os outros botões viram para a Terra, a Lua, o Sol ou o planeta do momento.",
     "Da ISS, da Tiangong, do Hubble e de centenas de satélites a vista é ao vivo: as nuvens de ontem fotografadas pela NASA, as luzes das cidades de noite e um nascer do Sol a cada hora e meia. Dá para apressar o relógio e, no celular, usar o aparelho como janela.",

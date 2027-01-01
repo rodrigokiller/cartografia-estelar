@@ -296,5 +296,16 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
   for(const p of R){ const s = p.fundo; if(!(SYS[s] || P.some(o=>o.id === s) || GALAXIES.some(g=>g.id === s) || fama.includes("{id:'" + s + "'") || (s.slice(0, 3) === 'gl_' && todo.includes('["' + s.slice(3) + '",')) )) erros.push('a rota do céu profundo para num lugar que não existe: ' + s); if(!UI[p.texto]) erros.push('a fala da parada "' + s + '" não tem inglês'); }
   console.log(P.length + ' restos de supernova e aglomerados abertos · ' + nE + ' estrelas do Gaia neles · ' + R.length + ' paradas na rota do céu profundo'); }
 
+/* 15. r354 · AS GALÁXIAS SATÉLITES. Cada linha do SATG inteira e sem repetição, cada história e cada corrente com a ficha em inglês, e o
+       traçado de cada corrente em trios. Tabela colada por ferramenta que sai pela metade não dá erro nenhum no app: só some gente. */
+{ const bloco = (ini, fim)=>{ const i = todo.indexOf(ini); if(i < 0){ erros.push('sumiu do index.html: ' + ini); return '[]'; } return todo.slice(i + ini.length - 1, todo.indexOf(fim, i) + fim.length - 1); };
+  let S = [], H = {}, T = {}, C = []; try{ S = new Function('return ' + bloco('const SATG = [', '\n];'))(); T = new Function('return ' + bloco('const CORR_TRILHA = {', '\n};'))(); H = new Function('return ' + bloco('const SATG_FATOS = {', '\n};'))(); C = new Function('return ' + bloco('const CORRENTES = [', '\n];'))(); }catch(e){ erros.push('as tabelas das galáxias satélites não executam: ' + e.message); }
+  const w = {}; for(const f of ['dados_en.js', 'en.js']){ try{ new Function('window', fs.readFileSync(path.join(RAIZ, f), 'utf8'))(w); }catch(e){} } const DE = w.DADOS_EN || {}, NG = (w.I18N_EN || {}).gal || {}, ids = new Set();
+  for(const g of S){ if(g.length !== 16 || ids.has(g[0]) || !g[1] || !g[2] || g.slice(3).some(v=>typeof v !== 'number' || !isFinite(v)) || !(g[5] > 50000 && g[6] > 0)) erros.push('galáxia satélite com a linha errada ou repetida: ' + g[0]); ids.add(g[0]); }
+  if(S.length < 60) erros.push('o SATG tem só ' + S.length + ' galáxias (rode node tools/satelites_vl.js)');
+  for(const k of Object.keys(H)){ if(!ids.has(k)) erros.push('SATG_FATOS fala de uma galáxia que não está no SATG: ' + k); const e = DE.__satg && DE.__satg[k]; if(!e || e.facts.length !== H[k].facts.length || !!e.sec !== !!H[k].sec) erros.push('a satélite ' + k + ' não tem a história inteira em inglês (dados_en.js, __satg)'); }
+  for(const c of C){ const p = T[c.trilha]; if(!p || p.length % 3 || p.length < 60) erros.push('a corrente ' + c.id + ' está sem traçado'); if(!(DE.__gal && DE.__gal[c.id]) || !NG[c.id]) erros.push('a corrente ' + c.id + ' não tem ficha ou nome em inglês'); }
+  console.log(S.length + ' galáxias satélites da Via Láctea · ' + Object.keys(H).length + ' com história · ' + C.length + ' correntes de estrelas'); }
+
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');
