@@ -342,6 +342,7 @@ let codigo = 0;
     await dorme(9500); await print('97d-foto-aberta', "hideHint();");
     await print('97e-foto-de-verdade', "fotoMostra();");
     await print('97f-foto-artemis', "fotoMostra(); fotoAbre('pordaterra');");
+    await print('97f1-foto-artemis-desenho', "document.getElementById('bordopele').click();"); await print('97f2-por-fora-foto', "document.getElementById('bordopele').click(); dentroLiga(false); CAM.dist = 0.02; document.getElementById('trajpele').click();"); await print('97f3-por-fora-desenho', "document.getElementById('trajpele').click();");
     await dorme(7500); await print('97g-artemis', "");
     await print('98-iss', "aBordo('iss');");
     await dorme(6000); await print('98b-iss-sol', "bordoOlha('sol');");
@@ -456,6 +457,15 @@ let codigo = 0;
     await print('99y7-treze-terra', "TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(Date.UTC(1970, 3, 15, 0, 49, 30));"); await dorme(3500);
     await print('99-fecha-r359', "dentroLiga(false); if(TRAJ) trajLimpar(); " + FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(3000);
+    });
+    bloco(async ()=>{
+    /* r360 · a Terra através das eras */
+    await print('99z-ficha', FECHA + " ACTION('focus', 'terra'); folhaPoe(2); setTimeout(function(){ var b = document.querySelector('#panelbody [data-eras]'); if(b) b.scrollIntoView({block:'center'}); }, 500);");
+    await print('99z1-abre', "document.querySelector('#panelbody [data-eras]').click();"); await dorme(2500); await print('99z2-anda', "ERA.pausado = true;");
+    await print('99z3-neve', "erVai(erP(700), true);"); await print('99z4-gelo', "erVai(erP(300), true); ERA.chega = 2;"); await print('99z5-pangeia', "erVai(erP(252), true); ERA.chega = 2;"); await print('99z6-separa', "erVai(erP(115), true); ERA.chega = 2;"); await print('99z7-hoje', "erVai(erP(0), true); ERA.chega = 2;"); await print('99z8-futuro', "erVai(erP(-250), true); ERA.chega = 2;");
+    await print('99z9-cidades', "document.getElementById('ertroca').click();"); await print('99z10-toque', "erCaixa(false); erVai(erP(200), true); ERA.chega = 2; setTimeout(function(){ erToca(innerWidth*0.6, innerHeight*0.45); }, 300);");
+    await print('99-fecha-r360', "erFecha(true); " + FECHA + " fecharFicha();");
+    await dorme(800);
     });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);

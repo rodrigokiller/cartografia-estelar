@@ -41,6 +41,7 @@ As sondas nunca baixam os satélites direto do CelesTrak, que bloqueia por 2 hor
 | `galax.js` | as 7 mil galáxias de verdade do zoom mais aberto do mapa 1:1, com o nome de catálogo, do arquivo HEASARC da NASA | `node tools/galax.js` |
 | `abertos.js` | as 3.140 estrelas de cinco aglomerados abertos, do catálogo Gaia da ESA (as posições não envelhecem) | `node tools/abertos.js` (a cópia do Gaia fica em `_gaia/`) |
 | `SOL_VIDA` (no `index.html`) | a vida do Sol: brilho, tamanho e massa de 4,6 bilhões de anos atrás a 13 bilhões à frente, e as órbitas dos planetas engolidos | `node tools/sol.js --cola` (os modelos crus ficam em `_gaia/`) |
+| `eras.js` | a Terra de 750 milhões de anos atrás a 250 à frente: 155 mapas de altura, 202 placas e a temperatura | `node tools/eras.js` (os mapas crus ficam em `_gaia/eras/`, fora do git) |
 | `AGLOB` (no `index.html`) | os 167 aglomerados globulares da Via Láctea, da base de Baumgardt e do catálogo de Harris | `node tools/globulares.js` (baixa o que faltar em `_gaia/` e cola) |
 | `texturas.js` | os mapas dos planetas (NASA, USGS) | `node tools/fototex.js` |
 

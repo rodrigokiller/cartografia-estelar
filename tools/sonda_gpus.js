@@ -48,6 +48,8 @@ if(!window.__run){ window.__run = (async()=>{ try{
       }
     }
   } else {
+    /* r360 · a Terra das eras (shader próprio): o meio do disco em cinco épocas, com a câmera no mesmo lugar */
+    if(typeof erAbre === 'function'){ TUT.v.add('boasvindas'); erAbre({a:0, para:true}); for(let k = 0; k < 60 && !ERA.on; k++) await dorme(200); ERA.nomes = false; ERA.segue = false; for(const a of [0, 200, 445, 535, 700]){ erVai(erP(a), true); ERA.la = -10; ERA.lo = 15; ERA.pego = true; await dorme(300); erQuadro(0); const g = renderer.getContext(), R = renderer.getPixelRatio(), v = new THREE.Vector3().project(ERA.camera), b = new Uint8Array(4*21*21); g.readPixels(Math.round((v.x + 1)/2*innerWidth*R) - 10, Math.round((v.y + 1)/2*innerHeight*R) - 10, 21, 21, g.RGBA, g.UNSIGNED_BYTE, b); let s = 0; for(let k = 0; k < b.length; k += 4) s += b[k] + b[k+1] + b[k+2]; res.c['eras ' + a] = Math.round(s/(3*441)); } erFecha(true); await dorme(500); }
     /* o cênico: a cena de foco (toda pele é criada na hora) e um sistema de fora */
     for(const id of ['venus', 'terra', 'saturno', 'europa', 't1e', 'kepler452b']){
       if(!ALLBODIES[id]){ res.c['foco ' + id] = -2; continue; }

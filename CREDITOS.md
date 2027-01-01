@@ -278,3 +278,12 @@ desses números.
 - **A Apollo 13**: a passagem atrás da Lua, do *Apollo 13 Flight Journal* (W. David Woods, Johannes Kemppanen, Frank O'Brien, Alexander Turhanov e Lennox J. Waugh, NASA).
 - **A foto TODOS MENOS UM**: Michael Collins, NASA AS11-44-6642, 21 de julho de 1969, domínio público.
 - **O que é escolha do app**: o módulo visto da janela é um desenho com as medidas de verdade; o giro dele foi ajustado para passar pela posição da foto; o olhar abaixo da Terra é o enquadramento de Collins.
+
+## A Terra através das eras (r360)
+
+- **O relevo dos últimos 540 milhões de anos**: Scotese e Wright (2018), *PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic*, zenodo.org/records/5460860, licença CC BY 4.0. Os mapas foram reduzidos a um ponto por grau e a um byte por ponto.
+- **O giro e o contorno das placas, do passado e do futuro**: Scotese (2016), *PALEOMAP PaleoAtlas for GPlates*, zenodo.org/records/10596610, licença CC BY 4.0.
+- **A temperatura média**: Scotese et al. (2021), *Phanerozoic paleotemperatures*, pela cópia do projeto PhanDA (Judd et al. 2024), licença CC BY 4.0.
+- **O lugar antigo das cidades, para conferir**: o serviço do GPlates (gws.gplates.org), da Universidade de Sydney.
+- **O que é escolha do app**: a cor da terra, o deserto, o verde e a borda do gelo são desenho, com as datas dos estudos. Antes de 540 milhões de anos e no futuro, o relevo é o do mapa mais próximo, levado pelas placas. A próxima Pangeia é uma hipótese entre outras.
+- **As fotos Nascer da Terra e Pôr da Terra**: o instante e o enquadramento foram medidos nas próprias imagens (NASA AS08-14-2383 e ART002E021278).

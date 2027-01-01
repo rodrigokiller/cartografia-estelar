@@ -3,7 +3,7 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r359 a r325**, o que entrou nesta rodada (298 itens).
+1. **r360 a r325**, o que entrou nesta rodada (309 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
@@ -17,6 +17,20 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r360 · a Terra através das eras
+
+- [ ] **O globo anda.** Ficha da Terra, ↻ A TERRA ATRAVÉS DAS ERAS. São 95 segundos do começo ao fim. Devagar, depressa?
+- [ ] **A sua cidade.** ⌕ troca a cidade, e SEGUIR A CIDADE mantém ela no meio. Dá para entender para onde ela foi?
+- [ ] **Toque num pedaço de terra.** Ele diz que lugar é aquele hoje. Respondeu o que você esperava?
+- [ ] **A Pangeia e a próxima.** Os losangos param nas datas. Os textos estão curtos o bastante?
+- [ ] **No celular.** Arraste o globo, dê zoom e puxe a barra. Pesa?
+- [ ] **A luz da Terra a bordo.** Apollo 11, logo depois de decolar. Era o que você viu apagado: resolveu?
+- [ ] **A meia lua, dentro da nave.** Em cima, ao lado da moldura: foto ou desenho. É fácil de achar?
+- [ ] **A meia lua, por fora.** Na barra da linha do tempo. Ela começa em desenho: prefere que comece em foto?
+- [ ] **A foto volta para a lista.** Registro de bordo, ◉ MISSÕES, abra uma foto e feche. Voltou ao mesmo ponto?
+- [ ] **O Pôr da Terra.** Abra A FOTO DE VERDADE e compare de novo. Ficou igual?
+- [ ] **O Nascer da Terra.** A mesma comparação.
 
 ## r359 · a volta da Águia
 

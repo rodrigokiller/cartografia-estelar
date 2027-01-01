@@ -6,9 +6,9 @@ const PT = /\b(anos|estrelas|daqui|não|uma|dos|das|com|foi|onde|mais|milhões|v
 await tenta('r353', 'a bordo em inglês', async ()=>{
   ok('r353', 'a página está em inglês', LANG === 'en', LANG);
   aBordo('apollo17'); await ate(()=>D.on && TRAJ && TRAJ.fase === 'vai', 15000); TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(Date.UTC(1972, 11, 12, 12)); await dorme(1500);
-  { const a = tx('#bordonome').concat(tx('.bolha'), tx('#bordocap'), tx('#hint')); ok('r353', 'os botões, a legenda e o aviso', /ON BOARD/.test(a.join(' ')) && /MOON/.test(a.join(' ')) && /above ground/.test(a.join(' ')) && !limpo(a).length, limpo(a).join(' | ') || a.join(' | ')); }
+  { const a = tx('#bordonome').concat(tx('#bordoolha .bolha'), tx('#bordocap'), tx('#hint')); ok('r353', 'os botões, a legenda e o aviso', /ON BOARD/.test(a.join(' ')) && /MOON/.test(a.join(' ')) && /above ground/.test(a.join(' ')) && !limpo(a).length, limpo(a).join(' | ') || a.join(' | ')); }
   for(const k of ['terra', 'sol', 'frente']){ document.querySelector('#bordoolha [data-olha="' + k + '"]').click(); await dorme(1300); ok('r353', 'a legenda de ' + k, !limpo(tx('#bordocap')).length, tx('#bordocap').join('')); }
-  { const a = ['#bordox', '#bordomold', '#bordosens', '#bordofotob', '#bordolapso'].map(s=>{ const e = document.querySelector(s); return e.title || e.dataset.tip || ''; }); ok('r353', 'os balões dos botões', a.every(Boolean) && !limpo(a).length, a.join(' | ')); }
+  { const a = ['#bordox', '#bordomold', '#bordopele', '#bordosens', '#bordofotob', '#bordolapso'].map(s=>{ const e = document.querySelector(s); return e.title || e.dataset.tip || ''; }); ok('r353', 'os balões dos botões', a.every(Boolean) && !limpo(a).length, a.join(' | ')); }
   trajCancelar(); await ate(()=>!TRAJ, 4000);
   aBordo('iss'); await ate(()=>D.on && D.fonte === 'sat', 25000); await dorme(1800); { const a = tx('#bordosatx').concat(tx('#bordolapso')); ok('r353', 'a linha da estação', /km\/h/.test(a[0]) && /(DAY|NIGHT), sun(rise|set) in \d+ min/.test(a[0]) && /LIVE/.test(a[1]) && !limpo(a).length, a.join(' | ')); ok('r353', 'os números no formato inglês', /17|27,\d{3} km\/h/.test(a[0]), a[0]); }
   dentroLiga(false); await dorme(300);
