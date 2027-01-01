@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r348 a r325**, o que entrou nesta rodada (175 itens).
+1. **r349 a r325**, o que entrou nesta rodada (179 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1113 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r348) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1122 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r349) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,13 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r349 · o planetário da Terra abre no lugar do aparelho
+
+- [ ] **O planetário no seu lugar.** Na ficha da Terra, ◎ ABRIR O PLANETÁRIO: com a posição já permitida (o seu caso agora), ele abre direto no céu de onde você está, sem pedir para tocar no globo.
+- [ ] **Num aparelho que nunca respondeu.** O globo entra na escolha do lugar e o navegador pergunta a posição ao mesmo tempo: permitindo, o planetário abre no seu lugar; recusando, é só tocar num lugar. Teste numa janela anônima ou em outro navegador.
+- [ ] **Trocar de lugar lá dentro.** O mapa do canto e o ⛶ continuam levando a outros lugares, e o botão GPS volta para o seu.
+- [ ] **Quem recusa a posição.** Continua caindo em São Paulo nas portas que abrem direto. Quer que o lugar de partida venha do fuso do aparelho?
 
 ## r348 · o ✕ sobe um degrau, e o GPS do planetário
 
@@ -26,8 +33,8 @@ O que a bateria anotou sem ser falha:
 - [ ] **No cênico.** No mapa, tocar numa lua e fechar dá a ficha do planeta, e a do planeta fecha no sistema.
 - [ ] **Satélite e nave.** Com os satélites ligados, entre na ISS e feche: a Terra inteira na tela.
 - [ ] **Dentro de Andrômeda.** A ficha de Mayall II fecha na ficha de Andrômeda, com a vista de volta ao centro dela.
-- [ ] **O GPS que travou o celular.** Não consegui reproduzir. Preciso de três respostas: qual celular e navegador; se a pergunta de permissão apareceu antes de travar; e se o GPS funciona abrindo o site no navegador comum, fora do atalho da tela inicial.
-- [ ] **Pedir a posição ao abrir o planetário.** Decidir entre: abrir direto só quando a permissão já existe (sem pergunta); perguntar sempre na primeira vez; ou partir do fuso do aparelho, sem perguntar nada.
+- [ ] **O GPS que travou o celular.** Não consegui reproduzir, e na sua tentativa seguinte ele funcionou. Se travar de novo, anote o celular, o navegador e se a pergunta de permissão apareceu antes de travar.
+- [ ] **Pedir a posição ao abrir o planetário.** Aplicado no r349, do jeito que você descreveu (os itens estão na seção do r349).
 
 ## r347 · a galáxia vizinha centraliza e o segundo toque voa
 

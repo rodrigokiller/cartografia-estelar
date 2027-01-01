@@ -695,4 +695,43 @@ await tenta('r346', 'o céu de outro sol com as estrelas do catálogo Gaia', asy
   ok('r346', 'de volta ao céu da Terra as estrelas de lá saem e o catálogo grande volta', !LOCAL.pVa && LOCAL.p6a.geometry.index.count + LOCAL.p6b.geometry.index.count > 4500, 'catálogo ' + (LOCAL.p6a.geometry.index.count + LOCAL.p6b.geometry.index.count));
   localFecha(); await dorme(200);
 });
+/* r349 · O PLANETÁRIO DA TERRA ABRE NO LUGAR DO APARELHO: o botão pergunta ao navegador em que pé está a permissão. Já dada, abre
+   direto; nunca respondida, a escolha no globo começa e o pedido sai junto; bloqueada, só a escolha. Resposta atrasada não abre nada */
+await tenta('r349', 'o planetário da Terra abre no lugar do aparelho', async ()=>{
+  if(!(ACT.kind === 'system' && ST.sys === 'sol')){ gotoSystem('sol'); await ate(()=>ACT.kind === 'system' && ST.sys === 'sol' && !FADEIN && !PREP.hold, 30000); await dorme(600); }
+  if(LOCAL.on) localFecha(); if(LOCAL.sel) localSelecao(false); LOCAL.gpsNao = false; await dorme(200);
+  const geo = navigator.geolocation, perm = navigator.permissions, aviso = ()=>document.getElementById('hint').textContent;
+  if(!geo || !perm || !perm.query){ ok('r349', 'este navegador tem posição e permissões para o teste', false); return; }
+  const g0 = geo.getCurrentPosition, q0 = perm.query, loc0 = store.get('carto:local', ''), l0 = [LOCAL.lat, LOCAL.lon];
+  const poe = (estado, fn)=>{ perm.query = ()=>Promise.resolve({state:estado}); geo.getCurrentPosition = fn; };
+  let pedidos = 0, guarda = null;
+  poe('granted', sim=>{ pedidos++; setTimeout(()=>sim({coords:{latitude:-30.03, longitude:-51.23}}), 150); });
+  localAbrirPara('terra'); await ate(()=>LOCAL.on, 4000); await dorme(300);
+  ok('r349', 'com a posição já permitida, o botão abre o planetário direto no lugar do aparelho, sem passar pela escolha no globo', LOCAL.on && !LOCAL.sel && pedidos === 1 && Math.abs(LOCAL.lat + 30.03) < 0.01 && Math.abs(LOCAL.lon + 51.23) < 0.01 && /PLANETÁRIO NO SEU LUGAR/.test(aviso()), LOCAL.lat + ', ' + LOCAL.lon + ' · ' + aviso().slice(0, 50));
+  ok('r349', 'o GPS fica aceso e o lugar guardado', !!LOCAL.gps && document.getElementById('localgps').classList.contains('on') && /^-30\.03/.test(store.get('carto:local', '')), store.get('carto:local', ''));
+  localFecha(); await dorme(300);
+  pedidos = 0; poe('denied', ()=>{ pedidos++; }); LOCAL.gpsNao = false;
+  localAbrirPara('terra'); await dorme(500);
+  ok('r349', 'com a posição bloqueada no aparelho, o botão cai direto na escolha do lugar no globo, sem pedir', LOCAL.sel && !LOCAL.on && pedidos === 0 && /TOQUE NUM LUGAR DA TERRA/.test(aviso()), aviso().slice(0, 50));
+  localAbrirPara('terra'); await dorme(250);
+  ok('r349', 'o botão de novo cancela a escolha', !LOCAL.sel && !LOCAL.on);
+  LOCAL.gpsNao = false; pedidos = 0; poe('prompt', (sim, nao)=>{ pedidos++; guarda = [sim, nao]; });
+  localAbrirPara('terra'); await dorme(500);
+  ok('r349', 'sem resposta anterior, a escolha no globo começa na hora e o pedido sai junto', LOCAL.sel && !LOCAL.on && pedidos === 1 && LOCAL.pedindo === true);
+  guarda[0]({coords:{latitude:38.72, longitude:-9.14}}); await dorme(500);
+  ok('r349', 'respondido que sim, o planetário abre no lugar do aparelho e a escolha sai', LOCAL.on && !LOCAL.sel && Math.abs(LOCAL.lat - 38.72) < 0.01 && Math.abs(LOCAL.lon + 9.14) < 0.01, LOCAL.lat + ', ' + LOCAL.lon);
+  localFecha(); await dorme(300);
+  LOCAL.gpsNao = false; guarda = null; localAbrirPara('terra'); await dorme(500); localSelecao(false); await dorme(100);
+  if(guarda) guarda[0]({coords:{latitude:10, longitude:10}}); await dorme(400);
+  ok('r349', 'a resposta que chega depois de cancelar a escolha não abre nada', !!guarda && !LOCAL.on && !LOCAL.sel && Math.abs(LOCAL.lat - 10) > 1);
+  LOCAL.gpsNao = false; guarda = null; localAbrirPara('terra'); await dorme(500); if(guarda) guarda[1]({code:1}); await dorme(300);
+  ok('r349', 'recusado, a escolha no globo continua lá', !!guarda && LOCAL.sel && !LOCAL.on && LOCAL.gpsNao === true);
+  localSelecao(false); await dorme(100); pedidos = 0; localAbrirPara('terra'); await dorme(350);
+  ok('r349', 'e no toque seguinte o app vai direto para a escolha, sem perguntar de novo nesta visita', LOCAL.sel && pedidos === 0);
+  localSelecao(false); LOCAL.gpsNao = false; LOCAL.gps = false; localGpsSync();
+  try{ delete geo.getCurrentPosition; }catch(e){} if(geo.getCurrentPosition !== g0){ try{ geo.getCurrentPosition = g0; }catch(e){} }
+  try{ delete perm.query; }catch(e){} if(perm.query !== q0){ try{ perm.query = q0; }catch(e){} }
+  LOCAL.lat = l0[0]; LOCAL.lon = l0[1]; store.set('carto:local', loc0);
+  fecharFicha(); await dorme(200); fecharFicha(); await dorme(300);
+});
 ok('geral', 'fechar tudo devolve o mapa do Sol', !LOCAL.on && ACT.kind === 'system');
