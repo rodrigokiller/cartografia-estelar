@@ -292,6 +292,26 @@ let codigo = 0;
     await print('89-fecha-r350', FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(3000);
     });
+    bloco(async ()=>{
+    /* r351 · as nebulosas no tamanho real, os aglomerados globulares e as galáxias famosas */
+    await print('90-1para1', FECHA + " SIMT.vel = 'real'; ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(5500); await print('90b-orion-voo', "ACTION('sys', 'orion'); setTimeout(function(){ document.getElementById('navgo').click(); }, 700);");
+    await dorme(6500); await print('90c-orion', "ZOOM = null;");
+    await print('90d-orion-folha', "if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('90e-anel', "if(typeof folhaPoe === 'function') folhaPoe(0); voarAteNebula('m57');");
+    await dorme(6500); await print('90f-anel-chegada', "ZOOM = null;");
+    await print('91-halo', "fecharFicha(); VOOLONGE = null; ZOOM = null; CAM.dist = 9e4*LY_UA*ESCR_UA;");
+    await dorme(2500); await print('91b-halo-ficha', "ACTION('galviz', 'vialactea'); if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('91c-m13', "if(typeof folhaPoe === 'function') folhaPoe(0); voarAteGalaxia('gl_ngc6205');");
+    await dorme(6500); await print('91d-m13-chegada', "ZOOM = null;");
+    await print('92-m87', "voarAteGalaxia('m87');");
+    await dorme(6500); await print('92b-m87-chegada', "ZOOM = null; if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('92c-virgem', "if(typeof folhaPoe === 'function') folhaPoe(0); voarAteGalaxia('agvirgem');");
+    await dorme(6500); await print('92d-virgem-chegada', "ZOOM = null;");
+    await print('93-galaxia-do-fundo', "fecharFicha(); ACTION('galviz', 'gf_' + galCampoLe().nomes.indexOf('M106')); if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('93-fecha-r351', FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(3000);
+    });
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */
     { const peso = f=>{ const t = f.toString(); return (t.match(/await print\(/g) || []).length*1500 + (t.match(/await dorme\((\d+)\)/g) || []).reduce((n, x)=>n + +x.match(/\d+/)[0], 0); }, carga = new Array(PARTE[1]).fill(0), meus = new Set();
       BL.map((f, i)=>({i, p:peso(f)})).sort((a, b)=>b.p - a.p).forEach(q=>{ const k = carga.indexOf(Math.min(...carga)); carga[k] += q.p; if(k === PARTE[0] - 1) meus.add(q.i); });

@@ -267,5 +267,22 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
   if(w.NOMES6 && !(w.NOMES6.split('\n').length > 10000 && /^32349,48915,/m.test(w.NOMES6))) erros.push('nomes6.js está truncado');
   if(w.GALAX && w.NOMES6) console.log(w.GALAX.n + ' galáxias de verdade em volta · ' + w.NOMES6.split('\n').length + ' estrelas com nome ou número'); }
 
+/* 13. r351 · O CÉU PROFUNDO. Os aglomerados globulares têm a linha inteira e sem repetição; cada galáxia famosa tem desenho, não
+       repete as do atlas e tem a ficha em inglês; e cada nebulosa desenhada no mapa é um sistema do atlas. Sem o desenho o ENTRAR
+       voa até um ponto vazio, e sem a ficha o /en mostra a de português: os dois falham calados. */
+{ const pega = (ini, fim)=>{ const i = todo.indexOf(ini); if(i < 0){ erros.push('sumiu do index.html: ' + ini); return ''; } return todo.slice(i + ini.length - 1, todo.indexOf(fim, i) + fim.length - 1); };
+  let FAMA = [], GLOB = [], FAT = {};
+  try{ FAMA = new Function('return ' + pega('const GAL_FAMA = [', '\n];'))(); GLOB = new Function('return ' + pega('const AGLOB = [', '];'))(); FAT = new Function('return ' + pega('const GLOB_FATOS = {', '\n};'))(); }catch(e){ erros.push('as tabelas do céu profundo não executam: ' + e.message); }
+  const w = {}; try{ new Function('window', fs.readFileSync(path.join(RAIZ, 'dados_en.js'), 'utf8'))(w); }catch(e){}
+  const DE = w.DADOS_EN || {}, desenho = pega('const PROF_GAL = {', '\n};'), neb = pega('const NEB_CEU = {', '\n};'), ids = new Set();
+  for(const g of GLOB){ if(g.length !== 12 || ids.has(g[0]) || !(g[5] > 3000 && g[7] > 0 && g[8] > 0)) erros.push('aglomerado globular com a linha errada ou repetida: ' + g[0]); ids.add(g[0]); }
+  if(GLOB.length < 150) erros.push('o AGLOB tem só ' + GLOB.length + ' aglomerados (rode node tools/globulares.js)');
+  for(const k of Object.keys(FAT)){ if(!ids.has(k)) erros.push('GLOB_FATOS fala de um aglomerado que não está no AGLOB: ' + k); if(!(DE.__glob && DE.__glob[k])) erros.push('o aglomerado ' + k + ' não tem a ficha em inglês (dados_en.js, __glob)'); }
+  const fam = new Set(); for(const g of FAMA){ if(fam.has(g.id) || GALAXIES.some(x=>x.id === g.id)) erros.push('galáxia famosa repetida: ' + g.id); fam.add(g.id);
+    if(!g.regiao && !new RegExp('(^|[\\s,{])' + g.id + '\\s*[:(]').test(desenho)) erros.push('a galáxia ' + g.id + ' não tem desenho no PROF_GAL'); if(!(DE.__gal && DE.__gal[g.id])) erros.push('a galáxia ' + g.id + ' não tem a ficha em inglês (dados_en.js, __gal)'); }
+  const nebs = [...neb.matchAll(/\n  ([a-z0-9]+):\{R:/g)].map(m=>m[1]); for(const k of nebs) if(!SYS[k]) erros.push('a nebulosa "' + k + '" tem desenho no mapa e não é sistema do atlas');
+  if(nebs.length < 15) erros.push('o NEB_CEU tem só ' + nebs.length + ' desenhos');
+  console.log(GLOB.length + ' aglomerados globulares · ' + FAMA.length + ' galáxias e regiões famosas · ' + nebs.length + ' nebulosas no tamanho real'); }
+
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

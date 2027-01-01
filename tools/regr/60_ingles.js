@@ -173,7 +173,7 @@ await tenta('r339', 'o r339 em inglês', async ()=>{
   trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !FADEIN, 30000); await dorme(1500);
   ok('r350', 'o aviso do sistema do Redemoinho, que agora tem lugar no mapa, está em inglês', /^M51-ULS-1 · 28,000,000 LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
   { const linha = (CORRECOES.find(c=>/de dentro de outro sistema/.test(c.l)) || {}).l; ok('r339', 'a linha das correções tem a versão em inglês', !!linha && /from inside another system/.test(t(linha)), linha ? t(linha).slice(0, 80) : 'sem linha'); }
-  { const p = [...document.querySelectorAll('#helpcard p')].find(e=>/Two maps/.test(e.textContent)); ok('r339', 'o parágrafo dos dois mapas do manual segue em inglês com a frase nova', !!p && /from inside the others \(nebulae, clusters\), 1:1 opens the map at the place where the system is/.test(p.textContent), p ? p.textContent.slice(0, 90) : 'parágrafo em português ou ausente'); }
+  { const p = [...document.querySelectorAll('#helpcard p')].find(e=>/Two maps/.test(e.textContent)); ok('r339', 'o parágrafo dos dois mapas do manual segue em inglês com a frase nova', !!p && /switching modes from inside one of them opens the map at its place/.test(p.textContent), p ? p.textContent.slice(0, 90) : 'parágrafo em português ou ausente'); }
   ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null;
   gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); await dorme(500);
 });

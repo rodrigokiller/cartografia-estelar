@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r350 a r325**, o que entrou nesta rodada (191 itens).
+1. **r351 a r325**, o que entrou nesta rodada (204 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1192 conferências em 18 sondas (384 no r325; as outras entraram do r326 ao r350) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1268 conferências em 20 sondas (384 no r325; as outras entraram do r326 ao r351) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,22 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r351 · as galáxias com nome, o halo de aglomerados e as nebulosas no tamanho real
+
+- [ ] **Órion no tamanho de verdade.** No 1:1, pelo VER da novidade ou pela busca (NEBULOSA DE ÓRION): a câmera voa e para com a nuvem inteira na tela, no lugar dela. O desenho convence? Gire em volta: ela tem profundidade.
+- [ ] **As outras nuvens.** Caranguejo, Anel, Pilares da Criação, Cabeça de Cavalo, Roseta, Véu, Formiga, Olho de Gato. Cada uma tem a largura medida. Qual ficou feia? É a lista que eu refaço primeiro.
+- [ ] **O segundo ENTRAR.** Parado na nuvem, o ENTRAR abre a cena desenhada de antes, e o zoom para fora devolve ao mapa, parado nela. Dois passos ficou natural ou confuso?
+- [ ] **O halo.** No 1:1, afaste até uns 90 mil anos-luz: os 165 aglomerados aparecem em volta da galáxia, por cima e por baixo do disco. Fraco demais, forte demais?
+- [ ] **Um aglomerado.** Busque M13, M22 ou PALOMAR 5 e voe até lá: o enxame aparece na largura medida. De dentro do halo dá para ver a Via Láctea por cima.
+- [ ] **A ficha de um aglomerado.** Massa, largura, até o centro da galáxia, e se dá para ver daqui a olho nu. Falta alguma coisa?
+- [ ] **As galáxias famosas.** Busque M81, M82, CENTAURUS A, M83, CATA-VENTO, M87, AS ANTENAS, QUINTETO DE STEPHAN ou RODA DE CARROÇA: cada uma tem ficha, nome e desenho próprios.
+- [ ] **M87 e o jato.** O jato sai do núcleo no comprimento medido. Dá para ver bem?
+- [ ] **Os aglomerados de galáxias.** VIRGEM, FORNALHA, PERSEU, COMA e o GRANDE ATRATOR são lugares agora. O zoom parado neles mostra as galáxias em volta?
+- [ ] **Tocar numa galáxia do fundo.** Qualquer ponto do fundo responde com o nome de catálogo (quando existe), a distância e o que havia na Terra quando a luz saiu. O dedo acerta?
+- [ ] **A ficha da Via Láctea.** Ganhou duas dobras: GALÁXIAS DE MAIS LONGE e AGLOMERADOS GLOBULARES. A lista ficou comprida demais?
+- [ ] **Os links.** Copie o endereço parado em M13 (#aglomerado=ngc6205) ou em M87 (#galaxia=m87) e abra em outra aba: tem que abrir lá.
+- [ ] **No celular.** Órion, o halo e M87. É a entrega mais pesada em pontos até hoje: esquentou, engasgou ou travou?
 
 ## r350 · as estrelas com nome, as outras galáxias e os discos de Vega e de Fomalhaut
 
