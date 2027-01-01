@@ -301,3 +301,11 @@ desses números.
 - **As posições para conferir**: JPL Horizons, com o observador no chão de cada mundo.
 - **O giro dos planetas**: Archinal et al. (2018), *Report of the IAU Working Group on Cartographic Coordinates and Rotational Elements: 2015*.
 - **O que é escolha do app**: o chão é desenho, na cor medida de cada mundo; Urano, Plutão e Caronte são pintados; a forma das plumas é desenho, com a altura que as sondas mediram.
+
+## A bolha de rádio (r363)
+
+- **Quantas estrelas existem de verdade**: Gaia Collaboration, Smart et al. (2021), *Gaia Early Data Release 3: The Gaia Catalogue of Nearby Stars* (331.312 objetos até 100 parsecs).
+- **Até onde a Terra se ouve**: Sheikh et al. (2025), *Earth Detecting Earth*.
+- **As estrelas e os planetas**: Yale Bright Star Catalogue, Hipparcos (van Leeuwen 2007), SIMBAD e NASA Exoplanet Archive, os mesmos do resto do mapa.
+- **As datas**: NASA (Apollo 11, Across the Universe), Projeto Diana (US Army Signal Corps, 1946), Observatório de Arecibo (mensagem de 1974), TV Tupi (18 de setembro de 1950).
+- **O que é escolha do app**: quais transmissões entram; a cor; e mostrar como bolha tudo o que foi transmitido para todos os lados, mesmo quando o sinal é fraco demais para ser ouvido longe.

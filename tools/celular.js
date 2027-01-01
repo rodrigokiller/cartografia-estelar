@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), cp = require('child_process'), http = require('http');
 const RAIZ = path.join(__dirname, '..');
 if(process.argv[3] === 'tudo'){   /* r350 · os três tamanhos de tela de uma vez */
-  const cpT = require('child_process'), fila = [], res = {}; for(const q of [[390, 844], [320, 640], [844, 390]]) for(let p = 1; p <= 3; p++) fila.push([q[0], q[1], p]);
+  const cpT = require('child_process'), fila = [], res = {}; for(const q of [[390, 844], [320, 640], [844, 390], [360, 740]] /* r363 · 360 é a largura de muito Android, e dois ✕ só saíam da tela nela */) for(let p = 1; p <= 3; p++) fila.push([q[0], q[1], p]);
   const t0 = Date.now(), um = ([w, h, p])=>new Promise(ok=>{ const d = path.join(process.argv[2], w + 'x' + h); fs.mkdirSync(d, {recursive:true});
     const f = cpT.spawn(process.execPath, [__filename, d], {env:Object.assign({}, process.env, {CEL_W:String(w), CEL_H:String(h), CEL_PARTE:p + '/3'})}); let o = ''; f.stdout.on('data', x=>o += x); f.stderr.on('data', x=>o += x);
     f.on('close', c=>{ const n = +(o.match(/prints: (\d+)/) || [])[1] || 0, k = w + 'x' + h; res[k] = res[k] || {n:0, ruins:[]}; res[k].n += n; if(c || !n) res[k].ruins.push('parte ' + p + ' (código ' + c + '):\n' + o.split('\n').filter(l=>/^  |FALHA|erro|ACHADO/.test(l) && !/erros de console: \[\]/.test(l)).join('\n')); console.log(k + ' parte ' + p + ': ' + n + ' telas, ' + (c ? 'COM ACHADO' : 'limpa') + ' · ' + Math.round((Date.now() - t0)/1000) + ' s'); ok(); }); });
@@ -478,6 +478,13 @@ let codigo = 0;
     await print('99zb1-io', "ceulAbre('io', true);"); await dorme(1500); await print('99zb2-io-foto', "void 0;"); await print('99zb3-oquever', "ceulCard();"); await print('99zb4-eclipse', "document.querySelector('#localcard button[data-cl]').click();");
     await print('99zb5-mimas', "ceulAbre('mimas', true);"); await print('99zb6-geiser', "ceulAbre('encelado', true); localVaiPara(-76.5, 45);"); await print('99zb7-tita', "ceulAbre('tita', true);"); await print('99zb8-tita-sem', "document.getElementById('localnevoa').click();");
     await print('99zb9-mapa', "localMapaGrande(true);"); await print('99-fecha-r362', "localMapaGrande(false); document.getElementById('localnevoa').click(); localFecha(); fecharFicha();");
+    });
+    bloco(async ()=>{
+    /* r363 · a bolha de rádio: a porta, a bolha de hoje, a estrela tocada, a resposta, até onde se ouve, o feixe de Arecibo, o dia em que a pessoa nasceu e 2150 */
+    await print('99zc-porta', FECHA + " SIMT.vel='seg'; ACTION('focus','terra'); folhaPoe && folhaPoe(2); { const b = document.querySelector('#panel [data-radio]'); b && b.scrollIntoView({block:'center'}); }");
+    await print('99zc1-abre', "rdAbre({ev:'apollo11'});"); await dorme(9500); await print('99zc2-hoje', "void 0;"); await print('99zc3-estrela', "{ const e = RAD.est.find(q=>q.nome === 'VEGA'), v = e.p.clone().project(RAD.camera); rdToca((v.x*0.5 + 0.5)*innerWidth, (-v.y*0.5 + 0.5)*innerHeight); }"); await print('99zc4-resposta', "document.getElementById('rdresp').click();");
+    await print('99zc5-ouve', "document.getElementById('rdresp').click(); document.getElementById('rdouve').click();"); await print('99zc6-arecibo', "document.getElementById('rdouve').click(); rdEscolhe('arecibo');"); await print('99zc7-nasci', "document.getElementById('rdnasci').click();");
+    await print('99zc8-voce', "document.getElementById('rdd').value = '21'; document.getElementById('rdm').value = '7'; document.getElementById('rda').value = '1985'; document.getElementById('rdver').click();"); await print('99zc9-2150', "rdEscolhe('berlim'); rdVaiMs(Date.UTC(2150, 0, 1), true); RAD.fraseT = 1;"); await print('99-fecha-r363', "rdFecha(); fecharFicha();");
     });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);

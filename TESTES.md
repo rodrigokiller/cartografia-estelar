@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r362 a r325**, o que entrou nesta rodada (327 itens).
+1. **r363 a r325**, o que entrou nesta rodada (336 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1798 conferências em 35 sondas (384 no r325; as outras entraram do r326 ao r359) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 2021 conferências em 43 sondas (384 no r325; as outras entraram do r326 ao r363) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,18 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r363 · a bolha de rádio
+
+- [ ] **A porta.** Na ficha da Terra, ◌ A BOLHA DE RÁDIO. Ela cresce de 1936 até hoje sozinha: o ritmo serve?
+- [ ] **O dia em que você nasceu.** Ponha a sua data. A bolha cor-de-rosa emociona ou é só um número?
+- [ ] **Tocar numa estrela.** O que está chegando lá hoje. No celular, dá para acertar a estrela com o dedo?
+- [ ] **A RESPOSTA e ATÉ ONDE SE OUVE.** Dá para entender o que cada um mostra sem eu explicar?
+- [ ] **Os feixes.** ARECIBO e BEATLES são um risco, e não uma bolha. Ficou claro por quê?
+- [ ] **As transmissões.** São onze, da voz de 1906 aos Beatles. Falta alguma que você poria?
+- [ ] **As fichas das estrelas.** Abra Vega ou Sírius no céu: a última curiosidade diz o que está chegando lá. Gostou?
+- [ ] **O celular deitado.** A frase vai para o lado. Ficou melhor do que em cima?
+- [ ] **As manchas do Sol.** As da beirada agora abrem a ficha delas. O dedo acerta?
 
 ## r362 · o céu das luas
 

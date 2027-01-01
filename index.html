@@ -696,6 +696,8 @@ body.dentro #bordo{display:block;animation:bordonasce .9s ease-out}
 #bordotop{position:absolute;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top, 0px));display:flex;align-items:center;gap:8px}
 #bordonome{flex:1 1 auto;min-width:0;font-size:11px;letter-spacing:2.4px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 6px #000,0 0 2px #000}
 #bordonome i{font-style:normal;color:var(--amber)}
+@media (max-width:430px){ #bordonome{letter-spacing:.9px} }   /* r363 · com a meia lua ao lado, o nome comprido da nave não cabia */
+@media (max-width:379px){ #bordonome i{display:none} }
 @media (max-width:340px){ #bordonome{font-size:10px;letter-spacing:.8px} .bolha{padding:0 8px;letter-spacing:1px} }
 #bordotop button,#bordolapso,#bordofotob{pointer-events:auto;flex:0 0 auto;height:28px;min-width:28px;padding:0 7px;border:1px solid var(--line2);background:rgba(6,12,24,.78);color:var(--ion);font-family:var(--mono);font-size:10px;letter-spacing:1.4px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 body:not(.touch) #bordotop button:hover,body:not(.touch) #bordolapso:hover{border-color:var(--ion)}
@@ -867,10 +869,71 @@ body.touch #erbusca{font-size:16px}
 body.touch #erlista button{padding:11px 6px}
 body:not(.touch) #erlista button:hover{color:var(--ion)} #erlista i{font-size:11px;color:var(--dim)}
 @media (max-height:430px){ #ercaixa{bottom:auto;top:calc(8px + env(safe-area-inset-top, 0px));max-height:calc(100dvh - 20px);z-index:3} }
+/* r363 · a bolha de rádio (o mesmo molde das eras) */
+#radio{position:absolute;inset:0;z-index:9;pointer-events:none;display:none;font-family:var(--mono)}
+body.radio #radio{display:block}
+#rdtop{position:absolute;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top, 0px));display:flex;align-items:center;gap:8px}
+#rdnome{flex:1 1 auto;min-width:0;font-size:11px;letter-spacing:2.4px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 6px #000,0 0 2px #000}
+#rdnome i{font-style:normal;color:var(--amber)}
+#rdx{pointer-events:auto;flex:0 0 auto;height:28px;min-width:28px;border:1px solid var(--line2);background:rgba(6,12,24,.78);color:var(--ion);font-family:var(--mono);font-size:11px;cursor:pointer}
+body.touch #rdx{height:32px;min-width:32px}
+body:not(.touch) #rdx:hover{border-color:var(--ion)}
+#rdfrase{position:absolute;left:50%;top:calc(50px + env(safe-area-inset-top, 0px));transform:translateX(-50%);width:min(560px, calc(100vw - 28px));text-align:center;opacity:0;transition:opacity .6s;background:rgba(4,8,16,.62);padding:9px 14px 10px}
+#rdfrase.on{opacity:1}
+#rdfrase b{display:block;font-weight:400;font-size:10px;letter-spacing:2.6px;color:var(--amber);margin-bottom:4px}
+#rdfrase span{font-family:var(--body, inherit);font-size:13px;line-height:1.45;letter-spacing:.2px;color:var(--txt)}
+#rdbaixo{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 10px}
+#rdolha{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#rdolha button{background:rgba(6,12,24,.94)}
+#rdolha button.on{background:rgba(30,28,30,.95)}
+#rdbar{pointer-events:auto;width:min(680px, 100%);display:flex;flex-direction:column;gap:6px;font-size:10.5px;letter-spacing:2px;color:var(--amber);background:rgba(6,12,24,.95);border:1px solid var(--line);padding:8px 12px}
+#rdbar button{width:30px;height:26px;border:1px solid var(--line);background:rgba(6,12,24,.6);color:var(--ion);font-family:var(--mono);font-size:11px;cursor:pointer;flex:0 0 auto;line-height:1}
+body.touch #rdbar button{width:34px;height:30px}
+#rdbar .trow1{display:flex;align-items:center;gap:10px}
+#rdbar .tcol{display:flex;flex-direction:column;gap:3px;flex:1 1 auto}
+#rdbar .tbar{width:100%;height:7px;background:rgba(63,140,255,.18);position:relative;cursor:pointer;touch-action:none}
+#rdbar .tbar::before{content:'';position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+#rdbar .tbar>i{position:absolute;left:0;top:0;bottom:0;background:var(--amber);width:0}
+#rdbar .tbar b.tmk{position:absolute;top:50%;width:8px;height:8px;cursor:pointer;transform:translate(-50%,-50%) rotate(45deg);background:#0a1526;border:1px solid var(--amber);opacity:.85}
+#rdbar .tbar b.tmk.mflash{animation:marcopulsa 1.8s ease-out}
+#rdbar .tanos{display:flex;justify-content:space-between;font-size:8px;letter-spacing:1px;color:var(--dim2)}
+#rdbar .ttx{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.3em;width:100%;letter-spacing:1.4px}
+@media (max-width:700px){ #rdbar .ttx{white-space:normal;letter-spacing:1.2px;line-height:1.5} }
+@media (max-height:430px){ #rdfrase{top:calc(44px + env(safe-area-inset-top, 0px));padding:5px 12px 6px} #rdfrase span{font-size:12px;line-height:1.35} #rdbaixo{gap:5px;bottom:calc(6px + env(safe-area-inset-bottom, 0px))} #rdbar{padding:5px 12px;gap:3px} }
+@media (max-height:430px) and (min-width:701px){ #rdfrase{left:12px;transform:none;width:236px;text-align:left;top:calc(52px + env(safe-area-inset-top, 0px))} }   /* deitado, a frase vai para o lado e a bolha fica com a altura toda */
+body.radio #topbar,body.radio #topright,body.radio #navpod,body.radio #simclock,body.radio .chev,body.radio #zoomui,body.radio #panel,body.radio .corner,body.radio #tourbar,body.radio #solalerta,body.radio #solflare,body.radio #reguabar{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
+body.radio #hint{bottom:150px !important}
+body.photo #radio{opacity:0 !important;visibility:hidden}
+body.radio #labels,body.radio #hint,body.radio #reguabar,body.radio #trajclock,body.radio #tourbar{visibility:hidden;pointer-events:none}
+#rdtoque{position:absolute;inset:0;pointer-events:auto;touch-action:none;cursor:grab}
+@media (max-width:430px){ #rdolha{gap:4px} #rdolha button{padding-left:6px;padding-right:6px;letter-spacing:.7px} #rdmais{gap:4px} #rdmais button{padding-left:6px;padding-right:6px;letter-spacing:.2px} }
+#rdbar #rdtxt{letter-spacing:1.3px;white-space:normal;overflow:visible;text-overflow:clip;text-align:center;line-height:1.5}
+#rdolha{flex-wrap:nowrap;justify-content:flex-start;max-width:100%;overflow-x:auto;pointer-events:auto;scrollbar-width:none;padding:0 2px}
+#rdolha::-webkit-scrollbar{display:none}
+#rdolha button{flex:0 0 auto;white-space:nowrap}
+#rdolha button.voce,#rdnasci{color:#ffb3c8}
+#rdmais{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;pointer-events:auto}
+@media (min-width:760px){ #rdmais{position:fixed;top:calc(12px + env(safe-area-inset-top, 0px));right:54px;flex-wrap:nowrap} }   /* na tela larga os três botões sobem: sobra altura para a bolha */
+#rdmais button{background:rgba(6,12,24,.94)} #rdmais button.on{background:rgba(30,28,30,.95)}
+#rdbar .tbar b.tmk.hoje{background:var(--amber)}
+#rdnomes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#rdnomes .rdn{position:absolute;left:0;top:0;display:none;font-size:9px;letter-spacing:1.5px;color:#7f93b4;white-space:nowrap;text-shadow:0 0 4px #000,0 0 7px #000}
+#rdnomes .rdn.on{display:block} #rdnomes .rdn.ja{color:#e9c48a} #rdnomes .rdn.nova{color:#fff} #rdnomes .rdn.vem{color:#9cc4f0} #rdnomes .rdn.an{color:rgba(255,190,104,.62);font-size:8.5px} #rdnomes .rdn.an.se{color:var(--amber);font-size:10px} #rdnomes .rdn.se{color:var(--amber)} #rdnomes .rdn.terra{color:#a9d2ff;letter-spacing:2.5px} #rdnomes .rdn.ouve,#rdnomes .rdn.feixe{color:#7ad8e8}
+#rdcaixa{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);width:min(340px, calc(100vw - 28px));max-height:min(330px, calc(100dvh - 220px));display:none;flex-direction:column;gap:8px;pointer-events:auto;background:#07101f;border:1px solid var(--line2);padding:12px}
+#rdcaixa.on{display:flex}
+#rdcaixa .rdtit{display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:2.2px;color:var(--amber)}
+#rdcaixa #rdcx{width:28px;height:26px;border:1px solid var(--line);background:none;color:var(--ion);font-family:var(--mono);font-size:11px;cursor:pointer}
+body.touch #rdcaixa #rdcx{width:32px;height:30px}
+#rdcampos{display:flex;gap:8px} #rdcampos label{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:9px;letter-spacing:1.6px;color:var(--dim)}
+#rdcampos input{width:100%;box-sizing:border-box;background:rgba(6,12,24,.8);border:1px solid var(--line);color:var(--txt);font-family:var(--mono);font-size:13px;padding:8px 9px;outline:none;min-width:0} body.touch #rdcampos input{font-size:16px}
+#rdcampos input:focus{border-color:var(--ion)}
+#rdcaixa p{margin:0;font-size:11px;line-height:1.5;color:var(--dim)} #rderro{min-height:1.2em;font-size:11px;color:#ff9a8a}
+#rdver{min-height:34px;border:1px solid var(--amber);background:rgba(255,180,84,.08);color:var(--amber);font-family:var(--mono);font-size:10.5px;letter-spacing:2px;cursor:pointer}
+@media (max-height:430px){ #rdcaixa{bottom:auto;top:calc(8px + env(safe-area-inset-top, 0px));max-height:calc(100dvh - 20px);overflow-y:auto;z-index:3} }
 #velera{display:block;width:100%;margin-top:7px;padding:8px 6px;border:1px solid var(--line);background:rgba(6,12,24,.5);color:var(--dim);font-family:var(--mono);font-size:8.5px;letter-spacing:1.2px;cursor:pointer}
 body:not(.touch) #velera:hover{color:var(--ion);border-color:var(--ion)}
 body.touch #velera{min-height:32px}
-body.vidasol #mtoast{bottom:auto;top:calc(5px + env(safe-area-inset-top, 0px))}
+body.vidasol #mtoast, body.radio #mtoast{bottom:auto;top:calc(5px + env(safe-area-inset-top, 0px))}
 #velvida{display:block;width:100%;margin-top:7px;padding:8px 6px;border:1px solid var(--line);background:rgba(6,12,24,.5);color:var(--dim);font-family:var(--mono);font-size:8.5px;letter-spacing:1.2px;cursor:pointer}
 body:not(.touch) #velvida:hover{color:var(--ion);border-color:var(--ion)}
 body.touch #velvida{min-height:32px}
@@ -922,6 +985,7 @@ body.touch #misslist .gbt button{height:30px}
   #trajclock{width:94vw}
   #trajclock .ttx{width:100%}
 }
+@media (max-width:379px){ #trajclock{padding:7px 8px} #trajclock .trow1{gap:4px} #trajclock .tcol{min-width:0} #trajclock .tanos{font-size:7.5px;letter-spacing:0;gap:4px} }   /* r363 · seis botões na barra: a 320 px o ✕ saía da tela */
 body.photo #filtpop,body.photo #trajclock,body.photo #simclock,body.photo #cfgpop,body.photo #datepop,body.photo #tourpop,body.photo #velpop{opacity:0 !important;visibility:hidden}
 /* telemetria de debug: escondida por padrão, sai com Shift+D (ver CLAUDE.md) */
 #diagchip{display:none;position:absolute;right:8px;bottom:6px;z-index:14;font-family:var(--mono);font-size:9px;
@@ -1458,6 +1522,8 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
   #tourbar{left:12px;right:12px;width:auto;top:56px;transform:none}
   #tourbar .tnarra{font-size:11.5px}
 }
+@media (max-width:389px){ #tourbar{padding-left:10px;padding-right:10px} #tourbar .trow{gap:6px} #tourbar .tct{display:none} #tourrota{max-width:30%}   /* r363 · a 360 px, a largura de muito Android, o ✕ saía da tela */
+}
 #hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:11;
   font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--ion);
   border:1px solid var(--line);background:rgba(6,12,24,.7);padding:9px 16px;opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
@@ -1888,6 +1954,20 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
     </div>
     <div id="ercaixa"><div class="ertit"><span>ESCOLHER A CIDADE</span><button id="ercx" title="Fechar">✕</button></div><input id="erbusca" type="text" placeholder="nome da cidade" autocomplete="off" spellcheck="false"><div id="erlista"></div></div>
   </div>
+  <div id="radio">
+    <div id="rdnomes"></div><div id="rdtoque"></div>
+    <div id="rdtop"><span id="rdnome"><i>◌</i> <span>A BOLHA DE RÁDIO</span></span><button id="rdx" title="Fechar">✕</button></div>
+    <div id="rdfrase"></div>
+    <div id="rdbaixo">
+      <div id="rdmais"><button class="bolha" id="rdnasci">O DIA EM QUE VOCÊ NASCEU</button><button class="bolha" id="rdresp" title="Uma resposta gasta o mesmo tempo para voltar">A RESPOSTA</button><button class="bolha" id="rdouve" title="Com antenas como as nossas">ATÉ ONDE SE OUVE</button></div>
+      <div id="rdolha"></div>
+      <div id="rdbar">
+        <div class="trow1"><button id="rdplay" title="Pausar e continuar"></button><div class="tcol"><div class="tbar" id="rdtrilho"><i id="rdfill"></i></div><div class="tanos"><span>1900</span><span>2200</span></div></div><button id="rdvel" title="Velocidade">1×</button></div>
+        <div class="ttx" id="rdtxt"></div>
+      </div>
+    </div>
+    <div id="rdcaixa"><div class="rdtit"><span>O DIA EM QUE VOCÊ NASCEU</span><button id="rdcx" title="Fechar">✕</button></div><div id="rdcampos"><label><span>DIA</span><input id="rdd" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="21"></label><label><span>MÊS</span><input id="rdm" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="7"></label><label><span>ANO</span><input id="rda" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1985"></label></div><p>A data fica só nesta tela: não é guardada e não vai no link.</p><div id="rderro"></div><button id="rdver">VER A MINHA BOLHA</button></div>
+  </div>
   <div id="trajclock">
     <div class="trow1">
       <button id="trajplay" title="Pausar e continuar" data-ico="pausa"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
@@ -1931,6 +2011,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <p><b>◫ Comparar:</b> toque no botão do card, abra outro corpo e toque de novo: os dois lado a lado em escala real. <b>◉ Bancada:</b> até doze mundos girando juntos em escala, com grupos prontos, busca para acrescentar qualquer corpo, e ⧉ para copiar o link da sua bancada.</p>
       <p><b>▤ Registro de bordo:</b> a lista completa do catálogo, o que você já visitou, sua patente e as <b>⬡ conquistas</b>: cada uma vale 2 corpos na carreira. Busca e filtros por habitáveis, planetas, luas, estrelas, regiões e onde já chegamos. Em <b>◉ MISSÕES</b> estão todas as viagens, as estações e as fotos famosas, com a linha do tempo e a vista de bordo de cada uma.</p>
       <p><b>Relógio do sistema:</b> a data real corre no canto inferior esquerdo, com pause, a velocidade no » (do tempo real a 1 s = 1 mês) e o disquinho com a fase da Lua. O <b>◈</b> vai a qualquer data ou a um <b>evento do céu</b>: eclipses (o <b>MAPA</b> de cada um mostra a faixa da sombra na Terra, onde é total e onde é parcial, e a hora no lugar que você tocar; de lá dá para ver a sombra atravessar o globo ou abrir o planetário daquele lugar), trânsitos de Mercúrio e de Vênus (com <b>MAPA</b> também, e a luneta no Sol), oposições, conjunções (escolher uma abre o planetário na melhor hora do seu lugar), estações, chuvas de meteoros, os lançamentos e os fenômenos das luas de Júpiter, com as sombras duplas até 2032 (escolher um leva a câmera até lá). Tudo no mapa segue o relógio, das órbitas ao planetário.</p>
+      <p><b>◌ A bolha de rádio</b> (na ficha da Terra e na busca): tudo o que transmitimos vai embora na velocidade da luz, e cada transmissão famosa é uma esfera que cresce um ano-luz por ano. Escolha uma embaixo, aperte o play ou arraste a barra até o ano 2200: as estrelas que ela já alcançou acendem, e as maiores têm planeta. Toque numa estrela para saber o que está chegando lá. <b>O DIA EM QUE VOCÊ NASCEU</b> faz a sua bolha, sem guardar a data; <b>A RESPOSTA</b> mostra até onde um alô já teria tido tempo de voltar; e <b>ATÉ ONDE SE OUVE</b>, a distância em que antenas como as nossas ainda captariam os celulares e a antena que fala com as sondas.</p>
       <p><b>↻ A vida do Sol</b> (na ficha do Sol, na velocidade do relógio e na busca): do nascimento, 4,6 bilhões de anos atrás, à anã branca, na escala de verdade. O Sol esquenta, vira gigante vermelho, engole Mercúrio, Vênus e provavelmente a Terra, perde metade da massa e termina do tamanho de um planeta; as órbitas se abrem, e a <b>zona habitável</b>, em verde, passa por Marte e chega às luas de Júpiter. A barra não é regular: os últimos milhões de anos ocupam o meio dela, porque é ali que tudo acontece. <b>DE PERTO</b>, <b>ATÉ NETUNO</b> e <b>O SOL</b> mudam a vista, e <b>DA TERRA</b> mostra o Sol no nosso céu, no tamanho certo para cada época.</p>
       <p><b>↻ A Terra através das eras</b> (na ficha da Terra, no » do relógio e na busca): o globo de 750 milhões de anos atrás a 250 à frente. Aperte o play ou arraste a barra; os losangos param nas datas que importam. <b>SEGUIR A CIDADE</b> mantém o lugar escolhido no meio, e a linha âmbar é o caminho que ele fez; <b>⌕</b> troca a cidade. Toque num pedaço de terra para saber que lugar é aquele hoje. Os continentes dos últimos 540 milhões de anos vêm de mapas publicados; antes disso, e no futuro, são as placas levadas para onde o modelo manda.</p>
       <p><b>↻ Os milênios</b> (no planetário da Terra): o céu do seu lugar de 98.000 a.C. ao ano 102.000. O eixo da Terra roda como um pião, uma volta em 26 mil anos, e a <b>estrela polar</b> troca: a linha âmbar é o caminho do polo entre as estrelas, com as datas. E cada estrela anda para o lado dela: escolha <b>ÓRION</b>, o <b>CRUZEIRO</b> ou a <b>URSA MAIOR</b> e veja a figura se desmanchar, com a de hoje desenhada por cima. Os losangos da barra são os marcos: tocar num deles leva ao ano e ao que olhar. Não há Sol, Lua nem planetas aqui, porque as contas deles não valem tão longe.</p>
@@ -7638,12 +7719,12 @@ const CEU_FICHA = {
     facts:['É a MENOR constelação do céu inteiro, e mesmo assim a mais famosa do hemisfério sul.','Ela não marca o sul: o polo sul celeste fica a 4,5 vezes o eixo maior dela, num pedaço vazio de céu.','Ao lado dela existe a Bolsa de Carvão, uma nuvem de poeira tão densa que aparece como um buraco negro no céu.'],
     fict:'Está na bandeira do Brasil, na de Austrália, Nova Zelândia, Samoa e Papua-Nova Guiné.'},
   ursamaior:{desig:'CONSTELAÇÃO · URSA MAJOR', kind:'A pança que aponta o norte',
-    quick:[['ESTRELAS DO CARRO','7'],['ÁREA','1.280 graus quadrados, a 3ª maior'],['O PAR','Mizar e Alcor, teste de vista'],['APONTA','Polaris, a estrela do norte'],['NO BRASIL','baixa no norte, no outono'],['IDADE','a maioria nasceu do mesmo berco']],
+    quick:[['ESTRELAS DO CARRO','7'],['ÁREA','1.280 graus quadrados, a 3ª maior'],['O PAR','Mizar e Alcor, teste de vista'],['APONTA','Polaris, a estrela do norte'],['NO BRASIL','baixa no norte, no outono'],['IDADE','a maioria nasceu do mesmo berço']],
     sections:[
       {t:'COMO ACHAR', rows:[['O carro','Quatro estrelas fazem a caixa e três fazem o cabo'],['O norte','Prolongue a parede da caixa cinco vezes e chega em Polaris'],['No Brasil','Só aparece perto do horizonte norte, e não em todo o país']]},
       {t:'AS DIVISÕES', rows:[['A caixa','Dubhe, Merak, Phecda e Megrez'],['O cabo','Alioth, Mizar e Alkaid'],['O truque','Mizar tem Alcor coladinha: quem enxerga as duas tinha vista de arqueiro']]},
       {t:'A FAMÍLIA', rows:[['O grupo','Cinco das sete nasceram juntas e viajam juntas pelo espaço'],['As de fora','Dubhe e Alkaid vão por outro caminho'],['Daqui 50 mil anos','O carro estará amassado: o desenho se desfaz']]}],
-    facts:['Cinco das sete estrelas do carro nasceram no mesmo berco e viajam juntas pelo espaço.','Daqui a 50 mil anos o desenho estará desfeito, porque cada estrela anda para um lado.','Mizar e Alcor coladas eram o teste de vista dos arqueiros árabes.'],
+    facts:['Cinco das sete estrelas do carro nasceram no mesmo berço e viajam juntas pelo espaço.','Daqui a 50 mil anos o desenho estará desfeito, porque cada estrela anda para um lado.','Mizar e Alcor coladas eram o teste de vista dos arqueiros árabes.'],
     fict:'Nos Estados Unidos ela é a Big Dipper, a concha grande, e guiava quem fugia da escravidão rumo ao norte.'},
   cassiopeia:{desig:'CONSTELAÇÃO · A RAINHA', kind:'O W que nunca se põe no norte',
     quick:[['FORMATO','um W ou M, conforme a hora'],['ESTRELAS','5 principais'],['NA VIA LÁCTEA','sim, campo riquíssimo'],['A SUPERNOVA','Tycho, 1572'],['NO BRASIL','muito baixa, só no norte'],['OPOSTA','à Ursa Maior, com Polaris no meio']],
@@ -7830,14 +7911,14 @@ const CEU_LY = {
   deneb:1550, mimosa:280, regulus:79, adhara:430, castorceu:51, gacrux:88,
   shaula:570, bellatrix:250, elnath:134, miapla:113, alnilam:2000, alnitak:1260,
   alioth:81, dubhe:123, mirfak:510, wezen:1600, kausaus:143, alkaid:104,
-  sargas:270, menkal:250, atria:391, alhena:109, peacock:179, polaris:433,
-  saiph:650, mintaka:1200, meissa:1100, merak:79, phecda:84, megrez:58,
+  sargas:300, menkal:81, atria:391, alhena:109, peacock:179, polaris:433,
+  saiph:650, mintaka:1200, meissa:1100, merak:79, phecda:84, megrez:80.5,
   mizar:83, imai:345, schedar:228, caph:54, navi:550, ruchbah:99, segin:410,
   acrab:400, dschubba:400, pisco:590, alniyat:470, tausco:470, larawag:65,
-  musco:65, zetasco:1900, etasco:72, iotasco:1900, kappasco:480, lesath:570,
+  musco:500, zetasco:132, etasco:72, iotasco:1900, kappasco:480, lesath:570,
   gtau:154, dtau:153, ain:155, th2tau:150, zetau:440,
   wasat:60, mebsuta:900, tejat:230, propus:380, alzirr:57,
-  c42ori:900, th1ori:1350, iotaori:1300, pi2ori:194, pi3ori:26.3, pi4ori:1300,
+  c42ori:900, th1ori:1350, iotaori:1300, pi2ori:224, pi3ori:26.3, pi4ori:1300,
   pi5ori:1300, muori:152, nuori:520, chi1ori:28,
   denebola:36, algieba:130, zosma:58, chort:165, algenubi:250, adhafera:260,
   rasalas:124, etaleo:1270,
@@ -7854,8 +7935,8 @@ const CEU_LY = {
   izar:210, seginus:87, nekkar:225, muphrid:37, deltaboo:122,
   kochab:131, pherkad:487, yildun:183, epsumi:300, zetaumi:380, etaumi:97,
   gomeisa:160,
-  unukalhai:74, deltaser:210, betaser:155, epsser:70, muser:156,
-  etaser:61, xiser:105, nuser:200, thetaser:132,
+  unukalhai:74, deltaser:228, betaser:155, epsser:70, muser:170,
+  etaser:61, xiser:105, nuser:200, thetaser:155,
   rasalhague:48.6, cebalrai:81.8, yedprior:171, yedpost:106, zetaoph:366,
   sabik:88, kappaoph:91.5, lambdaoph:166,
   epseri:10.5, tauceti:11.9, epsind:11.9, '61cyg':11.4, lacaille:12.83, barnardceu:5.96};
@@ -8092,7 +8173,7 @@ function fichaVizinha(id){
     if(d6 < ly) rows.push([t('O olho nu'), t('Só apareceria no céu a menos de ') + dec(d6 < 10 ? d6.toFixed(1) : String(Math.round(d6))) + t(' anos-luz')]); }
   else rows.push([t('A luz'), t('Quase não emite luz visível: foi achada no infravermelho')]);
   const sis = VIZ_SIS[id];
-  const f = {name:t(v[1]), desig:t(T[0]) + (v[8] ? ' · ' + v[8] : ''), kind:t(T[1]), hab:null, _sis:sis, quick:q, sections:[{t:'O QUE A LUZ CONTA', rows}], facts:[t(VIZ_FATO[v[7]] || VIZ_FATO.M)], fict:null};
+  const f = {name:t(v[1]), desig:t(T[0]) + (v[8] ? ' · ' + v[8] : ''), kind:t(T[1]), hab:null, _sis:sis, quick:q, sections:[{t:'O QUE A LUZ CONTA', rows}], facts:[t(VIZ_FATO[v[7]] || VIZ_FATO.M), rdFato(ly)].filter(Boolean), fict:null};   /* r363 */
   if(v[9] && !sis) f.acoes = [{txt:t('▸ ABRIR O SISTEMA NO CENSO DOS EXOPLANETAS'), fn:()=>vizCenso(id)}];
   return f;
 }
@@ -12912,7 +12993,8 @@ function solManchasMonta(mesh, R, frente){
          sempre do mesmo tamanho na tela, com o Sol já do tamanho de um grão (o que ele viu: 'não somem no zoom out e
          não se adequam ao tamanho'). fixo: o laço não mexe neste alvo; ele encolhe com o Sol */
       const rk = Math.max(rp*1.6, R*0.09);
-      const mk = new THREE.Mesh(new THREE.CircleGeometry(rk, 16), matK); mk.position.copy(dir).multiplyScalar(R*1.005); mk.quaternion.copy(q); mk.userData = {regiao:r.n, act:'regiao', id:r.n, r:rk, fixo:true};
+      const mk = new THREE.Mesh(new THREE.SphereGeometry(rk, 12, 10), matK);   /* r363 · esfera, e não disco: perto da borda do Sol o disco fica de perfil e o toque passava direto */
+      mk.position.copy(dir).multiplyScalar(R*1.005); mk.quaternion.copy(q); mk.userData = {regiao:r.n, act:'regiao', id:r.n, r:rk, fixo:true};
       if(Array.isArray(ACT.pickables)) ACT.pickables.push(mk);   /* r322 · a ficha ao toque */
       g.add(mk);
       const mu = new THREE.Mesh(new THREE.CircleGeometry(ru, 20), matU); mu.position.copy(dir).multiplyScalar(R*1.004); mu.quaternion.copy(q); mu.renderOrder = 6; mu.userData.regiao = r.n;
@@ -13307,7 +13389,7 @@ function fichaExo(i){
   return {name:s[0], desig:t('ESTRELA COM PLANETAS · NASA EXOPLANET ARCHIVE'), kind:(s[4] === 1 ? t('1 planeta confirmado') : s[4] + ' ' + t('planetas confirmados')) + (s[6] ? ' · ' + s[6] : ''), hab:null, _exo:i,
     quick:[[t('DISTÂNCIA'), s[3] < 100 ? s[3].toFixed(1) + ' al' : Math.round(s[3]) + ' al'],[t('PLANETAS'), String(s[4])],[t('TIPO ESPECTRAL'), s[6] || '?'],[t('TEMPERATURA'), s[7] ? s[7] + ' K' : '?'],[t('PRIMEIRA DESCOBERTA'), ano0 ? String(ano0) : '?'],[t('MUNDO TEMPERADO'), s[5] ? t('sim, pelo raio e pela temperatura') : t('não')],[t('MÉTODO'), mets]],
     sections:[{t:t('OS PLANETAS'), rows}],
-    facts:[t('Raio em Terras, período em dias e temperatura de equilíbrio em kelvin: a temperatura é a de um corpo sem atmosfera, então a de verdade pode ser bem maior.'), t('Todo número aqui é o do NASA Exoplanet Archive, a tabela oficial dos planetas confirmados, que muda toda semana.')],
+    facts:[t('Raio em Terras, período em dias e temperatura de equilíbrio em kelvin: a temperatura é a de um corpo sem atmosfera, então a de verdade pode ser bem maior.'), t('Todo número aqui é o do NASA Exoplanet Archive, a tabela oficial dos planetas confirmados, que muda toda semana.'), rdFato(s[3])].filter(Boolean),   /* r363 */
     fict:sysId ? t('Esta estrela tem um sistema navegável no atlas: use o ENTRAR.') : t('ENTRAR monta o sistema desta estrela na hora: a estrela pelo tipo, os planetas pelo raio, período e temperatura do censo.'),
     _nav:sysId || null};
 }
@@ -18572,7 +18654,7 @@ function bordoModulo(on){
   D.modulo = on; D.chave = null; D.yaw = D.pitch = 0; D.preso = null; for(const c of D.corpos) c.ms = null;
   const m = TRAJ && TRAJ.luaViz && TRAJ.luaViz.material; if(m){ m.polygonOffset = on; m.polygonOffsetFactor = on ? 2 : 0; m.polygonOffsetUnits = on ? 4 : 0; }
   if(typeof ladrTiraPatches === 'function' && LADR.corpo === 'lua') ladrTiraPatches();
-  if(D.on){ D.janela = bordoJanela(); cabineDesenha(); const n = document.getElementById('bordonome'); if(n) n.innerHTML = '<i>' + t('A BORDO') + '</i> · ' + esc(bordoNome()); bordoBotoes(); }
+  if(D.on){ D.janela = bordoJanela(); cabineDesenha(); const n = document.getElementById('bordonome'); if(n) n.innerHTML = '<i>' + t('A BORDO') + ' · </i>' + esc(bordoNome()); bordoBotoes(); }
 }
 /* ---------- r359 · A ÁGUIA VISTA DA CÁPSULA ----------
    Nos quinze minutos antes da acoplagem a parte de cima do módulo aparece na janela. Ela é desenhada depois do mapa, numa cena própria em
@@ -20525,6 +20607,7 @@ function swapScene(built, continuo){
      iguais da cena nova são reaproveitados do cache do three e só o que é novo de verdade vai compilar no fundo */
   if(RGT.on) rgFecha(true);   /* r356 */
   if(ERA.on) erFecha(true);   /* r360 */
+  if(RAD.on) rdFecha(true);   /* r363 */
   if(VSOL.on) vsFecha(true);   /* r358 */
   const velha = ACT; ACT = built;
   prepCaptura(true);
@@ -20627,6 +20710,7 @@ function anlCaminho(){
   const hp = document.getElementById('habpop'); if(hp && hp.classList.contains('on')) return '/bancada';
   if(typeof RGT !== 'undefined' && RGT.on) return '/relogio/' + RG_FUT[RGT.fut].id;   /* r356 */
   if(typeof ERA !== 'undefined' && ERA.on) return '/eras';   /* r360 */
+  if(typeof RAD !== 'undefined' && RAD.on) return '/radio';   /* r363 */
   if(typeof VSOL !== 'undefined' && VSOL.on) return '/vida-do-sol';   /* r358 */
   if(typeof DENTRO !== 'undefined' && DENTRO.on) return DENTRO.foto ? '/foto/' + DENTRO.foto.id : DENTRO.mom ? '/momento/' + DENTRO.mom.id : '/abordo/' + (DENTRO.id || 'satelite');   /* r353 */
   if(typeof ST === 'undefined' || !ST) return '/';
@@ -21593,6 +21677,7 @@ function syncHash(){
   if(ST.level === 'system' && ST.sys === 'sol') h = profHash(ST.mapCard) || h;   /* r351 · #galaxia=m87, #aglomerado=ngc6205 */
   if(RGT.on) h = '#relogio=' + Math.round(RGT.ano) + '~' + RG_FUT[RGT.fut].id;   /* r356 */
   if(ERA.on) h = erHash();   /* r360 */
+  if(RAD.on) h = rdHash();   /* r363 */
   if(VSOL.on) h = vsHash();   /* r358 */
   if(ESCR.on) h += '&escala=real';   /* o link leva junto o modo de escala */
   try{ history.replaceState(null, '', h); }catch(e){}
@@ -22943,7 +23028,7 @@ const CONQ_DESC = {visita:'Selecione um corpo e entre nele.', sondas:'No filtro 
   sondatempo:'Abra a ≋ LINHA DO TEMPO de uma sonda (Voyager, Cassini, Parker...).',
   chuva:'No relógio · ◈ · EVENTOS, chip CHUVAS DE METEOROS: escolha uma no mapa do Sol.',
   planetariofora:'No card de Marte ou da Lua, abra ◎ O CÉU VISTO DE lá.',
-  ceudasluas:'Abra o céu de cinco luas, pelo botão ◎ O CÉU VISTO DE na ficha de cada uma.', sgra:'No mapa 1:1, aproxime o zoom na Via Láctea até ver a sombra do buraco negro.', pangeia:'Na ficha da Terra, abra A TERRA ATRAVÉS DAS ERAS e passe pela Pangeia.', abordo:'Entre numa nave, numa estação ou numa sonda pelo botão A BORDO.', fotosfamosas:'No registro de bordo, em ◉ MISSÕES, abra as cinco fotos famosas.', anogalactico:'Na ficha da Via Láctea, abra O RELÓGIO DA GALÁXIA e espere o Sol dar uma volta.', milenios:'No planetário da Terra, abra os MILÊNIOS.', vidasol:'Na ficha do Sol, abra A VIDA DO SOL e vá até o fim da barra.'};
+  bolharadio:'Na ficha da Terra, abra A BOLHA DE RÁDIO e toque numa estrela que ela já alcançou.', ceudasluas:'Abra o céu de cinco luas, pelo botão ◎ O CÉU VISTO DE na ficha de cada uma.', sgra:'No mapa 1:1, aproxime o zoom na Via Láctea até ver a sombra do buraco negro.', pangeia:'Na ficha da Terra, abra A TERRA ATRAVÉS DAS ERAS e passe pela Pangeia.', abordo:'Entre numa nave, numa estação ou numa sonda pelo botão A BORDO.', fotosfamosas:'No registro de bordo, em ◉ MISSÕES, abra as cinco fotos famosas.', anogalactico:'Na ficha da Via Láctea, abra O RELÓGIO DA GALÁXIA e espere o Sol dar uma volta.', milenios:'No planetário da Terra, abra os MILÊNIOS.', vidasol:'Na ficha do Sol, abra A VIDA DO SOL e vá até o fim da barra.'};
 const MISS_ROT = {visita:'CAD-01 · VISITAR UM CORPO', sondas:'CAD-02 · LIGAR A LINHA DAS SONDAS',
   busca:'CAD-03 · LOCALIZAR PELA BUSCA', cinco:'CAD-04 · VISITAR 5 CORPOS DO SISTEMA SOLAR',
   pause:'CAD-05 · PAUSAR E RETOMAR O RELÓGIO', galaxia:'CAD-06 · SUBIR ATÉ A GALÁXIA',
@@ -22967,7 +23052,7 @@ const MISS_ROT = {visita:'CAD-01 · VISITAR UM CORPO', sondas:'CAD-02 · LIGAR A
   lancamento:'VIV-04 · IR AO T-0 DE UM LANÇAMENTO', ladrilhos:'VIV-05 · CHEGAR AO CHÃO EM LADRILHOS',
   bancada6:'TIM-07 · SEIS MUNDOS NA BANCADA', cartao:'TIM-08 · COMPARTILHAR UM CARTÃO', vista:'TIM-09 · COPIAR O LINK DE UMA VISTA',
   sondatempo:'TIM-10 · A LINHA DO TEMPO DE UMA SONDA', chuva:'CEU-05 · CATALOGAR UMA CHUVA DE METEOROS',
-  planetariofora:'OBS-04 · O CÉU DE OUTRO MUNDO', abordo:'EXP-06 · A BORDO', sgra:'EXP-08 · A SOMBRA NO MEIO DA GALÁXIA', ceudasluas:'OBS-06 · DE LUA EM LUA', fotosfamosas:'EXP-07 · AS CINCO FOTOS', anogalactico:'TIM-11 · UM ANO DA GALÁXIA', milenios:'OBS-05 · O CÉU DE OUTRO TEMPO', pangeia:'TIM-13 · UMA VOLTA NA PANGEIA', vidasol:'TIM-12 · DO NASCIMENTO À ANÃ BRANCA'};   /* r353 */   /* r308 */
+  planetariofora:'OBS-04 · O CÉU DE OUTRO MUNDO', abordo:'EXP-06 · A BORDO', sgra:'EXP-08 · A SOMBRA NO MEIO DA GALÁXIA', ceudasluas:'OBS-06 · DE LUA EM LUA', bolharadio:'EXP-09 · O ALÔ DA TERRA', fotosfamosas:'EXP-07 · AS CINCO FOTOS', anogalactico:'TIM-11 · UM ANO DA GALÁXIA', milenios:'OBS-05 · O CÉU DE OUTRO TEMPO', pangeia:'TIM-13 · UMA VOLTA NA PANGEIA', vidasol:'TIM-12 · DO NASCIMENTO À ANÃ BRANCA'};   /* r353 */   /* r308 */
 function feito(k){
   if(FEITO.has(k)) return;
   FEITO.add(k);
@@ -23230,7 +23315,7 @@ function bordoNome(){ const D = DENTRO; if(D.modulo && TRAJ && TRAJ.geo) return 
 function bordoUI(on){
   const D = DENTRO;
   if(!on){ fotoFecha(); cabineLimpa(); bordoTamanho(); if(TRAJ && TRAJ.fase !== 'volta' && TRAJ.id){ try{ history.replaceState(null, '', '#corpo=' + TRAJ.id + (ESCR.on ? '&escala=real' : '') + '&traj=1'); }catch(e){} } else syncHash(); return; }
-  $('#bordonome').innerHTML = '<i>' + t('A BORDO') + '</i> · ' + esc(bordoNome());
+  $('#bordonome').innerHTML = '<i>' + t('A BORDO') + ' · </i>' + esc(bordoNome());
   $('#bordosat').classList.toggle('on', D.fonte === 'sat'); bordoPeleSync();
   $('#bordocap')._h = null; $('#bordoolha')._h = null; $('#bordosatx')._h = null; $('#bordosatx').textContent = '';
   D.preso = null; D.janela = bordoJanela(); D.lista = bordoLista();
@@ -24453,6 +24538,7 @@ function buildFindIdx(){
   for(const g of CEU_PERTO) FINDIDX.push({name:g.name, sub:t(g.tipo === 'resto' ? 'RESTO DE SUPERNOVA' : 'AGLOMERADO ABERTO') + ' · ' + profLy(g.ly).toUpperCase(), k:norm(g.name + ' ' + g.id + (g.tipo === 'resto' ? ' supernova' : ' aglomerado aberto')), go:()=>profAbre(g.id)});   /* r352 */
   for(const [n, o] of [['O CÉU DOS MILÊNIOS', {}], ['A ESTRELA POLAR ATRAVÉS DO TEMPO', {ano:-3600, alvo:'polo', sul:false}], ['A URSA MAIOR DAQUI A 100 MIL ANOS', {ano:60000, alvo:'ursamaior'}]]) FINDIDX.push({name:t(n), sub:t('PLANETÁRIO · 200 MIL ANOS DE CÉU'), k:norm(n + ' ' + t(n) + ' milenios precessao polaris vega thuban movimento estrelas futuro passado constelacoes'), go:()=>milAbre(o)});   /* r357 */
   for(const k in CEUL){ const gN = ALLBODIES[CEUL[k].g].name, lN = ALLBODIES[k].name, nC = t('{p} VISTO DE {l}').replace('{p}', t(gN)).replace('{l}', t(lN)); FINDIDX.push({name:nC, sub:t('O CÉU DAS LUAS'), k:norm(nC + ' ' + gN + ' visto de ' + lN + ' ceu das luas planetario'), go:()=>ceulAbre(k, false)}); }   /* r362 */
+  for(const [n, o] of [['A BOLHA DE RÁDIO', {}], ['A MENSAGEM DE ARECIBO', {ev:'arecibo'}], ['O DIA EM QUE VOCÊ NASCEU', {ev:'voce'}]]) FINDIDX.push({name:t(n), sub:t('ATÉ ONDE CHEGOU O QUE TRANSMITIMOS'), k:norm(n + ' ' + t(n) + ' transmissão sinal sinais tv alienígenas extraterrestres bolha radio bubble signal broadcast aliens'), go:()=>rdAbre(o)});   /* r363 */
   for(const [n, o] of [['A TERRA ATRAVÉS DAS ERAS', {}], ['PANGEIA', {a:250, para:true}], ['GONDWANA', {a:450, para:true}], ['A PRÓXIMA PANGEIA', {a:-250, para:true}]]) FINDIDX.push({name:t(n), sub:t('A TERRA EM MILHÕES DE ANOS'), k:norm(n + ' ' + t(n) + ' continentes placas deriva eras continents plates drift'), go:()=>erAbre(o)});   /* r360 */
   for(const [n, o] of [['A VIDA DO SOL', {}], ['O SOL GIGANTE VERMELHO', {t:7583.5}], ['O FIM DA TERRA', {t:7584.6}], ['O SOL ANÃ BRANCA', {t:7800, cam:'sol'}]]) FINDIDX.push({name:t(n), sub:t('DAQUI A BILHÕES DE ANOS'), k:norm(n + ' ' + t(n) + ' futuro morte do sol gigante vermelha engole mercurio venus nebulosa planetaria zona habitavel'), go:()=>vsAbre(o)});   /* r358 */
   for(const [n, a] of [['O RELÓGIO DA GALÁXIA', 0], ['LACTÔMEDA', 7000], ['A COLISÃO COM ANDRÔMEDA', 3300]]) FINDIDX.push({name:t(n), sub:t('DAQUI A MILHÕES DE ANOS'), k:norm(n + ' ' + t(n) + ' futuro fusao relogio galaxia tempo'), go:()=>rgAbre({ano:a})});   /* r356 */
@@ -25209,7 +25295,7 @@ function rgFuturo(f){ const R = RGT; if(f === R.fut) return; R.fut = f; const a 
 function rgEndereco(){ if(!RGT.on) return; clearTimeout(rgEndereco._t); rgEndereco._t = setTimeout(()=>{ if(RGT.on) syncHash(); }, 400); }
 /* ---------- abrir e fechar ---------- */
 function rgAbre(o){
-  o = o || {}; const R = RGT; if(typeof missClose === 'function') missClose(); if(TOUR.on) tourStop(true); if(DENTRO.on) dentroLiga(false); if(TRAJ) trajLimpar(); if(LOCAL.on) localFecha();
+  o = o || {}; if(RAD.on) rdFecha(true); const R = RGT; if(typeof missClose === 'function') missClose(); if(TOUR.on) tourStop(true); if(DENTRO.on) dentroLiga(false); if(TRAJ) trajLimpar(); if(LOCAL.on) localFecha();
   if(R.on){ if(o.fut !== undefined) rgFuturo(o.fut); if(o.ano !== undefined) rgVai(o.ano, o.para); return; }
   const f = $('#fader'); $('#fadertxt').textContent = t('O RELÓGIO DA GALÁXIA'); f.classList.remove('quick'); f.classList.add('on'); const tira = ()=>f.classList.remove('on', 'quick'), seg = setTimeout(tira, 9000);
   setTimeout(()=>noMapa11(()=>{ quandoCena(()=>ACT && ACT.escrSol && ACT.gal3 && ACT.gal3.via && ACT.galCentro && ACT.prof && ACT.prof.glob, ()=>{
@@ -25380,7 +25466,7 @@ function erLista(q){ const k = norm(q || ''), L = LOCAL_CIDADES.filter(c=>!/^Pol
 function erCaixa(on){ $('#ercaixa').classList.toggle('on', on); if(on){ $('#erbusca').value = ''; erLista(''); } }
 /* ---------- abrir e fechar ---------- */
 function erAbre(o){
-  o = o || {}; const S = ERA; if(typeof missClose === 'function') missClose(); if(TOUR.on) tourStop(true); if(DENTRO.on) dentroLiga(false); if(TRAJ) trajLimpar(); if(LOCAL.on) localFecha(); if(RGT.on) rgFecha(true); if(VSOL.on) vsFecha(true);
+  o = o || {}; if(RAD.on) rdFecha(true); const S = ERA; if(typeof missClose === 'function') missClose(); if(TOUR.on) tourStop(true); if(DENTRO.on) dentroLiga(false); if(TRAJ) trajLimpar(); if(LOCAL.on) localFecha(); if(RGT.on) rgFecha(true); if(VSOL.on) vsFecha(true);
   const poe = ()=>{ if(o.a !== undefined) erVai(erP(o.a), !!o.para); }; if(S.on){ poe(); return; } if(S.abrindo) return; S.abrindo = true;
   const f = $('#fader'); $('#fadertxt').textContent = t('A TERRA ATRAVÉS DAS ERAS'); f.classList.remove('quick'); f.classList.add('on'); const tira = ()=>{ S.abrindo = false; setTimeout(()=>f.classList.remove('on', 'quick'), 240); };
   Promise.all([erBaixa(), new Promise(ok=>setTimeout(ok, 300))]).then(()=>{ if(!S.cena) erMonta(); const g = String(store.get('carto:local', '')).split(',').map(Number), c = S.lugar ? [S.lugar.la, S.lugar.lo] : (g.length === 2 && g.every(isFinite)) ? g : LOCAL_MUNDOS.terra.sitio; S.on = true; S.volta = SIMT.pausado; SIMT.pausado = true; S.p = 0; S.pausado = false; S.vel = 1; S.zf = 1; S.segue = true; S.pego = false; S.chega = 2; S.tx = ''; S.ponts.clear(); document.body.classList.add('eras'); erLugar(c[0], c[1], S.lugar ? S.lugar.nome : erNomeDe(c[0], c[1])); erMarcas(); poe(); erBarra(); hideHint(); syncHash(); anlEvento('relogio', {acao:'eras'}); tira(); }).catch(e=>{ try{ console.warn('eras: ' + (e && e.message)); }catch(_){} erFecha(true); tira(); showHint('OS MAPAS DAS ERAS NÃO CHEGARAM. TENTE DE NOVO'); });
@@ -25391,6 +25477,159 @@ function erPlay(){ const S = ERA; S.pausado = !S.pausado; if(!S.pausado && S.p >
 function erZoom(f){ const S = ERA; S.zf = Math.max(0.28, Math.min(1.6, S.zf*f)); }
 function erAbreLink(v){ const x = parseFloat(v); erAbre({a:isFinite(x) ? x : 750, para:isFinite(x)}); }
 const erHash = ()=>'#eras=' + Math.round(erT(ERA.p));
+
+/* ===================== r363 · A BOLHA DE RÁDIO =====================
+   O que a Terra transmite sai em todas as direções à velocidade da luz: uma esfera que cresce um ano-luz por ano, para sempre. Aqui cada
+   transmissão famosa é uma bolha, no tamanho da data da barra, com as estrelas do mapa no lugar de verdade: as que já foram alcançadas acendem.
+   O que entra na conta: as estrelas a olho nu (Yale, distância do Hipparcos), as anãs vizinhas e as que têm planeta conhecido, até 265 anos-luz.
+   O número de estrelas de verdade dentro da bolha sai da contagem do Gaia (331.312 objetos até 100 parsecs, Smart et al. 2021), pelo volume.
+   HONESTO: alcançar não é ouvir. Com antenas como as nossas os celulares da Terra somem a 4 anos-luz, a antena que fala com as sondas vai até 65 e
+   só o radar de Arecibo iria longe (Sheikh et al. 2025); e o rádio de onda longa de 1906 quase não passou da ionosfera. As mensagens de Arecibo e
+   da NASA para a Estrela Polar são feixes finos, e aparecem como um risco, não como bolha. Cena e câmera próprias, em anos-luz, com a Terra no meio.
+   A data de nascimento digitada fica só na memória da página: não é guardada, não vai no link nem na contagem de visitas */
+const RAD_T0 = Date.UTC(1900, 0, 1), RAD_T1 = Date.UTC(2200, 0, 1), RAD_MAX = 265, RAD_ANOS_S = 2.5;
+const RAD_EV = [
+  {id:'fessenden', ms:Date.UTC(1906, 11, 25, 2), t:'A PRIMEIRA VOZ NO RÁDIO', x:'Na véspera do Natal, Reginald Fessenden teria tocado violino para os navios. Era onda longa: a ionosfera devolveu quase tudo ao chão, e do espaço não se ouvia nada.', fraca:1},
+  {id:'berlim', ms:Date.UTC(1936, 7, 1, 15), t:'A TV DAS OLIMPÍADAS DE BERLIM', x:'Uma das primeiras transmissões ao vivo da televisão, numa onda curta o bastante para atravessar a ionosfera. É a beirada da nossa presença: dali para fora ninguém teve notícia da Terra.'},
+  {id:'eco', ms:Date.UTC(1946, 0, 10, 16, 58), t:'O PRIMEIRO ECO DA LUA', x:'O Projeto Diana aponta um radar para a Lua nascente e ouve a volta dois segundos e meio depois. É a primeira vez que alguém mira para fora de propósito.'},
+  {id:'tupi', ms:Date.UTC(1950, 8, 18, 23), t:'A PRIMEIRA TV DO BRASIL', x:'A TV Tupi entra no ar em São Paulo. Os primeiros programas eram ao vivo e ninguém gravou; o sinal deles continua indo embora.'},
+  {id:'sputnik', ms:Date.UTC(1957, 9, 4, 19, 29), t:'O BIPE DO SPUTNIK', x:'O primeiro sinal de um objeto em órbita, ouvido por radioamadores do mundo inteiro.'},
+  {id:'gagarin', ms:Date.UTC(1961, 3, 12, 6, 7), t:'A VOZ DE GAGARIN', x:'Poyekhali, vamos lá: a primeira voz humana vinda do espaço.'},
+  {id:'apollo11', ms:Date.UTC(1969, 6, 21, 2, 56), t:'O PRIMEIRO PASSO NA LUA', x:'Um pequeno passo para um homem. A imagem foi vista por uns 600 milhões de pessoas, e segue viajando.'},
+  {id:'copa70', ms:Date.UTC(1970, 5, 21, 18), t:'A FINAL DA COPA DE 70', x:'Brasil 4, Itália 1, ao vivo da Cidade do México. Em alguma estrela, hoje, o Carlos Alberto está chutando o quarto gol.'},
+  {id:'arecibo', ms:Date.UTC(1974, 10, 16, 17), t:'A MENSAGEM DE ARECIBO', x:'Três minutos de radar apontado para o aglomerado M13, com os números, o DNA e a figura de uma pessoa. É um feixe fino: só vale para quem estiver nele, e chega daqui a uns 24 mil anos.', dir:[16.695, 36.46], alvo:'M13', ly:24200},
+  {id:'milenio', ms:Date.UTC(2000, 0, 1, 0), t:'A VIRADA DO MILÊNIO', x:'Um dia inteiro de festa transmitido de fuso em fuso, da Nova Zelândia ao Havaí.'},
+  {id:'beatles', ms:Date.UTC(2008, 1, 5, 0), t:'OS BEATLES PARA A ESTRELA POLAR', x:'A NASA aponta a antena de Madri para a Polaris e transmite Across the Universe, nos 40 anos da música. Um feixe fino, que chega lá por volta de 2440.', dir:[2.53, 89.264], alvo:'POLARIS', ly:433}
+];
+const RAD = {on:false, ms:0, pausado:true, vel:1, sel:'berlim', zf:1, yaw:0.7, pitch:0.45, d:0, pego:false, resp:false, ouve:false, alvo:-1, voce:0, cena:null, est:null, ponts:new Map(), divs:[]};
+const _rdA = new THREE.Vector3(), _rdB = new THREE.Vector3(), _rdC = new THREE.Vector3();
+const rdFeio = n=>/\d{4,}[+-]\d|\.\d/.test(n);   /* nome de catálogo com as coordenadas dentro: não serve de legenda */
+const rdP = ms=>Math.max(0, Math.min(1, (ms - RAD_T0)/(RAD_T1 - RAD_T0))), rdMs = p=>RAD_T0 + (RAD_T1 - RAD_T0)*p, rdR = (ms, ev)=>Math.max(0, (ms - ev.ms)/MS_ANO), rdAno = ms=>1970 + ms/MS_ANO;
+function rdEv(id){ if(id === 'voce') return RAD.voce ? {id:'voce', ms:RAD.voce, t:'O DIA EM QUE VOCÊ NASCEU', x:'O primeiro programa de rádio e de TV da sua vida está passando agora pela beirada desta bolha. Ela cresce um ano-luz a cada aniversário.'} : RAD_EV[1]; return RAD_EV.find(e=>e.id === id) || RAD_EV[1]; }
+const rdLista = ()=>RAD.voce ? RAD_EV.concat([rdEv('voce')]).sort((a, b)=>a.ms - b.ms) : RAD_EV;
+function rdData(ms, curta){ const d = new Date(ms); return (curta ? '' : d.getUTCDate() + ' ') + MESES_N[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+function rdNum(v, c){ return v.toLocaleString(LANG === 'en' ? 'en-US' : 'pt-BR', {maximumFractionDigits:c || 0}); }
+/* anos em palavras: dias, meses ou anos */
+function rdTempo(a){ const d = a*365.25; if(d < 45) return Math.max(1, Math.round(d)) + ' ' + t(Math.round(d) <= 1 ? 'dia' : 'dias'); if(a < 1.96) return Math.round(a*12) + ' ' + t('meses'); return rdNum(a > 2000 ? Math.round(a/100)*100 : a) + ' ' + t('anos'); }
+/* as estrelas: [direção, anos-luz, nome, planetas, temperado], da mais perto à mais longe. Cada catálogo que chega some com as repetidas */
+function rdEstrelas(){
+  const L = [], poe = (raH, dec, ly, nome, pl, tem, mag, id)=>{ if(!(ly > 0) || ly > RAD_MAX) return; const u = dirCeu(raH, dec).normalize(); for(const e of L) if(e.u.dot(u) > 0.9999985 - (ly < 20 ? 4e-5 : 0) && Math.abs(e.ly/ly - 1) < 0.12){ if(nome && !e.nome) e.nome = nome; if(pl){ e.pl = pl; e.tem = tem; } return; } L.push({u, ly, nome:nome || '', pl:pl || 0, tem:tem || 0, mag:mag === undefined ? 9 : mag, id:id || ''}); };
+  for(const s of ESTRELAS_CEU) poe(s[2], s[3], CEU_LY[s[0]], s[1] || (CEU_NOME[s[0]] || ''), 0, 0, s[4], s[0]);
+  for(const v of ANAS_VIZ) poe(v[2]/15, v[3], v[4], v[1], 0, 0, v[11] ? 5 : 9, v[0]);
+  if(EXO.pronto) for(const h of EXO.dados.h) if(h[4] > 0) poe(h[1], h[2], h[3], String(h[0]).toUpperCase(), h[4], h[5], h[5] ? 5 : 8);
+  if(typeof CEU6 !== 'undefined'){ const ca = new Map(), ch = (a, d)=>Math.round(a/2) + '_' + Math.round(d/2), tem = L.map(e=>e.u); void tem;   /* as 5 mil a olho nu entram por último, comparadas só com quem está perto delas no céu */
+    L.forEach(e=>{ const a = Math.atan2(e.u.z, e.u.x)/D2R, d = Math.asin(e.u.y)/D2R; for(const i of [-1, 0, 1]) for(const j of [-1, 0, 1]){ const k = (Math.round(a/2) + i) + '_' + (Math.round(d/2) + j); if(!ca.has(k)) ca.set(k, []); ca.get(k).push(e); } });
+    for(const c of CEU6){ if(!(c[5] > 0) || c[5] > RAD_MAX) continue; const u = dirCeu(c[0]/15, c[1]).normalize(), q = ca.get(ch(Math.atan2(u.z, u.x)/D2R, Math.asin(u.y)/D2R)); if(q && q.some(e=>e.u.dot(u) > 0.999995)) continue; L.push({u, ly:c[5], nome:'', pl:0, tem:0, mag:c[2], id:''}); } }
+  return L.sort((a, b)=>a.ly - b.ly);
+}
+function rdMonta(){
+  const S = RAD, cena = S.cena = new THREE.Scene(); S.camera = new THREE.PerspectiveCamera(46, 1, 0.1, 6000);
+  const casca = (cor, lado)=>{ const m = new THREE.Mesh(new THREE.SphereGeometry(1, 72, 48), new THREE.ShaderMaterial({transparent:true, depthWrite:false, side:lado, blending:THREE.AdditiveBlending, uniforms:{uCor:{value:new THREE.Color(cor)}, uOp:{value:0.5}, uE:{value:2.6}, uOnda:{value:0}},
+    vertexShader:'varying vec3 vN; varying vec3 vW; varying vec3 vL;\nvoid main(){ vL = position; vN = normalize(mat3(modelMatrix)*normal); vec4 w = modelMatrix*vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }',
+    fragmentShader:'uniform vec3 uCor; uniform float uOp; uniform float uE; uniform float uOnda;\nvarying vec3 vN; varying vec3 vW; varying vec3 vL;\nvoid main(){ float f = pow(1.0 - clamp(abs(dot(normalize(vN), normalize(cameraPosition - vW))), 0.0, 1.0), uE); float g = smoothstep(0.985, 1.0, abs(cos(vL.y*18.0)))*0.05 + smoothstep(0.992, 1.0, abs(cos(atan(vL.z, vL.x)*12.0)))*0.04; gl_FragColor = vec4(uCor*(0.035 + 0.9*f + g*uOnda)*uOp, 1.0); }'})); m.frustumCulled = false; cena.add(m); return m; };
+  S.bolha = casca(0xffb454, THREE.FrontSide); S.bolhaD = casca(0xffb454, THREE.BackSide); S.volta = casca(0x6fb7ff, THREE.FrontSide);
+  const gc = new THREE.BufferGeometry(), pc = new Float32Array(181*3); for(let i = 0; i <= 180; i++){ pc[i*3] = Math.cos(i*Math.PI/90); pc[i*3 + 1] = Math.sin(i*Math.PI/90); } gc.setAttribute('position', new THREE.BufferAttribute(pc, 3)); S.circ = gc;
+  S.aneis = []; for(let i = 0; i < RAD_EV.length + 1 + 2; i++){ const l = new THREE.Line(gc, new THREE.LineBasicMaterial({color:0xffb454, transparent:true, opacity:0.3, depthWrite:false})); l.visible = false; l.frustumCulled = false; cena.add(l); S.aneis.push(l); }
+  { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3)); S.feixe = new THREE.Line(g, new THREE.LineBasicMaterial({color:0x9fe0ff, transparent:true, opacity:0.85, depthWrite:false})); S.feixe.frustumCulled = false; S.feixe.visible = false; cena.add(S.feixe); S.ponta = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_GLOW_BRANCO, color:0x9fe0ff, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})); S.ponta.visible = false; cena.add(S.ponta); }
+  S.terra = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_GLOW_BRANCO, color:0x8fc4ff, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})); cena.add(S.terra);
+  S.mira = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_ANEL, color:0xffb454, transparent:true, depthWrite:false, depthTest:false})); S.mira.visible = false; cena.add(S.mira);
+}
+function rdPontos(){
+  const S = RAD; S.est = rdEstrelas(); for(const o of S.pts || []){ S.cena.remove(o); o.geometry.dispose(); o.material.dispose(); } S.pts = [];
+  S.est.forEach((e, i)=>{ e.p = e.u.clone().multiplyScalar(e.ly); e.i = i; }); S.ly = S.est.map(e=>e.ly); { let n = 0; S.npl = S.est.map(e=>n += e.pl ? 1 : 0); }
+  for(const [q, tam] of [[S.est.filter(e=>!e.pl), QLOW ? 3.4 : 2.6], [S.est.filter(e=>e.pl), QLOW ? 6 : 4.6]]){ const g = new THREE.BufferGeometry(), p = new Float32Array(q.length*3), c = new Float32Array(q.length*3); q.forEach((e, i)=>{ p[i*3] = e.p.x; p[i*3 + 1] = e.p.y; p[i*3 + 2] = e.p.z; }); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const o = new THREE.Points(g, new THREE.PointsMaterial({size:tam*(Math.min(2, window.devicePixelRatio || 1) > 1.4 ? 1.5 : 1), sizeAttenuation:false, vertexColors:true, transparent:true, depthWrite:false, map:TEX_DOT, blending:THREE.AdditiveBlending})); o.frustumCulled = false; o.userData.q = q; o.userData.tam = o.material.size; S.cena.add(o); S.pts.push(o); } S.rCor = -1;
+}
+/* quantas do mapa a bolha de raio r já alcançou (S.ly está em ordem) */
+function rdAte(r){ const L = RAD.ly; let a = 0, b = L.length; while(a < b){ const m = (a + b) >> 1; if(L[m] <= r) a = m + 1; else b = m; } return a; }
+/* as estrelas que existem de verdade nesse raio, pela contagem do Gaia */
+function rdGaia(r){ const n = 331312*Math.pow(r/326.156, 3); return n < 30 ? Math.round(n) : n < 1000 ? Math.round(n/10)*10 : Math.round(n/100)*100; }
+function rdConta(){
+  const S = RAD, ev = rdEv(S.sel), r = rdR(S.ms, ev), n = rdAte(r), C = {ev, r, n, pl:n ? S.npl[n - 1] : 0, gaia:rdGaia(r)};
+  for(let i = n - 1; i >= 0; i--) if(S.est[i].nome && !rdFeio(S.est[i].nome)){ C.ult = S.est[i]; break; } for(let i = n; i < S.est.length; i++) if(S.est[i].nome && !rdFeio(S.est[i].nome)){ C.prox = S.est[i]; break; }
+  C.resp = rdAte(r/2); for(let i = C.resp - 1; i >= 0; i--) if(S.est[i].nome && !rdFeio(S.est[i].nome)){ C.respUlt = S.est[i]; break; } return C;
+}
+function rdTexto(C){
+  const S = RAD, e = C.ev, L = [rdData(S.ms) + (Math.abs(S.ms - Date.now()) < 864e5*20 ? ' · ' + t('HOJE') : '')];
+  if(S.ms < e.ms) L.push(t('NESTA DATA AINDA NÃO ACONTECEU'));
+  else if(e.dir){ L[0] += ' · ' + t('{n} ANOS-LUZ DE CAMINHO').replace('{n}', rdNum(C.r, 1)); L.push(t('UM FEIXE FINO, SÓ PARA {a} · CHEGA EM {t}').replace('{a}', e.alvo).replace('{t}', rdTempo(Math.max(0, e.ly - C.r)).toUpperCase())); }
+  else { L[0] += ' · ' + t('{n} ANOS-LUZ DE RAIO').replace('{n}', rdNum(C.r, 1)); L.push((!C.n ? t('NENHUMA ESTRELA ALCANÇADA AINDA') : t(C.gaia < 30 ? 'ESTRELAS ALCANÇADAS: {g} · COM PLANETA CONHECIDO: {p}' : 'UMAS {g} ESTRELAS ALCANÇADAS · {p} COM PLANETA CONHECIDO')).replace('{g}', rdNum(C.gaia < 30 ? C.n : C.gaia)).replace('{p}', rdNum(C.pl)));
+    if(S.resp) L.push(C.respUlt ? t('QUEM RESPONDEU NA HORA E ESTÁ ATÉ {n} ANOS-LUZ JÁ TERIA SIDO OUVIDO: {a} É A MAIS LONGE').replace('{n}', rdNum(C.r/2, 1)).replace('{a}', C.respUlt.nome) : t('NENHUMA RESPOSTA PODERIA TER CHEGADO AINDA'));
+    else if(C.ult || C.prox) L.push((C.ult ? t('A ÚLTIMA: {a}, HÁ {t}').replace('{a}', C.ult.nome).replace('{t}', rdTempo(C.r - C.ult.ly).toUpperCase()) : '') + (C.ult && C.prox ? ' · ' : '') + (C.prox ? t('A PRÓXIMA: {a}, EM {t}').replace('{a}', C.prox.nome).replace('{t}', rdTempo(C.prox.ly - C.r).toUpperCase()) : '')); }
+  const h = L.map(x=>esc(x)).join('<br>'); if(S.tx !== h){ S.tx = h; $('#rdtxt').innerHTML = h; }
+}
+function rdFrase(a, b, ms){ const e = $('#rdfrase'); e.innerHTML = '<b>' + esc(a) + '</b><span>' + esc(b) + '</span>'; e.classList.add('on'); RAD.fraseT = performance.now() + (ms || 12000); }
+function rdFraseEv(){ const e = rdEv(RAD.sel); rdFrase(t(e.t) + ' · ' + rdData(e.ms), t(e.x), 16000); }
+/* a estrela tocada: o que está chegando lá, e quando o sinal escolhido chega ou chegou */
+function rdFraseEstrela(e){
+  const S = RAD, ev = rdEv(S.sel), sai = S.ms - e.ly*MS_ANO, L = [];
+  L.push(sai >= RAD_EV[1].ms ? t('Nesta data chega lá o que a Terra transmitia em {d}.').replace('{d}', rdData(sai, true)) : t('Nesta data nenhuma TV da Terra chegou lá ainda: a primeira chega em {d}.').replace('{d}', rdData(RAD_EV[1].ms + e.ly*MS_ANO, true)));
+  if(!ev.dir && ev.id !== 'berlim'){ const ch = ev.ms + e.ly*MS_ANO; L.push(t(ch <= S.ms ? '{e}: chegou em {d}.' : '{e}: chega em {d}.').replace('{e}', rdCap(t(ev.t))).replace('{d}', rdData(ch, true))); }
+  if(e.pl) L.push(e.pl === 1 ? t('Tem um planeta conhecido.') : t('Tem {n} planetas conhecidos.').replace('{n}', e.pl));
+  rdFrase((e.nome || t('ESTRELA SEM NOME NO MAPA')) + ' · ' + rdNum(e.ly, 1) + ' ' + t('ANOS-LUZ'), L.join(' '), 20000);
+}
+const rdCap = s=>s.charAt(0) + s.slice(1).toLowerCase().replace(/\b(lua|brasil|sputnik|gagarin|copa|berlim|tv|moon|brazil|cup|berlin|earth|terra|world)\b/g, q=>q === 'tv' ? 'TV' : q.charAt(0).toUpperCase() + q.slice(1));
+/* o que qualquer ficha de estrela conta: o que está chegando lá hoje */
+function rdFato(ly){ if(!(ly > 0) || ly > 5000) return null; const ms = Date.now() - ly*MS_ANO; return ms >= RAD_EV[1].ms ? t('O rádio e a TV que a Terra transmitiu em {d} estão chegando lá agora.').replace('{d}', rdData(ms, true)) : t('Nenhum sinal de TV da Terra chegou lá ainda: o primeiro, de 1936, chega em {a}.').replace('{a}', rdNumAno(1936.58 + ly)); }
+const rdNumAno = a=>String(Math.round(a));
+function rdDiv(i){ const S = RAD; let e = S.divs[i]; if(!e){ e = document.createElement('div'); e.className = 'rdn'; $('#rdnomes').appendChild(e); S.divs[i] = e; } return e; }
+function rdQuadro(dt){
+  const S = RAD; if(!S.on) return; dt = Math.min(0.1, dt);
+  if(S.intro){ const k = Math.min(1, (performance.now() - S.intro.t0)/S.intro.dur), q = 1 - Math.pow(1 - k, 2.4); S.ms = S.intro.de + (S.intro.ate - S.intro.de)*q; if(k >= 1){ S.intro = null; rdBarra(); } }
+  else if(!S.pausado && !S.arrasta){ S.ms = Math.min(RAD_T1, S.ms + dt*S.vel*RAD_ANOS_S*MS_ANO); if(S.ms >= RAD_T1){ S.pausado = true; rdBarra(); } }
+  const C = rdConta(), W = innerWidth, H = innerHeight, cam = S.camera, asp = W/Math.max(1, H), foco = Math.max(C.r, 5), fr = $('#rdfrase'), fOn = fr.classList.contains('on'), fR = fr.getBoundingClientRect(), fBase = fR.bottom + 6, lado = H < 431 && W > 700, pe = $('#rdbaixo').offsetHeight + 12, tq = fOn && !lado ? Math.min(H*0.34, fBase) : 50; S.topo = S.topo === undefined ? tq : S.topo + (tq - S.topo)*(1 - Math.exp(-5*dt));
+  /* a bolha inteira cabe entre a frase e a barra, em qualquer tela */
+  const top = S.topo, util = Math.max(90, H - pe - top), raio = Math.min(W*0.45, util*0.47), alvo = Math.min(2600, Math.max(13, foco/Math.sin(Math.atan(raio/(H/2)*Math.tan(23*D2R)))))*S.zf;
+  if(S.chega){ S.d = alvo; S.chega--; } else S.d *= Math.pow(alvo/S.d, 1 - Math.exp(-3.2*dt)); if(!S.pego && !RM) S.yaw += dt*0.03;
+  cam.aspect = asp; cam.near = S.d*0.004; cam.far = S.d*6 + 900; cam.setViewOffset(W, H, 0, (pe - top)/2, W, H); cam.position.set(Math.sin(S.yaw)*Math.cos(S.pitch), Math.sin(S.pitch), Math.cos(S.yaw)*Math.cos(S.pitch)).multiplyScalar(S.d); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+  const px = 2*S.d*Math.tan(23*D2R)/H, ev = C.ev, bola = !ev.dir && C.r > 0.02;
+  S.bolha.visible = S.bolhaD.visible = bola; if(bola){ for(const m of [S.bolha, S.bolhaD]) m.scale.setScalar(C.r); const fr = ev.fraca ? 0.35 : 1, c = ev.id === 'voce' ? 0xff8fb0 : 0xffb454; S.bolha.material.uniforms.uCor.value.setHex(c); S.bolhaD.material.uniforms.uCor.value.setHex(c); S.bolha.material.uniforms.uOp.value = 0.62*fr; S.bolhaD.material.uniforms.uOp.value = 0.34*fr; S.bolha.material.uniforms.uOnda.value = 1; }
+  S.volta.visible = bola && S.resp && C.r > 0.1; if(S.volta.visible){ S.volta.scale.setScalar(C.r/2); S.volta.material.uniforms.uOp.value = 0.8; }
+  { const cabe = Math.PI*raio*raio/S.zf/S.zf/Math.max(1, rdAte(foco)), o = Math.max(0.38, Math.min(1, cabe/95)); for(const p of S.pts){ p.material.opacity = p === S.pts[1] ? Math.max(0.6, o) : o; p.material.size = p.userData.tam*Math.max(0.6, Math.sqrt(o)); } }   /* com muita estrela em pouco espaço cada uma brilha menos, senão o meio vira um borrão branco */
+  /* a cor das estrelas: apagadas lá fora, âmbar dentro, brancas as que o sinal acabou de alcançar */
+  const rc = ev.dir ? 0 : C.r; if(Math.abs(rc - S.rCor) > 0.004 || S.evCor !== S.sel){ S.rCor = rc; S.evCor = S.sel; for(const o of S.pts){ const c = o.geometry.attributes.color, pl = o === S.pts[1]; o.userData.q.forEach((e, i)=>{ const a = rc - e.ly; if(a < 0) c.setXYZ(i, pl ? 0.20 : 0.15, pl ? 0.34 : 0.21, pl ? 0.52 : 0.32); else { const n = Math.exp(-a/1.1); c.setXYZ(i, Math.min(1, 0.80 + 0.5*n), Math.min(1, (pl ? 0.66 : 0.48) + 0.6*n), (pl ? 0.38 : 0.24) + 0.9*n); } }); c.needsUpdate = true; } }
+  const N = [], V = (v, n, cls, dy, pr)=>{ _rdC.copy(v).project(cam); if(_rdC.z > 1 || Math.abs(_rdC.x) > 1.1 || Math.abs(_rdC.y) > 1.1) return; N.push([(_rdC.x*0.5 + 0.5)*W, (-_rdC.y*0.5 + 0.5)*H + (dy || 0), n, cls || '', pr || 0]); };
+  /* a silhueta de cada bolha: um círculo de frente para a câmera, com o ano */
+  const EV = rdLista(); let na = 0; const dirC = _rdA.copy(cam.position).normalize(), anel = (r, cor, op, nome, cls, ang)=>{ const l = S.aneis[na++]; if(!l) return; if(r < S.d*0.012 || r > S.d*0.985){ l.visible = false; return; } const f = Math.sqrt(1 - r*r/S.d/S.d); l.visible = true; l.position.copy(dirC).multiplyScalar(r*r/S.d); l.quaternion.copy(cam.quaternion); l.scale.setScalar(r*f); l.material.color.setHex(cor); l.material.opacity = op; if(nome){ _rdB.set(Math.cos(ang)*r*f, Math.sin(ang)*r*f, 0).applyQuaternion(cam.quaternion).add(l.position); V(_rdB, nome, cls, 0, 6); } };
+  EV.forEach((e, i)=>{ if(e.dir) return; const r = rdR(S.ms, e), se = e.id === ev.id; anel(r, e.id === 'voce' ? 0xff8fb0 : 0xffb454, se ? 0.95 : 0.20, e.id === 'voce' ? t('VOCÊ') + ' ' + new Date(e.ms).getUTCFullYear() : String(new Date(e.ms).getUTCFullYear()), 'an' + (se ? ' se' : ''), (62 - i*13)*D2R); });
+  if(S.ouve) for(const [r, n] of [[4, 'CELULARES: 4 ANOS-LUZ'], [65, 'A ANTENA DAS SONDAS: 65']]) anel(r, 0x7ad8e8, 0.8, t(n), 'ouve', (r === 4 ? -60 : -38)*D2R);
+  for(; na < S.aneis.length; na++) S.aneis[na].visible = false;
+  /* o feixe */
+  const fx = !!ev.dir && C.r > 0; S.feixe.visible = S.ponta.visible = fx; if(fx){ const u = dirCeu(ev.dir[0], ev.dir[1]).normalize(), p = S.feixe.geometry.attributes.position; p.setXYZ(0, 0, 0, 0); p.setXYZ(1, u.x*C.r, u.y*C.r, u.z*C.r); p.needsUpdate = true; S.ponta.position.copy(u).multiplyScalar(C.r); S.ponta.scale.setScalar(px*34*cam.position.distanceTo(S.ponta.position)/S.d); V(S.ponta.position, t('PARA {a}').replace('{a}', ev.alvo), 'feixe', -16, 9); }
+  S.terra.scale.setScalar(px*26); V(_rdB.set(0, 0, 0), t('TERRA'), 'terra', 15, 10);
+  /* os nomes: a escolhida, a última e a próxima, as brilhantes e as que têm mundo temperado, onde couberem */
+  const al = S.est[S.alvo]; S.mira.visible = !!al; if(al){ S.mira.position.copy(al.p); S.mira.scale.setScalar(px*30*cam.position.distanceTo(al.p)/S.d); V(al.p, (al.nome || t('ESTRELA')) + ' · ' + rdNum(al.ly, 1), 'se', -20, 9); }
+  if(bola){ for(const [e, c] of [[C.ult, 'nova'], [C.prox, 'vem']]) if(e && e !== al) V(e.p, e.nome, c, -13, 8); }
+  const lim = Math.max(foco*1.25, 9); let nn = 0; for(const e of S.est){ if(e.ly > lim || nn > 70) break; if(!e.nome || rdFeio(e.nome) || e === al || e === C.ult || e === C.prox || e.ly < S.d*0.018) continue; const pr = e.mag < 1.3 ? 5 : e.mag < 2.2 ? 3 : e.tem ? 4 : (e.mag <= 5 && lim < 40) ? 2 : 0; if(pr){ nn++; V(e.p, e.nome, e.ly <= rc ? 'ja' : '', -12, pr); } }
+  N.sort((a, b)=>b[4] - a[4]); const postos = []; let k = 0; const maxN = W < 700 ? 20 : 34; for(const n of N){ if(k >= maxN) break; const w = n[2].length*6.6 + 8; if(postos.some(o=>Math.abs(o[0] - n[0]) < (o[2] + w)/2 && Math.abs(o[1] - n[1]) < 13)) continue; if(n[1] > H - pe + 4 || n[1] < (fOn && n[0] + w/2 > fR.left && n[0] - w/2 < fR.right ? fBase : 44)) continue; postos.push([n[0], n[1], w]); const e = rdDiv(k++); e.className = 'rdn on ' + n[3]; if(e._t !== n[2]){ e._t = n[2]; e.textContent = n[2]; } e.style.transform = 'translate(' + n[0].toFixed(1) + 'px,' + n[1].toFixed(1) + 'px) translate(-50%,-50%)'; } for(; k < S.divs.length; k++) if(S.divs[k].className !== 'rdn') S.divs[k].className = 'rdn';
+  rdTexto(C); $('#rdfill').style.width = (rdP(S.ms)*100).toFixed(2) + '%';
+  if(S.fraseT && performance.now() > S.fraseT){ S.fraseT = 0; $('#rdfrase').classList.remove('on'); }
+  renderer.autoClear = true; renderer.render(S.cena, cam);
+}
+function rdBarra(){ const S = RAD; icoPoe($('#rdplay'), S.pausado && !S.intro ? 'tocar' : 'pausa'); $('#rdvel').textContent = (S.vel < 1 ? '½' : S.vel) + '×'; document.querySelectorAll('#rdolha [data-rd]').forEach(b=>b.classList.toggle('on', b.dataset.rd === S.sel)); $('#rdresp').classList.toggle('on', S.resp); $('#rdouve').classList.toggle('on', S.ouve); }
+function rdChips(){ const S = RAD, q = $('#rdolha'); q.innerHTML = rdLista().map(e=>'<button class="bolha' + (e.id === 'voce' ? ' voce' : '') + '" data-rd="' + e.id + '">' + new Date(e.ms).getUTCFullYear() + ' · ' + esc(t({fessenden:'A PRIMEIRA VOZ', berlim:'OLIMPÍADAS', eco:'O ECO DA LUA', tupi:'TV TUPI', sputnik:'SPUTNIK', gagarin:'GAGARIN', apollo11:'APOLLO 11', copa70:'A FINAL DA COPA', arecibo:'ARECIBO', milenio:'O MILÊNIO', beatles:'BEATLES', voce:'VOCÊ'}[e.id])) + '</button>').join(''); void S; }
+function rdMarcas(){ const tr = $('#rdtrilho'); tr.querySelectorAll('.tmk').forEach(e=>e.remove()); for(const e of rdLista().concat([{id:'hoje', ms:Date.now(), t:'HOJE'}])){ const b = document.createElement('b'); b.className = 'tmk' + (e.id === 'hoje' ? ' hoje' : ''); b.style.left = (rdP(e.ms)*100).toFixed(2) + '%'; b.dataset.tip = rdData(e.ms, true) + ' · ' + t(e.t); b.dataset.id = e.id; tr.appendChild(b); } }
+function rdEndereco(){ if(!RAD.on) return; clearTimeout(rdEndereco._t); rdEndereco._t = setTimeout(()=>{ if(RAD.on) syncHash(); }, 400); }
+function rdEscolhe(id, quieto){ const S = RAD; S.sel = id; S.alvo = -1; S.intro = null; if(S.ms < rdEv(id).ms){ S.ms = Date.now(); } rdBarra(); if(!quieto) rdFraseEv(); { const b = document.querySelector('#rdolha [data-rd="' + id + '"]'), q = $('#rdolha'); if(b) q.scrollTo({left:b.offsetLeft - q.clientWidth/2 + b.offsetWidth/2, behavior:RM ? 'auto' : 'smooth'}); } rdEndereco(); if(typeof anlEvento === 'function') anlEvento('radio', {qual:id}); }
+function rdVaiMs(ms, para){ const S = RAD; S.intro = null; S.ms = Math.max(RAD_T0, Math.min(RAD_T1, ms)); if(para !== undefined) S.pausado = para; rdBarra(); rdEndereco(); }
+function rdPlay(){ const S = RAD; if(S.intro){ S.intro = null; S.pausado = true; } else { S.pausado = !S.pausado; if(!S.pausado && S.ms >= RAD_T1) S.ms = rdEv(S.sel).ms; } rdBarra(); }
+function rdZoom(f){ const S = RAD; S.zf = Math.max(0.12, Math.min(3.2, S.zf*f)); }
+function rdToca(x, y){ const S = RAD, r = matchMedia('(pointer: coarse)').matches ? 30 : 20; let m = null, v = new THREE.Vector3(); for(const e of S.est){ v.copy(e.p).project(S.camera); if(v.z > 1) continue; const d = Math.hypot((v.x*0.5 + 0.5)*innerWidth - x, (-v.y*0.5 + 0.5)*innerHeight - y); if(d > r) continue; const n = d - (e.nome ? 7 : 0) - (e.pl ? 4 : 0); if(!m || n < m.n) m = {n, e}; } if(m){ S.alvo = m.e.i; rdFraseEstrela(m.e); if(!rdEv(S.sel).dir && m.e.ly <= rdR(S.ms, rdEv(S.sel)) && typeof feito === 'function') feito('bolharadio'); } else if(S.alvo >= 0){ S.alvo = -1; $('#rdfrase').classList.remove('on'); } return m ? m.e : null; }
+/* o dia em que a pessoa nasceu: três campos, só na memória da página */
+function rdCaixa(on){ $('#rdcaixa').classList.toggle('on', on); if(on && !matchMedia('(pointer: coarse)').matches) $('#rdd').focus(); $('#rderro').textContent = ''; }
+function rdNasce(){ const d = parseInt($('#rdd').value, 10), m = parseInt($('#rdm').value, 10), a = parseInt($('#rda').value, 10), ms = Date.UTC(a, m - 1, d, 12), D = new Date(ms); if(!(a > 1900) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31) || D.getUTCDate() !== d || ms > Date.now()){ $('#rderro').textContent = t('Essa data não existe ou ainda não chegou.'); return false; } RAD.voce = ms; rdCaixa(false); rdChips(); rdMarcas(); rdEscolhe('voce'); RAD.ms = Date.now(); return true; }
+function rdAbre(o){
+  o = o || {}; const S = RAD; if(typeof missClose === 'function') missClose(); if(TOUR.on) tourStop(true); if(DENTRO.on) dentroLiga(false); if(TRAJ) trajLimpar(); if(LOCAL.on) localFecha(); if(RGT.on) rgFecha(true); if(VSOL.on) vsFecha(true); if(ERA.on) erFecha(true);
+  const poe = nasce=>{ if(!nasce && o.ev && (o.ev !== 'voce' || S.voce)) rdEscolhe(o.ev); if(o.ano) rdVaiMs(RAD_T0 + (o.ano - 1900)*MS_ANO, true); if(o.ev === 'voce' && !S.voce) rdCaixa(true); }; if(S.on){ poe(); return; } if(S.abrindo) return; S.abrindo = true;
+  const f = $('#fader'); $('#fadertxt').textContent = t('A BOLHA DE RÁDIO'); f.classList.remove('quick'); f.classList.add('on'); const tira = ()=>{ S.abrindo = false; setTimeout(()=>f.classList.remove('on', 'quick'), 240); }, calmo = p=>p.catch(()=>null), prazo = new Promise(ok=>setTimeout(ok, 7000));
+  Promise.all([Promise.race([calmo(typeof CEU6 === 'undefined' ? satVivoScript('ceu6.js') : Promise.resolve()), prazo]), Promise.race([calmo(exoGarante()), prazo]), new Promise(ok=>setTimeout(ok, 300))]).then(()=>{
+    if(!S.cena) rdMonta(); const comCat = (EXO.pronto ? 1 : 0) + (typeof CEU6 !== 'undefined' ? 2 : 0); if(!S.est || S.cat !== comCat){ rdPontos(); S.cat = comCat; }
+    S.on = true; S.volta0 = SIMT.pausado; SIMT.pausado = true; S.pausado = true; S.vel = 1; S.zf = 1; S.pego = false; S.resp = false; S.ouve = false; S.alvo = -1; S.chega = 2; S.tx = ''; S.sel = o.ev && (o.ev !== 'voce' || S.voce) ? rdEv(o.ev).id : 'berlim'; S.topo = undefined; S.ponts.clear(); S.ms = Date.now(); document.body.classList.add('radio'); rdChips(); rdMarcas();
+    if(!o.ano && !RM) S.intro = {de:rdEv(S.sel).ms, ate:Date.now(), t0:performance.now() + 500, dur:9000}; if(S.intro) S.ms = S.intro.de; rdBarra(); rdFraseEv(); poe(true); { const b = document.querySelector('#rdolha [data-rd="' + S.sel + '"]'), q = $('#rdolha'); if(b) q.scrollLeft = b.offsetLeft - q.clientWidth/2 + b.offsetWidth/2; } hideHint(); syncHash(); anlEvento('relogio', {acao:'radio'}); tira(); }).catch(e=>{ try{ console.error('radio: ' + (e && e.message), e); }catch(_){} rdFecha(true); tira(); });
+}
+function rdFecha(calado){ const S = RAD; document.body.classList.remove('radio'); if(!S.on) return; S.on = false; S.intro = null; $('#rdfrase').classList.remove('on'); rdCaixa(false); for(const e of S.divs) e.className = 'rdn'; SIMT.pausado = !!S.volta0; if(calado) return; uiSync(); syncHash(); showHint('DE VOLTA AO MAPA'); }
+function rdTecla(e){ const S = RAD, k = e.key; if(!S.on) return false; if(k === 'Escape'){ if($('#rdcaixa').classList.contains('on')) rdCaixa(false); else rdFecha(); return true; } if($('#rdcaixa').classList.contains('on')) return false; if(k === ' '){ e.preventDefault(); rdPlay(); return true; } if(k === 'ArrowRight' || k === 'ArrowLeft'){ const L = rdLista().map(x=>x.id), i = L.indexOf(S.sel) + (k === 'ArrowRight' ? 1 : -1); if(L[i]) rdEscolhe(L[i]); return true; } if(k === '+' || k === '=' || k === '-'){ rdZoom(k === '-' ? 1.2 : 0.83); return true; } if(/^[\/sSmMtT]$/.test(k)) rdFecha(true); return false; }
+function rdAbreLink(v){ const p = String(v || '').split('~'), a = parseFloat(p[1]); rdAbre({ev:p[0] === 'voce' || RAD_EV.some(e=>e.id === p[0]) ? p[0] : 'berlim', ano:isFinite(a) && a > 1900 && a < 2200 ? a : 0}); }
+const rdHash = ()=>'#radio=' + RAD.sel + (Math.abs(RAD.ms - Date.now()) > 40*864e5 && !RAD.intro ? '~' + rdAno(RAD.ms).toFixed(1) : '');
 
 /* ===================== r358 · A VIDA DO SOL =====================
    O mesmo jeito do relógio da galáxia, no Sistema Solar: do nascimento do Sol à anã branca, em 17 bilhões de anos. A trilha (brilho, tamanho,
@@ -25555,7 +25794,7 @@ function vsVista(c){ const S = VSOL; if(c === 'terra' && !vsEm(S.p).a[2]){ vsAvi
 function vsEndereco(){ if(!VSOL.on) return; clearTimeout(vsEndereco._t); vsEndereco._t = setTimeout(()=>{ if(VSOL.on) syncHash(); }, 400); }
 /* ---------- abrir e fechar ---------- */
 function vsAbre(o){
-  o = o || {}; const S = VSOL, poe = ()=>{ if(o.cam) S.cam = o.cam; if(o.t !== undefined) vsVai(vsP(o.t), !!o.para); else if(o.p !== undefined) vsVai(o.p, !!o.para); }; if(typeof missClose === 'function') missClose(); if(TOUR.on) tourStop(true); if(DENTRO.on) dentroLiga(false); if(TRAJ) trajLimpar(); if(LOCAL.on) localFecha(); if(RGT.on) rgFecha(true);
+  o = o || {}; if(RAD.on) rdFecha(true); const S = VSOL, poe = ()=>{ if(o.cam) S.cam = o.cam; if(o.t !== undefined) vsVai(vsP(o.t), !!o.para); else if(o.p !== undefined) vsVai(o.p, !!o.para); }; if(typeof missClose === 'function') missClose(); if(TOUR.on) tourStop(true); if(DENTRO.on) dentroLiga(false); if(TRAJ) trajLimpar(); if(LOCAL.on) localFecha(); if(RGT.on) rgFecha(true);
   if(S.on){ poe(); vsBarra(); return; }
   const f = $('#fader'); $('#fadertxt').textContent = t('A VIDA DO SOL'); f.classList.remove('quick'); f.classList.add('on'); setTimeout(()=>{
     try{ if(!S.cena) vsMonta(); S.on = true; S.volta = SIMT.pausado; SIMT.pausado = true; S.p = vsP(0); S.pausado = !!o.para; S.vel = 1; S.cam = 'auto'; S.zf = 1; S.yaw = 0.75; S.pitch = 0.66; S.pego = false; S.chega = 4; S.tx = ''; S.ponts.clear(); document.body.classList.add('vidasol'); vsMarcas(); poe(); vsBarra(); hideHint(); syncHash(); anlEvento('relogio', {acao:'vidasol'}); }catch(e){ try{ console.error('vida do sol: ' + e.message, e); }catch(_){} vsFecha(true); }
@@ -25780,7 +26019,7 @@ function fichaEstrela(id){
       [t('A distância'), t('Voando como a Voyager 1, seriam ') + Math.round(ly*17700).toLocaleString(loc) + t(' anos de viagem')],
       [t('A cor'), t('Classe ') + e[5] + ': ' + t(cl[1]).toLowerCase()]
     ].concat(constel ? [[t('O desenho'), t('Faz parte de ') + constel + t(', mas as estrelas do desenho não são vizinhas entre si')]] : [])}],
-    facts:[t(sis ? 'Este sistema tem ficha completa no atlas: use o botão de entrar.' : 'A figura da constelação só existe vista da Terra: de outro lugar do espaço, esse desenho não aparece.')],
+    facts:[t(sis ? 'Este sistema tem ficha completa no atlas: use o botão de entrar.' : 'A figura da constelação só existe vista da Terra: de outro lugar do espaço, esse desenho não aparece.'), rdFato(ly)].filter(Boolean),   /* r363 */
     fict:null};
 }
 function currentEntity(){
@@ -25992,7 +26231,7 @@ function cardRender(){
     else if(bHab && bHab.id && bHab.visual && bHab.quick && !bHab.region)
       h += '<button class="xbtn" id="btnhabadd" data-habid="' + bHab.id + '">'+t('◉ PÔR NA BANCADA')+'</button>';
     /* r289 · o COMPARTILHAR virou um ícone ao lado do ✕ do card (o desenho dele é o icoCompartilhar do r327) (ele achou o botão grande demais) */ }
-  if(cur.b && cur.b.id === 'terra') h += '<button class="xbtn" data-eras="1">' + t('↻ A TERRA ATRAVÉS DAS ERAS') + '</button>';   /* r360 */
+  if(cur.b && cur.b.id === 'terra') h += '<button class="xbtn" data-eras="1">' + t('↻ A TERRA ATRAVÉS DAS ERAS') + '</button><button class="xbtn" data-radio="1">' + t('◌ A BOLHA DE RÁDIO') + '</button>';   /* r360; r363 */
   if(cur.b && (cur.b.id === 'sol' || (ST.level === 'system' && ST.sys === 'sol' && (!ST.mapCard || (ST.mapCard.type === 'starsys' && ST.mapCard.id === 'sol')) && (nivel1x1() || 'sistema') === 'sistema'))) h += '<button class="xbtn" data-vidasol="1">' + t('↻ A VIDA DO SOL') + '</button>';   /* r358 */
   /* r191 · o card da VIA LÁCTEA no zoom galáctico: centralizar de cima e a
      fileira IR PARA, com o SISTEMA SOLAR primeiro (a volta rápida que ele
@@ -26265,6 +26504,7 @@ function cardRender(){
     fecharFicha();   /* r290 · a lógica do fechar mora em fecharFicha (r193, r276, r277, r280) */
   });
   for(const br of document.querySelectorAll('#panel [data-relogio]')) br.addEventListener('click', ()=>rgAbre({ano:+br.dataset.relogio}));   /* r356 */
+  for(const bq of document.querySelectorAll('#panel [data-radio]')) bq.addEventListener('click', ()=>rdAbre());   /* r363 */
   for(const be of document.querySelectorAll('#panel [data-eras]')) be.addEventListener('click', ()=>erAbre());   /* r360 */
   for(const bv of document.querySelectorAll('#panel [data-vidasol]')) bv.addEventListener('click', ()=>vsAbre());   /* r358 */
   const bgc = $('#btngalcima'); if(bgc) bgc.addEventListener('click', ()=>{
@@ -26807,7 +27047,7 @@ function rayHit(x, y){
       const d = Math.hypot((vC.x*0.5 + 0.5)*CRECT.width + CRECT.left - x, (-vC.y*0.5 + 0.5)*CRECT.height + CRECT.top - y);
       if(d < bd){ bd = d; hC = h; } }
   }
-  const h0 = hits.find(x=>x.object.userData.act === 'regiao' && pxAlvo(x) >= 6) || hits.find(x=>x.object.userData.vivo && !x.object.isPoints) || hits.find(x=>x.object.userData.vivo) || hC || hits[0];   /* r322 · a mancha vence o alvo do Sol que a engole */
+  const h0 = hits.find(x=>x.object.userData.act === 'regiao' && pxAlvo(x) >= 6 && x.distance < camera.position.distanceTo(x.object.parent.getWorldPosition(new THREE.Vector3()))) || hits.find(x=>x.object.userData.vivo && !x.object.isPoints) || hits.find(x=>x.object.userData.vivo) || hC || hits[0];   /* r322 · a mancha vence o alvo do Sol que a engole */
   /* r328 · os tremores e as bases de lançamento moram DENTRO do alvo da Terra, que vinha primeiro no raio: tocar num
      ponto abria a Terra, e a ficha do tremor só existia pelo rótulo do maior. Agora a marca perto do toque vence */
   if(h0.object.userData.act !== 'regiao' && !h0.object.userData.vivo){ const um = marcaPerto(x, y); if(um) return um; }
@@ -27036,6 +27276,7 @@ window.addEventListener('keydown', e=>{
   if(tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT' || (e.target && e.target.isContentEditable)) return;   /* r290 */
   if(LOCAL.on && LOCAL.mundo === 'milenios'){ if(e.key === 'Escape'){ milSai(); return; } if(e.key === ' '){ e.preventDefault(); MIL.pausado = !MIL.pausado; if(!MIL.pausado && MIL.ano >= MIL_A1) milVai(2027, false); milBarra(); return; } if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ const L = MIL.marcos, k = e.key === 'ArrowRight' ? L.findIndex(m=>m[0] > MIL.ano + 1) : L.map(m=>m[0] < MIL.ano - 1).lastIndexOf(true); if(k >= 0) milMarco(k); return; } }   /* r357 */
   if(ERA.on && erTecla(e)) return;   /* r360 */
+  if(RAD.on && rdTecla(e)) return;   /* r363 */
   if(VSOL.on && vsTecla(e)) return;   /* r358 */
   if(RGT.on && rgTecla(e)) return;   /* r356 */
   if(e.key==='ArrowRight') step(1);
@@ -27108,7 +27349,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r362';
+const BUILD = 'r363';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -27219,6 +27460,8 @@ resize();
   } else if(k==='relogio'){   /* r356 · link do relógio da galáxia */
     ESCR.on = true; store.set('carto:escr', '1'); ST.sys='sol'; swapScene(buildSystem('sol'));
     const vR = v; setTimeout(()=>{ TUT.v.add('boasvindas'); rgAbreLink(vR); }, 900);
+  } else if(k==='radio'){   /* r363 */
+    ST.sys='sol'; swapScene(buildSystem('sol')); const vRd = v; setTimeout(()=>{ TUT.v.add('boasvindas'); rdAbreLink(vRd); }, 900);
   } else if(k==='eras'){   /* r360 */
     ST.sys='sol'; swapScene(buildSystem('sol')); const vV = v; setTimeout(()=>{ TUT.v.add('boasvindas'); erAbreLink(vV); }, 900);
   } else if(k==='vidadosol'){   /* r358 */
@@ -27371,6 +27614,7 @@ window.addEventListener('hashchange', ()=>{
     if(!(ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === idP)) profAbre(idP);
   }
   else if(k==='relogio') rgAbreLink(v);   /* r356 */
+  else if(k==='radio') rdAbreLink(v);   /* r363 */
   else if(k==='eras') erAbreLink(v);   /* r360 */
   else if(k==='vidadosol') vsAbreLink(v);   /* r358 */
   else if(k==='momento'){ if(!(DENTRO.on && DENTRO.mom && DENTRO.mom.id === v)) bordoAbreLink(k, v); }   /* r355 */
@@ -27806,6 +28050,9 @@ $('#datepop').addEventListener('click', e=>{
 /* r313 · CORREÇÕES (ideia dele): o que foi consertado, em uma linha cada, sem número de build nem nome de
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
+  {d:'1 JAN 2027', l:"Em celulares de tela estreita, o ✕ da barra do tour ficava fora da tela. Agora cabe."},
+  {d:'1 JAN 2027', l:"As manchas perto da borda do Sol não respondiam ao toque: abria a ficha do Sol. Agora abrem a da mancha."},
+  {d:'1 JAN 2027', l:"Nove estrelas do céu estavam na distância errada. Menkalinan está a 81 anos-luz, e não a 250; Megrez, a 80, junto das irmãs da Ursa Maior; Zeta Scorpii, a 132, e não a 1.900; Mu Scorpii, a 500, e não a 65."},
   {d:'1 JAN 2027', l:"No planetário da Lua, de dia, os nomes escureciam em cima do céu preto. Lá não há ar: agora as estrelas e os nomes ficam à vista com o Sol no alto."},
   {d:'1 JAN 2027', l:"O mapa grande do planetário de Marte e da Lua mostrava a Terra."},
   {d:'1 JAN 2027', l:"De dentro das naves, e no mapa de perto, a Terra parecia apagada quando entrava a foto de satélite: nela o mar é quase preto e faltavam as nuvens. Agora o mar é azul, o ar aparece, e a Terra não muda de cara quando você chega perto."},
@@ -27870,6 +28117,11 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r363', d:'1 JAN 2027', t:"A BOLHA DE RÁDIO: ATÉ ONDE CHEGOU O QUE TRANSMITIMOS", ls:[
+    "O que a Terra transmite vai embora na velocidade da luz. A TV das Olimpíadas de 1936 está a 90 anos-luz daqui, e o primeiro passo na Lua, a 57. Veja cada transmissão crescer e acender as estrelas que já alcançou.",
+    "Ponha o dia em que você nasceu: a sua bolha tem tantos anos-luz quantos anos você tem. A data não é guardada.",
+    "Toque numa estrela para saber o que está chegando lá hoje. A ficha de toda estrela do céu também passou a contar isso."],
+   ver:()=>rdAbre()},
   {b:'r362', d:'1 JAN 2027', t:"O CÉU DAS LUAS: JÚPITER VISTO DO CHÃO DE IO", ls:[
     "O planetário agora pousa em 21 luas, em Plutão e em Caronte. De Io, Júpiter tem 38 vezes a largura da nossa Lua e nunca sai do lugar; de Mimas, os anéis de Saturno atravessam o céu.",
     "O QUE VER diz quando o planeta tapa o Sol, quando a sombra da lua cruza o disco dele e quando as irmãs passam mais perto. UMA VOLTA corre uma órbita inteira em 45 segundos.",
@@ -29061,6 +29313,14 @@ $('#ersegue').addEventListener('click', ()=>{ const S = ERA; if(S.segue && !S.pe
 $('#erlista').addEventListener('click', e=>{ const b = e.target.closest('[data-c]'); if(!b) return; const c = LOCAL_CIDADES[+b.dataset.c]; erLugar(c[1], c[2], tLugar(c[0]).toUpperCase()); ERA.segue = true; ERA.pego = false; erCaixa(false); erBarra(); });
 { const tr = $('#ertrilho'), vai = e=>{ const r = tr.getBoundingClientRect(); let p = Math.max(0, Math.min(1, (e.clientX - r.left)/Math.max(1, r.width))); for(const m of ERA.marcos) if(Math.abs(m[3] - p) < 0.006) p = m[3]; erVai(p); }; tr.addEventListener('pointerdown', e=>{ const k = e.target.closest('.tmk'); if(k){ erVai(ERA.marcos[+k.dataset.k][3], true); return; } ERA.arrasta = true; try{ tr.setPointerCapture(e.pointerId); }catch(_){} vai(e); }); tr.addEventListener('pointermove', e=>{ if(ERA.arrasta) vai(e); }); for(const ev of ['pointerup', 'pointercancel']) tr.addEventListener(ev, ()=>{ ERA.arrasta = false; }); }
 { const q = $('#ertoque'), P = ERA.ponts; let dist = 0, and = 0; const abre2 = ()=>{ const v = [...P.values()]; return Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); }; q.addEventListener('pointerdown', e=>{ P.set(e.pointerId, [e.clientX, e.clientY]); and = P.size > 1 ? 99 : 0; try{ q.setPointerCapture(e.pointerId); }catch(_){} if(P.size === 2) dist = abre2(); }); q.addEventListener('pointermove', e=>{ const a = P.get(e.pointerId); if(!a) return; const dx = e.clientX - a[0], dy = e.clientY - a[1]; P.set(e.pointerId, [e.clientX, e.clientY]); if(P.size === 2){ const d = abre2(); if(dist > 0) erZoom(dist/Math.max(20, d)); dist = d; return; } and += Math.abs(dx) + Math.abs(dy); if(and < 6) return; const k = 0.30*Math.min(1, ERA.zf); ERA.lo -= dx*k; ERA.la = Math.max(-88, Math.min(88, ERA.la + dy*k)); if(!ERA.pego){ ERA.pego = true; erBarra(); } }); q.addEventListener('pointerup', e=>{ if(P.size === 1 && and < 6) erToca(e.clientX, e.clientY); }); for(const ev of ['pointerup', 'pointercancel']) q.addEventListener(ev, e=>{ P.delete(e.pointerId); dist = 0; }); q.addEventListener('wheel', e=>{ e.preventDefault(); erZoom(e.deltaY > 0 ? 1.1 : 0.91); }, {passive:false}); }
+/* r363 · a bolha de rádio */
+$('#rdolha').addEventListener('wheel', e=>{ const q = e.currentTarget; if(q.scrollWidth > q.clientWidth + 2){ q.scrollLeft += e.deltaY + e.deltaX; e.preventDefault(); } }, {passive:false});
+$('#rdx').addEventListener('click', ()=>rdFecha()); $('#rdplay').addEventListener('click', rdPlay); $('#rdvel').addEventListener('click', ()=>{ const V = [0.5, 1, 2, 4], S = RAD; S.vel = V[(V.indexOf(S.vel) + 1) % V.length]; rdBarra(); });
+$('#rdolha').addEventListener('click', e=>{ const b = e.target.closest('[data-rd]'); if(b) rdEscolhe(b.dataset.rd); }); $('#rdresp').addEventListener('click', ()=>{ const S = RAD; S.resp = !S.resp; if(S.resp) rdFrase(t('E SE ALGUÉM RESPONDEU?'), t('A resposta gasta o mesmo tempo para voltar. Só quem está dentro da esfera azul, na metade do caminho, já poderia ter sido ouvido aqui.'), 14000); rdBarra(); });
+$('#rdouve').addEventListener('click', ()=>{ const S = RAD; S.ouve = !S.ouve; if(S.ouve) rdFrase(t('ALCANÇAR NÃO É OUVIR'), t('O sinal enfraquece com a distância. Com antenas como as nossas, os celulares da Terra somem a 4 anos-luz e a antena que fala com as sondas, a 65. Só o radar de Arecibo, apontado, iria a 12 mil.'), 16000); rdBarra(); });
+$('#rdnasci').addEventListener('click', ()=>rdCaixa(!$('#rdcaixa').classList.contains('on'))); $('#rdcx').addEventListener('click', ()=>rdCaixa(false)); $('#rdver').addEventListener('click', rdNasce); for(const i of ['rdd', 'rdm', 'rda']) $('#' + i).addEventListener('keydown', e=>{ e.stopPropagation(); if(e.key === 'Enter') rdNasce(); else if(e.key === 'Escape') rdCaixa(false); });
+{ const tr = $('#rdtrilho'), vai = e=>{ const r = tr.getBoundingClientRect(); let p = Math.max(0, Math.min(1, (e.clientX - r.left)/Math.max(1, r.width))); if(Math.abs(p - rdP(Date.now())) < 0.008) p = rdP(Date.now()); rdVaiMs(rdMs(p)); }; tr.addEventListener('pointerdown', e=>{ const k = e.target.closest('.tmk'); if(k){ if(k.dataset.id === 'hoje') rdVaiMs(Date.now(), true); else rdEscolhe(k.dataset.id); return; } RAD.arrasta = true; try{ tr.setPointerCapture(e.pointerId); }catch(_){} vai(e); }); tr.addEventListener('pointermove', e=>{ if(RAD.arrasta) vai(e); }); for(const ev of ['pointerup', 'pointercancel']) tr.addEventListener(ev, ()=>{ RAD.arrasta = false; }); }
+{ const q = $('#rdtoque'), P = RAD.ponts; let dist = 0, and = 0; const abre2 = ()=>{ const v = [...P.values()]; return Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); }; q.addEventListener('pointerdown', e=>{ P.set(e.pointerId, [e.clientX, e.clientY]); and = P.size > 1 ? 99 : 0; try{ q.setPointerCapture(e.pointerId); }catch(_){} if(P.size === 2) dist = abre2(); }); q.addEventListener('pointermove', e=>{ const a = P.get(e.pointerId); if(!a) return; const dx = e.clientX - a[0], dy = e.clientY - a[1]; P.set(e.pointerId, [e.clientX, e.clientY]); if(P.size === 2){ const d = abre2(); if(dist > 0) rdZoom(dist/Math.max(20, d)); dist = d; return; } and += Math.abs(dx) + Math.abs(dy); if(and < 6) return; RAD.yaw -= dx*0.006; RAD.pitch = Math.max(-1.5, Math.min(1.5, RAD.pitch + dy*0.005)); RAD.pego = true; }); q.addEventListener('pointerup', e=>{ if(P.size === 1 && and < 6) rdToca(e.clientX, e.clientY); }); for(const ev of ['pointerup', 'pointercancel']) q.addEventListener(ev, e=>{ P.delete(e.pointerId); dist = 0; }); q.addEventListener('wheel', e=>{ e.preventDefault(); rdZoom(e.deltaY > 0 ? 1.13 : 0.885); }, {passive:false}); }
 $('#velvida').addEventListener('click', ()=>{ $('#velpop').classList.remove('on'); vsAbre(); }); $('#vsx').addEventListener('click', ()=>vsFecha()); $('#vsplay').addEventListener('click', vsPlay); $('#vsvel').addEventListener('click', ()=>{ const V = [0.5, 1, 2, 4], S = VSOL; S.vel = V[(V.indexOf(S.vel) + 1) % V.length]; vsBarra(); }); $('#vsolha').addEventListener('click', e=>{ const b = e.target.closest('[data-vsc]'); if(b) vsVista(b.dataset.vsc); });
 { const tr = $('#vstrilho'), vai = e=>{ const r = tr.getBoundingClientRect(); let p = Math.max(0, Math.min(1, (e.clientX - r.left)/Math.max(1, r.width))); for(const m of VSOL.marcos) if(Math.abs(m[4] - p) < 0.007) p = m[4]; vsVai(p); }; tr.addEventListener('pointerdown', e=>{ const k = e.target.closest('.tmk'); if(k){ vsVai(VSOL.marcos[+k.dataset.k][4], true); return; } VSOL.arrasta = true; try{ tr.setPointerCapture(e.pointerId); }catch(_){} vai(e); }); tr.addEventListener('pointermove', e=>{ if(VSOL.arrasta) vai(e); }); for(const ev of ['pointerup', 'pointercancel']) tr.addEventListener(ev, ()=>{ VSOL.arrasta = false; }); }
 { const q = $('#vstoque'), P = VSOL.ponts; let dist = 0; const abre2 = ()=>{ const v = [...P.values()]; return Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); }; q.addEventListener('pointerdown', e=>{ P.set(e.pointerId, [e.clientX, e.clientY]); try{ q.setPointerCapture(e.pointerId); }catch(_){} if(P.size === 2) dist = abre2(); }); q.addEventListener('pointermove', e=>{ const a = P.get(e.pointerId); if(!a) return; const dx = e.clientX - a[0], dy = e.clientY - a[1]; P.set(e.pointerId, [e.clientX, e.clientY]); if(P.size === 2){ const d = abre2(); if(dist > 0) vsZoom(dist/Math.max(20, d)); dist = d; return; } VSOL.yaw -= dx*0.006; VSOL.pitch = Math.max(-1.5, Math.min(1.5, VSOL.pitch + dy*0.005)); VSOL.pego = true; }); for(const ev of ['pointerup', 'pointercancel']) q.addEventListener(ev, e=>{ P.delete(e.pointerId); dist = 0; }); q.addEventListener('wheel', e=>{ e.preventDefault(); vsZoom(e.deltaY > 0 ? 1.13 : 0.885); }, {passive:false}); }
@@ -29691,6 +29951,7 @@ function loop(){
     /* as constelações acendem em qualquer cena que tenha céu profundo */
     if(ACT.ceuLinhas && ACT.kind === 'focus' && ACT.ceuLinhas.visible && ACT.ceuLinhas.material.opacity < 0.3)
       ACT.ceuLinhas.material.opacity = Math.min(0.3, ACT.ceuLinhas.material.opacity + 0.006);
+    if(RAD.on && !BOOTCOMP.pendente){ rdQuadro(dt); return; }   /* r363 · a bolha de rádio também tem a cena dela */
     if(ERA.on && !BOOTCOMP.pendente){ erQuadro(dt); return; }   /* r360 · a Terra das eras também tem a cena dela */
     if(VSOL.on && !BOOTCOMP.pendente){ vsQuadro(dt); return; }   /* r358 · a vida do Sol tem a cena e a câmera dela: o mapa descansa */
     sgrPasso(dt);   /* r361 */
