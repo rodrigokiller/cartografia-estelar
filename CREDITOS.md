@@ -216,3 +216,13 @@ desses números.
 - **As nebulosas**: a distância é a que a ficha de cada uma dá; a largura é a medida no céu (o tamanho aparente de catálogo) levada a essa distância. O anel da SN 1987A tem o raio e a inclinação medidos pelo telescópio Hubble.
 - **As galáxias famosas**: a distância, o tamanho, a inclinação e o ângulo de posição são os de catálogo; o comprimento do jato de M87 é o das imagens do Hubble.
 - **O que é escolha do app**: o desenho de cada nebulosa, aglomerado e galáxia é feito de pontos sorteados dentro das medidas, não é uma fotografia nem uma reconstrução ponto a ponto; a profundidade de cada nuvem (o que fica na frente e atrás) só é medida em poucas, e nas outras é suposta; as cores seguem a aparência das fotos conhecidas, que também são realçadas; e a distância das galáxias do fundo tirada da velocidade de afastamento erra uns 10 por cento, mais nas próximas.
+
+## As supernovas históricas e os aglomerados abertos (r352)
+
+- **As estrelas dos aglomerados** (Híades, Plêiades, Presépio, Duplo de Perseu e Caixa de Joias): o catálogo Gaia DR3, da European Space Agency, pelo arquivo público gea.esac.esa.int. Quem é de cada aglomerado foi escolhido aqui pela paralaxe e pelo movimento (tools/abertos.js). This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC). Seis estrelas têm a posição de catálogo, porque são brilhantes demais para o Gaia ou duplas que o enganam.
+- **A velocidade das Híades no espaço**: Reino et al. (2018, *A Gaia study of the Hyades open cluster*, Monthly Notices of the Royal Astronomical Society, 477, 3197).
+- **Cassiopeia A e Tycho**: as distâncias de Reed et al. (1995) e de Neumann et al. (2024, *Echo Location: Distances to Galactic Supernovae From ASAS-SN Light Echoes and 3D Dust Maps*, arXiv 2407.14584); o tipo de cada uma, pelos ecos de luz de Krause et al. (2008).
+- **Kepler**: o tamanho, a forma e a distância, da revisão de Vink (2017, *Supernova 1604, Kepler's supernova, and its remnant*, arXiv 1612.06905).
+- **SN 1006**: a distância e o brilho máximo de Winkler, Gupta e Long (2003, *The SN 1006 Remnant*, The Astrophysical Journal, 585, 324).
+- **Os relatos de quem viu, e os números das fichas dos aglomerados**: os artigos da Wikipédia em inglês sobre cada um, com as referências de lá.
+- **O que é escolha do app**: o desenho de cada resto (pontos sorteados na forma dele, com cores parecidas com as das imagens de raios X, que também são falsas); e a profundidade das estrelas do Duplo de Perseu e da Caixa de Joias, sorteada com a largura que os aglomerados têm no céu.

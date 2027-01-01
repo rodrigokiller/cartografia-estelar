@@ -21,7 +21,7 @@ const todo = blocos.join('\n');
       sendo trabalho de sonda. O texturas.js fica de fora de propósito: são
       1,9 MB de base64 e nenhuma lógica. */
 const fontes = blocos.map((b, i) => ['index.html · bloco ' + (i + 1), b]);
-for(const f of ['en.js', 'dados_en.js', 'ceu6.js', 'tle_snapshot.js', 'exo.js'].concat(fs.existsSync(path.join(__dirname, '..', 'efem')) ? fs.readdirSync(path.join(__dirname, '..', 'efem')).filter(x=>/\.js$/.test(x)).map(x=>'efem/' + x) : [])){   /* r316 · as rotas reais também compilam */
+for(const f of ['en.js', 'dados_en.js', 'ceu6.js', 'tle_snapshot.js', 'exo.js', 'abertos.js'].concat(fs.existsSync(path.join(__dirname, '..', 'efem')) ? fs.readdirSync(path.join(__dirname, '..', 'efem')).filter(x=>/\.js$/.test(x)).map(x=>'efem/' + x) : [])){   /* r316 · as rotas reais também compilam */
   const p = path.join(RAIZ, f);
   if(fs.existsSync(p)) fontes.push([f, fs.readFileSync(p, 'utf8')]);
 }
@@ -283,6 +283,18 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
   const nebs = [...neb.matchAll(/\n  ([a-z0-9]+):\{R:/g)].map(m=>m[1]); for(const k of nebs) if(!SYS[k]) erros.push('a nebulosa "' + k + '" tem desenho no mapa e não é sistema do atlas');
   if(nebs.length < 15) erros.push('o NEB_CEU tem só ' + nebs.length + ' desenhos');
   console.log(GLOB.length + ' aglomerados globulares · ' + FAMA.length + ' galáxias e regiões famosas · ' + nebs.length + ' nebulosas no tamanho real'); }
+
+/* 14. r352 · O CÉU PROFUNDO DE PERTO. Cada resto de supernova tem desenho, cada aglomerado aberto tem a lista de estrelas no abertos.js
+       com a conta de bytes certa, todos têm a ficha e o nome em inglês, e cada parada da rota do tour aponta para algo que existe. */
+{ const bloco = (ini, fim)=>{ const i = todo.indexOf(ini); if(i < 0){ erros.push('sumiu do index.html: ' + ini); return '[]'; } return todo.slice(i + ini.length - 1, todo.indexOf(fim, i) + fim.length - 1); };
+  let P = [], R = []; try{ P = new Function('return ' + bloco('const CEU_PERTO = [', '\n];'))(); R = new Function('return ' + bloco('const ROTA_FUNDO = [', '\n];'))(); }catch(e){ erros.push('as tabelas do céu profundo de perto não executam: ' + e.message); }
+  const w = {}; for(const f of ['dados_en.js', 'en.js', 'abertos.js']){ try{ new Function('window', fs.readFileSync(path.join(RAIZ, f), 'utf8'))(w); }catch(e){ erros.push(f + ' não executa: ' + e.message); } }
+  const des = bloco('const PROF_RESTO = {', '\n};'), A = w.ABERTOS || {}, EG = (w.DADOS_EN || {}).__gal || {}, UI = (w.I18N_EN || {}).ui || {}, fama = bloco('const GAL_FAMA = [', '\n];'); let nE = 0;
+  for(const o of P){ if(!EG[o.id]) erros.push('sem ficha em inglês: ' + o.id);
+    if(o.tipo === 'resto' ? !new RegExp('\\n  ' + o.id + '\\(').test(des) : !A[o.id]) erros.push('sem ' + (o.tipo === 'resto' ? 'desenho no PROF_RESTO' : 'estrelas no abertos.js (rode node tools/abertos.js)') + ': ' + o.id); }
+  for(const k in A){ nE += A[k].n; if(!(A[k].n > 100) || Buffer.from(A[k].d, 'base64').length !== A[k].n*8) erros.push('abertos.js está truncado ou com a conta errada: ' + k); }
+  for(const p of R){ const s = p.fundo; if(!(SYS[s] || P.some(o=>o.id === s) || GALAXIES.some(g=>g.id === s) || fama.includes("{id:'" + s + "'") || (s.slice(0, 3) === 'gl_' && todo.includes('["' + s.slice(3) + '",')) )) erros.push('a rota do céu profundo para num lugar que não existe: ' + s); if(!UI[p.texto]) erros.push('a fala da parada "' + s + '" não tem inglês'); }
+  console.log(P.length + ' restos de supernova e aglomerados abertos · ' + nE + ' estrelas do Gaia neles · ' + R.length + ' paradas na rota do céu profundo'); }
 
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r351 a r325**, o que entrou nesta rodada (204 itens).
+1. **r352 a r325**, o que entrou nesta rodada (216 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1268 conferências em 20 sondas (384 no r325; as outras entraram do r326 ao r351) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1304 conferências em 21 sondas (384 no r325; as outras entraram do r326 ao r352) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,21 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r352 · a rota do céu profundo, as supernovas históricas e os aglomerados estrela por estrela
+
+- [ ] **A rota O CÉU PROFUNDO.** Tecla T, ou o ► TOUR do registro de bordo: nove paradas num voo só, das Híades a Virgem. O ritmo está bom? As frases dizem o que tinham que dizer?
+- [ ] **O fim da rota.** A câmera volta para casa. Se você começou no mapa cênico, ele volta ao cênico sozinho.
+- [ ] **Em aula.** www.universatlas.com/?aula=fundo começa a rota sem os botões de configuração.
+- [ ] **Cassiopeia A.** Pela busca: o anel grumoso, os dois jatos e a estrela de nêutrons no meio. Gire em volta.
+- [ ] **Tycho e Kepler.** As fichas contam quem viu. Os desenhos convencem?
+- [ ] **A de 1006.** A maior das quatro, com os dois arcos azuis em lados opostos.
+- [ ] **As Híades.** São 464 estrelas do Gaia mais uma posta à mão, na posição e na profundidade medidas: gire e veja o V se desmanchar.
+- [ ] **O Presépio, o Duplo de Perseu e a Caixa de Joias.** Brilho bom, ou apagados? Na Caixa de Joias, procure a pedra vermelha.
+- [ ] **As Plêiades com as estrelas de verdade.** O desenho de antes sorteava as fracas; agora são 941 estrelas de verdade. Melhorou?
+- [ ] **As quatro dobras da Via Láctea.** A ficha dela agora lista galáxias, globulares, abertos e supernovas. Comprida demais?
+- [ ] **Os links.** #supernova=tycho e #aglomerado=hiades abrem no lugar.
+- [ ] **No celular.** A rota inteira do tour: esquentou, engasgou ou travou em alguma parada?
 
 ## r351 · as galáxias com nome, o halo de aglomerados e as nebulosas no tamanho real
 
@@ -425,6 +440,7 @@ Cada linha traz o build de origem; o texto inteiro do item está na parte 3, no 
 
 Não são testes: são escolhas que travam trabalho meu até você responder.
 
+- [ ] **O modo A BORDO.** A sua ideia de ver de dentro das naves, com uma guia de missões no registro de bordo. A proposta está no relatório do r352: diga se é esse o caminho, se o nome serve e por onde começar.
 - [ ] **Licença do repositório.** O repo é público e carrega 89 MB de música autoral sua, mais dados de NASA, USGS, CelesTrak e Yale BSC5, e não tem arquivo LICENSE. Código e álbum podem ter licenças diferentes (por exemplo MIT no código e "todos os direitos reservados" na música).
 - [ ] **Terceiro idioma.** Se espanhol entra algum dia, vale generalizar a arquitetura ANTES (1 build, enquanto o custo é refatorar dois pontos). Se nunca entra, eu paro de pagar esse imposto em toda entrega. Custo medido por idioma depois da generalização: 13.023 strings.
 - [ ] **A oitava galáxia.** O Sombrero duplicado saiu e ficamos com 7. Quer que eu ponha uma galáxia de verdade no lugar (M81 ou M82, as duas da Ursa Maior, vizinhas e fotogênicas) para voltar a 8, ou fica em 7?

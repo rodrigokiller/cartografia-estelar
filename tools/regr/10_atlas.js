@@ -74,10 +74,11 @@ ok('r142', 'toda estrela do céu tem nome e distância', ESTRELAS_CEU.every(e=>C
     if(p.sis && !SYS[p.sis]) ruins.push(k + ':sis ' + p.sis);
     if(p.gal && !GALAXIES.some(g=>g.id === p.gal)) ruins.push(k + ':gal ' + p.gal);
     if(p.constel && !CEU_LINHAS[p.constel]) ruins.push(k + ':constel ' + p.constel);
+    if(p.fundo && !SYS[p.fundo] && !galDe(p.fundo)) ruins.push(k + ':fundo ' + p.fundo);   /* r352 */
     let fala = ''; try{ fala = tourNarra(p); }catch(e){ fala = ''; }
     if(!fala) ruins.push(k + ':sem fala ' + JSON.stringify(p).slice(0, 40));
   }
-  ok('geral', '10 rotas no tour, toda parada com destino válido e fala', Object.keys(ROTAS).length === 10 && !ruins.length, ruins.slice(0, 5).join(' | ') || Object.keys(ROTAS).map(k=>k + ' ' + ROTAS[k].lista.length).join(' · ')); }
+  ok('geral', '11 rotas no tour, toda parada com destino válido e fala', Object.keys(ROTAS).length === 11 && !ruins.length, ruins.slice(0, 5).join(' | ') || Object.keys(ROTAS).map(k=>k + ' ' + ROTAS[k].lista.length).join(' · ')); }
 ok('r254', 'rota AS CHUVAS DE ESTRELAS com cinco paradas', ROTAS.chuvas && ROTAS.chuvas.lista.length === 5);
 ok('r243', 'rota MUNDOS DE ÁGUA com nove oceanos e o fecho', ROTAS.aguas.lista.length === 10 && ['calisto', 'mimas', 'dione', 'tritao', 'ceres'].every(i=>ROTAS.aguas.lista.some(p=>p.corpo === i)));
 ok('r237', 'rota AS VIAJANTES passa pelo 3I/ATLAS e pelo Tsuchinshan', ['atlas3i', 'tsuchinshan'].every(i=>ROTAS.viajantes.lista.some(p=>p.corpo === i)));

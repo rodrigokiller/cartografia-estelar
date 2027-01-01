@@ -47,9 +47,10 @@ await tenta('r351', 'as nebulosas', async ()=>{
 await tenta('r351', 'os desenhos', async ()=>{
   await casa();
   /* todos os desenhos montam sem erro, com ponto em toda camada, sem número quebrado e do tamanho combinado */
+  await satVivoScript('abertos.js');   /* r352 · as estrelas dos aglomerados abertos vêm de um arquivo à parte */
   const ruins = []; let pts = 0; const t0 = performance.now();
   for(const o of ACT.prof.lista){ if(o.id.slice(0, 3) === 'gl_' && !/6205|6121|2419|6715/.test(o.id)) continue; try{ profCria(o); }catch(e){ ruins.push(o.id + ': ' + e.message); continue; }
-    let n = 0, nan = 0; o.grp.children.forEach(p=>{ const a = p.geometry.attributes.position.array, c = p.geometry.attributes.color.array; n += a.length/3; for(let i = 0; i < a.length; i++) if(!isFinite(a[i]) || !isFinite(c[i])) nan++; }); pts += n; const r = raioDe(o, 0.97)/o.R; if(nan || n < 200 || r > 1.9 || r < 0.35) ruins.push(o.id + ' n ' + n + ' nan ' + nan + ' raio ' + r.toFixed(2)); descartaCena(o.grp); o.grp = null; o.cams = null; }
+    let n = 0, nan = 0; o.grp.children.forEach(p=>{ const a = p.geometry.attributes.position.array, c = p.geometry.attributes.color.array; n += a.length/3; for(let i = 0; i < a.length; i++) if(!isFinite(a[i]) || !isFinite(c[i])) nan++; }); pts += n; const r = raioDe(o, 0.97)/o.R; if(nan || n < 200 || r > (o.dados ? 3.3 : 1.9) || r < 0.35) ruins.push(o.id + ' n ' + n + ' nan ' + nan + ' raio ' + r.toFixed(2)); descartaCena(o.grp); o.grp = null; o.cams = null; }
   ok('r351', 'as nebulosas, os enxames e as doze galáxias montam o desenho, cada um do tamanho combinado', !ruins.length, ruins.join(' · ') || pts + ' pontos em ' + Math.round(performance.now() - t0) + ' ms');
   /* o mesmo desenho toda vez */
   const o1 = des('m57'); profCria(o1); const a1 = [...o1.grp.children[0].geometry.attributes.position.array.slice(0, 9)]; descartaCena(o1.grp); profCria(o1); const a2 = [...o1.grp.children[0].geometry.attributes.position.array.slice(0, 9)]; descartaCena(o1.grp); o1.grp = null; o1.cams = null;

@@ -312,6 +312,23 @@ let codigo = 0;
     await print('93-fecha-r351', FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(3000);
     });
+    bloco(async ()=>{
+    /* r352 · os restos de supernova, os aglomerados abertos e a rota do céu profundo */
+    await print('94-1para1', FECHA + " SIMT.vel = 'real'; ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(5500); await print('94b-cassiopeia', "voarAteGalaxia('cassiopeiaa');");
+    await dorme(6500); await print('94c-cassiopeia-chegada', "ZOOM = null;");
+    await print('94d-cassiopeia-folha', "if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('94e-hiades', "if(typeof folhaPoe === 'function') folhaPoe(0); voarAteGalaxia('hiades');");
+    await dorme(6500); await print('94f-hiades-chegada', "ZOOM = null;");
+    await print('95-duplo', "voarAteGalaxia('duplo');");
+    await dorme(6500); await print('95b-duplo-chegada', "ZOOM = null;");
+    await print('95c-rotas', "fecharFicha(); var bR = document.getElementById('misstour'); if(bR) bR.click();");
+    await print('96-tour', "document.getElementById('tourpop').classList.remove('on'); if(typeof missClose === 'function') missClose(); tourRota('fundo', true); tourStart();");
+    await dorme(6500); await print('96b-tour-parada', "");
+    await print('96c-via-lactea', "tourStop(true); VOOCEU = null; VOOLONGE = null; CAM.pivot.set(0, 0, 0); CAM.dist = 9e4*LY_UA*ESCR_UA; ACTION('galviz', 'vialactea'); if(typeof folhaPoe === 'function') folhaPoe(2); setTimeout(function(){ document.querySelectorAll('#panelbody .mk.dob').forEach(function(e){ e.click(); }); }, 500);");
+    await print('96-fecha-r352', FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(3000);
+    });
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */
     { const peso = f=>{ const t = f.toString(); return (t.match(/await print\(/g) || []).length*1500 + (t.match(/await dorme\((\d+)\)/g) || []).reduce((n, x)=>n + +x.match(/\d+/)[0], 0); }, carga = new Array(PARTE[1]).fill(0), meus = new Set();
       BL.map((f, i)=>({i, p:peso(f)})).sort((a, b)=>b.p - a.p).forEach(q=>{ const k = carga.indexOf(Math.min(...carga)); carga[k] += q.p; if(k === PARTE[0] - 1) meus.add(q.i); });
