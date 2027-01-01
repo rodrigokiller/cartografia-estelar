@@ -134,7 +134,7 @@ ok('r128', 'rota A CORRIDA DA LUA com dez paradas, incluindo o SLIM', ROTAS.corr
   R.notas.push('linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): ' + (semArq.join(' ') || 'nenhuma')); }
 
 /* registro de bordo: conquistas, patentes, onde chegamos */
-ok('r307', '42 conquistas, todas com descrição', Object.keys(CONQ_DESC).length === 42 && Object.values(CONQ_DESC).every(d=>d && d.length > 10), Object.keys(CONQ_DESC).length);
+ok('r307', '43 conquistas, todas com descrição', Object.keys(CONQ_DESC).length === 43 && Object.values(CONQ_DESC).every(d=>d && d.length > 10), Object.keys(CONQ_DESC).length);
 ok('r307', '13 patentes, a última no total do catálogo', PATENTES.length === 13 && PATENTES[12].t === 'GUARDIÃO DO CATÁLOGO', PATENTES.length);
 ok('r307', 'ONDE CHEGAMOS: 84 corpos, todos existem', ALCANCADOS.size === 84 && [...ALCANCADOS].every(i=>!!B(i)), [...ALCANCADOS].filter(i=>!B(i)).join(' ') || ALCANCADOS.size);
 ok('r307', 'promoção compara o degrau, não o nome', typeof patenteIdx === 'function' && patenteIdx(0, 252) === 0 && patenteIdx(100, 252) === 8 && patenteIdx(252, 252) === 13, 'degrau de 100 corpos: ' + patenteIdx(100, 252));

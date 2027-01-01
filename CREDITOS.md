@@ -287,3 +287,10 @@ desses números.
 - **O lugar antigo das cidades, para conferir**: o serviço do GPlates (gws.gplates.org), da Universidade de Sydney.
 - **O que é escolha do app**: a cor da terra, o deserto, o verde e a borda do gelo são desenho, com as datas dos estudos. Antes de 540 milhões de anos e no futuro, o relevo é o do mapa mais próximo, levado pelas placas. A próxima Pangeia é uma hipótese entre outras.
 - **As fotos Nascer da Terra e Pôr da Terra**: o instante e o enquadramento foram medidos nas próprias imagens (NASA AS08-14-2383 e ART002E021278).
+
+## O zoom até o buraco negro (r361)
+
+- **As órbitas das estrelas S**: Gillessen et al. (2017), *An Update on Monitoring Stellar Orbits in the Galactic Center*, arXiv 1611.09144, tabela 3; e, para S2, S29, S38 e S55, a colaboração GRAVITY (2022), *Mass distribution in the Galactic Center based on interferometric astrometry of multiple stellar orbits*, arXiv 2112.07478, de onde vêm também a massa (4,297 milhões de sóis) e a distância (8.277 parsecs).
+- **O giro e a inclinação do gás**: a colaboração GRAVITY (2023), *Polarimetry and astrometry of NIR flares as event horizon scale, dynamical probes for the mass of Sgr A**, arXiv 2307.11821.
+- **O tamanho do anel, para conferir, e as cores**: a colaboração Event Horizon Telescope (2022), *First Sagittarius A* Event Horizon Telescope Results. I*, arXiv 2311.08680.
+- **O que é escolha do app**: o gás é desenho, e gira 90 vezes mais depressa do que de verdade; o buraco negro da conta não gira; as estrelas do bojo e do aglomerado do meio são sorteadas nas larguras medidas.

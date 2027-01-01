@@ -247,11 +247,11 @@ await tenta('r334', 'o nome da nossa casa', async ()=>{
   if(ST.mapCard) fecharFicha(); await dorme(300);
   const sol = ACT.labels.find(L=>L.solLbl), sis = ACT.labels.find(L=>L.sisCasa);
   ok('r334', 'os dois rótulos existem: SOL e SISTEMA SOLAR', !!sol && !!sis && sis.el.textContent === 'SISTEMA SOLAR', (sol ? sol.el.textContent : '?') + ' · ' + (sis ? sis.el.textContent : '?'));
-  const em = async ly=>{ ZOOM = null; CAMTW = null; VOOLONGE = false; CAM.pivot.set(0, 0, 0); CAM.dist = ly*AL; await dorme(450); return {sol:sol._vis === true, sis:sis._vis === true}; };
+  const em = async ly=>{ ZOOM = null; CAMTW = null; VOOLONGE = false; CAM.pivot.set(0, 0, 0); CAM.dist = ly*AL; await dorme(450); return {sol:sol._vis === true, sis:sis._vis === true || (ly > 250000 && ACT.labels.find(L=>L.via)._vis === true)}; };   /* r361 · de muito longe quem tem a vez é a VIA LÁCTEA */
   const linha = [], ruins = [];
   for(const ly of [0.001, 0.2, 2, 3.2, 4, 12, 60, 250, 1000, 3200, 4500, 5900, 7000, 100000, 500000]){ const r = await em(ly); linha.push(ly + ':' + (r.sol ? 'SOL' : (r.sis ? 'SIS' : '-'))); if(r.sol === r.sis) ruins.push(ly); if((ly <= 3.5) !== r.sol) ruins.push(ly + '!'); }
   ok('r334', 'afastando de casa até 500 mil anos-luz há sempre UM nome: SOL até 3,5 anos-luz, SISTEMA SOLAR depois', ruins.length === 0, linha.join(' '));
-  { const r = await em(700000); ok('r334', 'com a galáxia virando mancha (700 mil anos-luz) o nome descansa', !r.sol && !r.sis); }
+  { const r = await em(700000), v = ACT.labels.find(L=>L.via); ok('r334', 'com a galáxia virando mancha (700 mil anos-luz) o nome da nossa casa descansa, e fica o da VIA LÁCTEA', !r.sol && sis._vis !== true && v._vis === true); }
   /* ninguém em cima do nome */
   const cima = [];
   for(const ly of [60, 150, 300, 600, 1500, 2900]){ await em(ly); const r0 = sis.el.getBoundingClientRect();

@@ -46,6 +46,12 @@ if(!window.__run){ window.__run = (async()=>{ try{
           let s = 0, q = 0; for(let k = 0; k < w*w; k++){ const v = (px[k*4] + px[k*4 + 1] + px[k*4 + 2])/3; s += v; q += v*v; } s /= w*w; res.c['chao da Lua'] = Math.round(s); res.c['chao: crateras'] = Math.round(Math.sqrt(Math.max(0, q/(w*w) - s*s)));
         }
       }
+      /* r361 · o buraco negro (shader próprio, com o caminho da luz em laço): o preto do meio, o anel dos dois lados e a vista de lado */
+      if(typeof profAbre === 'function' && typeof SGR !== 'undefined'){
+        dentroLiga(false); if(TRAJ) trajLimpar(); await dorme(300); profAbre('sgra'); for(let k = 0; k < 80 && !(SGR.lente && !VOOCEU); k++) await dorme(250); SIMT.pausado = true; CAM.yaw = 0; CAM.pitch = 0.4; CAM.pivot.copy(ACT.galCentro); CAM.dist = 2*ESCR_UA; await dorme(700); SGR.fase = 0.3;
+        const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, w = Math.round(SGR.px*renderer.getPixelRatio()*2.4), le = (fx, fy, l)=>{ const px = new Uint8Array(4*l*l); gl.readPixels(Math.round(W/2 + fx*w - l/2), Math.round(H/2 + fy*w - l/2), l, l, gl.RGBA, gl.UNSIGNED_BYTE, px); let s = 0; for(let k = 0; k < l*l; k++) s += px[k*4] + px[k*4 + 1] + px[k*4 + 2]; return Math.round(s/3/l/l); };
+        sgrPinta(); res.c['sgra: sombra'] = le(0, 0, 21); res.c['sgra: direita'] = le(0.6, 0, 31); res.c['sgra: esquerda'] = le(-0.6, 0, 31); CAM.pitch = 0.1; CAM.yaw = 1.6; await dorme(500); SGR.fase = 0.3; sgrPinta(); res.c['sgra: de lado'] = le(0, 0, Math.round(w*1.2));
+      }
     }
   } else {
     /* r360 · a Terra das eras (shader próprio): o meio do disco em cinco épocas, com a câmera no mesmo lugar */

@@ -3,7 +3,7 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r360 a r325**, o que entrou nesta rodada (309 itens).
+1. **r361 a r325**, o que entrou nesta rodada (317 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
@@ -17,6 +17,17 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r361 · o zoom até o buraco negro
+
+- [ ] **O caminho.** Toque em VIA LÁCTEA e aproxime sem parar. Chega rápido, ou é pinça demais no celular?
+- [ ] **A sombra.** É o que você esperava ver? O celular aguenta liso?
+- [ ] **De lado.** Gire a câmera: o gás de trás aparece por cima. Ficou bonito ou confuso?
+- [ ] **As estrelas em volta.** Afaste um pouco e toque na S2. A elipse acesa explica o que ela faz?
+- [ ] **Com o relógio.** 1 s = 1 mês: elas andam. A S2 leva três minutos para dar a volta.
+- [ ] **O nome.** De longe, VIA LÁCTEA fica por cima de tudo. Era isso?
+- [ ] **O segundo toque nela.** De longe, ele fecha o zoom na galáxia. Ajuda?
+- [ ] **O ENTRAR, parado no buraco negro.** Abre a cena desenhada de sempre. Ainda faz sentido ter as duas?
 
 ## r360 · a Terra através das eras
 

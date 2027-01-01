@@ -78,6 +78,7 @@ body{font-family:var(--disp);color:var(--txt);user-select:none;-webkit-user-sele
 #brand{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--dim);display:flex;align-items:center;gap:8px;margin-bottom:7px}
 #brand .mark{width:9px;height:9px;border:1px solid var(--ion);transform:rotate(45deg);box-shadow:0 0 8px rgba(125,196,255,.6)}
 #crumbs{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--dim)}
+body.touch #crumbs{max-width:calc(100vw - 178px)}
 #crumbs a{color:var(--ion);text-decoration:none;cursor:pointer;padding:2px 1px;border-bottom:1px solid transparent}
 #crumbs a:hover,#crumbs a:focus-visible{border-bottom-color:var(--ion);outline:none}
 #crumbs .sep{color:var(--dim2)}
@@ -1910,7 +1911,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <button id="helpnovo">✦ O QUE MUDOU NESTA VERSÃO</button>
       <p><b>Toque</b> em um corpo para catalogar. Toque de novo (ou use o botão ► do card) para entrar.</p>
       <p><b>Arraste</b> para girar<span class="kb"> · <b>scroll</b> para aproximar</span><span class="touchonly"> · <b>pinça</b> para aproximar</span>.</p>
-      <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até 100 milhões de anos-luz num zoom só. O botão no topo, ao lado do nome, alterna. <b>TRAPPIST-1</b>, <b>Alpha Centauri</b>, <b>Kepler-16</b> (as duas estrelas girando em volta do centro comum), <b>Sírius</b> e <b>Procyon</b> (cada uma com a anã branca na órbita medida), <b>Vega</b> e <b>Fomalhaut</b> (com os discos de poeira no tamanho medido) e os sistemas do censo de exoplanetas também têm o 1:1 por dentro, com os tamanhos e as distâncias medidos e, quando o trânsito foi medido, a posição de cada mundo na data; as estrelas sozinhas (Betelgeuse, Antares, Rigel, Deneb, Aldebaran, Polaris, Altair) aparecem no tamanho de verdade, com órbitas de planetas do nosso Sol em volta para dar a medida; as <b>nebulosas</b> e os aglomerados do atlas estão no mapa 1:1 no lugar e na largura de verdade: o primeiro ENTRAR voa até lá, e o segundo abre a cena desenhada; trocar de modo de dentro de um deles abre o mapa no lugar dele. Os <b>restos de supernova</b> (Cassiopeia A, Tycho, Kepler, a de 1006) e os <b>aglomerados abertos</b> (Híades, Presépio, Duplo de Perseu, Caixa de Joias) também estão lá, estes com as estrelas que o satélite Gaia mediu. No 1:1, o ENTRAR de outra galáxia voa até ela no mesmo mapa, e lá o zoom mostra os lugares do atlas que moram nela. Com a galáxia inteira na tela, os pontos amarelados em volta são os <b>aglomerados globulares</b>; afastando mais, os pontos claros são as <b>galáxias satélites</b> da nossa, e as fitas são as <b>correntes de estrelas</b>, o rastro das que ela já desmanchou. <b>Andrômeda</b> tem a família dela, que acende quando você chega perto; mais longe ainda, cada ponto é uma galáxia de verdade. Toque num deles para abrir a ficha; os que têm nome também têm viagem, e a ficha da Via Láctea lista todos. De longe, tocar no nome SISTEMA SOLAR abre a ficha da nossa casa, e o ENTRAR traz de volta. No 1:1 o zoom vai até o corpo escolhido encher a tela, mesmo uma pedra de 60 metros. Saindo de casa pelo zoom, as anãs vizinhas do Sol (as estrelas a menos de 20 anos-luz que não se veem a olho nu) acendem no lugar delas, e a busca também as acha; na ficha das que têm planeta, um botão abre o sistema no censo. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega. Nos dois, os planetas e as luas ficam onde estão de verdade na data do relógio, com os eixos e os anéis apontando para o lugar certo do céu, e as sombras também: a de uma lua no planeta, a da Lua na Terra num eclipse do Sol, a da Terra apagando a Lua.</p>
+      <p><b>Dois mapas:</b> o <b>CÊNICO</b>, com as distâncias comprimidas para caber na tela, e a <b>ESCALA 1:1</b>, com tudo na medida real, do chão de um planeta até 100 milhões de anos-luz num zoom só. O botão no topo, ao lado do nome, alterna. <b>TRAPPIST-1</b>, <b>Alpha Centauri</b>, <b>Kepler-16</b> (as duas estrelas girando em volta do centro comum), <b>Sírius</b> e <b>Procyon</b> (cada uma com a anã branca na órbita medida), <b>Vega</b> e <b>Fomalhaut</b> (com os discos de poeira no tamanho medido) e os sistemas do censo de exoplanetas também têm o 1:1 por dentro, com os tamanhos e as distâncias medidos e, quando o trânsito foi medido, a posição de cada mundo na data; as estrelas sozinhas (Betelgeuse, Antares, Rigel, Deneb, Aldebaran, Polaris, Altair) aparecem no tamanho de verdade, com órbitas de planetas do nosso Sol em volta para dar a medida; as <b>nebulosas</b> e os aglomerados do atlas estão no mapa 1:1 no lugar e na largura de verdade: o primeiro ENTRAR voa até lá, e o segundo abre a cena desenhada; trocar de modo de dentro de um deles abre o mapa no lugar dele. Os <b>restos de supernova</b> (Cassiopeia A, Tycho, Kepler, a de 1006) e os <b>aglomerados abertos</b> (Híades, Presépio, Duplo de Perseu, Caixa de Joias) também estão lá, estes com as estrelas que o satélite Gaia mediu. No 1:1, o ENTRAR de outra galáxia voa até ela no mesmo mapa, e lá o zoom mostra os lugares do atlas que moram nela. Com a galáxia inteira na tela, os pontos amarelados em volta são os <b>aglomerados globulares</b>; afastando mais, os pontos claros são as <b>galáxias satélites</b> da nossa, e as fitas são as <b>correntes de estrelas</b>, o rastro das que ela já desmanchou. <b>Andrômeda</b> tem a família dela, que acende quando você chega perto; mais longe ainda, cada ponto é uma galáxia de verdade. Com a <b>Via Láctea</b> na ficha, aproximar o zoom leva até o meio dela: o <b>Sagittarius A*</b>, o buraco negro, no tamanho de verdade, com as estrelas que giram em volta. Toque num deles para abrir a ficha; os que têm nome também têm viagem, e a ficha da Via Láctea lista todos. De longe, tocar no nome SISTEMA SOLAR abre a ficha da nossa casa, e o ENTRAR traz de volta. No 1:1 o zoom vai até o corpo escolhido encher a tela, mesmo uma pedra de 60 metros. Saindo de casa pelo zoom, as anãs vizinhas do Sol (as estrelas a menos de 20 anos-luz que não se veem a olho nu) acendem no lugar delas, e a busca também as acha; na ficha das que têm planeta, um botão abre o sistema no censo. No cênico, afaste o zoom até o limite para subir de escala (Corpo → Sistema → Galáxia → Universo). No 1:1 não existe subir: é só continuar afastando, e o rastro no topo muda sozinho. A trilha também navega. Nos dois, os planetas e as luas ficam onde estão de verdade na data do relógio, com os eixos e os anéis apontando para o lugar certo do céu, e as sombras também: a de uma lua no planeta, a da Lua na Terra num eclipse do Sol, a da Terra apagando a Lua.</p>
       <p><b>Botões ‹ ›</b> saltam entre planetas ou luas vizinhas<span class="kb">, assim como as setas do teclado</span>.</p>
       <p><b>≋ Camadas do mapa</b> (o ≋ do topo): cada classe numa linha só, com dois botões, LINHA (a órbita ou a rota) e OBJETO (o corpo inteiro, que leva a linha junto), e as camadas ao vivo da Terra na escala 1:1: satélites de verdade (CelesTrak), terremotos das últimas 24 h (USGS), a aurora (NOAA), os próximos lançamentos de foguete e, no zoom galáctico, o censo dos exoplanetas confirmados (NASA Exoplanet Archive), cada estrela com ENTRAR. Todas nascem desligadas.</p>
       <p><b>◎ Planetário:</b> no card da Terra, de Marte, da Lua, de qualquer planeta de outro sistema que tenha medidas (os do censo, TRAPPIST-1, Proxima, Kepler-16 com os dois sóis) e das estrelas famosas, de perto (Sírius, Vega, Betelgeuse): o céu daquele lugar na data do relógio, com 5 mil estrelas, o Sol, a Lua na fase certa, os planetas e os eclipses. Na Terra ele abre no lugar do aparelho, se você permitir a posição; sem ela, toque num lugar do globo. Tocar em qualquer <b>estrela</b> diz o nome dela, a distância e o brilho de verdade; no céu de outro sol, também a que distância ela fica de lá. Tocar num planeta abre a <b>LUNETA</b>: as luas de Júpiter, os anéis de Saturno com Titã, a fase de Vênus e de Mercúrio, o disco de Marte, Urano e Netuno com Tritão. Em época de chuva de meteoros o <b>RADIANTE</b> aparece no céu e os meteoros riscam na taxa estimada: tocar nele diz o pico, quantos esperar por hora e tem o <b>VER CHOVER</b>, que acelera o relógio. Os cometas do atlas aparecem como manchas com cauda quando chegam perto do Sol, inclusive os grandes de uma passagem só (McNaught, Hyakutake, Tsuchinshan-ATLAS): na ficha de cada cometa, <b>VER A PASSAGEM</b> abre o céu daquela vez. De Marte, Fobos e Deimos cruzam o céu. De outro sol, as estrelas vizinhas mudam de lugar, o Sol vira mais uma estrela e os planetas vizinhos passam como discos com fase; em 25 sistemas mais distantes (Kepler-452, Kepler-90, Betelgeuse, Rigel, Deneb e outros), as estrelas do céu são as que chegam a olho nu vistas de lá, do catálogo Gaia. <b>ESTA NOITE</b> lista o que vale a pena olhar nas próximas horas, inclusive a Lua escondendo um planeta ou uma estrela, com o <b>VER SUMIR NA LUNETA</b> (em Marte, também as próximas vezes em que as luas passam na frente do Sol); dentro dela, a <b>AGENDA</b> traz os próximos 12 meses daquele lugar: eclipses (cada um com o <b>MAPA</b>), conjunções, chuvas de meteoros, oposições, ocultações e cometas. <b>ISS</b> lista as passagens da estação, <b>⛶</b> abre o mapa grande com busca de lugares<span class="touchonly">, <b>APONTAR</b> dirige o olhar pelos sensores do celular e <b>GPS</b> usa a sua posição</span>. <b>⧉</b> copia o link deste céu: lugar, direção do olhar e data.</p>
@@ -7096,7 +7097,7 @@ function updateLabels(){
   /* r298 · a faixa da Via Lactea desbota entre 20 e 220 anos-luz de casa */
   const vf = ACT.sceneCeu && ACT.sceneCeu.userData && ACT.sceneCeu.userData.viaFaixa;
   if(vf){ const dCm = dLy ? camera.position.length()/(LY_UA*ESCR_UA) : 0, longeC = ACT.escrSol && CAM.pivot.length() > 200*LY_UA*ESCR_UA,
-      kv = (longeC ? 1 - Math.min(1, Math.max(0, (dLy - 900)/1800)) : (1 - Math.min(1, Math.max(0, (dLy - 20)/200))))*(dCm > 1000 ? 1 - Math.min(1, (ACT._foraD || 0)*1.5) : 1);
+      kv = (longeC ? 1 - Math.min(1, Math.max(0, (dLy - 900)/1800)) : (1 - Math.min(1, Math.max(0, (dLy - 20)/200))))*(dCm > 1000 ? 1 - Math.min(1, (ACT._foraD || 0)*1.5) : 1)*(longeC && ACT.galCentro ? Math.min(1, camera.position.distanceTo(ACT.galCentro)/(9000*LY_UA*ESCR_UA)) : 1);
     /* r351 · parado longe de casa mas dentro do disco (uma nebulosa), a faixa é o céu de lá: ela anda com a câmera e gira para o miolo da galáxia ficar no rumo certo */
     if(longeC && ACT.galPolo){ vf.position.copy(camera.position); const c0 = tmpV.copy(ACT.galCentro).addScaledVector(ACT.galPolo, -ACT.galCentro.dot(ACT.galPolo)).clone(), c1 = tmpV.copy(ACT.galCentro).sub(camera.position); c1.addScaledVector(ACT.galPolo, -c1.dot(ACT.galPolo)); const c2 = c1.clone(); vf.quaternion.setFromAxisAngle(ACT.galPolo, Math.atan2(_profV.crossVectors(c0, c2).dot(ACT.galPolo), c0.dot(c2))); } else if(vf.position.lengthSq()){ vf.position.set(0, 0, 0); vf.quaternion.set(0, 0, 0, 1); }
     vf.visible = kv > 0.01; vf.material.opacity = vf.userData.op0*kv; }
@@ -7115,6 +7116,8 @@ function updateLabels(){
     const Lc = ACT._casaL || (ACT._casaL = ACT.labels.find(q=>q.sisCasa));
     if(Lc){ casaW = Lc._w || ((Lc._w = Lc.el.offsetWidth) || 112); casaH = Lc._h || ((Lc._h = Lc.el.offsetHeight) || 13); }
   }
+  /* r361 · de longe, a NOSSA GALÁXIA manda como a nossa casa: o nome que cairia em cima do dela espera se separar, mesmo o da ficha aberta (ele: 'via láctea deve ficar sempre por cima') */
+  let viaX = null, viaY = 0, viaW = 110; { const Lv = ACT._viaL || (ACT._viaL = ACT.labels.find(q=>q.via)); if(Lv && !Lv.off && dLy > 1000){ Lv.get(tmpV); tmpV.project(camera); if(tmpV.z < 1){ viaX = (tmpV.x*0.5 + 0.5)*W; viaY = (-tmpV.y*0.5 + 0.5)*H; viaW = Lv._w || ((Lv._w = Lv.el.offsetWidth) || 110); } } VIA_TELA.on = viaX !== null; VIA_TELA.x = viaX; VIA_TELA.y = viaY; }
   const rgCaixas = [], profCaixas = casaX !== null ? [[casaX, casaY, casaW]] : [];   /* r351 · os nomes do céu profundo não sobem em cima dos outros */
   for(const L of ACT.labels){
     L._dorme = false;   /* r331 · quem descansa pelo zoom também não pega toque (pickDorme) */
@@ -7133,9 +7136,10 @@ function updateLabels(){
     if(L.sisCasa && (dLy <= CASA_LY || dLy > 600000)){ oculta(L); continue; }
     /* r339 · o sistema que está na ficha aparece em qualquer zoom (a regra dele do r193: o escolhido sempre aparece). A
        regra do zoom é a de quem olha de casa; com a câmera parada no lugar do sistema ele sumia do próprio mapa */
-    if(L.sisLy && !(L.sisId && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === L.sisId) && !(L.profR && camera.position.distanceTo(L.profC) < L.profR*LY_UA*ESCR_UA*26) && (dLy < L.sisLy*0.8 || dLy > Math.min(L.sisLy*50, 250000))){ oculta(L); continue; }
+    if(L.sisLy && !(L.sisId && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === L.sisId) && !(L.sisId === 'sgra' && SGR.vis) && !(L.profR && camera.position.distanceTo(L.profC) < L.profR*LY_UA*ESCR_UA*26) && (dLy < L.sisLy*0.8 || dLy > Math.min(L.sisLy*50, 250000))){ oculta(L); continue; }
     /* r351 · um aglomerado do halo, uma galáxia famosa ou um aglomerado de galáxias: o nome entra na faixa de zoom da distância dele, ou com a câmera perto; e o escolhido sempre tem nome */
     const profEsc = !!(L.prof && ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === L.prof.id);
+    if(L.prof && !profEsc && SGR.vis && SGR.ly < 6000){ oculta(L); continue; }   /* r361 */
     if(L.prof && !profEsc){ const pf = L.prof, dC = camera.position.distanceTo(pf.c)/(LY_UA*ESCR_UA); if(!(dC < pf.R*pf.lim || (!pf.perto && dLy >= pf.de && dLy <= pf.ate) || (pf.perto && dC < pf.perto)) || (pf.lim < 5 && dC < pf.R*1.2)){ oculta(L); continue; } }
     if(foraDeCasa){
       /* o nome da estrela só aparece quando o zoom já abraça a distância dela */
@@ -7177,6 +7181,7 @@ function updateLabels(){
     }
     const x = Math.round(( tmpV.x*0.5 + 0.5) * W * 10)/10;
     const y = Math.round((-tmpV.y*0.5 + 0.5) * H * 10)/10;
+    if(viaX !== null && !L.via && (L.prof || L.sisLy || L.galLbl2 || L.galSis || L.sisCasa || L.ceuNome) && Math.abs(y - viaY) < 17 && Math.abs(x - viaX) < (viaW + (L._w || ((L._w = L.el.offsetWidth) || L.el.textContent.length*8.4 + 10)))/2 + 5){ oculta(L); continue; }   /* r361 */
     /* r334 · estrela ou sistema vizinho cujo nome cairia em cima do SISTEMA SOLAR espera se separar */
     if(casaX !== null && (L.ceuNome || L.sisLy) && Math.abs(y - casaY) < casaH + 4 && Math.abs(x - casaX) < (casaW + (L._w || ((L._w = L.el.offsetWidth) || L.el.textContent.length*8.4 + 10)))/2 + 5){ oculta(L); continue; }
     if(dLy > 300 && (L.prof || L.sisLy || L.galLbl2 || L.galSis || L.sisCasa)){   /* r351 · dos nomes do céu profundo, o que cairia em cima de outro espera se separar */
@@ -7191,6 +7196,7 @@ function updateLabels(){
   }
 }
 
+const VIA_TELA = {on:false, x:0, y:0};   /* r361 · onde o nome da nossa galáxia está na tela */
 /* ---------- construção das cenas ---------- */
 let ACT = null;
 /* r291 · descarta uma cena ou qualquer Object3D: geometria, material (fora do ANIM_MATS) */
@@ -7862,10 +7868,12 @@ const FRONTEIRAS = {
       {t:'AS CONSTELAÇÕES QUE ELA CRUZA', rows:[['São treze','A eclíptica passa por OFIÚCO entre Escorpião e Sagitário: a lista antiga de doze deixou ele de fora'],['Tempos diferentes','O Sol leva 44 dias atravessando Virgem e apenas 7 atravessando Escorpião'],['A precessão','O eixo da Terra bamboleia num ciclo de 26 mil anos, e o céu escorregou quase uma constelação desde a antiguidade'],['O uso astronômico','É a régua para achar planetas, eclipses e ocultacoes: tudo acontece perto dela']]}],
     facts:['A eclíptica é uma LINHA NO CÉU, e não um anel em volta do Sol: é o plano da nossa órbita esticado até as estrelas.','Ela atravessa treze constelações, e o Sol leva 44 dias para cruzar Virgem contra 7 dias em Escorpião.','Todo eclipse acontece quando a Lua cruza exatamente esta linha: por isso o nome.'],
     fict:null},
-  centro:{name:'CENTRO DA GALÁXIA', desig:'SAGITTARIUS A* · 26 MIL ANOS-LUZ', kind:'O buraco negro em volta do qual tudo aqui gira', hab:null,
-    quick:[['DISTÂNCIA','~26.000 anos-luz'],['MASSA','4,3 milhões de sois'],['TAMANHO','o horizonte cabe dentro da órbita de Mercúrio'],['ONDE OLHAR','no bico do bule de Sagitário'],['A VOLTA','o Sol leva ~230 milhões de anos'],['A FOTO','2022, a segunda da história']],
+  centro:{name:'SAGITTARIUS A*', desig:'BURACO NEGRO · O CENTRO DA GALÁXIA', kind:'O buraco negro em volta do qual tudo aqui gira', hab:null,
+    quick:[['DISTÂNCIA','~26.000 anos-luz'],['MASSA','4,3 milhões de sóis'],['O HORIZONTE','25 milhões de km'],['A SOMBRA','66 milhões de km'],['A VOLTA DO SOL','~230 milhões de anos'],['A FOTO','2022, a segunda da história']],
     sections:[
-      {t:'O QUE ESTÁ NESSA DIREÇÃO', rows:[['Sagittarius A*','Um buraco negro de 4,3 milhões de massas solares, no centro exato da Via Láctea'],['A prova','Décadas seguindo estrelas que orbitam um ponto invisível renderam o Nobel de 2020'],['A estrela S2','Dá uma volta em 16 anos e chega a 3 por cento da velocidade da luz no ponto mais perto'],['A poeira','Em luz visível não dá para ver nada: só em rádio e infravermelho']]},
+      {t:'DE PERTO', rows:[['A sombra','O disco preto é maior que o buraco negro: a luz que passa perto demais cai, e por isso a falta dela tem 66 milhões de km, um pouco mais que do Sol a Mercúrio'],['O horizonte','A borda sem volta tem 25 milhões de km, dezoito vezes a largura do Sol'],['O anel','O gás de trás aparece por cima e por baixo: a gravidade dobra a luz dele até aqui. Gire a câmera para ver de lado'],['Visto de casa','Ele tem o tamanho de uma laranja na Lua. Foi preciso um telescópio do tamanho da Terra para a foto']]},
+      {t:'O QUE É MEDIDO E O QUE É DESENHO', rows:[['Medido','A massa, a distância, o giro do gás (uma volta por hora, a um terço da velocidade da luz) e a inclinação dele'],['Calculado','O caminho de cada raio de luz em volta de um buraco negro parado; o de verdade gira, e a sombra muda pouco'],['Desenho','O gás e as cores, que são as da foto: ela foi feita em ondas de rádio, e a olho nu seria outra coisa'],['A pressa','Aqui o gás gira 90 vezes mais depressa do que de verdade, para dar para ver']]},
+      {t:'AS ESTRELAS EM VOLTA', rows:[['As órbitas','As 36 elipses são medidas: trinta anos de fotos, que renderam o Nobel de 2020. Afaste o zoom para vê-las e toque numa delas'],['A S2','Dá uma volta em 16 anos e chega a quase 3 por cento da velocidade da luz'],['O miolo','No ano-luz do meio há mais de cem mil estrelas. Em volta do Sol, no mesmo espaço, nenhuma: a mais próxima fica a quatro'],['A poeira','Daqui não se vê nada disso em luz comum: só em rádio e em infravermelho']]},
       {t:'A NOSSA VOLTA', rows:[['A viagem','O Sistema Solar orbita esse centro a 220 km por segundo'],['O ano galáctico','Uma volta leva cerca de 230 milhões de anos'],['Quantas voltas','O Sol já deu umas 20 desde que nasceu'],['A última vez','Na volta anterior, os dinossauros ainda nem tinham aparecido por aqui']]}],
     facts:['Nesta direção, a 26 mil anos-luz, fica o buraco negro de 4,3 milhões de sois em volta do qual o Sistema Solar gira.','O Sol leva 230 milhões de anos para dar uma volta: na anterior, os dinossauros ainda nem existiam.','Seguir estrelas orbitando esse ponto invisível rendeu o Nobel de Física de 2020.'],
     fict:null},
@@ -13489,8 +13497,8 @@ const NEB_GLOB = {tuc47:'ngc104', omega:'ngc5139', mayall2:null};
 /* a que distância a câmera para (em raios): o Olho de Gato tem um halo enorme em volta de um miolo pequeno, e a tela é do miolo */
 /* a tela em pé é estreita: a câmera para mais longe, na medida da largura, para a nuvem (ou a galáxia) inteira caber */
 const telaFolga = asp=>{ const a = asp || (CRECT.width && CRECT.height ? CRECT.width/CRECT.height : 1); return Math.max(1, Math.min(2.2, 0.68/a)); };
-const profTela = sid=>((NEB_CEU[sid] && NEB_CEU[sid].tela) || 2.8)*telaFolga();
-function profNebRaio(sid){ if(NEB_CEU[sid]) return NEB_CEU[sid].R; if(sid === 'mayall2') return 84; const g = NEB_GLOB[sid] && globLinha(NEB_GLOB[sid]); return g ? globRaio(g) : 0; }
+const profTela = sid=>(sid === 'sgra' ? 9 : (NEB_CEU[sid] && NEB_CEU[sid].tela) || 2.8)*telaFolga();
+function profNebRaio(sid){ if(sid === 'sgra') return SGR_SOMBRA/LY_UA;   /* r361 · o raio da sombra, em anos-luz */ if(NEB_CEU[sid]) return NEB_CEU[sid].R; if(sid === 'mayall2') return 84; const g = NEB_GLOB[sid] && globLinha(NEB_GLOB[sid]); return g ? globRaio(g) : 0; }
 /* ---------- os AGLOMERADOS GLOBULARES ---------- */
 function globLinha(id){ return AGLOB.find(g=>g[0] === id) || null; }
 const globRaio = g=>g[7]*4;   /* a tela abraça quatro raios de meia luz */
@@ -13653,15 +13661,15 @@ function profCria(o){
   RLOG.push('prof-' + o.id);
 }
 function profPasso(lista, cena){
-  const UN = LY_UA*ESCR_UA, H = CRECT.height || 800;
+  const UN = LY_UA*ESCR_UA, H = CRECT.height || 800, miolo = SGR.vis ? Math.min(1, Math.max(0, (SGR.ly - 2500)/9000)) : 1;   /* r361 · do miolo da galáxia não se vê lá fora: as estrelas e a poeira do bojo tampam */
   for(const o of lista){
     const dC = camera.position.distanceTo(o.c)/UN, k = dC/o.R;
     if(k > o.lim){ if(o.grp) o.grp.visible = false; o.f = 0; continue; }
     if(!o.grp){ if(o.dados && !window.ABERTOS){ abertosPede(); if(!(ABERTOS_FALHOU && o.neb)){ o.f = 0; continue; } } profCria(o); cena.add(o.grp); }   /* r352 · os aglomerados abertos esperam a lista do Gaia */
     const ang = H*1.2/Math.max(1e-6, k), f = Math.min(1, (o.lim - k)/(o.lim*0.35))*Math.min(1, Math.max(0.10, ang/70));
-    o.f = f; o.grp.visible = f > 0.01;
-    for(const c of o.cams){ if(c.C.px){ c.mat.opacity = c.C.op*f; c.mat.size = c.C.px*(QLOW ? 1.15 : 1)*(ang > 70 ? 1 : 0.7); }
-      else { const tam = Math.min(c.C.tam*(o.gas || 1)*o.R, dC*0.26); c.mat.size = tam*UN*1.05; c.mat.opacity = c.C.op*f*(o.op || 1)*(c.C.tam > 0.08 && c.C.tam < 0.5 && !c.C.po ? 0.42 + 0.58*Math.min(1, Math.max(0, (k - 0.3)/1.4)) : 1); } }   /* com a câmera dentro do gás os pontos param de crescer: sem isso cada um tomava a tela e pesava no celular */
+    o.f = f*miolo; o.grp.visible = o.f > 0.01;
+    for(const c of o.cams){ if(c.C.px){ c.mat.opacity = c.C.op*o.f; c.mat.size = c.C.px*(QLOW ? 1.15 : 1)*(ang > 70 ? 1 : 0.7); }
+      else { const tam = Math.min(c.C.tam*(o.gas || 1)*o.R, dC*0.26); c.mat.size = tam*UN*1.05; c.mat.opacity = c.C.op*o.f*(o.op || 1)*(c.C.tam > 0.08 && c.C.tam < 0.5 && !c.C.po ? 0.42 + 0.58*Math.min(1, Math.max(0, (k - 0.3)/1.4)) : 1); } }   /* com a câmera dentro do gás os pontos param de crescer: sem isso cada um tomava a tela e pesava no celular */
   }
 }
 function buildSystem(sysId, spin0){
@@ -15313,8 +15321,8 @@ function buildSystem(sysId, spin0){
              atlas, na faixa de zoom em que a galáxia é o assunto (de uns 20 mil a 250 mil anos-luz), e abre a ficha do centro,
              que tem o ENTRAR */
           labels.push({el:makeLabel((SYS.sgra && SYS.sgra.name) || 'SAGITTARIUS A*', '', ()=>ACTION('fronteira', 'centro')), sempre:true, sisLy:26000, sisId:'sgra',
-            get:(t2)=>{ t2.copy(cvl).sub(camera.position).normalize().multiplyScalar(RAIO_CEU_LBL()*0.78).add(camera.position); }});
-          labels.push({el:makeLabel('VIA LÁCTEA', '', ()=>ACTION('galviz', 'vialactea')), sempre:true, galLbl2:1.6e6, off:true,
+            get:(t2)=>{ t2.copy(cvl); if(SGR.vis && SGR.px > 3){ const e = camera.matrixWorld.elements, s = camera.position.distanceTo(cvl)*Math.min(0.40, Math.tan(Math.min(1, SGR.ang*1.9))); t2.x += e[4]*s; t2.y += e[5]*s; t2.z += e[6]*s; }   /* r361 · acima do anel, não em cima da sombra */ t2.sub(camera.position).normalize().multiplyScalar(RAIO_CEU_LBL()*0.78).add(camera.position); }});
+          labels.push({el:makeLabel('VIA LÁCTEA', '', ()=>ACTION('galviz', 'vialactea')), sempre:true, galLbl2:1.6e6, via:true, off:true,
             get:(t2)=>{ t2.copy(cvl).sub(camera.position).normalize().multiplyScalar(RAIO_CEU_LBL()*0.8).add(camera.position); }});
           /* r175 · e o nosso endereço: quando o rótulo SOL descansa (3 mil AL)
              entra SISTEMA SOLAR, que é o que aquele grão é nesta escala; some
@@ -22183,6 +22191,7 @@ function enterTarget(act, id){
   }
   else {
     /* r346 · no mapa 1:1 a galáxia que está desenhada nele não troca de cena: a câmera VOA até ela (desde o r350, todas as do atlas) */
+    if(id === 'vialactea' && galEntravel(id)){ voarNivel('galaxia'); ST.mapCard = {type:'galviz', id, act:'galviz', t:performance.now()}; uiSync(); syncHash(); showHint(t('VIA LÁCTEA · APROXIME O ZOOM: NO FIM DELE ESTÁ O BURACO NEGRO')); return; }   /* r361 · de longe o segundo toque fecha o zoom nela, como em toda galáxia */
     if(ACT && ACT.kind === 'system' && ACT.escrSol && id !== 'vialactea' && ACT.ceuAlvos && ACT.ceuAlvos[id] && ACT.galRaios && ACT.galRaios[id]){ voarAteGalaxia(id); return; }
     if(!GALAXIES.some(x=>x.id === id)){ profAbre(id); return; }   /* r351 · só existe no mapa 1:1 */
     /* do universo, mergulha na miniatura da galáxia até ela virar a galáxia inteira */
@@ -22576,7 +22585,7 @@ const CONQ_DESC = {visita:'Selecione um corpo e entre nele.', sondas:'No filtro 
   sondatempo:'Abra a ≋ LINHA DO TEMPO de uma sonda (Voyager, Cassini, Parker...).',
   chuva:'No relógio · ◈ · EVENTOS, chip CHUVAS DE METEOROS: escolha uma no mapa do Sol.',
   planetariofora:'No card de Marte ou da Lua, abra ◎ O CÉU VISTO DE lá.',
-  pangeia:'Na ficha da Terra, abra A TERRA ATRAVÉS DAS ERAS e passe pela Pangeia.', abordo:'Entre numa nave, numa estação ou numa sonda pelo botão A BORDO.', fotosfamosas:'No registro de bordo, em ◉ MISSÕES, abra as cinco fotos famosas.', anogalactico:'Na ficha da Via Láctea, abra O RELÓGIO DA GALÁXIA e espere o Sol dar uma volta.', milenios:'No planetário da Terra, abra os MILÊNIOS.', vidasol:'Na ficha do Sol, abra A VIDA DO SOL e vá até o fim da barra.'};
+  sgra:'No mapa 1:1, aproxime o zoom na Via Láctea até ver a sombra do buraco negro.', pangeia:'Na ficha da Terra, abra A TERRA ATRAVÉS DAS ERAS e passe pela Pangeia.', abordo:'Entre numa nave, numa estação ou numa sonda pelo botão A BORDO.', fotosfamosas:'No registro de bordo, em ◉ MISSÕES, abra as cinco fotos famosas.', anogalactico:'Na ficha da Via Láctea, abra O RELÓGIO DA GALÁXIA e espere o Sol dar uma volta.', milenios:'No planetário da Terra, abra os MILÊNIOS.', vidasol:'Na ficha do Sol, abra A VIDA DO SOL e vá até o fim da barra.'};
 const MISS_ROT = {visita:'CAD-01 · VISITAR UM CORPO', sondas:'CAD-02 · LIGAR A LINHA DAS SONDAS',
   busca:'CAD-03 · LOCALIZAR PELA BUSCA', cinco:'CAD-04 · VISITAR 5 CORPOS DO SISTEMA SOLAR',
   pause:'CAD-05 · PAUSAR E RETOMAR O RELÓGIO', galaxia:'CAD-06 · SUBIR ATÉ A GALÁXIA',
@@ -22600,7 +22609,7 @@ const MISS_ROT = {visita:'CAD-01 · VISITAR UM CORPO', sondas:'CAD-02 · LIGAR A
   lancamento:'VIV-04 · IR AO T-0 DE UM LANÇAMENTO', ladrilhos:'VIV-05 · CHEGAR AO CHÃO EM LADRILHOS',
   bancada6:'TIM-07 · SEIS MUNDOS NA BANCADA', cartao:'TIM-08 · COMPARTILHAR UM CARTÃO', vista:'TIM-09 · COPIAR O LINK DE UMA VISTA',
   sondatempo:'TIM-10 · A LINHA DO TEMPO DE UMA SONDA', chuva:'CEU-05 · CATALOGAR UMA CHUVA DE METEOROS',
-  planetariofora:'OBS-04 · O CÉU DE OUTRO MUNDO', abordo:'EXP-06 · A BORDO', fotosfamosas:'EXP-07 · AS CINCO FOTOS', anogalactico:'TIM-11 · UM ANO DA GALÁXIA', milenios:'OBS-05 · O CÉU DE OUTRO TEMPO', pangeia:'TIM-13 · UMA VOLTA NA PANGEIA', vidasol:'TIM-12 · DO NASCIMENTO À ANÃ BRANCA'};   /* r353 */   /* r308 */
+  planetariofora:'OBS-04 · O CÉU DE OUTRO MUNDO', abordo:'EXP-06 · A BORDO', sgra:'EXP-08 · A SOMBRA NO MEIO DA GALÁXIA', fotosfamosas:'EXP-07 · AS CINCO FOTOS', anogalactico:'TIM-11 · UM ANO DA GALÁXIA', milenios:'OBS-05 · O CÉU DE OUTRO TEMPO', pangeia:'TIM-13 · UMA VOLTA NA PANGEIA', vidasol:'TIM-12 · DO NASCIMENTO À ANÃ BRANCA'};   /* r353 */   /* r308 */
 function feito(k){
   if(FEITO.has(k)) return;
   FEITO.add(k);
@@ -24210,15 +24219,198 @@ function galEstacionado(gid){
    atlas dentro dela) na ficha, o pivô trava no lugar dela, que é um ponto FIXO da cena (como o centro da Via Láctea no r194):
    ela vem para o centro e o arrasto orbita em volta. Fechar a ficha devolve o pivô para casa, a não ser que a câmera esteja
    estacionada lá (o ENTRAR) */
+/* r361 · o pivô vai até o alvo e, perto dele, encosta: com o zoom fundo um resto de meio segundo deixaria o buraco negro fora da tela */
+function pivoVai(alvo, dt){ if(CAM.pivot.distanceTo(alvo) < CAM.dist*0.004) CAM.pivot.copy(alvo); else CAM.pivot.lerp(alvo, Math.min(1, dt*5.2)); }
 function galTravaAlvo(mc){
   if(!mc || VOOCEU || !(ACT && ACT.kind === 'system' && ACT.escrSol && ACT.galRaios && ACT.ceuAlvos)) return null;
+  /* r361 · o centro da galáxia e as estrelas em volta dele */
+  if(mc.type === 'fronteira' && mc.id === 'centro') return (ACT.galCentro && CAM.dist >= CAM.pivot.distanceTo(ACT.galCentro)*0.155) ? ACT.galCentro : null;
+  if(mc.type === 'galviz' && String(mc.id).slice(0, 3) === 'sg_'){ return SGR.vis ? ACT.galCentro : null; }
   /* a galáxia só puxa o pivô quando ela é o assunto do zoom (a mesma régua do nome dela na tela): escolhida de perto de casa, pelos atalhos da ficha da Via Láctea, o toque só vira a câmera para ela e o ENTRAR faz a viagem */
   if(mc.type === 'galviz'){ const a = (mc.id !== 'vialactea' && ACT.galRaios[mc.id]) ? ACT.ceuAlvos[mc.id] : null; return (a && CAM.dist >= CAM.pivot.distanceTo(a)*0.155) ? a : null; }
   if(mc.type === 'starsys'){ const S = SYS[mc.id]; return (S && S.gal && ACT.galRaios[S.gal] && ACT.ceuAlvos[mc.id]) || null; }
   return null;
 }
 /* dá para ENTRAR nela pelo mapa (ela está desenhada no 1:1 e a câmera ainda não está parada lá de perto) */
-function galEntravel(gid){ return !!(ACT && ACT.kind === 'system' && ACT.escrSol && gid !== 'vialactea' && ACT.galRaios && ACT.galRaios[gid] && ACT.ceuAlvos && ACT.ceuAlvos[gid] && !galEstacionado(gid)); }
+function galEntravel(gid){ if(gid === 'vialactea') return !!(ACT && ACT.kind === 'system' && ACT.escrSol && ACT.galCentro && CAM.dist > 260000*LY_UA*ESCR_UA);   /* r361 */ return !!(ACT && ACT.kind === 'system' && ACT.escrSol && gid !== 'vialactea' && ACT.galRaios && ACT.galRaios[gid] && ACT.ceuAlvos && ACT.ceuAlvos[gid] && !galEstacionado(gid)); }
+/* ===================== r361 · O ZOOM ATÉ O BURACO NEGRO =====================
+   Ideia dele: 'dar zoom deve chegar em Sagittarius, o buraco negro não consigo ver'. No mapa 1:1, abaixo de uns dez mil anos-luz
+   do centro da galáxia não havia nada desenhado. Agora o caminho é contínuo, sem trocar de cena: o bojo, o disco do miolo, o
+   aglomerado central, o ano-luz do meio, as 36 estrelas com órbita medida (SGR_S) e, no fim, a sombra do buraco negro no tamanho
+   de verdade. Tudo mora num grupo posto no centro da galáxia, com as contas em relação a ele (a 26 mil anos-luz de casa um número
+   de 32 bits tem passo de 170 UA, maior que o buraco negro inteiro).
+   AS ÓRBITAS: S2, S29, S38 e S55 da colaboração GRAVITY (2022); as outras de Gillessen et al. (2017). A massa (4,297 milhões de
+   sóis) e a distância (8.277 parsecs) são as da GRAVITY. Andam com o relógio do app.
+   A SOMBRA: cada raio de luz que chega ao olho é refeito para trás pela gravidade de um buraco negro parado (Schwarzschild), e por
+   isso o gás de trás aparece por cima, e as estrelas do fundo mudam de lugar. O gás é desenho, com o giro (uma volta por hora a
+   4,5 raios do horizonte, no sentido dos ponteiros do relógio visto daqui) e a inclinação que os telescópios mediram */
+const SGR_M = 4.297e6, SGR_RS = 2.95325*SGR_M/149597870.7, SGR_SOMBRA = SGR_RS*Math.sqrt(27)/2;   /* em UA: o raio do horizonte (0,0848) e o da sombra (0,220) */
+/* [nome, excentricidade, inclinação, nó, periastro, passagem (ano), volta (anos), velha?, brilho em infravermelho] */
+const SGR_S = [['S1',0.556,119.14,342.04,122.3,2001.8,166,0,14.7], ['S2',0.88441,134.7,228.19,66.25,2018.3789,16.045,0,13.95], ['S4',0.3905,80.33,258.84,290.8,1957.4,77,0,14.4], ['S6',0.84,87.24,85.07,116.23,2108.61,192,0,15.4], ['S8',0.8031,74.37,315.43,346.7,1983.64,92.9,0,14.5], ['S9',0.644,82.41,156.6,150.6,1976.71,51.3,0,15.1], ['S12',0.8883,33.56,230.1,317.9,1995.59,58.9,0,15.5], ['S13',0.425,24.7,74.5,245.2,2004.86,49,0,15.8], ['S14',0.9761,100.59,226.38,334.59,2000.12,55.3,0,15.7], ['S17',0.397,96.83,191.62,326,1991.19,76.6,1,15.3], ['S18',0.471,110.67,49.11,349.46,1993.86,41.9,0,16.7], ['S19',0.75,71.96,344.6,155.2,2005.39,135,0,16], ['S21',0.764,58.8,259.64,166.4,2027.4,37,1,16.9], ['S22',0.449,105.76,291.7,95,1996.9,540,0,16.6], ['S23',0.56,48,249,39,2024.7,45.8,0,17.8], ['S24',0.897,103.67,7.93,290,2024.5,331,1,15.6], ['S29',0.9693,144.37,7,205.79,2021.4104,91.04,0,16.7], ['S31',0.5497,109.03,137.16,308,2018.07,108,0,15.7], ['S33',0.608,60.5,100.1,303.7,1928,192,0,16], ['S38',0.8145,166.65,109.45,27.17,2022.7044,19.549,1,17], ['S39',0.9236,89.36,159.03,23.3,2000.06,81.1,0,16.8], ['S42',0.567,67.16,196.14,35.8,2008.24,335,0,17.5], ['S55',0.7267,158.52,314.94,322.78,2021.694,12.254,0,17.5], ['S60',0.7179,126.87,170.54,29.37,2023.89,87.1,0,16.3], ['S66',0.128,128.5,92.3,134,1771,664,0,14.8], ['S67',0.293,136,96.5,213.5,1705,431,0,12.1], ['S71',0.899,74,35.16,337.8,1695,346,0,16.1], ['S83',0.365,127.2,87.7,203.6,2046.8,656,0,13.6], ['S87',0.224,119.54,106.32,336.1,611,1640,0,13.6], ['S89',0.639,87.61,238.99,126.4,1783,406,1,15.3], ['S91',0.303,114.49,105.35,356.4,1108,958,0,12.2], ['S96',0.174,126.36,115.66,233.6,1646,662,0,10], ['S97',0.35,113,113.2,28,2132,1270,0,10.3], ['S145',0.5,83.7,263.92,185,1808,426,1,17.5], ['S175',0.9867,88.53,326.83,68.52,2009.51,96.2,0,17.5], ['R34',0.641,136,330,57,1522,877,0,14]];
+const SGR_FATOS = {S2:['A estrela que provou o buraco negro', ['Astrônomos acompanharam uma volta inteira dela: dezesseis anos de paciência, e um Nobel em 2020.', 'Na passagem de 2018 a luz dela chegou esticada pela gravidade, do jeito que Einstein previu.', 'A elipse dela gira um quinto de grau a cada volta: é a relatividade de novo.']],
+  S29:['A que passou mais perto em 2021', ['Em maio de 2021 ela passou a 100 vezes a distância da Terra ao Sol do buraco negro, a mais de 8 mil quilômetros por segundo.']],
+  S38:['A segunda testemunha', ['Foi a segunda órbita bem medida: com duas estrelas, a massa do meio não tem para onde escapar.']],
+  S55:['A volta mais curta das bem medidas', ['Dá a volta em doze anos. Com ela e a S2, duas estrelas já fecharam a órbita inteira diante dos telescópios.']],
+  S14:['O mergulho mais fundo das brilhantes', ['A órbita dela é quase uma reta: cai em direção ao buraco negro, dá a volta raspando e sobe de novo.']],
+  S175:['A mais rápida desta lista', ['Passou raspando em 2009, a mais de 4 por cento da velocidade da luz.']],
+  S21:['A próxima a mergulhar', ['A passagem dela é esperada para o meio de 2027.']]};
+const SGR = {act:null, g:null, camadas:[], st:[], pos:null, linhas:[], pt:null, rot:null, vis:false, lente:false, pronta:false, cena:null, cam:null, mat:null, rt:null, fase:0, px:0, avisou:false, e:null};
+/* o lugar de uma estrela S, em UA a partir do buraco negro: norte, leste e para longe daqui */
+function sgrOrb(s, ms, o){
+  const T = s[6], e = s[1], ano = 1970 + ms/MS_ANO, n = (ano - s[5])/T; let M = (n - Math.floor(n))*2*Math.PI; if(M > Math.PI) M -= 2*Math.PI;
+  let E = e > 0.8 ? (M < 0 ? -Math.PI : Math.PI) : M; for(let k = 0; k < 40; k++){ const d = (E - e*Math.sin(E) - M)/(1 - e*Math.cos(E)); E -= d; if(Math.abs(d) < 1e-12) break; }
+  return sgrPonto(s, E, o, s[4]*D2R + 3*Math.PI*SGR_RS/(sgrA(s)*(1 - e*e))*n);
+}
+const sgrA = s=>Math.cbrt(s[6]*s[6]*SGR_M);
+function sgrPonto(s, E, o, w){
+  const a = sgrA(s), e = s[1], x = a*(Math.cos(E) - e), y = a*Math.sqrt(1 - e*e)*Math.sin(E), ci = Math.cos(s[2]*D2R), si = Math.sin(s[2]*D2R), cO = Math.cos(s[3]*D2R), sO = Math.sin(s[3]*D2R), cw = Math.cos(w), sw = Math.sin(w);
+  return o.set((cO*cw - sO*sw*ci)*x + (-cO*sw - sO*cw*ci)*y, (sO*cw + cO*sw*ci)*x + (-sO*sw + cO*cw*ci)*y, sw*si*x + cw*si*y);
+}
+/* os eixos do céu no centro da galáxia: norte, leste e a linha de visada */
+function sgrEixos(){ const A = 17.7611, D = -29.00781, L = dirCeu(A, D).normalize(), N = dirCeu(A, D + 0.01).sub(dirCeu(A, D - 0.01)); N.addScaledVector(L, -N.dot(L)).normalize(); const E = dirCeu(A + 0.001, D).sub(dirCeu(A - 0.001, D)); E.addScaledVector(L, -E.dot(L)).addScaledVector(N, -E.dot(N)).normalize(); return [N, E, L]; }
+const _sgA = new THREE.Vector3(), _sgB = new THREE.Vector3();
+function sgrNaCena(v, o){ const e = SGR.e, k = ESCR_UA, x = v.x*k, y = v.y*k, z = v.z*k; return o.set(e[0].x*x + e[1].x*y + e[2].x*z, e[0].y*x + e[1].y*y + e[2].y*z, e[0].z*x + e[1].z*y + e[2].z*z); }
+/* monta o miolo da galáxia: só quando a câmera chega perto dele */
+function sgrMonta(A){
+  const S = SGR, UN = LY_UA*ESCR_UA, N = QLOW ? 0.55 : 1, r = profSorte('sagittarius'), g = new THREE.Group(); g.position.copy(A.galCentro); g.name = 'sgr'; S.e = sgrEixos(); S.camadas = []; S.linhas = []; S.st = SGR_S.map(s=>({s, v:new THREE.Vector3(), p:new THREE.Vector3()}));
+  const ez = A.galPolo.clone().normalize(), ex = A.galCentro.clone().normalize().negate(); ex.addScaledVector(ez, -ex.dot(ez)).normalize(); const ey = new THREE.Vector3().crossVectors(ez, ex).normalize();   /* ex aponta para casa */
+  const bx = ex.clone().multiplyScalar(Math.cos(27*D2R)).addScaledVector(ey, -Math.sin(27*D2R)), by = new THREE.Vector3().crossVectors(ez, bx);   /* a barra: 27 graus da linha que vem até nós, com a ponta de cá do lado do Cisne */
+  const gs = ()=>Math.sqrt(-2*Math.log(Math.max(1e-9, r())))*Math.cos(2*Math.PI*r()), cor = (q, V)=>{ const c = V[Math.floor(r()*V.length)], k = q; return [(c >> 16 & 255)/255*k, (c >> 8 & 255)/255*k, (c & 255)/255*k]; };
+  const VELHAS = [0xffc78a, 0xffb878, 0xffd9ac, 0xffe8cc, 0xffa868], MISTO = [0xffd9ac, 0xffc78a, 0xdce6ff, 0xbcd0ff, 0xffe8cc];
+  const camada = (n, tam, de, op, faz)=>{
+    n = Math.round(n*N); const p = new Float32Array(n*3), c = new Float32Array(n*3), v = new THREE.Vector3();
+    for(let i = 0; i < n; i++){ const q = faz(v), b = 0.18 + 0.82*Math.pow(r(), 3.2), k = cor(b, q || VELHAS); p[i*3] = v.x*UN; p[i*3+1] = v.y*UN; p[i*3+2] = v.z*UN; c[i*3] = k[0]; c[i*3+1] = k[1]; c[i*3+2] = k[2]; }
+    const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(p, 3)); ge.setAttribute('color', new THREE.BufferAttribute(c, 3));
+    const pt = new THREE.Points(ge, new THREE.PointsMaterial({size:tam, map:TEX_DOT, vertexColors:true, sizeAttenuation:false, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending})); pt.frustumCulled = false; g.add(pt); S.camadas.push({pt, de, op});
+  };
+  const esfera = (v, R)=>{ const u = 2*r() - 1, f = 2*Math.PI*r(), q = Math.sqrt(1 - u*u); return v.set(R*q*Math.cos(f), R*q*Math.sin(f), R*u); };
+  /* o bojo, comprido na direção da barra */
+  camada(4200, QLOW ? 2.6 : 2.3, 15000, 0.85, v=>{ const R = -Math.log(Math.max(1e-6, r()*r()))*1250; esfera(v, R); const x = v.x*1.35, y = v.y*0.55, z = v.z*0.42; v.set(0, 0, 0).addScaledVector(bx, x).addScaledVector(by, y).addScaledVector(ez, z); });
+  /* o disco do miolo: uns 700 anos-luz de raio e fino */
+  camada(2600, QLOW ? 2.8 : 2.4, 3200, 0.9, v=>{ const R = Math.min(900, -Math.log(Math.max(1e-6, r()*r()))*150), f = 2*Math.PI*r(), h = gs()*55; v.set(0, 0, 0).addScaledVector(ex, R*Math.cos(f)).addScaledVector(ey, R*Math.sin(f)).addScaledVector(ez, h); return MISTO; });
+  /* o aglomerado central: metade das estrelas a menos de 14 anos-luz, cada vez mais juntas */
+  camada(3400, QLOW ? 3 : 2.6, 420, 0.95, v=>{ const u = r(), R = u < 0.5 ? 14*Math.pow(2*u, 1/1.5) : 14*Math.pow(Math.max(1e-3, 2*(1 - u)), -1/1.3); esfera(v, Math.min(R, 260)); return r() < 0.3 ? MISTO : VELHAS; });
+  /* o ano-luz do meio */
+  camada(1100, QLOW ? 3.2 : 2.8, 14, 0.95, v=>{ esfera(v, 2.2*Math.pow(r(), 1/1.75)); return MISTO; });
+  /* as que têm órbita medida: o ponto de cada uma e a elipse */
+  const n = S.st.length, pc = new Float32Array(n*3), cc = new Float32Array(n*3); S.pos = pc;
+  S.st.forEach((q, i)=>{ const V = q.s[7] ? [1, 0.82, 0.58] : [0.78, 0.88, 1]; for(let k = 0; k < 3; k++) cc[i*3+k] = V[k]; });
+  const gp = new THREE.BufferGeometry(); gp.setAttribute('position', new THREE.BufferAttribute(pc, 3)); gp.setAttribute('color', new THREE.BufferAttribute(cc, 3));
+  S.pt = new THREE.Points(gp, new THREE.PointsMaterial({size:QLOW ? 8.5 : 7, map:TEX_DOT, vertexColors:true, sizeAttenuation:false, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending})); S.pt.frustumCulled = false; g.add(S.pt);
+  S.st.forEach(q=>{ const P = new Float32Array(360*3), v = new THREE.Vector3(), o = new THREE.Vector3(); for(let k = 0; k < 360; k++){ sgrNaCena(sgrPonto(q.s, k/180*Math.PI, v, q.s[4]*D2R), o); P[k*3] = o.x; P[k*3+1] = o.y; P[k*3+2] = o.z; } const gl = new THREE.BufferGeometry(); gl.setAttribute('position', new THREE.BufferAttribute(P, 3)); const l = new THREE.LineLoop(gl, new THREE.LineBasicMaterial({color:q.s[7] ? 0xc89a68 : 0x6f9fe0, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending})); l.frustumCulled = false; g.add(l); q.l = l; });
+  /* o clarão do gás, visto de longe */
+  const gb = new THREE.BufferGeometry(); gb.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3), 3)); S.luz = new THREE.Points(gb, new THREE.PointsMaterial({color:0xffb060, size:QLOW ? 26 : 22, map:TEX_GLOW_WARM, sizeAttenuation:false, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending})); S.luz.frustumCulled = false; g.add(S.luz);
+  A.sceneCeu.add(g); S.g = g; S.act = A;
+}
+/* ---------- a sombra ---------- */
+const SGR_VERT = 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+const SGR_FRAG = `
+precision highp float;
+uniform sampler2D uB; uniform vec3 uO, uX, uY, uZ, uN; uniform vec3 uBase; uniform vec2 uT; uniform vec4 uLz; uniform float uFase, uLiga; varying vec2 vP;
+float hs(vec2 p){ vec3 q = fract(vec3(p.xyx)*0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
+float ru(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y); }
+float fio(float r, float a){ vec2 p = vec2(cos(a), sin(a))*2.6; return 0.55*ru(p + vec2(r*2.1, -r*1.3)) + 0.30*ru(p*2.3 + vec2(-r*3.7, r*4.9)) + 0.15*ru(p*5.1 + vec2(r*9.0, r*7.0)); }
+/* um ponto do gás: x em raios do horizonte, v o rumo do raio de luz (daqui para lá) */
+vec4 gas(vec3 x, vec3 v){
+  float r = length(x), b = sqrt(0.5/max(0.7, r - 1.0)), om = 0.70711/pow(r, 1.5);
+  vec3 e1 = normalize(abs(uN.y) < 0.9 ? cross(uN, vec3(0.0, 1.0, 0.0)) : cross(uN, vec3(1.0, 0.0, 0.0))), e2 = cross(uN, e1), tg = cross(uN, x)/r;
+  float a = atan(dot(x, e2), dot(x, e1)), t1 = fract(uFase), t2 = fract(uFase + 0.5), w = abs(2.0*t1 - 1.0);
+  float n = mix(fio(r, a - om*(t1 - 0.5)*44.0), fio(r, a - om*(t2 - 0.5)*44.0), w);
+  float g = sqrt(1.0 - b*b)/(1.0 + b*dot(tg, normalize(v)))*sqrt(max(0.0, 1.0 - 1.0/r));
+  float I = smoothstep(1.55, 2.5, r)*pow(2.7/max(r, 2.7), 1.9)*(1.0 - smoothstep(8.0, 12.5, r))*(0.30 + 1.35*n*n)*g*g*g*2.6;
+  vec3 c = mix(vec3(0.55, 0.10, 0.02), vec3(1.0, 0.50, 0.13), clamp(I*1.25, 0.0, 1.0)); c = mix(c, vec3(1.0, 0.90, 0.68), clamp(I*0.55 - 0.42, 0.0, 1.0));
+  return vec4(c*(0.55 + 0.65*min(I, 1.6)), 1.0 - exp(-I*1.9));
+}
+vec3 fundo(vec3 d){
+  float z = dot(d, uZ); vec2 u = vec2(dot(d, uX)/uT.x, dot(d, uY)/uT.y)/max(1e-4, z);
+  if(z > 0.0 && abs(u.x) < 1.0 && abs(u.y) < 1.0) return texture2D(uB, u*0.5 + 0.5).rgb;
+  vec2 q = vec2(atan(d.z, d.x)*24.0, d.y*24.0), i = floor(q); float h = hs(i); vec2 f = fract(q) - 0.5 - 0.3*vec2(hs(i + 7.1) - 0.5, hs(i + 3.7) - 0.5); return uBase + vec3(1.0, 0.86, 0.70)*step(0.90, h)*smoothstep(0.10, 0.0, length(f))*0.55*smoothstep(-0.7, 0.3, dot(d, uZ));   /* o que a tela não vê: umas estrelas quaisquer */
+}
+void main(){
+  vec3 d = normalize(uX*vP.x*uT.x + uY*vP.y*uT.y + uZ); float D = length(uO); { vec3 er = uO/D; float cr = dot(d, er); d = normalize(er*cr + (d - er*cr)/sqrt(1.0 - 1.0/D)); }   /* quem olha de perto está no fundo do poço: a régua dele não é a de longe */
+  float tm = -dot(uO, d); vec3 q = uO + d*tm; float b = max(1e-3, length(q)), R0 = 26.0;
+  vec3 v = d, h0 = vec3(0.0), h1 = vec3(0.0), h2 = vec3(0.0), v0 = d, v1 = d, v2 = d; float n = 0.0, lu = 0.0; bool caiu = false;
+  float fora = (sign(tm)*sqrt(max(0.0, 1.0 - b*b/(D*D))) + 1.0)/b;   /* longe o desvio é o da fórmula: dois raios do horizonte divididos pela distância em que a luz passa */
+  if(b < R0*0.98 && (tm > 0.0 || D < R0)){
+    float de = D > R0 ? (sqrt(1.0 - b*b/(D*D)) - sqrt(1.0 - b*b/(R0*R0)))/b : 0.0; vec3 p = D > R0 ? uO + d*(tm - sqrt(R0*R0 - b*b)) : uO; v = normalize(d - q/b*de);
+    vec3 L = cross(p, v); float k2 = -1.5*dot(L, L), r = length(p); vec3 ac = p*k2/(r*r*r*r*r);
+    for(int i = 0; i < PASSOS; i++){
+      float dt = max(0.045, r*0.115 - 0.05); vec3 pa = p; v += ac*dt*0.5; p += v*dt; r = length(p); if(r < 1.0){ caiu = true; break; }
+      ac = p*k2/(r*r*r*r*r); v += ac*dt*0.5;
+      float s0 = dot(pa, uN), s1 = dot(p, uN); lu += dt*exp(-abs(s1)*3.2/r)*smoothstep(1.15, 2.6, r)/(r*r*r);
+      if(s0*s1 < 0.0){ vec3 x = mix(pa, p, s0/(s0 - s1)); if(n < 0.5){ h0 = x; v0 = v; } else if(n < 1.5){ h1 = x; v1 = v; } else if(n < 2.5){ h2 = x; v2 = v; } n += 1.0; }
+      if(r > R0 && dot(p, v) > 0.0) break;
+    }
+    v = normalize(v); v = normalize(v - q/b*(1.0 - sqrt(max(0.0, 1.0 - b*b/(R0*R0))))/b);
+  } else v = normalize(d - q/b*fora);
+  vec3 c = caiu ? vec3(0.0) : fundo(v);
+  if(n > 2.5){ vec4 g = gas(h2, v2); c = mix(c, g.rgb, g.a*uLiga); } if(n > 1.5){ vec4 g = gas(h1, v1); c = mix(c, g.rgb, g.a*uLiga); } if(n > 0.5){ vec4 g = gas(h0, v0); c = mix(c, g.rgb, g.a*uLiga); }
+  c += vec3(1.0, 0.44, 0.13)*lu*0.34*uLiga; { vec2 z = (vP - uLz.xy)*vec2(uT.x/uT.y, 1.0)/uLz.w; float q2 = dot(z, z); c += vec3(1.0, 0.56, 0.22)*uLz.z*(0.55*exp(-q2*6.0) + 0.45*exp(-q2*40.0)); }
+  gl_FragColor = vec4(c, 1.0);
+}`;
+/* o eixo do gás: 23 graus da linha de visada, girando no sentido dos ponteiros do relógio visto daqui */
+function sgrCena(){
+  const S = SGR; if(S.cena) return; const e = S.e, nn = e[2].clone().multiplyScalar(Math.cos(23*D2R)).addScaledVector(e[0], -Math.sin(23*D2R)).normalize(), U = v=>({value:v}), V = ()=>new THREE.Vector3();
+  S.mat = new THREE.ShaderMaterial({vertexShader:SGR_VERT, fragmentShader:SGR_FRAG, defines:{PASSOS:QLOW ? 84 : 110}, depthTest:false, depthWrite:false, uniforms:{uB:U(null), uO:U(V()), uX:U(V()), uY:U(V()), uZ:U(V()), uN:U(nn), uT:U(new THREE.Vector2()), uLz:U(new THREE.Vector4(0, 0, 0, 1)), uFase:U(0), uLiga:U(1), uBase:U(new THREE.Vector3())}}); { const c = renderer.getClearColor(new THREE.Color()); S.mat.uniforms.uBase.value.set(c.r, c.g, c.b); }   /* o escuro do fundo, para a borda da tela não virar um círculo */
+  S.cena = new THREE.Scene(); const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), S.mat); q.frustumCulled = false; S.cena.add(q); S.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+}
+/* desenha o céu num quadro à parte e, na tela, o mesmo céu visto através da gravidade */
+function sgrPinta(){
+  const S = SGR, q = renderer.getDrawingBufferSize(new THREE.Vector2()); if(!S.rt || S.rt.width !== q.x || S.rt.height !== q.y){ if(S.rt) S.rt.dispose(); S.rt = new THREE.WebGLRenderTarget(q.x, q.y, {minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter, depthBuffer:false, stencilBuffer:false}); }
+  renderer.setRenderTarget(S.rt); renderer.clear(); renderer.render(ACT.sceneCeu, camCeu); renderer.setRenderTarget(null);
+  const u = S.mat.uniforms, k = 1/(SGR_RS*ESCR_UA), t = Math.tan(camera.fov*D2R/2); u.uB.value = S.rt.texture; u.uO.value.copy(camera.position).sub(ACT.galCentro).multiplyScalar(k); camera.matrixWorld.extractBasis(u.uX.value, u.uY.value, u.uZ.value); u.uZ.value.negate(); u.uT.value.set(t*camera.aspect, t); u.uFase.value = S.fase;
+  _sgA.copy(u.uO.value).negate(); const fz = Math.max(1e-6, _sgA.dot(u.uZ.value)); u.uLz.value.set(_sgA.dot(u.uX.value)/fz/u.uT.value.x, _sgA.dot(u.uY.value)/fz/t, _sgA.dot(u.uZ.value) > 0 ? S.brilho : 0, 26/Math.max(300, CRECT.height || 800));
+  renderer.render(S.cena, S.cam);
+}
+const sgrJunto = ()=>!!(ACT && ACT.galCentro && ACT.kind === 'system' && ACT.escrSol) && CAM.pivot.distanceTo(ACT.galCentro) < Math.max(CAM.dist*0.5, 3000*ESCR_UA);
+/* a cada quadro: o que acende com a distância, as estrelas no lugar da data, e quem manda na ficha */
+function sgrPasso(dt){
+  const S = SGR, A = ACT; S.vis = S.lente = false; if(!A || !A.galCentro || !A.escrSol || A.kind !== 'system') return;
+  const UN = LY_UA*ESCR_UA, dC = camera.position.distanceTo(A.galCentro), ly = dC/UN; S.ly = ly; if(S.act !== A){ S.act = A; S.g = null; }
+  if(ly > 16000 || RGT.on || TRAJ){ if(S.g) S.g.visible = false; for(const L of S.rot || []) L.off = true; if(VOOLONGE && VOOLONGE.auto && ly > 9000) VOOLONGE = null; sgrFicha(ly); return; }
+  if(!S.g || S.g.parent !== A.sceneCeu) sgrMonta(A); S.g.visible = S.vis = true;
+  for(const c of S.camadas){ c.pt.material.opacity = c.op*suave01(c.de - ly, 0, c.de*0.55); c.pt.visible = c.pt.material.opacity > 0.004; }
+  const ua = dC/ESCR_UA, aS = suave01(1.6 - ly, 0, 1), P = S.pos, mc = ST.mapCard, esc = mc && mc.type === 'galviz' && String(mc.id).slice(0, 3) === 'sg_' ? String(mc.id).slice(3) : null;
+  S.pt.visible = aS > 0.01; if(S.pt.visible){ S.st.forEach((q, i)=>{ sgrNaCena(sgrOrb(q.s, SIMT.data, q.v), q.p); P[i*3] = q.p.x; P[i*3+1] = q.p.y; P[i*3+2] = q.p.z; const a = sgrA(q.s), e2 = q.s[0] === esc; q.l.visible = e2 || (ua > a*0.16 && ua < a*40); q.l.material.opacity = e2 ? 0.85 : 0.20*aS*suave01(ua, a*0.16, a*0.5); q.l.material.color.setHex(e2 ? 0xffb454 : (q.s[7] ? 0xc89a68 : 0x6f9fe0)); }); S.pt.geometry.attributes.position.needsUpdate = true; } else S.st.forEach(q=>{ q.l.visible = false; });
+  S.pt.material.opacity = aS;
+  /* o tamanho da sombra na tela: abaixo de um ponto e meio ela é só o clarão */
+  const sn = Math.min(1, Math.sqrt(27)/2*Math.sqrt(Math.max(0, 1 - SGR_RS/ua))*SGR_RS/ua); S.px = Math.tan(Math.min(1.2, Math.asin(sn)))/Math.tan(camera.fov*D2R/2)*Math.max(200, CRECT.height || 800)/2; S.ang = Math.asin(sn);
+  S.brilho = 0.9*suave01(60 - ly, 0, 50)*(1 - suave01(S.px, 2, 9)); S.luz.material.opacity = S.brilho;
+  if(S.px > 1.2){ sgrCena(); S.mat.uniforms.uLiga.value = suave01(S.px, 1.2, 3); if(!S.pronta) S.pronta = guardaPronta(renderer, [[S.cena, S.cam]]); S.lente = S.pronta; if(!SIMT.pausado && !RM) S.fase = (S.fase + dt/21) % 1; }
+  S.luz.visible = !S.lente && S.brilho > 0.01;
+  sgrNomes(ua, aS, esc); sgrFicha(ly);
+  if(ly < 6000 && !VOOLONGE && !VOOCEU && ESCR.on && sgrJunto()) { VOOLONGE = {nome:'SAGITTARIUS A*', ly:26000, gal:null, sis:'sgra', galDe:null, auto:true}; uiSync(); }
+  if(VOOLONGE && VOOLONGE.auto && ly > 9000){ VOOLONGE = null; uiSync(); }
+  if(S.px > 30 && !S.avisou && !VOOCEU && sgrJunto()){ S.avisou = true; feito('sgra'); if(!document.getElementById('hint').classList.contains('on')) showHint(t('SAGITTARIUS A* · A SOMBRA TEM 66 MILHÕES DE KM DE LARGURA · AS ESTRELAS EM VOLTA ANDAM COM O RELÓGIO')); }
+}
+/* chegando pelo zoom, a ficha da Via Láctea dá lugar à do buraco negro, e afastando ela volta */
+function sgrFicha(ly){
+  const m = ST.mapCard; if(!m || VOOCEU || TOUR.on || RGT.on) return;
+  if(m.type === 'galviz' && m.id === 'vialactea' && ly < 1200 && sgrJunto()){ ST.mapCard = {type:'fronteira', id:'centro', act:'fronteira', t:performance.now(), zoom:1}; uiSync(); syncHash(); }
+  else if(m.type === 'fronteira' && m.id === 'centro' && m.zoom && ly > 9000){ ST.mapCard = {type:'galviz', id:'vialactea', act:'galviz', t:performance.now()}; uiSync(); syncHash(); }
+}
+/* os nomes das estrelas: só as que cabem na vista, e sem um em cima do outro */
+function sgrNomes(ua, aS, esc){
+  const S = SGR, A = ACT; if(!S.rot || S.rotAct !== A){ S.rotAct = A; S.rot = S.st.filter(q=>q.s[8] < 15.4 || SGR_FATOS[q.s[0]]).map(q=>{ const L = {el:makeLabel(q.s[0], 'fraco', ()=>ACTION('galviz', 'sg_' + q.s[0])), sempre:true, off:true, sgr:q.s[0], get:v=>v.copy(A.galCentro).add(q.p).sub(camera.position).normalize().multiplyScalar(RAIO_CEU_NOME()).add(camera.position)}; A.labels.push(L); return L; }); }
+  const W = CRECT.width, H = CRECT.height, cx = [[W/2, H/2, 120]], ordem = S.rot.slice().sort((x, y)=>(y.sgr === esc) - (x.sgr === esc) || (!!SGR_FATOS[y.sgr]) - (!!SGR_FATOS[x.sgr]));
+  for(const L of ordem){ const q = S.st.find(x=>x.s[0] === L.sgr), a = sgrA(q.s); L.off = !(aS > 0.5 && (L.sgr === esc || (ua > a*0.35 && ua < a*7))); if(L.off) continue; _sgA.copy(A.galCentro).add(q.p).project(camCeu); const x = (_sgA.x + 1)/2*W, y = (1 - _sgA.y)/2*H; if(_sgA.z > 1 || (L.sgr !== esc && cx.some(k=>Math.abs(y - k[1]) < 18 && Math.abs(x - k[0]) < (k[2] + 44)/2))){ L.off = true; continue; } cx.push([x, y, 44]); }
+}
+const RAIO_CEU_NOME = ()=>Math.max(40000, CAM.dist*2.2)*0.77;
+/* o toque: a estrela mais perto do dedo */
+function sgrPickPx(x, y, R){
+  const S = SGR; if(!S.vis || !S.pt || S.pt.material.opacity < 0.4) return null; const W = CRECT.width, H = CRECT.height; let b = null, bd = R;
+  for(const q of S.st){ _sgA.copy(ACT.galCentro).add(q.p).project(camCeu); if(_sgA.z > 1) continue; const d = Math.hypot((_sgA.x + 1)/2*W + CRECT.left - x, (1 - _sgA.y)/2*H + CRECT.top - y); if(d < bd){ bd = d; b = q; } }
+  return b ? {act:'galviz', id:'sg_' + b.s[0], d:bd} : null;
+}
+/* a ficha de uma estrela S: tudo sai da órbita */
+function sgrFichaEstrela(id){
+  const s = SGR_S.find(x=>x[0] === id); if(!s) return null; const a = sgrA(s), e = s[1], rp = a*(1 - e), ra = a*(1 + e), v = r=>Math.sqrt(4*Math.PI*Math.PI*SGR_M*(2/r - 1/a))*4.74047, agora = 1970 + SIMT.data/MS_ANO, prox = s[5] + Math.ceil((agora - s[5])/s[6])*s[6], F = SGR_FATOS[id] || [null, []], r = sgrOrb(s, SIMT.data, _sgB).length(), n = (x, c)=>profNum(x, c), vp = v(rp), dois = x=>{ const q = Math.pow(10, Math.max(0, Math.floor(Math.log10(x)) - 1)); return Math.round(x/q)*q; };
+  return {id:'sg_' + id, name:id, curto:id, nav:false, card:{desig:t('ESTRELA S · EM VOLTA DO BURACO NEGRO'), kind:t(F[0] || (s[7] ? 'Uma estrela velha presa ao buraco negro' : 'Uma estrela jovem presa ao buraco negro')), hab:null,
+    quick:[['UMA VOLTA', t('{n} anos').replace('{n}', n(s[6], s[6] < 100 ? 1 : 0))], ['MAIS PERTO', n(rp) + ' UA'], ['MAIS LONGE', n(dois(ra)) + ' UA'], ['NO MERGULHO', n(dois(vp)) + ' km/s'], ['DA LUZ', n(vp/2997.92458, 1) + '%'], ['PRÓXIMA PASSAGEM', String(Math.floor(prox))]],
+    sections:[{t:'A ÓRBITA', rows:[['Agora', t('a {n} UA do buraco negro, a {v} km por segundo').replace('{n}', n(dois(r))).replace('{v}', n(dois(v(r))))], ['A forma', t(e > 0.85 ? 'Uma elipse muito comprida: quase cai, e volta' : (e > 0.5 ? 'Uma elipse comprida' : 'Uma elipse larga, sem mergulho')) + ' (' + n(e, 2) + ')'], ['A régua', t('Uma UA é a distância da Terra ao Sol; Netuno fica a 30')]]},
+      {t:'COMO SE SABE', rows:[['A medida', t('Trinta anos de fotos do mesmo pedacinho de céu, em infravermelho, que atravessa a poeira')], ['O que ela prova', t('Todas giram em volta do mesmo ponto, e nele cabem 4,3 milhões de sóis')]]}],
+    facts:F[1].map(x=>t(x)).concat([t('A luz que chega hoje saiu de lá há 27 mil anos: o mapa mostra onde ela é vista, na data do relógio.')]), fict:null}};
+}
 /* ================= r351 · O CÉU PROFUNDO: FICHAS, TOQUE E VIAGEM =================
    As fichas do tipo galviz deixaram de ser só as sete galáxias do atlas: entram as famosas de longe (GAL_FAMA), os aglomerados
    globulares (gl_<id>, a tabela AGLOB) e, pelo toque, qualquer galáxia do fundo do mapa (gf_<n>, o galax.js). Todas têm o mesmo
@@ -24234,6 +24426,7 @@ function galDe(id){
   const p = ceuPerto(s); if(p){ p.nav = true; p.curto = p.name.split(' · ')[0]; return p; }   /* r352 */
   if(s.slice(0, 3) === 'gl_') return globFicha(s.slice(3));
   if(s.slice(0, 3) === 'an_') return satgFicha(s.slice(3));   /* r354 */
+  if(s.slice(0, 3) === 'sg_') return sgrFichaEstrela(s.slice(3));   /* r361 */
   const co = corrDe(s); if(co){ co.nav = true; co.curto = co.name; co.vista = co._vista || null; return co; }
   if(s.slice(0, 3) === 'gf_') return galCampoFicha(parseInt(s.slice(3), 10));
   return null;
@@ -24335,7 +24528,7 @@ function voarAteNebula(sid){
   const a = ACT && ACT.ceuAlvos && ACT.ceuAlvos[sid], R = profNebRaio(sid), S = SYS[sid]; if(!a || !R || !S) return;
   const UN = LY_UA*ESCR_UA, dir = a.clone().normalize(), dP = CAM.pivot.distanceTo(a);
   CAMTW = null; ZOOM = null;
-  ST.mapCard = {type:'starsys', id:sid, act:'sys', t:performance.now()};
+  ST.mapCard = sid === 'sgra' ? {type:'fronteira', id:'centro', act:'fronteira', t:performance.now()} : {type:'starsys', id:sid, act:'sys', t:performance.now()};   /* r361 */
   VOOCEU = {t0:performance.now(), ms:dP < R*UN*4 ? 1600 : 5200, p0:CAM.pivot.clone(), p1:a.clone(), d0:CAM.dist, d1:R*UN*profTela(sid), y0:CAM.yaw, y1:Math.atan2(-dir.x, -dir.z), i0:CAM.pitch, i1:Math.max(-1.3, Math.min(1.3, Math.asin(-dir.y) + 0.06)),
     sis:null, neb:sid, nome:S.name, ly:Math.round(a.length()/UN), idCeu:null, longe:true};
   uiSync();
@@ -24345,11 +24538,11 @@ function voarAteNebula(sid){
 /* ir até um sistema pela busca: no mapa 1:1 os que têm tamanho de verdade nele são um voo, sem trocar de cena */
 function sisIr(sid){ if(ACT && ACT.kind === 'system' && ACT.escrSol && !TRAJ && profNebRaio(sid) && ACT.ceuAlvos && ACT.ceuAlvos[sid]) voarAteNebula(sid); else gotoSystem(sid); }
 /* abre um objeto do céu profundo pelo endereço, pela busca ou por um atalho: o mapa 1:1 de pé, e a viagem */
-function profAbre(id){ if(!galDe(id)) return false; noMapa11(()=>voarAteGalaxia(id)); return true; }
+function profAbre(id){ if(id === 'sgra'){ noMapa11(()=>voarAteNebula('sgra')); return true; } if(!galDe(id)) return false; noMapa11(()=>voarAteGalaxia(id)); return true; }
 /* o endereço da ficha aberta: #galaxia=m87 ou #aglomerado=ngc6205 */
-function profHash(mc){ if(!mc || mc.type !== 'galviz') return ''; const s = String(mc.id); const p = ceuPerto(s); return p ? (p.tipo === 'resto' ? '#supernova=' : '#aglomerado=') + s : GAL_FAMA.some(f=>f.id === s) ? '#galaxia=' + s : (s.slice(0, 3) === 'gl_' ? '#aglomerado=' + s.slice(3) : (s.slice(0, 3) === 'an_' ? '#galaxia=' + s.slice(3) : (corrDe(s) ? '#corrente=' + s.slice(3) : ''))); }
+function profHash(mc){ if(mc && ((mc.type === 'fronteira' && mc.id === 'centro') || String(mc.id).slice(0, 3) === 'sg_') && SGR.vis) return '#galaxia=sagitario';   /* r361 */ if(!mc || mc.type !== 'galviz') return ''; const s = String(mc.id); const p = ceuPerto(s); return p ? (p.tipo === 'resto' ? '#supernova=' : '#aglomerado=') + s : GAL_FAMA.some(f=>f.id === s) ? '#galaxia=' + s : (s.slice(0, 3) === 'gl_' ? '#aglomerado=' + s.slice(3) : (s.slice(0, 3) === 'an_' ? '#galaxia=' + s.slice(3) : (corrDe(s) ? '#corrente=' + s.slice(3) : ''))); }
 /* r354 · do endereço para a ficha: #galaxia=sculptor é uma satélite, #corrente=gd1 um rastro de estrelas; null = não é do céu profundo */
-function profIdDoLink(k, v){ if(k === 'galaxia') return GAL_FAMA.some(x=>x.id === v) ? v : (satgLinha(v) ? 'an_' + v : null); if(k === 'corrente') return corrDe('co_' + v) ? 'co_' + v : null; if(k === 'aglomerado' || k === 'supernova') return ceuPerto(v) ? v : (k === 'aglomerado' && globVale(v) ? 'gl_' + v : null); return null; }
+function profIdDoLink(k, v){ if(k === 'galaxia' && v === 'sagitario') return 'sgra'; if(k === 'galaxia') return GAL_FAMA.some(x=>x.id === v) ? v : (satgLinha(v) ? 'an_' + v : null); if(k === 'corrente') return corrDe('co_' + v) ? 'co_' + v : null; if(k === 'aglomerado' || k === 'supernova') return ceuPerto(v) ? v : (k === 'aglomerado' && globVale(v) ? 'gl_' + v : null); return null; }
 function voarAteGalaxia(gid){
   if(TRAJ || DIVE || TRANSITO) return;
   const a = ACT && ACT.ceuAlvos && ACT.ceuAlvos[gid], g = galDe(gid), R = ACT && ACT.galRaios && ACT.galRaios[gid]; if(!a || !g || !R) return;
@@ -24426,6 +24619,7 @@ function vooCeuStep(now){
     if(longeV){
       VOOLONGE = {nome:v.nome, ly:v.ly, gal:v.gal || null, sis:v.neb || null, galDe:(v.neb && SYS[v.neb] && SYS[v.neb].gal && SYS[v.neb].gal !== 'vialactea') ? SYS[v.neb].gal : null};
       if(TOUR.on){ /* r352 · quem fala é a legenda da parada */ }
+      else if(v.neb === 'sgra') showHint(t('SAGITTARIUS A* · A SOMBRA TEM 66 MILHÕES DE KM DE LARGURA · AFASTE PARA VER AS ESTRELAS EM VOLTA'));   /* r361 */
       else if(v.neb){ const la = profNebRaio(v.neb)*(NEB_CEU[v.neb] ? 2 : 1); showHint(t(NEB_CEU[v.neb] ? '{n} · {w} ANOS-LUZ DE LARGURA, NO TAMANHO DE VERDADE · ENTRAR ABRE A CENA DESENHADA' : '{n} · METADE DA LUZ EM {w} ANOS-LUZ · ENTRAR ABRE A CENA DESENHADA').replace('{n}', v.nome).replace('{w}', profNum(NEB_CEU[v.neb] ? la : la/2, la < 20 ? 1 : 0))); }   /* r351 */
       else if(v.gal && corrDe(v.gal)) showHint(t(document.body.classList.contains('touch') ? '{n} · A FITA INTEIRA NA TELA, NO LUGAR MEDIDO · ARRASTE PARA GIRAR EM VOLTA · O RASTRO NO TOPO LEVA DE VOLTA' : '{n} · A FITA INTEIRA NA TELA, NO LUGAR MEDIDO · ARRASTE PARA GIRAR EM VOLTA · ESC VOLTA PARA O SOL').replace('{n}', v.nome));   /* r354 · uma fita não tem uma distância só */
       else if(v.gal && !GALAXIES.some(x=>x.id === v.gal)) showHint(t(document.body.classList.contains('touch') ? '{n} · {d} ANOS-LUZ DE CASA · ARRASTE PARA GIRAR EM VOLTA · O RASTRO NO TOPO LEVA DE VOLTA' : '{n} · {d} ANOS-LUZ DE CASA · ARRASTE PARA GIRAR EM VOLTA · ESC VOLTA PARA O SOL').replace('{n}', v.nome).replace('{d}', profNum(v.ly)));
@@ -24433,7 +24627,7 @@ function vooCeuStep(now){
       else showHint(v.nome + ' · VOCÊ ESTÁ A ' + (v.ly < 100 ? String(v.ly).replace('.', ',') : Math.round(v.ly)) + ' ANOS-LUZ DE CASA. ESTE SISTEMA AINDA NÃO ESTÁ MAPEADO: ESC VOLTA PARA O SOL');
     }
     if(v.gal){ ST.mapCard = {type:'galviz', id:v.gal, act:'galviz', t:performance.now()}; uiSync(); syncHash(); }   /* r346 · chegou à galáxia: a ficha dela fica */
-    else if(v.neb){ ST.mapCard = {type:'starsys', id:v.neb, act:'sys', t:performance.now()}; uiSync(); syncHash(); }   /* r351 */
+    else if(v.neb){ ST.mapCard = v.neb === 'sgra' ? {type:'fronteira', id:'centro', act:'fronteira', t:performance.now()} : {type:'starsys', id:v.neb, act:'sys', t:performance.now()}; uiSync(); syncHash(); }   /* r351 */
     else if(v.idCeu) ACTION('estrela', v.idCeu); else uiSync();
   }
 }
@@ -26178,6 +26372,7 @@ function dolly(f){
       }
     } else if(ST.mapCard) minEf = Math.min(CAM.min, 4.2);
   }
+  if(SGR.vis && ACT && ACT.galCentro && CAM.pivot.distanceTo(ACT.galCentro) < 1e7) minEf = SGR_RS*ESCR_UA*5.2;   /* r361 */
   ZOOM = {d1:clamp(alvo, minEf, CAM.max)};
   if(ZOOM.d1 > minEf + 1e-3) ZLIM.over = 0;
 }
@@ -26272,6 +26467,9 @@ function pick(x, y){
   let ud = rayHit(x, y);
   /* r351 · o miolo da galáxia tem um alvo do tamanho do bojo: um aglomerado tocado bem em cima passa na frente dele */
   if(ud && ud.act === 'fronteira' && ud.id === 'centro'){ const up = profPickPx(x, y, 8); if(up) ud = up; }
+  /* r361 · de longe, tocar na nossa galáxia é tocar NELA, e não numa satélite ou numa corrente que está no mesmo lugar da tela */
+  if(VIA_TELA.on && ACT && ACT.galCentro && ACT.escrSol){ const v = new THREE.Vector3().copy(ACT.galCentro).sub(camera.position), d = v.length(), q = v.normalize().multiplyScalar(40000).add(camera.position).project(camera), rG = Math.atan(45000*LY_UA*ESCR_UA/d)/(camera.fov*D2R)*CRECT.height; if(q.z < 1 && Math.hypot((q.x*0.5 + 0.5)*CRECT.width + CRECT.left - x, (-q.y*0.5 + 0.5)*CRECT.height + CRECT.top - y) < Math.max(matchMedia('(pointer: coarse)').matches ? 30 : 18, Math.min(60, rG))){ ACTION('galviz', 'vialactea'); return; } }
+  { const us = sgrPickPx(x, y, matchMedia('(pointer: coarse)').matches ? 30 : 16); if(us) ud = us; }   /* r361 · uma estrela em volta do buraco negro */
   if(!ud && ACT && ACT.pickables.length){
     const R = matchMedia('(pointer: coarse)').matches ? 34 : 18;
     const v = new THREE.Vector3(); let best = null, bd = 1e9;
@@ -26551,7 +26749,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r360';
+const BUILD = 'r361';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -27250,6 +27448,7 @@ $('#datepop').addEventListener('click', e=>{
    função, embaixo das novidades. Hotfix e ferramenta interna moram aqui, nunca em NOVIDADES. */
 const CORRECOES = [
   {d:'1 JAN 2027', l:"De dentro das naves, e no mapa de perto, a Terra parecia apagada quando entrava a foto de satélite: nela o mar é quase preto e faltavam as nuvens. Agora o mar é azul, o ar aparece, e a Terra não muda de cara quando você chega perto."},
+  {d:'1 JAN 2027', l:"De muito longe, o nome da Via Láctea ficava embaixo do de uma corrente de estrelas, e o toque abria a ficha errada. Agora a nossa galáxia tem a vez, no nome e no toque."},
   {d:'1 JAN 2027', l:"O Nascer da Terra e o Pôr da Terra abriam com mais zoom e em outro segundo do que as fotos. Agora o instante, o campo e a inclinação do horizonte foram medidos na própria foto."},
   {d:'1 JAN 2027', l:"Ao fechar uma foto famosa aberta pelo registro de bordo, você volta para a lista, no mesmo ponto."},
   {d:'1 JAN 2027', l:"Na linha do tempo da Apollo 11 e da Apollo 17, a volta do módulo lunar para a cápsula seguia uma curva inventada. Agora a da Apollo 11 tem a altura lida no rádio durante o voo, e a cápsula da Apollo 17 está no lugar certo na hora do encontro."},
@@ -27310,6 +27509,11 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r361', d:'1 JAN 2027', t:"O ZOOM VAI ATÉ O BURACO NEGRO", ls:[
+    "Toque na Via Láctea e aproxime sem parar: o bojo, o aglomerado do meio, as estrelas que giram em volta do centro e, no fim, a sombra do Sagittarius A*, no tamanho de verdade.",
+    "A luz faz a curva que faria lá: o gás de trás aparece por cima. Gire a câmera e veja de lado.",
+    "As 36 órbitas em volta dele são medidas, e andam com o relógio. Toque numa estrela para saber quando ela mergulha de novo."],
+   ver:()=>profAbre('sgra')},
   {b:'r360', d:'1 JAN 2027', t:"A TERRA ATRAVÉS DAS ERAS: A PANGEIA, E ONDE FICAVA A SUA CIDADE", ls:[
     "O globo agora tem um relógio em milhões de anos. Ele volta 750 milhões, passa por uma bola de neve, pelo gelo no Saara e pela Pangeia, e vai 250 milhões à frente, quando tudo pode se juntar de novo.",
     "Escolha uma cidade e ela vai junto: São Paulo já esteve debaixo do gelo, perto do polo sul. Toque em qualquer pedaço de terra e o mapa diz que lugar é aquele hoje.",
@@ -29071,10 +29275,10 @@ function loop(){
       /* r194 · o CENTRO DA GALÁXIA é um ponto FIXO da cena (nada do runaway
          do r151, que perseguia picks reposicionados por quadro): com a Via
          Láctea na ficha o pivô trava nele e o arrasto orbita a galáxia */
-      CAM.pivot.lerp(ACT.galCentro, Math.min(1, dt*5.2));
+      pivoVai(ACT.galCentro, dt);
     } else if(ST.mapCard && typeof galTravaAlvo === 'function' && galTravaAlvo(ST.mapCard)){
       /* r347 · uma galáxia vizinha (ou um lugar dentro dela) na ficha: o pivô trava no lugar dela, um ponto fixo da cena */
-      CAM.pivot.lerp(galTravaAlvo(ST.mapCard), Math.min(1, dt*5.2));
+      pivoVai(galTravaAlvo(ST.mapCard), dt);
     } else if(ACT.escr && ACT.pivoSegue && CAM.dist < 20*(ACT.escrK || 1)){
       /* r280 · ficha fechada de perto no 1:1: o pivô continua no último corpo até o zoom out */
       const pkS = ACT.pickables.find(x=>x.userData.id === ACT.pivoSegue);
@@ -29120,15 +29324,17 @@ function loop(){
       ACT.ceuLinhas.material.opacity = Math.min(0.3, ACT.ceuLinhas.material.opacity + 0.006);
     if(ERA.on && !BOOTCOMP.pendente){ erQuadro(dt); return; }   /* r360 · a Terra das eras também tem a cena dela */
     if(VSOL.on && !BOOTCOMP.pendente){ vsQuadro(dt); return; }   /* r358 · a vida do Sol tem a cena e a câmera dela: o mapa descansa */
+    sgrPasso(dt);   /* r361 */
     prepPasso();   /* r324 · a guarda: o que é novo neste quadro compila no fundo antes de ser desenhado */
     if(!TAPADO && !BOOTCOMP.pendente && !PREP.hold){   /* r299 · nada a desenhar atrás de um modal opaco de tela cheia; r320 · nem antes de a fila de compilação do boot passar; r324 · nem com a cena nova compilando */
     if(ACT.sceneCeu){
       camCeu.position.copy(camera.position);
       camCeu.quaternion.copy(camera.quaternion);
-      camCeu.fov = camera.fov; camCeu.aspect = camera.aspect;
+      camCeu.fov = camera.fov; camCeu.aspect = camera.aspect; camCeu.near = SGR.vis ? Math.max(0.02, Math.min(500, CAM.dist*0.02)) : 500;   /* r361 · junto do buraco negro as coisas ficam a menos de 33 UA */
       camCeu.updateProjectionMatrix();
       renderer.autoClear = false;
       renderer.clear();
+      if(SGR.lente && !RGT.on){ camCeu.updateMatrixWorld(); sgrPinta(); } else
       renderer.render(RGT.on && RGT.cena ? RGT.cena : ACT.sceneCeu, camCeu);   /* r356 · com o relógio da galáxia aberto o céu do mapa dá lugar à cena dele */
       renderer.clearDepth();
     }

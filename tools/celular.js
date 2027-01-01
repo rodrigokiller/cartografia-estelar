@@ -466,6 +466,11 @@ let codigo = 0;
     await print('99z9-cidades', "document.getElementById('ertroca').click();"); await print('99z10-toque', "erCaixa(false); erVai(erP(200), true); ERA.chega = 2; setTimeout(function(){ erToca(innerWidth*0.6, innerHeight*0.45); }, 300);");
     await print('99-fecha-r360', "erFecha(true); " + FECHA + " fecharFicha();");
     await dorme(800);
+    /* r361 · o zoom até o buraco negro: a nossa galáxia com a vez, a chegada, de lado, as órbitas e a ficha de uma estrela */
+    await print('99za-vialactea', FECHA + " noMapa11(function(){ ACTION('galviz','vialactea'); CAMTW = null; CAM.pivot.copy(ACT.galCentro); CAM.dist = 9e6*LY_UA*ESCR_UA; ACTION('galviz','co_sagittarius'); CAMTW = null; CAM.pivot.copy(ACT.galCentro); });"); await dorme(1500);
+    await print('99za1-toque', "ACTION('galviz','vialactea');"); await print('99za2-miolo', "CAMTW = null; CAM.pivot.copy(ACT.galCentro); CAM.dist = 90*LY_UA*ESCR_UA;");
+    await print('99za3-viagem', "profAbre('sgra');"); await dorme(6000); await print('99za4-chegada', "void 0;"); await print('99za5-lado', "CAM.pitch = 0.15; CAM.yaw += 1.5; CAM.dist = 2.2*ESCR_UA;"); await print('99za6-orbitas', "CAM.pitch = 0.5; CAM.dist = 2600*ESCR_UA; ACTION('galviz','sg_S2');"); await print('99za7-ficha', "folhaPoe && folhaPoe(2);");
+    await print('99-fecha-r361', FECHA + " fecharFicha(); voltarParaCasa();"); await dorme(5500);
     });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
