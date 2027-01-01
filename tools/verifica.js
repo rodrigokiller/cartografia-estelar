@@ -320,5 +320,16 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
   for(const f of F){ if(!ALLBODIES[f.corpo] || !fs.existsSync(path.join(RAIZ, f.img))) erros.push('a foto ' + f.id + ' está sem nave ou sem arquivo'); for(const c of [f.nome, f.sub, f.tx]) if(!UI[c] && !/^\d{1,2} [A-Z]{3} \d{4} · /.test(c)) erros.push('a foto ' + f.id + ' tem texto sem inglês: ' + String(c).slice(0, 50)); }
   console.log(M.length + ' momentos e ' + F.length + ' fotos famosas vistos de dentro'); }
 
+/* 17. r356 · O RELÓGIO DA GALÁXIA. Cada movimento medido é de uma anã ou de um aglomerado que existe, com quatro números que fazem sentido;
+       as órbitas publicadas que a sonda 92 usa são as dos mesmos aglomerados; e cada marco e cada futuro tem inglês */
+{ const pega = (ini, fim)=>{ const i = todo.indexOf(ini); return i < 0 ? '' : todo.slice(i + ini.length - 1, todo.indexOf(fim, i) + fim.length - 1); }; let V = {}, G = [], A = [], REF = {};
+  try{ V = new Function('return ' + pega('const RG_VEL = {', '\n};'))(); G = new Function('return ' + pega('const AGLOB = [', '];'))(); A = new Function('return ' + pega('const SATG = [', '\n];'))(); REF = JSON.parse(fs.readFileSync(path.join(__dirname, 'regr', 'glob_ref.json'), 'utf8')); }catch(e){ erros.push('o relógio da galáxia não executa: ' + e.message); }
+  const ids = new Set(A.map(g=>'an_' + g[0]).concat(G.map(g=>'gl_' + g[0]))), ks = Object.keys(V); if(ks.length < 210) erros.push('RG_VEL tem só ' + ks.length + ' movimentos (rode node tools/relogio.js)');
+  for(const k of ks){ if(!ids.has(k)) erros.push('RG_VEL fala de quem não está no mapa: ' + k); const q = V[k]; if(q.length !== 3 || !q.every(Number.isFinite) || Math.hypot(q[0], q[1]) > 30 || Math.abs(q[2]) > 600) erros.push('movimento sem sentido em RG_VEL: ' + k + ' ' + q); }
+  for(const k of Object.keys(REF)) if(!V['gl_' + k]) erros.push('glob_ref.json tem um aglomerado sem movimento: ' + k);
+  const w = {}; try{ new Function('window', fs.readFileSync(path.join(RAIZ, 'en.js'), 'utf8'))(w); }catch(e){} const UI = (w.I18N_EN || {}).ui || {}, i = todo.indexOf('function rgMarcos('), f = todo.slice(i, todo.indexOf('\n}', i)) + todo.slice(todo.indexOf('function rgFuturo('), todo.indexOf('\n', todo.indexOf("R.mi = R.marcos.reduce("))), T = [...f.matchAll(/'((?:[^'\\]|\\.)*)'/g)].filter(m=>m[1].length >= 12).map(m=>m[1].replace(/\\'/g, "'"));
+  if(i < 0 || T.length < 20) erros.push('não achei os marcos do relógio da galáxia (' + T.length + ')'); for(const c of T) if(!UI[c]) erros.push('marco do relógio da galáxia sem inglês: ' + c.slice(0, 60));
+  console.log(ks.length + ' anãs e aglomerados com o movimento medido no relógio da galáxia · ' + T.length + ' textos dos marcos'); }
+
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

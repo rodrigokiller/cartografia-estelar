@@ -16,11 +16,11 @@ Feito por [Rodrigo Sanguanini](https://sanguanini.dev), com trilha sonora origin
 | --- | --- |
 | Integridade do catálogo e sintaxe de todos os blocos | `node tools/verifica.js` |
 | Os fluxos principais nos quatro modos (cênico, 1:1, link de corpo, inglês) | `node tools/fumacas.js` |
-| A bateria de regressão, com quatro sondas ao mesmo tempo: 1512 conferências de conteúdo, física, luas, sombras, Apophis e 2024 YR4 contra o JPL, navegação, toque, planetário (com Fobos e Deimos e os cometas), os eclipses contra o catálogo da NASA, a escala 1:1 de TRAPPIST-1 e Alpha Centauri, as nebulosas, os aglomerados e as galáxias no tamanho real, camadas ao vivo e inglês | `node tools/regressao.js` (ou `node tools/regressao.js fisica camadas` para algumas) |
+| A bateria de regressão, com quatro sondas ao mesmo tempo: 1592 conferências de conteúdo, física, luas, sombras, Apophis e 2024 YR4 contra o JPL, navegação, toque, planetário (com Fobos e Deimos e os cometas), os eclipses contra o catálogo da NASA, a escala 1:1 de TRAPPIST-1 e Alpha Centauri, as nebulosas, os aglomerados e as galáxias no tamanho real, camadas ao vivo e inglês | `node tools/regressao.js` (ou `node tools/regressao.js fisica camadas` para algumas) |
 | As posições do mapa contra o JPL Horizons de agora (planetas, 13 luas, sondas, cometas), a ISS e as fontes | `node tools/aovivo.js` |
 | As 30 fontes de dados ao vivo (NOAA, NASA, USGS, CelesTrak, Launch Library...): no ar, com CORS e com dado fresco | `node tools/fontes.js` |
 | As 26 missões e rotas (lançamento, pouso, sobrevoos) | `node tools/missoes.js` |
-| O layout do celular: 233 telas com print e conferência de botão fora da tela e de ✕ coberto | `node tools/celular.js <pasta> tudo` (os três tamanhos de tela ao mesmo tempo) ou `node tools/celular.js <pasta>` (`CEL_W=320 CEL_H=640` para outra tela, `CEL_PRIMEIRA=1` com os tutoriais da primeira vez) |
+| O layout do celular: 249 telas com print e conferência de botão fora da tela e de ✕ coberto | `node tools/celular.js <pasta> tudo` (os três tamanhos de tela ao mesmo tempo) ou `node tools/celular.js <pasta>` (`CEL_W=320 CEL_H=640` para outra tela, `CEL_PRIMEIRA=1` com os tutoriais da primeira vez) |
 | A travada da primeira visita (cache de shaders frio) | `node tools/trava.js "sistema=sol" pt-BR` |
 | O Sol de hoje (raios X, explosões, aviso de clima espacial) | `node tools/sonda.js "sistema=sol" tools/sonda_sol.js pt-BR 120` |
 

@@ -402,6 +402,26 @@ let codigo = 0;
     await print('99-fecha-r355b', FECHA + " if(typeof findClose === 'function') findClose(); fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(3000);
     });
+    bloco(async ()=>{
+    /* r356 · o relógio da galáxia */
+    await print('99u-cenico-velocidade', FECHA + " document.getElementById('velpop').classList.add('on');");
+    await print('99u1-abre', "document.getElementById('velgal').click();");
+    await dorme(6000); await print('99u2-hoje', "RGT.pausado = true;");
+    await print('99u3-uma-volta', "rgVai(230, true);");
+    await print('99u4-familia', "document.querySelector('[data-rgc=\"familia\"]').click();");
+    await dorme(1800); await print('99u5-chega', "document.querySelector('[data-rgc=\"auto\"]').click(); rgVai(4930, true);");
+    await dorme(6500); await print('99u6-chega-2', "ZOOM = null;");
+    await print('99u7-caudas', "rgVai(5500, true);");
+    await dorme(3500); await print('99u8-lactomeda', "rgVai(8600, true);");
+    await dorme(4500); await print('99u9-passa', "document.querySelector('[data-rgf=\"1\"]').click();");
+    await dorme(5500); await print('99u10-passa-perto', "rgVai(6510, true);");
+    await dorme(4500); await print('99u11-dinossauros', "rgVai(-66, true);");
+    await print('99u12-ficha', "rgFecha();");
+    await print('99u13-ficha-aberta', "if(typeof folhaPoe === 'function') folhaPoe(2); setTimeout(function(){ var b = document.querySelector('#panel [data-relogio]'); if(b) b.scrollIntoView({block:'center'}); }, 500);");
+    await print('99u14-manual', "fecharFicha(); document.getElementById('help').classList.add('on'); setTimeout(function(){ [].slice.call(document.querySelectorAll('#helpcard p')).forEach(function(p){ if(/rel.gio da gal/.test(p.textContent)) p.scrollIntoView({block:'center'}); }); }, 300);");
+    await print('99-fecha-r356', FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(3000);
+    });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */

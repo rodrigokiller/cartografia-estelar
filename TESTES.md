@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r355 a r325**, o que entrou nesta rodada (252 itens).
+1. **r356 a r325**, o que entrou nesta rodada (264 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1512 conferências em 28 sondas (384 no r325; as outras entraram do r326 ao r355) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1592 conferências em 30 sondas (384 no r325; as outras entraram do r326 ao r356) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,21 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r356 · o relógio da galáxia
+
+- [ ] **Abrir o relógio.** Pelo VER da novidade, pela ficha da Via Láctea, pela de Andrômeda ou pelo » do relógio. Ficou fácil de achar?
+- [ ] **A volta do Sol.** Um ano da galáxia são 230 milhões dos nossos, e leva uns 18 segundos. Está devagar, depressa?
+- [ ] **A Grande Nuvem.** Daqui a uns 1,8 bilhão de anos ela é engolida e vira uma fita de estrelas. Dá para entender o que está acontecendo?
+- [ ] **Andrômeda chega.** Aos 4,9 bilhões as duas se atravessam e as caudas se abrem. Gire a câmera em volta.
+- [ ] **Uma galáxia só.** Depois dos 7,8 bilhões: a bola de estrelas, com o Sol ainda lá dentro. O nome Lactômeda funciona?
+- [ ] **Os dois futuros.** ELA ACERTA e ELA PASSA. A explicação do meio a meio convence, ou confunde?
+- [ ] **O passado.** Arraste a barra para a esquerda: o fim dos dinossauros, e a última vez que o Sol passou por aqui.
+- [ ] **A câmera.** AUTO, A NOSSA, A FAMÍLIA e AS DUAS. Botão demais na tela?
+- [ ] **As fichas.** As de Andrômeda e da Via Láctea não dizem mais que a colisão é certa. Ficou bom?
+- [ ] **No celular.** São 19 mil estrelas andando ao mesmo tempo. Esquentou, engasgou?
+- [ ] **No celular, em pé.** A barra e os botões ocupam o pé da tela em três linhas. Sobra céu?
+- [ ] **Os links.** #relogio=4930~acerta e #relogio=6510~passa abrem na hora certa.
 
 ## r355 · o pouso na Lua visto do módulo, a rota A BORDO e a família de Andrômeda
 

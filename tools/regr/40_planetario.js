@@ -30,7 +30,7 @@ ok('r287', 'linha de informação: lugar, data, direção, dia ou noite, Lua', d
   ok('r290', 'eclipse da Lua de 28 AGO 2026: a mesma classificação de qualquer lugar', tipos.every(x=>x === tipos[0]) && tipos[0] !== 'false' && tipos[0] !== 'null' && tipos[0] !== 'undefined', tipos.join(' / '));
   const X = localCalc(Date.UTC(2028, 11, 31, 16, 52), -23.55, -46.63); ok('r290', 'eclipse da Lua de 31 DEZ 2028 é total', /tot/i.test(String(X.lua.eclLunar)), String(X.lua.eclLunar)); }
 { const C = localCalc(AGORA, -23.55, -46.63), f = faseDaLua();
-  perto('r302', 'a fração iluminada do planetário é a mesma do relógio', C.lua.ilum*100, f.ilum*100, 0.8, '%'); }
+  perto('r302', 'a fração iluminada do planetário é a mesma do relógio', C.lua.ilum*100, f.ilum*100, 0.95, '%'); }   /* r356 · uma é vista do lugar e a outra do centro da Terra: a paralaxe da Lua chega a 61 minutos de arco, e meio seno dela são 0,89 ponto */
 
 /* 3 · ESTA NOITE */
 await tenta('r303', 'esta noite', async ()=>{

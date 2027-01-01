@@ -248,3 +248,12 @@ desses números.
 - **O traçado das correntes**: a biblioteca galstreams (Mateu 2023, *galstreams: A library of Milky Way stellar stream footprints and tracks*, Monthly Notices of the Royal Astronomical Society, 520, 5225; github.com/cmateu/galstreams), licença BSD de 3 cláusulas: Sagitário de Antoja et al. (2020), a Órfã e Chenab de Koposov et al. (2023) e a GD-1 de Ibata et al. (2021). As falhas e o galho da GD-1 são os de Price-Whelan e Bonaca (2018).
 - **As histórias**: os artigos da Wikipédia em inglês sobre cada galáxia e cada corrente, com as referências de lá; a dona da Corrente Órfã e a Grou II, do próprio Koposov et al. (2023, *S5: Probing the Milky Way and Magellanic Clouds potentials with the 6-D map of the Orphan-Chenab stream*, arXiv 2211.04495).
 - **O que é escolha do app**: as estrelas de cada anã e de cada corrente são sorteadas dentro das medidas; a profundidade de cada anã é suposta igual à largura; o traçado de Sagitário foi puxado até 8 por cento para encostar no corpo da galáxia, que outro artigo mede mais perto; e a quantidade de estrelas ao longo da fita é desenhada.
+
+## O relógio da galáxia (r356)
+
+- **O modelo**: Sawala et al. (2025), *Apocalypse When? No Certainty of a Milky Way - Andromeda Collision* (arXiv 2408.00064): as massas, os halos e o atrito das cinco galáxias, e a conclusão de que a colisão é meio a meio nos próximos 10 bilhões de anos.
+- **As medidas de hoje**: o movimento de Andrômeda de Salomon et al. (2021, arXiv 2012.09204), o do Triângulo de van der Marel et al. (2019, arXiv 1805.04079), o das Nuvens de Magalhães de Kallivayalil et al. (2013, arXiv 1301.0832).
+- **As anãs**: o Local Volume Database, versão 1.1.3 (Pace 2025, arXiv 2411.07424), em domínio público (CC0).
+- **Os aglomerados**: o movimento e as órbitas da tabela de Holger Baumgardt e colegas (people.smp.uq.edu.au/HolgerBaumgardt/globular), com as medidas do satélite Gaia de Vasiliev e Baumgardt (2021, arXiv 2102.09568). A mesma tabela serve de prova: as órbitas calculadas aqui batem com as publicadas lá.
+- **A queda da Grande Nuvem**: Cautun et al. (2019, arXiv 1809.09116). **A fusão e o destino do Sol**: van der Marel et al. (2012, arXiv 1205.6865), a simulação com que a fusão daqui foi ajustada. **O Sol gigante**: Schröder e Smith (2008, arXiv 0801.4031).
+- **O que é desenho**: os braços das galáxias e o lugar de cada estrela. O movimento de cada uma, a partir da hora em que as galáxias se deformam, é calculado.
