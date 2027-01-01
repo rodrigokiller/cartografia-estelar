@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r356 a r325**, o que entrou nesta rodada (264 itens).
+1. **r357 a r325**, o que entrou nesta rodada (276 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1592 conferências em 30 sondas (384 no r325; as outras entraram do r326 ao r356) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1680 conferências em 32 sondas (384 no r325; as outras entraram do r326 ao r357) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,21 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r357 · o céu através dos milênios
+
+- [ ] **Achar o botão.** MILÊNIOS, no cabeçalho do planetário da Terra. Também está no seletor de data e na busca. Ficou fácil?
+- [ ] **A estrela polar troca.** Aperte o play e olhe a linha âmbar: o polo anda entre as estrelas. Dá para entender sem ler o manual?
+- [ ] **Thuban.** O losango das pirâmides leva ao Egito. O texto está bom?
+- [ ] **O sul.** Daqui a 7 mil anos o polo sul ganha uma estrela polar, a Alsephina. Você conhecia esse nome?
+- [ ] **A Ursa Maior se abre.** O último losango. A figura de hoje por cima, em âmbar, ajuda a comparar?
+- [ ] **Órion e o Cruzeiro.** Escolha cada um e arraste a barra de ponta a ponta. Dá para ver a diferença?
+- [ ] **O ritmo.** 700 anos por segundo perto de hoje. Devagar, depressa?
+- [ ] **O lugar muda sozinho.** Quando o alvo não se vê de casa, o céu vira o de outra cidade, com aviso. Incomoda?
+- [ ] **Tocar numa estrela.** A ficha diz o brilho e a distância daquele ano e os de hoje.
+- [ ] **Sair.** O botão MILÊNIOS de novo, ou o ESC: o céu de agora tem que voltar igual.
+- [ ] **No celular.** O cabeçalho do planetário ficou com mais um botão. Ainda está bom, ou demais?
+- [ ] **O link.** O ⧉ leva o ano e o que você está olhando.
 
 ## r356 · o relógio da galáxia
 

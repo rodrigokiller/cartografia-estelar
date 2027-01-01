@@ -21,7 +21,7 @@ const todo = blocos.join('\n');
       sendo trabalho de sonda. O texturas.js fica de fora de propósito: são
       1,9 MB de base64 e nenhuma lógica. */
 const fontes = blocos.map((b, i) => ['index.html · bloco ' + (i + 1), b]);
-for(const f of ['en.js', 'dados_en.js', 'ceu6.js', 'tle_snapshot.js', 'exo.js', 'abertos.js'].concat(fs.existsSync(path.join(__dirname, '..', 'efem')) ? fs.readdirSync(path.join(__dirname, '..', 'efem')).filter(x=>/\.js$/.test(x)).map(x=>'efem/' + x) : [])){   /* r316 · as rotas reais também compilam */
+for(const f of ['en.js', 'dados_en.js', 'ceu6.js', 'mov6.js', 'tle_snapshot.js', 'exo.js', 'abertos.js'].concat(fs.existsSync(path.join(__dirname, '..', 'efem')) ? fs.readdirSync(path.join(__dirname, '..', 'efem')).filter(x=>/\.js$/.test(x)).map(x=>'efem/' + x) : [])){   /* r316 · as rotas reais também compilam */
   const p = path.join(RAIZ, f);
   if(fs.existsSync(p)) fontes.push([f, fs.readFileSync(p, 'utf8')]);
 }
@@ -330,6 +330,15 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
   const w = {}; try{ new Function('window', fs.readFileSync(path.join(RAIZ, 'en.js'), 'utf8'))(w); }catch(e){} const UI = (w.I18N_EN || {}).ui || {}, i = todo.indexOf('function rgMarcos('), f = todo.slice(i, todo.indexOf('\n}', i)) + todo.slice(todo.indexOf('function rgFuturo('), todo.indexOf('\n', todo.indexOf("R.mi = R.marcos.reduce("))), T = [...f.matchAll(/'((?:[^'\\]|\\.)*)'/g)].filter(m=>m[1].length >= 12).map(m=>m[1].replace(/\\'/g, "'"));
   if(i < 0 || T.length < 20) erros.push('não achei os marcos do relógio da galáxia (' + T.length + ')'); for(const c of T) if(!UI[c]) erros.push('marco do relógio da galáxia sem inglês: ' + c.slice(0, 60));
   console.log(ks.length + ' anãs e aglomerados com o movimento medido no relógio da galáxia · ' + T.length + ' textos dos marcos'); }
+
+/* 18. r357 · O CÉU ATRAVÉS DOS MILÊNIOS. O mov6.js tem três números para cada estrela do ceu6.js, quase todas com movimento medido; as que
+       acendem são estrelas que hoje não se veem; e os dez marcos têm título e texto nos dois idiomas */
+{ const w = {}; try{ for(const f of ['ceu6.js', 'mov6.js', 'en.js']) new Function('window', fs.readFileSync(path.join(RAIZ, f), 'utf8'))(w); }catch(e){ erros.push('o céu dos milênios não executa: ' + e.message); }
+  const C = w.CEU6 || [], b = Buffer.from(w.MOV6 || '', 'base64'), I = new Int16Array(new Uint8Array(b).buffer.slice(0, b.length - b.length % 2)), X = w.MOV6_X || []; let n = 0; if(b.length !== C.length*6) erros.push('mov6.js tem ' + b.length + ' bytes e o ceu6.js pede ' + C.length*6 + ' (rode node tools/milenios.js)');
+  for(let i = 0; i < I.length; i += 3){ if(I[i] || I[i+1] || I[i+2]) n++; if(Math.abs(I[i+2]/20) > 400) erros.push('velocidade sem sentido no mov6.js, estrela ' + i/3); } if(n < C.length*0.995) erros.push('só ' + n + ' estrelas com movimento no mov6.js');
+  const hj = new Set(C.map(c=>c[4])); for(const q of X) if(q.length !== 9 || !q.every(Number.isFinite) || q[2] < 5.9 || q[5] <= 0 || hj.has(q[4])) erros.push('linha estranha no MOV6_X: ' + q);
+  const UI = (w.I18N_EN || {}).ui || {}, i = todo.indexOf('function milMarcosMonta('), f = todo.slice(i, todo.indexOf('\n}', i)), T = [...f.matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(m=>m[1]).filter(x=>x.length >= 12); if(i < 0 || T.length < 19) erros.push('não achei os marcos dos milênios (' + T.length + ')'); for(const c of T) if(!UI[c]) erros.push('marco dos milênios sem inglês: ' + c.slice(0, 60));
+  console.log(n + ' estrelas com o movimento medido nos milênios, ' + X.length + ' que vão acender · ' + T.length + ' textos dos marcos'); }
 
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

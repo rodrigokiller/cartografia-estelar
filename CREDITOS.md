@@ -257,3 +257,10 @@ desses números.
 - **Os aglomerados**: o movimento e as órbitas da tabela de Holger Baumgardt e colegas (people.smp.uq.edu.au/HolgerBaumgardt/globular), com as medidas do satélite Gaia de Vasiliev e Baumgardt (2021, arXiv 2102.09568). A mesma tabela serve de prova: as órbitas calculadas aqui batem com as publicadas lá.
 - **A queda da Grande Nuvem**: Cautun et al. (2019, arXiv 1809.09116). **A fusão e o destino do Sol**: van der Marel et al. (2012, arXiv 1205.6865), a simulação com que a fusão daqui foi ajustada. **O Sol gigante**: Schröder e Smith (2008, arXiv 0801.4031).
 - **O que é desenho**: os braços das galáxias e o lugar de cada estrela. O movimento de cada uma, a partir da hora em que as galáxias se deformam, é calculado.
+
+## O céu através dos milênios (r357)
+
+- **O giro do eixo da Terra**: Vondrák, Capitaine e Wallace (2011), *New precession expressions, valid for long time intervals*, Astronomy & Astrophysics 534, A22. Os coeficientes são os da biblioteca ERFA (github.com/liberfa/erfa, licença BSD de três cláusulas), derivada com permissão da biblioteca SOFA da União Astronômica Internacional; o código daqui não é da SOFA nem é endossado por ela.
+- **O movimento das estrelas**: a nova redução do Hipparcos (van Leeuwen 2007), pelo arquivo da Agência Espacial Europeia. **A velocidade com que vêm ou vão**: o satélite Gaia (DR3, ESA/Gaia/DPAC) e o Bright Star Catalogue, quinta edição (Hoffleit e Warren 1991, Universidade Yale).
+- **Alpha Centauri**: o movimento do centro de massa do par, de Kervella, Thévenin e Lovis (2017, arXiv 1611.03495).
+- **O encaixe da figura de hoje sobre a de outro tempo**: Horn (1987), *Closed-form solution of absolute orientation using unit quaternions*.

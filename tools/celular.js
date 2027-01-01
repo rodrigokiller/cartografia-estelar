@@ -422,6 +422,20 @@ let codigo = 0;
     await print('99-fecha-r356', FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(3000);
     });
+    bloco(async ()=>{
+    /* r357 · o céu através dos milênios */
+    await print('99v-planetario', FECHA + " TUT.v.add('ceulocal'); localAbrirPara('terra', true);");
+    await print('99v1-abre', "document.getElementById('localmil').click();");
+    await dorme(3500); await print('99v2-hoje', "MIL.pausado = true;");
+    await print('99v3-sul-9240', "milMarco(MIL.marcos.findIndex(function(m){ return /SUL GANHA/.test(m[1]); }));");
+    await print('99v4-thuban', "milMarco(MIL.marcos.findIndex(function(m){ return /THUBAN/.test(m[1]); }));");
+    await print('99v5-ursa', "milMarco(MIL.marcos.length - 1);");
+    await print('99v6-cruzeiro', "milMira('cruzeiro', false, null, false); milVai(60000, true);");
+    await print('99v7-estrela', "localFicha('sirius', 'estrela');");
+    await print('99v8-data', "localCardFecha(); milSai(); document.getElementById('localdata').click();");
+    await print('99-fecha-r357', FECHA + " if(LOCAL.on) localFecha(); fecharFicha();");
+    await dorme(1500);
+    });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */
