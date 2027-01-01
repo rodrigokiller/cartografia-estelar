@@ -18,7 +18,7 @@ await ate(()=>LOCAL.cat6 === 'ok' && !!LOCAL.p6a, 15000);
 { const n = typeof CEU6 !== 'undefined' ? CEU6.length : 0, cnt = o=>(o && o.geometry && o.geometry.index) ? o.geometry.index.count : 0, pts = cnt(LOCAL.p6a) + cnt(LOCAL.p6b);
   ok('r289', 'as 5.044 estrelas do catálogo de Yale entram no céu', n === 5044 && pts === 5044, n + ' no catálogo · ' + pts + ' pontos desenhados (' + cnt(LOCAL.p6a) + ' brilhantes)'); }
 ok('r298', 'a faixa da Via Láctea está no céu do planetário', !!LOCAL.via);
-{ const lb = document.getElementById('locallbls'); ok('r289', 'rótulos clicáveis no céu (horizonte, astros, estrelas)', lb && lb.children.length >= 6, lb ? lb.children.length + ' rótulos' : ''); }
+{ const lb = document.getElementById('locallbls'), az0 = LOCAL.az, N = []; for(const a of [0, 90, 180, 270]){ LOCAL.az = a; LOCAL.ultimo = 0; await dorme(160); N.push(lb.children.length); } LOCAL.az = az0; ok('r289', 'rótulos clicáveis no céu (horizonte, astros, estrelas), olhando para os quatro lados', Math.max(...N) >= 6 && N.every(n=>n >= 2), N.join(' · ') + ' rótulos'); }   /* r362 · num lado só, a conta dependia da hora em que a bateria roda */
 ok('r287', 'linha de informação: lugar, data, direção, dia ou noite, Lua', document.getElementById('localinfo').textContent.length > 40, document.getElementById('localinfo').textContent.slice(0, 130));
 
 /* 2 · os eclipses pelo céu local */

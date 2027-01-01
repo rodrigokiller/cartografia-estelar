@@ -472,6 +472,13 @@ let codigo = 0;
     await print('99za3-viagem', "profAbre('sgra');"); await dorme(6000); await print('99za4-chegada', "void 0;"); await print('99za5-lado', "CAM.pitch = 0.15; CAM.yaw += 1.5; CAM.dist = 2.2*ESCR_UA;"); await print('99za6-orbitas', "CAM.pitch = 0.5; CAM.dist = 2600*ESCR_UA; ACTION('galviz','sg_S2');"); await print('99za7-ficha', "folhaPoe && folhaPoe(2);");
     await print('99-fecha-r361', FECHA + " fecharFicha(); voltarParaCasa();"); await dorme(5500);
     });
+    bloco(async ()=>{
+    /* r362 · o céu das luas: a porta, Io, a lista, o eclipse, os anéis de Mimas, os gêiseres, Titã com e sem névoa e o mapa grande */
+    await print('99zb-porta', FECHA + " SIMT.vel='seg'; SIMT.data = Date.UTC(2027,0,10,6); ['ceulocal','noite'].forEach(k=>TUT.v.add(k)); ACTION('focus','io'); folhaPoe && folhaPoe(2);");
+    await print('99zb1-io', "ceulAbre('io', true);"); await dorme(1500); await print('99zb2-io-foto', "void 0;"); await print('99zb3-oquever', "ceulCard();"); await print('99zb4-eclipse', "document.querySelector('#localcard button[data-cl]').click();");
+    await print('99zb5-mimas', "ceulAbre('mimas', true);"); await print('99zb6-geiser', "ceulAbre('encelado', true); localVaiPara(-76.5, 45);"); await print('99zb7-tita', "ceulAbre('tita', true);"); await print('99zb8-tita-sem', "document.getElementById('localnevoa').click();");
+    await print('99zb9-mapa', "localMapaGrande(true);"); await print('99-fecha-r362', "localMapaGrande(false); document.getElementById('localnevoa').click(); localFecha(); fecharFicha();");
+    });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */

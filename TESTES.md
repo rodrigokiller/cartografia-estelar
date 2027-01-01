@@ -3,7 +3,7 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r361 a r325**, o que entrou nesta rodada (317 itens).
+1. **r362 a r325**, o que entrou nesta rodada (327 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
@@ -17,6 +17,19 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r362 · o céu das luas
+
+- [ ] **A porta.** Na ficha de Io (ou de qualquer lua grande), ◎ O CÉU VISTO DE. Achou fácil?
+- [ ] **O tamanho.** Júpiter visto de Io, Saturno visto de Mimas, Marte visto de Fobos: dá o susto que tem que dar?
+- [ ] **UMA VOLTA.** Uma órbita em 45 segundos, com o planeta parado. O ritmo serve, no celular também?
+- [ ] **O eclipse.** O QUE VER, ► VER NO CÉU na primeira linha: a beirada acesa ficou boa?
+- [ ] **Os gêiseres.** ⛶, Encélado, Os gêiseres do sul. Parecem jatos de gelo ou holofotes?
+- [ ] **Titã.** Nasce na névoa. O botão TIRAR A NÉVOA está claro?
+- [ ] **O chão.** É desenho, na cor de cada lua. Basta, ou você quer mais detalhe?
+- [ ] **O mapa do canto.** A bolinha é o ponto com o planeta a pino. Dá para entender sem eu explicar?
+- [ ] **A foto no lugar do desenho.** O planeta no céu é a foto da NASA. Preferia o desenho aqui?
+- [ ] **A nossa Lua.** De dia o céu de lá agora é preto, com as estrelas à vista.
 
 ## r361 · o zoom até o buraco negro
 

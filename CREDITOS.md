@@ -294,3 +294,10 @@ desses números.
 - **O giro e a inclinação do gás**: a colaboração GRAVITY (2023), *Polarimetry and astrometry of NIR flares as event horizon scale, dynamical probes for the mass of Sgr A**, arXiv 2307.11821.
 - **O tamanho do anel, para conferir, e as cores**: a colaboração Event Horizon Telescope (2022), *First Sagittarius A* Event Horizon Telescope Results. I*, arXiv 2311.08680.
 - **O que é escolha do app**: o gás é desenho, e gira 90 vezes mais depressa do que de verdade; o buraco negro da conta não gira; as estrelas do bojo e do aglomerado do meio são sorteadas nas larguras medidas.
+
+## O céu das luas (r362)
+
+- **Os lugares de cada lua** (nome, latitude e longitude): o *Gazetteer of Planetary Nomenclature* da União Astronômica Internacional, mantido pelo USGS Astrogeology Science Center. Domínio público.
+- **As posições para conferir**: JPL Horizons, com o observador no chão de cada mundo.
+- **O giro dos planetas**: Archinal et al. (2018), *Report of the IAU Working Group on Cartographic Coordinates and Rotational Elements: 2015*.
+- **O que é escolha do app**: o chão é desenho, na cor medida de cada mundo; Urano, Plutão e Caronte são pintados; a forma das plumas é desenho, com a altura que as sondas mediram.
