@@ -81,3 +81,13 @@ await tenta('r345', 'a ficha do celular em dois jeitos', async ()=>{
   ok('r345', 'de volta ao jeito recolhido, e guardado', !FOLHAM.meio && folhaNivel() === 0 && store.get('carto:folhamodo', '') === 'baixa' && Math.abs(CAM.focusOff.y + 0.5) < 1e-6 && /RECOLHIDA/.test(row.textContent), 'nível ' + folhaNivel() + ' · ' + row.textContent);
   gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(400);
 });
+/* r350 · o que ficava em cima do ✕ das fichas no celular: o balão do planetário já fechado e o aviso de clima espacial */
+await tenta('r350', 'nada em cima do ✕', async ()=>{
+  TUT.v.delete('noite'); TUT.v.add('ceulocal'); localAbre(-23.55, -46.63); await dorme(900); document.getElementById('localnoite').click(); await ate(()=>document.getElementById('tut').classList.contains('on') && TUT.chave === 'noite', 9000);
+  ok('r350', 'o ESTA NOITE abre com o balão dele na primeira vez', TUT.chave === 'noite'); localFecha(); await dorme(400);
+  ok('r350', 'fechar o planetário leva o balão junto', !document.getElementById('tut').classList.contains('on'));
+  ACTION('focus', 'terra'); await dorme(500); folhaPoe(0); await dorme(200); SOLA.teste = true; SOLA.pronto = true; SOLA.tent = 0; solAlertaTenta(); await ate(()=>!!document.getElementById('solalerta') && document.getElementById('solalerta').offsetWidth > 0, 4000); await dorme(300);
+  const al = document.getElementById('solalerta'), v0 = al ? getComputedStyle(al).visibility : 'sem'; document.getElementById('panel').classList.add('expanded'); await dorme(300); const v1 = al ? getComputedStyle(al).visibility : 'sem'; document.getElementById('panel').classList.remove('expanded');
+  ok('r350', 'o aviso de clima espacial sai da frente da ficha aberta inteira, e volta quando ela desce', v0 === 'visible' && v1 === 'hidden', v0 + ' · ' + v1); const x = al && al.querySelector('.fpx'); if(x) x.click(); fecharFicha(); await dorme(200);
+});
+

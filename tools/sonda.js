@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path'), cp = require('child_process'),
 const HASH = process.argv[2] || 'sistema=sol', SONDA = process.argv[3], LANG = process.argv[4] || 'pt-BR', TMAX = +(process.argv[5] || 90);
 if(!SONDA){ console.error('uso: node tools/sonda.js "<hash>" <sonda.js> [lang] [timeoutSeg]'); process.exit(2); }
 const RAIZ = path.join(__dirname, '..');
-const PORTA = 9433 + Math.floor(Math.random()*100);
+let PORTA = 0;   /* r350 · a porta é pedida ao sistema na hora: sorteada, duas sondas ao mesmo tempo podiam cair na mesma */
 const CHROMES = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'];
 const chrome = CHROMES.find(p=>fs.existsSync(p));
 if(!chrome){ console.error('nao achei o Chrome'); process.exit(1); }
@@ -26,7 +26,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__err.push('pr
   window.requestAnimationFrame = function(cb){ window.__rafCb = cb; return r0(cb); }; })();
 <\/script>\n`;
 const iS = html.indexOf('<script');
-const pagina = path.join(RAIZ, '_sonda.html');
+const pagina = path.join(RAIZ, '_sonda-' + process.pid + '.html');   /* r350 · uma página por sonda: várias rodam ao mesmo tempo (o perfil.js varre as que ficarem sem dono) */
 process.on('exit', ()=>{ try{ fs.unlinkSync(pagina); }catch(e){} });   /* r345 · a página montada sai junto, também no erro e no Ctrl+C */
 fs.writeFileSync(pagina, html.slice(0, iS) + topo + html.slice(iS) + '\n<script>window.__sonda = function(){\n' + corpo + '\n};<\/script>');
 function esperaJson(tent){
@@ -52,6 +52,7 @@ class CDP {
 }
 const dorme = ms=>new Promise(ok=>setTimeout(ok, ms));
 (async ()=>{
+  PORTA = await require('./perfil').porta();
   const perfil = require('./perfil').novo('universatlas-sonda-');   /* r344 · nome único e varredura dos antigos (o perfil pelo número do processo era reaproveitado) */
   const extra = (process.env.SONDA_FLAGS || '').split(' ').filter(Boolean);   /* ex.: SONDA_FLAGS=--disable-gpu (swiftshader, quando a GPU esta disputada) */
   const proc = require('./perfil').lanca(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1', ...extra,

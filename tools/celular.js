@@ -7,6 +7,13 @@
    o 1:1 e a linha do tempo. Cada print e <pasta>/<estado>.png.                                   */
 const fs = require('fs'), path = require('path'), cp = require('child_process'), http = require('http');
 const RAIZ = path.join(__dirname, '..');
+if(process.argv[3] === 'tudo'){   /* r350 · os três tamanhos de tela de uma vez */
+  const cpT = require('child_process'), fila = [], res = {}; for(const q of [[390, 844], [320, 640], [844, 390]]) for(let p = 1; p <= 3; p++) fila.push([q[0], q[1], p]);
+  const t0 = Date.now(), um = ([w, h, p])=>new Promise(ok=>{ const d = path.join(process.argv[2], w + 'x' + h); fs.mkdirSync(d, {recursive:true});
+    const f = cpT.spawn(process.execPath, [__filename, d], {env:Object.assign({}, process.env, {CEL_W:String(w), CEL_H:String(h), CEL_PARTE:p + '/3'})}); let o = ''; f.stdout.on('data', x=>o += x); f.stderr.on('data', x=>o += x);
+    f.on('close', c=>{ const n = +(o.match(/prints: (\d+)/) || [])[1] || 0, k = w + 'x' + h; res[k] = res[k] || {n:0, ruins:[]}; res[k].n += n; if(c || !n) res[k].ruins.push('parte ' + p + ' (código ' + c + '):\n' + o.split('\n').filter(l=>/^  |FALHA|erro|ACHADO/.test(l) && !/erros de console: \[\]/.test(l)).join('\n')); console.log(k + ' parte ' + p + ': ' + n + ' telas, ' + (c ? 'COM ACHADO' : 'limpa') + ' · ' + Math.round((Date.now() - t0)/1000) + ' s'); ok(); }); });
+  Promise.all(Array.from({length:+(process.env.CEL_PAR || 4)}, async (x, k)=>{ await new Promise(r=>setTimeout(r, k*1200)); while(fila.length) await um(fila.shift()); })).then(()=>{ let mal = 0; for(const k in res){ console.log(k + ': ' + res[k].n + ' telas' + (res[k].ruins.length ? '\n' + res[k].ruins.join('\n') : ', layout limpo')); mal += res[k].ruins.length; } process.exit(mal ? 1 : 0); });
+} else {
 const SAIDA = process.argv[2] || path.join(RAIZ, 'tools', 'telas', 'celular');
 const HASH = process.argv[3] || 'sistema=sol', LANG = process.argv[4] || 'pt-BR';
 const W = +(process.env.CEL_W || 390), H = +(process.env.CEL_H || 844);
@@ -14,7 +21,7 @@ fs.mkdirSync(SAIDA, {recursive:true});
 const CHROMES = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'];
 const chrome = CHROMES.find(p=>fs.existsSync(p));
 if(!chrome){ console.error('nao achei o Chrome'); process.exit(1); }
-const PORTA = 9700 + Math.floor(Math.random()*100);
+let PORTA = 0;   /* r350 · pedida ao sistema na hora (três tamanhos de tela rodam ao mesmo tempo) */
 const perfil = require('./perfil').novo('universatlas-sonda-cel-');   /* r344 */
 const dorme = ms=>new Promise(ok=>setTimeout(ok, ms));
 function esperaJson(tent){ return new Promise((ok, erro)=>{ const tenta = ()=>{ http.get('http://127.0.0.1:' + PORTA + '/json', res=>{ let s = ''; res.on('data', d=>s += d); res.on('end', ()=>{ try{ const pg = JSON.parse(s).find(x=>x.type === 'page'); if(pg) return ok(pg); }catch(e){} if(tent-- > 0) setTimeout(tenta, 300); else erro(new Error('sem pagina')); }); }).on('error', ()=>{ if(tent-- > 0) setTimeout(tenta, 300); else erro(new Error('CDP nao respondeu')); }); }; tenta(); }); }
@@ -24,6 +31,7 @@ class CDP { constructor(url){ this.ws = new WebSocket(url); this.id = 0; this.pe
   fecha(){ try{ this.ws.close(); }catch(e){} } }
 let codigo = 0;
 (async ()=>{
+  PORTA = await require('./perfil').porta();
   const proc = require('./perfil').lanca(chrome, ['--headless=new', '--no-sandbox', '--lang=' + LANG, '--hide-scrollbars', '--remote-debugging-port=' + PORTA, '--host-resolver-rules=MAP celestrak.org 127.0.0.1', '--user-data-dir=' + perfil, '--window-size=' + W + ',' + H, 'about:blank']);   /* r345 */
   let cdp = null; const feitos = [], achados = [];
   const AUDITA = `(function(){
@@ -39,7 +47,7 @@ let codigo = 0;
     var xs = Array.prototype.slice.call(document.querySelectorAll('.fpx, #cardx2, #localx, #helpx, #missx, #cmpx, #findx, #habpopx, #evtpopx, #novopopx, #playerx, .tphead button, #solalerta .fpx')).filter(vis);
     xs.forEach(function(x){ var r = x.getBoundingClientRect(), topo = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2);
       if(!(r.left >= 0 && r.right <= W + 1 && r.top >= 0 && r.bottom <= H + 1)) out.push('✕ fora da tela: ' + nome(x));
-      else if(topo !== x && !x.contains(topo)){ var P = '#help,#cmp,#mission,#finder,#habpop,#evtpop,#eclpop,#satpop,#tourpop,#novopop,#datepop,#cfgpop,#filtpop,#velpop,#player,#localpop,#panel', pa = topo ? topo.closest(P) : null, pb = x.closest(P); if(!(pa && pa !== pb)) out.push('✕ coberto por ' + nome(topo) + ': ' + nome(x)); }
+      else if(topo !== x && !x.contains(topo) && !x.closest('#solalerta:not(.on)')){    var P = '#help,#cmp,#mission,#finder,#habpop,#evtpop,#eclpop,#satpop,#tourpop,#novopop,#datepop,#cfgpop,#filtpop,#velpop,#player,#localpop,#panel', pa = topo ? topo.closest(P) : null, pb = x.closest(P); if(!(pa && pa !== pb)) out.push('✕ coberto por ' + nome(topo) + ': ' + nome(x)); }
       if(Math.min(r.width, r.height) < 27.5) out.push('✕ pequeno para o dedo (' + Math.round(r.width) + 'x' + Math.round(r.height) + '): ' + nome(x)); });
     /* r329 · o card no celular: o ENTRAR mora no cabeçalho e fica inteiro na tela; o nome que não cabe corre (ou ganha
        reticências); e o cabeçalho inteiro aparece com a folha recolhida */
@@ -81,6 +89,11 @@ let codigo = 0;
       }catch(e){ console.log('  ' + nome + ': a conferência falhou · ' + e.message); }
     }
     const FECHA = "['help','cmp','mission','finder','habpop','evtpop','eclpop','satpop','tourpop','novopop','datepop','cfgpop','filtpop','velpop','player'].forEach(function(id){ var e = document.getElementById(id); if(e) e.classList.remove('on'); }); if(typeof HAB !== 'undefined') HAB.rodando = false; if(typeof LOCAL !== 'undefined' && LOCAL.on) localFecha(); if(typeof moreClose === 'function') moreClose();";
+    /* r350 · EM PARTES: CEL_PARTE=2/4 roda só a segunda de quatro partes. Cada bloco de telas começa fechando tudo e volta ao mapa
+       do Sol no fim, então os blocos não dependem uns dos outros; `node tools/celular.js <pasta> tudo` solta os três tamanhos
+       de tela, cada um em três partes, e junta o resumo */
+    const PARTE = String(process.env.CEL_PARTE || '1/1').split('/').map(Number), BL = [], bloco = f=>BL.push(f);
+    bloco(async ()=>{
     await print('1-casa', '');
     await print('2-menu', "document.getElementById('btnmore').click();");
     await print('3-card-terra', "if(typeof moreClose === 'function') moreClose(); ACTION('focus','terra');");
@@ -101,6 +114,8 @@ let codigo = 0;
     await print('15-sol', "trocaEscala(); setTimeout(()=>ACTION('focus','sol'), 1200);");
     await dorme(6000); await print('15b-sol', '');
     await print('16-aviso-clima', "if(typeof tutFecha === 'function') tutFecha(); SOLA.teste = true; SOLA.pronto = true; SOLA.tent = 0; solAlertaTenta();");   /* r324 · o aviso de clima espacial, forçado */
+    });
+    bloco(async ()=>{
     /* r325 · mais nove telas que só eram vistas à mão */
     await print('17-comparar', "var x = document.querySelector('#solalerta .fpx'); if(x) x.click(); " + FECHA + " fecharFicha(); openCompare(ALLBODIES.terra, ALLBODIES.lua);");
     await print('18-bancada', FECHA + " abrirHab('terra');");
@@ -115,25 +130,35 @@ let codigo = 0;
     await dorme(3500); await print('25b-foco-terra', '');
     await print('26-tour', "tourStart ? tourStart('solar') : 0;");
     await dorme(2500); await print('26b-tour', '');
+    });
+    bloco(async ()=>{
     /* r329 · o card recolhido com nome comprido, e as outras duas alturas da folha */
     await print('27-card-nome-comprido', "if(typeof tutFecha === 'function') tutFecha(); if(TOUR.on) tourStop(); " + FECHA + " gotoSystem('sol'); setTimeout(function(){ ACTION('focus','tsuchinshan'); }, 2600);");
     await dorme(3200); await print('27b-card-nome-comprido', '');
     await print('29-card-aberto', "folhaPoe(2);");   /* r333 · a altura do meio saiu */
     await print('30-card-recolhido-sistema', "folhaPoe(0); fecharFicha();");
+    });
+    bloco(async ()=>{
     /* r332 · os fenômenos das luas de Júpiter nos eventos, e o planetário de Marte com ESTA NOITE e os trânsitos */
     await print('31-eventos-jupiter', FECHA + " document.getElementById('dp_eventos').click(); setTimeout(function(){ document.querySelector('#evttags button[data-tag=jup]').click(); }, 300);");
     await print('32-planetario-marte-noite', "document.getElementById('evtpop').classList.remove('on'); " + FECHA + " localAbrirPara('marte'); setTimeout(function(){ document.getElementById('localnoite').click(); }, 600);");
     await dorme(2200); await print('32b-planetario-marte-transitos', "var sc = document.querySelector('#localcard .popscroll'); if(sc) sc.scrollTop = 99999;");
     await print('33-fecha-marte', "localFecha(); LOCAL.mundo = 'terra';");
+    });
+    bloco(async ()=>{
     /* r334 · a luneta de Júpiter (Tóquio, no meio de uma sombra de Io) e o card de Júpiter com a porta dela */
     await print('34-jupiter-card', "localAbre(35.68, 139.69); SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 27, 20, 47, 48); setTimeout(function(){ localFicha('jupiter', 'corpo'); }, 500);");
     await print('35-luneta', "localLuneta();");
     await print('36-fecha-luneta', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
+    });
+    bloco(async ()=>{
     /* r335 · a luneta em Saturno, o card ESTA NOITE com a chuva de meteoros e os botões da luneta, e o card da chuva */
     await print('37-luneta-saturno', "localAbre(-23.55, -46.63); SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2027, 9, 10, 3, 0); setTimeout(function(){ localLuneta('saturno'); }, 600);");
     await print('38-noite-chuva', "LOCAL.segue = null; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); SIMT.data = Date.UTC(2026, 11, 13, 22, 0); setTimeout(function(){ localNoiteCard(); }, 500);");
     await print('39-chuva-card', "SIMT.data = Date.UTC(2026, 11, 14, 5, 30); LOCAL.az = 352; LOCAL.alt = 33; setTimeout(function(){ localFicha('geminidas', 'chuva'); }, 500);");
     await print('40-fecha-chuva', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
+    });
+    bloco(async ()=>{
     /* r336 · as conjunções nos eventos, o planetário aberto numa conjunção, Netuno na luneta e os meteoros com o VER CHOVER */
     await print('41-conjuncoes', "document.getElementById('dp_eventos').click(); setTimeout(function(){ document.querySelector('#evttags button[data-tag=conj]').click(); }, 300);");
     await print('42-conj-ver', "document.querySelector('#evttags button[data-tag=todos]').click(); document.getElementById('evtpop').classList.remove('on'); localAbre(-23.55, -46.63); setTimeout(function(){ conjVer('venus', 'marte', Date.UTC(2027, 10, 25, 0, 57)); }, 500);");
@@ -141,6 +166,8 @@ let codigo = 0;
     await print('44-chuva-card', "LOCAL.segue = null; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix(); SIMT.pausado = false; SIMT.data = Date.UTC(2026, 11, 14, 5, 33); LOCAL.az = 352; LOCAL.alt = 33; setTimeout(function(){ localFicha('geminidas', 'chuva'); }, 500);");
     await print('45-chovendo', "document.getElementById('localcardlapso').click(); setTimeout(function(){ var rv = LOCAL.radVis[0], seq = [[0.955, 0.42], [0.99, 0.62], [0.02, 0.35], [0.935, 0.70], [0.01, 0.50]], n = 0, rnd = function(){ var q = seq[Math.floor(n/5) % seq.length], v = [q[0], q[1], 0.9, [0.05, 0.3, 0.6, 0.12, 0.8][Math.floor(n/5) % 5], 0.5][n % 5]; n++; return v; }; for(var k = 0; k < 5; k++) localMeteoro(rv.c, rv.dir, rnd); }, 900);   /* cinco riscos dentro do campo da tela, de brilhos diferentes */");
     await print('46-fecha-r336', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
+    });
+    bloco(async ()=>{
     /* r338 · a agenda do lugar, o ESTA NOITE com a ocultação, a Lua na luneta escondendo Antares e o Hale-Bopp no céu de Lisboa */
     await print('47-agenda', "SIMT.vel = 'seg'; SIMT.pausado = true; SIMT.data = Date.UTC(2026, 11, 28, 15, 0); localAbre(-23.55, -46.63); setTimeout(function(){ LOCAL.tz = -10800; LOCAL.nuvemErro = true; localAgendaCard(); }, 300);");
     await print('48-agenda-pronta', "void 0;");
@@ -149,12 +176,16 @@ let codigo = 0;
     await print('51-cometa', "localFecha(); SIMT.data = Date.UTC(1997, 3, 1, 20, 10); localAbre(38.72, -9.14); setTimeout(function(){ LOCAL.tz = 3600; var c = localCalc(SIMT.data, 38.72, -9.14).cometas[0]; LOCAL.az = c.az*180/Math.PI; LOCAL.alt = c.alt*180/Math.PI + 4; LOCAL.fov = 60; LOCAL.cam.fov = 60; LOCAL.cam.updateProjectionMatrix(); LOCAL.ultimo = 0; }, 500);");
     await print('52-cometa-card', "localFicha('halebopp', 'corpo');");
     await print('53-fecha-r338', "localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now();");
+    });
+    bloco(async ()=>{
     /* r339 · trocar de modo de dentro de outro sistema: o cênico no centro da galáxia, e o 1:1 aberto no lugar dele (o botão de verdade) */
     await print('54-outro-sistema', FECHA + " fecharFicha(); VOOLONGE = null; DE11 = null; if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); } gotoSystem('sgra');");
     await dorme(2500); await print('55-outro-sistema-1para1', "document.getElementById('modebtn').click();");
     await dorme(5000); await print('55b-outro-sistema-1para1', '');
     await print('56-fecha-r339', "fecharFicha(); voltarParaCasa();");
     await dorme(4500);
+    });
+    bloco(async ()=>{
     /* r343 · o mapa de um eclipse (a lista, o mapa com um lugar marcado, o zoom, o da Lua), TRAPPIST-1 e Alpha Centauri no 1:1 e o botão da passagem de um cometa */
     await print('57-eclipses-lista', FECHA + " EVTF.tag = 'eclipse'; EVTF.tempo = 'fut'; EVTF.q = ''; evtChips(); evtRender(); document.getElementById('evtpop').classList.add('on');");
     await print('58-eclipse-mapa', "emapaAbre(Date.UTC(2026, 7, 12, 17, 46), 42.34, -3.70);");
@@ -174,6 +205,8 @@ let codigo = 0;
     await print('65-casa-cenico', "ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(3500); await print('65b-cometa-botao', "ACTION('focus', 'mcnaught'); if(typeof folhaPoe === 'function') folhaPoe(2);");
     await print('66-fecha-r343', "fecharFicha();");
+    });
+    bloco(async ()=>{
     /* r344 · o zoom nos corpos pequenos, o mapa de um trânsito, a luneta no Sol, a cena 1:1 de um sistema do censo e o céu de outro sol */
     await print('67-yr4-1para1', "ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); gotoSystem('sol');");
     await dorme(4500); await print('67b-yr4-voo', "irAoCorpo('yr4');");
@@ -194,6 +227,8 @@ let codigo = 0;
     await dorme(1200); await print('70e-ceu-proxima', "LOCAL.mundo = 'proximab'; localAbre(0, 72); LOCAL.az = 0; LOCAL.alt = 30; LOCAL.fov = 70; LOCAL.cam.fov = 70; LOCAL.cam.updateProjectionMatrix();");
     await dorme(2500); await print('70f-ceu-proxima', '');
     await print('71-fecha-r344', FECHA + " LOCAL.mundo = 'terra'; fecharFicha(); gotoSystem('sol');");
+    });
+    bloco(async ()=>{
     /* r345 · Kepler-16 no 1:1, o céu dos dois sóis, o céu de perto de Sírius e as anãs vizinhas no mapa */
     await print('72-k16-1para1', "ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; SIMT.vel = 'seg'; SIMT.data = K16_EP + 9*86400000; SIMT.pausado = true; gotoSystem('kepler16');");
     await dorme(5500); await print('72b-k16-planeta', "ACTION('focus', 'kepler16b'); if(typeof folhaPoe === 'function') folhaPoe(2);");
@@ -205,9 +240,13 @@ let codigo = 0;
     await dorme(5000); await print('75b-viz-12al', "CEUN.on = true; ACT.labels.forEach(function(l){ if(l.ceuNome) l.off = false; }); ZOOM = null; CAM.dist = 12*LY_UA*ESCR_UA;");
     await dorme(1500); await print('75c-viz-ficha', "ACTION('estrela', 'viz_estreladeteegarden'); if(typeof folhaPoe === 'function') folhaPoe(2);");
     await print('76-fecha-r345', FECHA + " fecharFicha(); CEUN.on = false; ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    });
+    bloco(async ()=>{
     /* r346 · a ficha da nossa casa pelo nome, Andrômeda no mapa 1:1 com os lugares de dentro, Sírius e Betelgeuse no 1:1 e o céu de Kepler-452b com as estrelas do Gaia */
     await dorme(4500); await print('77-1para1-casa', "ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(5500); await print('77b-casa-ficha', "ZOOM = null; CAMTW = null; CAM.dist = 60*LY_UA*ESCR_UA; ACTION('sys', 'sol');");
+    });
+    bloco(async ()=>{
     /* r347 · o toque em Andrômeda, de casa, centraliza a galáxia */
     await dorme(1200); await print('77c-andromeda-toque', "fecharFicha(); ZOOM = null; CAMTW = null; CAM.dist = 3.4e6*LY_UA*ESCR_UA; ACTION('galviz', 'andromeda');");
     await dorme(1900); await print('77d-andromeda-centro', "ZOOM = null;");
@@ -222,12 +261,41 @@ let codigo = 0;
     await print('81-k452-ceu', FECHA + " fecharFicha(); escrPrepara('kepler452').then(function(){ exoCeuVer('kepler452b'); });");
     await dorme(6000); await print('81b-k452-estrelas', "LOCAL.alt = 42; LOCAL.ultimo = 0;");
     await print('82-fecha-r346', FECHA + " LOCAL.mundo = 'terra'; fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    });
+    bloco(async ()=>{
     /* r348 · o ✕ sobe um degrau: fechando a ficha da Lua, a Terra e a Lua ficam na mesma vista */
     await dorme(4500); await print('83-1para1', "ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(5500); await print('83b-lua', "irAoCorpo('lua');");
     await dorme(7000); await print('83c-fecha-lua', "document.getElementById('cardx2').click();");
     await dorme(2600); await print('83d-terra-e-lua', "ZOOM = null;");
     await print('84-fecha-r348', FECHA + " fecharFicha(); fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    });
+    bloco(async ()=>{
+    /* r350 · as estrelas do planetário com nome, as outras galáxias e os discos de poeira */
+    await print('85-estrela-terra', FECHA + " LOCAL.mundo = 'terra'; localAbre(-23.55, -46.63); SIMT.vel = 'seg'; SIMT.data = Date.UTC(2027, 0, 2, 3, 0);");
+    await dorme(3000); await print('85b-estrela-ficha', "localFichaPonto({ceu6:1, i:CEU6.findIndex(function(c){ return c[4] === 41312; })});");
+    await dorme(900); await print('85c-estrela-censo', "localFichaPonto({ceu6:1, i:CEU6.findIndex(function(c){ return c[4] === 40526; })});");
+    await print('86-estrela-k452', FECHA + " escrPrepara('kepler452').then(function(){ exoCeuVer('kepler452b'); });");
+    await dorme(6000); await print('86b-estrela-k452-ficha', "LOCAL.alt = 42; LOCAL.ultimo = 0; localToqueNoCeu(LOCAL.W/2, LOCAL.H*0.3); if(!LOCAL.marca) localFichaPonto({lista:1, i:3});");
+    await print('87-1para1', FECHA + " LOCAL.mundo = 'terra'; SIMT.vel = 'real'; ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(5500); await print('87b-universo', "ZOOM = null; CAM.dist = 6e7*LY_UA*ESCR_UA;");
+    await dorme(1500); await print('87c-redemoinho', "voarAteGalaxia('redemoinho');");
+    await dorme(6500); await print('87d-redemoinho-chegada', "ZOOM = null;");
+    await print('87e-sombrero', "voarAteGalaxia('sombrero');");
+    await dorme(6500); await print('87f-sombrero-chegada', "ZOOM = null;");
+    await print('87g-triangulo', "voarAteGalaxia('triangulo');");
+    await dorme(6500); await print('87h-ngc604', "ACTION('sys', 'ngc604'); if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('88-vega', "fecharFicha(); VOOLONGE = null; DE11 = null; gotoSystem('vega');");
+    await dorme(5500); await print('88b-vega-disco', "ACTION('focus', 'vegadisk'); if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('89-fomalhaut', "fecharFicha(); gotoSystem('fomalhaut');");
+    await dorme(5500); await print('89b-fomalhaut-b', "ACTION('focus', 'fomalhautb');");
+    await print('89-fecha-r350', FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(3000);
+    });
+    /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */
+    { const peso = f=>{ const t = f.toString(); return (t.match(/await print\(/g) || []).length*1500 + (t.match(/await dorme\((\d+)\)/g) || []).reduce((n, x)=>n + +x.match(/\d+/)[0], 0); }, carga = new Array(PARTE[1]).fill(0), meus = new Set();
+      BL.map((f, i)=>({i, p:peso(f)})).sort((a, b)=>b.p - a.p).forEach(q=>{ const k = carga.indexOf(Math.min(...carga)); carga[k] += q.p; if(k === PARTE[0] - 1) meus.add(q.i); });
+      for(let i = 0; i < BL.length; i++) if(meus.has(i)){ await BL[i](); await cdp.eval('(function(){ try{ ' + FECHA + ' if(typeof TRAJ !== "undefined" && TRAJ) trajLimpar(); }catch(e){} return 1; })()').catch(()=>{}); } }
     await dorme(800);
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));
@@ -238,3 +306,5 @@ let codigo = 0;
   try{ fs.rmSync(perfil, {recursive:true, force:true}); }catch(e){}
   process.exitCode = codigo;
 })();
+
+}

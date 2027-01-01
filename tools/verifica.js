@@ -256,8 +256,16 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
       const w = {}; try{ new Function('window', fs.readFileSync(arq, 'utf8'))(w); }catch(e){ erros.push('ceuviz/' + k + '.js não executa: ' + e.message); continue; }
       const V = w.CEUVIZ && w.CEUVIZ[k];
       if(!V || !(V.n > 500) || Buffer.from(V.d, 'base64').length !== V.n*5) erros.push('ceuviz/' + k + '.js está truncado ou com a conta errada');
+      else if(!V.q || Buffer.from(V.q, 'base64').length !== V.n*5 || (()=>{ const b = Buffer.from(V.q, 'base64'); let s = 0; for(let i = 0; i < V.n; i++) if(!b.readUIntBE(i*5 + 2, 3)) s++; return Buffer.from(V.g || '', 'base64').length !== s*8; })()) erros.push('ceuviz/' + k + '.js não diz quem é cada estrela (rode node tools/ceuviz.js ' + k + ')');   /* r350 */
       else nV++; }
     console.log(nV + ' céus de outros sóis assados do Gaia'); } }
+
+/* 12. r350 · AS GALÁXIAS E OS NOMES DAS ESTRELAS. Os dois arquivos baixados sob demanda existem, com a conta certa: o pedido que
+       falha é calado (o céu depois de Andrômeda volta a ficar vazio, e a estrela fica sem nome). */
+{ const w = {}; for(const f of ['galax.js', 'nomes6.js']){ try{ new Function('window', fs.readFileSync(path.join(RAIZ, f), 'utf8'))(w); }catch(e){ erros.push(f + ' não existe ou não executa (rode node tools/' + f + ')'); } }
+  if(w.GALAX && (!(w.GALAX.n > 3000) || Buffer.from(w.GALAX.d, 'base64').length !== w.GALAX.n*7)) erros.push('galax.js está truncado ou com a conta errada');
+  if(w.NOMES6 && !(w.NOMES6.split('\n').length > 10000 && /^32349,48915,/m.test(w.NOMES6))) erros.push('nomes6.js está truncado');
+  if(w.GALAX && w.NOMES6) console.log(w.GALAX.n + ' galáxias de verdade em volta · ' + w.NOMES6.split('\n').length + ' estrelas com nome ou número'); }
 
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

@@ -39,6 +39,10 @@ const DONO = /^universatlas-(?:sonda-(?:[a-z]+-)?|regr-|trava-outra-|video-)(\d+
 const FLAGS = process.env.PERFIL_GORDO ? [] : ['--no-first-run', '--no-default-browser-check', '--disable-default-apps', '--disable-extensions', '--disable-component-update',
   '--disable-background-networking', '--disable-sync', '--disable-client-side-phishing-detection', '--disable-breakpad', '--metrics-recording-only',
   '--disable-features=OptimizationHints,OptimizationHintsFetching,OptimizationGuideModelDownloading,OptimizationTargetPrediction,MediaRouter,Translate'];
+/* r350 · uma porta livre para a depuração do Chrome, dada pelo sistema */
+function porta(){ return new Promise((ok, erro)=>{ const s = require('net').createServer(); s.on('error', erro); s.listen(0, '127.0.0.1', ()=>{ const p = s.address().port; s.close(()=>ok(p)); }); }); }
+/* r350 · a página que cada sonda monta na raiz do repositório (_sonda-<processo>.html, fora do git): sai quando o dono morreu */
+function varrePaginas(){ const R = path.join(__dirname, '..'); let n = 0; try{ for(const f of fs.readdirSync(R)){ const m = /^_sonda-(\d+)\.html$/.exec(f); if(m && !vivo(+m[1])){ try{ fs.unlinkSync(path.join(R, f)); n++; }catch(e){} } } }catch(e){} return n; }
 function espera(ms){ try{ Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }catch(e){} }
 function vivo(pid){ try{ process.kill(pid, 0); return true; }catch(e){ return e.code === 'EPERM'; } }
 /* os itens descartáveis desta casa na pasta temporária, cada um com o processo que o criou */
@@ -106,6 +110,7 @@ function guarda(){
   try{ cp.spawn(process.execPath, [__filename, '--lanca-vigia', String(process.pid)], {detached:true, stdio:'ignore', windowsHide:true}).unref(); }catch(e){}
 }
 function novo(prefixo){
+  varrePaginas();
   if(!process.env.PERFIL_SEM_VARRER){ try{ const r = varre(); for(const f of r.ficou) if(f.orfao) console.error('[perfil] ' + f.nome + ': ' + f.porque + ' (node tools/perfil.js mostra)'); }catch(e){} }
   guarda();
   const d = path.join(TMP, prefixo + process.pid + '-' + Date.now().toString(36));
@@ -127,7 +132,7 @@ function fecha(proc, dir){
   for(let i = 0; i < 24; i++){ try{ fs.rmSync(dir, {recursive:true, force:true, maxRetries:2, retryDelay:120}); }catch(e){} if(!fs.existsSync(dir)) return true; espera(250); }
   return !fs.existsSync(dir);
 }
-module.exports = {novo, lanca, fecha, guarda, varre, itens, processos, FLAGS, TMP};
+module.exports = {novo, lanca, fecha, guarda, varre, varrePaginas, porta, itens, processos, FLAGS, TMP};
 
 if(require.main === module){
   const a = process.argv.slice(2);

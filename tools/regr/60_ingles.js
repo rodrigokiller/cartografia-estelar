@@ -162,16 +162,16 @@ await tenta('r339', 'o r339 em inglês', async ()=>{
   const aviso = ()=>document.getElementById('hint').textContent;
   if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); }
   /* r343 · TRAPPIST-1 ganhou cena 1:1 própria; r344 · os sistemas do censo também; r345 · e Kepler-16: o exemplo de sistema sem ela passa a ser Fomalhaut (o corpo dele é uma nuvem de poeira, sem órbita medida) */
-  gotoSystem('fomalhaut'); await ate(()=>ST.sys === 'fomalhaut' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);
+  gotoSystem('m16'); await ate(()=>ST.sys === 'm16' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);   /* r350 · Fomalhaut ganhou cena 1:1: agora é a Nebulosa da Águia */
   trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !!VOOLONGE && !FADEIN, 30000); await dorme(900);
-  ok('r339', 'o aviso do mapa 1:1 aberto no lugar do sistema está em inglês', /^FOMALHAUT · 25(\.\d)? LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
+  ok('r339', 'o aviso do mapa 1:1 aberto no lugar do sistema está em inglês', /^[A-Z' ]+ · [5-7],\d{3} LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
   document.getElementById('navgo').dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true}));
-  await ate(()=>ST.sys === 'fomalhaut' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); await dorme(600);
+  await ate(()=>ST.sys === 'm16' && ACT.kind === 'system' && !FADEIN && !VOOCEU, 30000); await dorme(600);
   trocaEscala(); await dorme(700);
   ok('r339', 'dentro do sistema, o aviso do cênico está em inglês', /^SCENIC MAP · THIS SYSTEM IS DRAWN IN BOTH MODES$/.test(aviso()), aviso());
   gotoSystem('m51uls'); await ate(()=>ST.sys === 'm51uls' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
   trocaEscala(); await ate(()=>ESCR.on && ACT.kind === 'system' && ACT.escr && ST.sys === 'sol' && !FADEIN, 30000); await dorme(1500);
-  ok('r339', 'o aviso do sistema sem lugar no mapa está em inglês', /HAS NO PLACE ON THE 1:1 MAP · YOU ARE IN THE SOLAR SYSTEM$/.test(aviso()), aviso());
+  ok('r350', 'o aviso do sistema do Redemoinho, que agora tem lugar no mapa, está em inglês', /^M51-ULS-1 · 28,000,000 LIGHT-YEARS FROM HOME · ITS PLACE ON THE 1:1 MAP$/.test(aviso()), aviso());
   { const linha = (CORRECOES.find(c=>/de dentro de outro sistema/.test(c.l)) || {}).l; ok('r339', 'a linha das correções tem a versão em inglês', !!linha && /from inside another system/.test(t(linha)), linha ? t(linha).slice(0, 80) : 'sem linha'); }
   { const p = [...document.querySelectorAll('#helpcard p')].find(e=>/Two maps/.test(e.textContent)); ok('r339', 'o parágrafo dos dois mapas do manual segue em inglês com a frase nova', !!p && /from inside the others \(nebulae, clusters\), 1:1 opens the map at the place where the system is/.test(p.textContent), p ? p.textContent.slice(0, 90) : 'parágrafo em português ou ausente'); }
   ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null;
@@ -206,7 +206,7 @@ await tenta('r343', 'o r343 em inglês', async ()=>{
   trocaEscala(); await ate(()=>!ESCR.on && ACT.kind === 'system' && !ACT.escr && ST.sys === 'trappist' && !FADEIN, 30000); await dorme(1200);
   ok('r343', 'o aviso da volta ao desenho em inglês', !ptq(aviso()) && aviso().length > 5, aviso());
   { const ps = [...document.querySelectorAll('#helpcard p')].map(e=>e.textContent), a = ps.find(x=>/Two maps/.test(x)), b = ps.find(x=>/Planetarium:/.test(x)), c = ps.find(x=>/System clock/.test(x));
-    ok('r343', 'os três parágrafos do manual seguem em inglês com as frases novas', !!a && /TRAPPIST-1, Alpha Centauri, Kepler-16 \(the two stars circling their common center\), Sirius and Procyon \(each with its white dwarf on the measured orbit\) and the systems of the exoplanet census also have 1:1 on the inside/.test(a) && !!b && /SEE THE PASSAGE opens the sky of that visit/.test(b) && /each with its MAP/.test(b) && !!c && /the MAP of each one shows the path of the shadow on Earth/.test(c), (a ? 'ok' : 'sem Two maps') + ' · ' + (b ? 'ok' : 'sem Planetarium') + ' · ' + (c ? 'ok' : 'sem System clock')); }
+    ok('r343', 'os três parágrafos do manual seguem em inglês com as frases novas', !!a && /TRAPPIST-1, Alpha Centauri, Kepler-16 \(the two stars circling their common center\), Sirius and Procyon \(each with its white dwarf on the measured orbit\), Vega and Fomalhaut \(with their dust disks at the measured size\) and the systems of the exoplanet census also have 1:1 on the inside/.test(a) && !!b && /SEE THE PASSAGE opens the sky of that visit/.test(b) && /each with its MAP/.test(b) && !!c && /the MAP of each one shows the path of the shadow on Earth/.test(c), (a ? 'ok' : 'sem Two maps') + ' · ' + (b ? 'ok' : 'sem Planetarium') + ' · ' + (c ? 'ok' : 'sem System clock')); }
   gotoSystem('sol'); await ate(()=>ST.sys === 'sol' && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); await dorme(500);
 });
 

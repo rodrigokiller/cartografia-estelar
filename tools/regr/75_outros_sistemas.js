@@ -18,6 +18,7 @@ const desliga = async sid=>{ await ate(()=>!ESCR.on && ACT.kind === 'system' && 
 if(ESCR.on){ ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); }
 ok('geral', 'a sonda começa no cênico, dentro de TRAPPIST-1', !ESCR.on && ST.sys === 'trappist' && ACT.kind === 'system' && !ACT.escr);
 const cfg = ESCR_SIS.trappist;
+//@ comeco
 
 /* 1 · o botão de modo troca a cena de lá */
 await tenta('r343', 'TRAPPIST-1 nas medidas de verdade', async ()=>{
@@ -100,23 +101,24 @@ await tenta('r343', 'a volta ao cênico', async ()=>{
   clica(document.getElementById('modebtn')); await liga('trappist'); await pousou();
   ok('r343', 'de dentro de um planeta, o 1:1 abre o mapa do sistema e já voa até ele', ST.level === 'system' && !!ACT.escr && ST.mapCard && ST.mapCard.id === 't1e' && !!ST.mapCard.entrou && CAM.pivot.distanceTo(P('t1e')) < 1e-4);
   clica(document.getElementById('modebtn')); await desliga('trappist');
-  gotoSystem('vega'); await ate(()=>ST.sys === 'vega' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);   /* r346 · Sírius ganhou tabela: o exemplo passou a ser Vega */
+  gotoSystem('m16'); await ate(()=>ST.sys === 'm16' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(700);   /* r350 · Vega ganhou tabela: o exemplo é a Nebulosa da Águia, que é uma nuvem */
   clica(document.getElementById('modebtn')); await ate(()=>ESCR.on && ST.sys === 'sol' && !!ACT.escrSol && !!VOOLONGE && !FADEIN, 30000); await dorme(1300);
-  ok('r343', 'um sistema sem tabela própria (Vega) segue como era: o 1:1 abre o mapa único no lugar dele', ST.sys === 'sol' && VOOLONGE && VOOLONGE.sis === 'vega' && Math.abs(CAM.pivot.length()/AL - 25) < 0.5, VOOLONGE ? VOOLONGE.sis + ' a ' + (CAM.pivot.length()/AL).toFixed(1) + ' al' : 'sem');
+  ok('r343', 'um sistema sem tabela própria (a Nebulosa da Águia) segue como era: o 1:1 abre o mapa único no lugar dele', ST.sys === 'sol' && VOOLONGE && VOOLONGE.sis === 'm16' && CAM.pivot.length()/AL > 5000 && CAM.pivot.length()/AL < 7500, VOOLONGE ? VOOLONGE.sis + ' a ' + (CAM.pivot.length()/AL).toFixed(1) + ' al' : 'sem');
 });
 
 /* 6 · o mapa do Sol não muda */
 await tenta('r343', 'o mapa do Sol', async ()=>{
   voarNivel('sistema'); await pousou(); await dorme(500);
-  ok('r343', 'no 1:1 do Sol: o céu de verdade, o teto a 4 milhões de anos-luz e a Terra a 1 UA', !!ACT.escrSol && !!ACT.sceneCeu && ACT.escrK === 1 && Math.abs(CAM.max/AL - 4e6) < 1 && Math.abs(P('terra').length()/ESCR_UA - 1) < 0.02, (P('terra').length()/ESCR_UA).toFixed(3) + ' UA');
+  ok('r343', 'no 1:1 do Sol: o céu de verdade, o teto a 100 milhões de anos-luz e a Terra a 1 UA', !!ACT.escrSol && !!ACT.sceneCeu && ACT.escrK === 1 && Math.abs(CAM.max/AL - 1e8) < 50 && Math.abs(P('terra').length()/ESCR_UA - 1) < 0.02, (P('terra').length()/ESCR_UA).toFixed(3) + ' UA');
   ok('r343', 'as tabelas dos outros sistemas não entram nas do Sol', !ESCALA_REAL_EL.t1b && !ESCALA_REAL_EL.acenb && !ESCALA_REAL_LUAS.proximab && !ESCALA_REAL.proxima);
 });
 
+//@ corte ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); gotoSystem('sol'); await ate(()=>!!ACT.escrSol && !FADEIN, 25000); await dorme(600);
 /* 7 · Alpha Centauri */
 await tenta('r343', 'Alpha Centauri nas medidas de verdade', async ()=>{
   clica(document.getElementById('modebtn')); await ate(()=>!ESCR.on && !FADEIN, 20000); await dorme(600);
   gotoSystem('alphacen'); await ate(()=>ST.sys === 'alphacen' && ACT.kind === 'system' && !ACT.escr && !FADEIN, 25000); await dorme(700);
-  clica(document.getElementById('modebtn')); await liga('alphacen');
+  clica(document.getElementById('modebtn')); await liga('alphacen'); await pousou();   /* r350 · com a máquina cheia a câmera ainda vinha chegando na hora de medir */
   const ca = ESCR_SIS.alphacen;
   ok('r343', 'o botão monta a cena 1:1 de Alpha Centauri, abrindo no par A e B (campo de uns 130 UA)', !!ACT.escr && !ACT.escrSol && ST.sys === 'alphacen' && Math.abs(CAM.dist - 75*ESCR_UA) < 1 && /1\d\d UA/.test(document.getElementById('fovline').textContent), document.getElementById('fovline').textContent);
   ok('r343', 'A com 847 mil km de raio e B com 598 mil', Math.abs(acharPick('acena').userData.r/KM - 847015) < 50 && Math.abs(acharPick('acenb').userData.r/KM - 597680) < 50);
@@ -180,6 +182,7 @@ await tenta('r344', 'a escala 1:1 nos sistemas do censo', async ()=>{
   clica(document.getElementById('modebtn')); await dorme(1500);
 });
 
+//@ corte
 /* r345 · KEPLER-16, O SISTEMA DE DOIS SÓIS: as duas estrelas em volta do centro de massa, o eclipse no eixo do rumo do Sol, o planeta em volta das duas (Doyle et al. 2011) */
 await tenta('r345', 'Kepler-16 na escala 1:1', async ()=>{
   if(!ESCR.on){ ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); }
@@ -235,7 +238,7 @@ await tenta('r346', 'Sírius, Procyon e as estrelas sozinhas na escala 1:1', asy
     ok('r346', 'o aviso diz o que caberia dentro dela', /BETELGEUSE NO TAMANHO DE VERDADE/.test(av) && /CABERIAM DENTRO DELA AS ÓRBITAS DE MERCÚRIO, VÊNUS, TERRA, MARTE/.test(av), av.slice(0, 150));
     ok('r346', 'o piso do zoom fica fora da estrela', CAM.min > r*1.5 && CAM.dist > r*3, 'piso a ' + (CAM.min/r).toFixed(2) + ' raios'); }
   ok('r346', 'as sete estrelas sozinhas têm tabela, e a porta do céu de perto delas continua', ESCR_SOZ.every(k=>!!escrCfg(k) && escrCfg(k).raioKm > 6e5 && exoCeuPorta(SYS[k].star) === 'perto'), ESCR_SOZ.map(k=>k + ' ' + (escrCfg(k) ? (escrCfg(k).raioKm/695700).toFixed(1) : '?')).join(' · '));
-  gotoSystem('vega'); await ate(()=>ST.sys === 'vega' && ACT.kind === 'system' && !FADEIN && !PREP.hold, 40000); await dorme(700);
-  ok('r346', 'Vega, com o disco e o candidato a planeta sem órbita medida, segue no desenho cênico, e o botão diz isso', !ACT.escr && document.getElementById('modebtn').textContent === 'MAPA CÊNICO', document.getElementById('modebtn').textContent);
+  gotoSystem('m16'); await ate(()=>ST.sys === 'm16' && ACT.kind === 'system' && !FADEIN && !PREP.hold, 40000); await dorme(700);
+  ok('r346', 'a Nebulosa da Águia, que é uma nuvem, segue no desenho cênico, e o botão diz isso', !ACT.escr && document.getElementById('modebtn').textContent === 'MAPA CÊNICO', document.getElementById('modebtn').textContent);
   if(ESCR.on){ clica(document.getElementById('modebtn')); await dorme(1500); }
 });

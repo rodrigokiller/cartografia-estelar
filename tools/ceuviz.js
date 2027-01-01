@@ -18,10 +18,15 @@
    O QUE NÃO É MEDIDO: a poeira entre as estrelas (o brilho de lá supõe a mesma poeira do caminho até aqui); e a
    profundidade de cada estrela tem o erro da paralaxe, que a centenas de anos-luz passa de alguns anos-luz.
 
+   QUEM É CADA UMA (r350, tocar numa estrela do céu de outro sol abre a ficha dela): cada estrela leva a distância até lá e o
+   número dela: o do Hipparcos (a tabela gaiadr3.hipparcos2_best_neighbour do próprio arquivo), ou o do Gaia quando o Hipparcos
+   não a tem. A que tem planeta no censo (exo.js) leva o número dela lá. Os nomes (Bayer, Flamsteed, o nome próprio, o HD e o
+   tipo espectral) moram à parte, no nomes6.js, que o tools/nomes6.js monta depois deste.
+
    Uso: node tools/ceuviz.js            assa todos os sistemas da tabela
         node tools/ceuviz.js kepler452  só um (ou vários)
         node tools/ceuviz.js --prova    confere a conta: o céu visto do lado do Sol tem que ter as estrelas do nosso
-   A cópia do Gaia fica em _gaia/ (fora do git, uns 40 MB; pode apagar: a ferramenta baixa de novo). */
+   A cópia do Gaia fica em _gaia/ (fora do git, uns 50 MB; pode apagar: a ferramenta baixa de novo). */
 const fs = require('fs'), path = require('path'), https = require('https');
 const RAIZ = path.join(__dirname, '..'), CACHE = process.env.GAIA_CACHE || path.join(RAIZ, '_gaia'), SAIDA = path.join(RAIZ, 'ceuviz');
 const D2R = Math.PI/180, LIM = 6.0;
@@ -56,25 +61,31 @@ async function tap(query, max){
   }
   throw new Error('o arquivo do Gaia não respondeu: ' + query.slice(0, 70));
 }
-const COLS = 'ra, dec, parallax, parallax_error, phot_g_mean_mag, bp_rp';
+const COLS = 'ra, dec, parallax, parallax_error, phot_g_mean_mag, bp_rp, source_id';
 async function guardado(nome, query){
   const arq = path.join(CACHE, nome);
   if(!(fs.existsSync(arq) && fs.statSync(arq).size > 40)){ fs.mkdirSync(CACHE, {recursive:true}); fs.writeFileSync(arq, await tap(query)); }
-  return fs.readFileSync(arq, 'utf8').trim().split('\n').slice(1).map(l=>l.split(',').map(Number)).filter(c=>c[2] > 0);
+  return fs.readFileSync(arq, 'utf8').trim().split('\n').slice(1).map(l=>{ const p = l.split(','), c = p.slice(0, 6).map(Number); c.push(p[6].replace(/"/g, '').trim()); return c; }).filter(c=>c[2] > 0);   /* o número do Gaia tem 19 algarismos: fica em texto */
+}
+/* quatro pedidos por vez: a fila do arquivo é por pedido, e um de cada vez leva quatro vezes mais */
+async function emFila(lista, n, faz){ let i = 0; await Promise.all(Array.from({length:n}, async ()=>{ while(i < lista.length){ const k = i++; await faz(lista[k], k); } })); }
+/* o número Hipparcos de cada estrela do Gaia que o tem (99 mil) */
+async function hipDoGaia(){
+  const arq = path.join(CACHE, 'hip_do_gaia.csv');
+  if(!(fs.existsSync(arq) && fs.statSync(arq).size > 40)){ fs.mkdirSync(CACHE, {recursive:true}); fs.writeFileSync(arq, await tap('SELECT source_id, original_ext_source_id FROM gaiadr3.hipparcos2_best_neighbour')); }
+  const M = new Map(); fs.readFileSync(arq, 'utf8').trim().split('\n').slice(1).forEach(l=>{ const p = l.replace(/"/g, '').split(','); M.set(p[0].trim(), +p[1]); }); return M;
 }
 async function ceuInteiro(){
-  const out = [];
-  for(const [g0, g1] of [[-5, 6.5], [6.5, 7.3], [7.3, 7.8], [7.8, 8.2], [8.2, 8.5], [8.5, 8.75], [8.75, 8.95], [8.95, 9.1], [9.1, 9.22], [9.22, 9.32], [9.32, 9.41], [9.41, 9.5]])
-    for(const c of await guardado('ceu_' + g0 + '_' + g1 + '.csv', 'SELECT ' + COLS + ' FROM gaiadr3.gaia_source WHERE phot_g_mean_mag >= ' + g0 + ' AND phot_g_mean_mag < ' + g1 + ' AND parallax > 0.7 AND parallax_over_error > 5')) out.push(c);
-  for(const [g0, g1] of [[-5, 7.8], [7.8, 8.5], [8.5, 8.95], [8.95, 9.25], [9.25, 9.5]])
-    for(const c of await guardado('ceuL_' + g0 + '_' + g1 + '.csv', 'SELECT ' + COLS + ' FROM gaiadr3.gaia_source WHERE phot_g_mean_mag >= ' + g0 + ' AND phot_g_mean_mag < ' + g1 + ' AND parallax > 0.45 AND parallax <= 0.7 AND parallax_over_error > 5')) out.push(c);
-  return out;
+  const F = [[-5, 6.5], [6.5, 7.3], [7.3, 7.8], [7.8, 8.2], [8.2, 8.5], [8.5, 8.75], [8.75, 8.95], [8.95, 9.1], [9.1, 9.22], [9.22, 9.32], [9.32, 9.41], [9.41, 9.5]].map(q=>['ceuI_' + q[0] + '_' + q[1] + '.csv', q[0], q[1], 'parallax > 0.7'])
+    .concat([[-5, 7.8], [7.8, 8.5], [8.5, 8.95], [8.95, 9.25], [9.25, 9.5]].map(q=>['ceuIL_' + q[0] + '_' + q[1] + '.csv', q[0], q[1], 'parallax > 0.45 AND parallax <= 0.7']));
+  const P = []; await emFila(F, 4, async (f, k)=>{ P[k] = await guardado(f[0], 'SELECT ' + COLS + ' FROM gaiadr3.gaia_source WHERE phot_g_mean_mag >= ' + f[1] + ' AND phot_g_mean_mag < ' + f[2] + ' AND ' + f[3] + ' AND parallax_over_error > 5'); });
+  return [].concat(...P);
 }
 async function cones(chave, ra, dec, dpc){
   const out = [], faz = async (l, g0, g1, raio, folga)=>{
     const q = 'SELECT ' + COLS + " FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', " + ra + ', ' + dec + ', ' + raio + ')) AND phot_g_mean_mag >= ' + g0 + ' AND phot_g_mean_mag < ' + g1
       + ' AND parallax > ' + (1000/(dpc*(1 + folga))).toFixed(4) + ' AND parallax < ' + (1000/(dpc*(1 - folga))).toFixed(4) + ' AND parallax_over_error > 5';
-    for(const c of await guardado('cone_' + chave + '_' + l + '.csv', q)) out.push(c);
+    for(const c of await guardado('coneI_' + chave + '_' + l + '.csv', q)) out.push(c);
   };
   await faz('a', 9.5, 12, 14.5, 0.30); await faz('b', 12, 15, 4.0, 0.12);
   if(dpc < 200) await faz('c', 15, 17.5, 1.0, 0.08);
@@ -90,7 +101,7 @@ function ceu6(){ const w = {}; new Function('window', fs.readFileSync(path.join(
 const sepG = (a, b)=>Math.acos(Math.max(-1, Math.min(1, a[0]*b[0] + a[1]*b[1] + a[2]*b[2])))/D2R;
 /* as estrelas candidatas, uma vez: [direção daqui, parsecs, magnitude visual daqui, B-V] */
 async function candidatas(){
-  const G = (await ceuInteiro()).map(c=>({u:dir(c[0], c[1]), ra:c[0], dec:c[1], d:1000/c[2], v:vDe(c[4], c[5]), bv:bvDe(c[5]), g:c[4]}));
+  const HG = await hipDoGaia(), G = (await ceuInteiro()).map(c=>({u:dir(c[0], c[1]), ra:c[0], dec:c[1], d:1000/c[2], v:vDe(c[4], c[5]), bv:bvDe(c[5]), g:c[4], id:c[6], hip:HG.get(c[6]) || 0}));
   const C6 = ceu6(), NOM = doIndex('ESTRELAS_CEU', ']];');
   /* as faixas de declinação do Gaia, para casar com o catálogo brilhante */
   const faixa = new Map(); G.forEach((s, i)=>{ const k = Math.floor((s.dec + 90)/0.1); if(!faixa.has(k)) faixa.set(k, []); faixa.get(k).push(i); });
@@ -105,10 +116,11 @@ async function candidatas(){
   const out = []; let dup = 0;
   C6.forEach((c, j)=>{ const ig = perto(c[0], c[1], 0.03, s=>Math.abs(s.v - c[2]) < 1.0);
     if(fora6.has(j)){ if(ig >= 0) foraG.add(ig); return; }
-    if(ig >= 0){ dup++; if(c[2] < 4 && c[5] > 0) foraG.add(ig); else return; }   /* a brilhante fica com o Hipparcos; o resto, com o Gaia */
-    if(c[5] > 0) out.push({u:dir(c[0], c[1]), d:c[5]/3.26156, v:c[2], bv:c[3]}); });
+    if(ig >= 0){ dup++; if(!G[ig].hip) G[ig].hip = c[4];   /* a mesma estrela: o número do ceu6.js vale quando o Gaia não a liga ao Hipparcos */
+      if(c[2] < 4 && c[5] > 0) foraG.add(ig); else return; }   /* a brilhante fica com o Hipparcos; o resto, com o Gaia */
+    if(c[5] > 0) out.push({u:dir(c[0], c[1]), d:c[5]/3.26156, v:c[2], bv:c[3], hip:c[4], id:''}); });
   const n6 = out.length; G.forEach((s, i)=>{ if(!foraG.has(i)) out.push(s); });
-  return {lista:out, n6, dup, nG:G.length, foraG:foraG.size, fora6:fora6.size};
+  return {lista:out, n6, dup, nG:G.length, foraG:foraG.size, fora6:fora6.size, HG};
 }
 /* o céu visto do ponto P (direção e parsecs): as estrelas com magnitude menor que LIM, [AR, Dec, magnitude, cor] */
 function vistoDe(lista, P, dP, exclui){
@@ -117,9 +129,23 @@ function vistoDe(lista, P, dP, exclui){
     const x = s.u[0]*s.d - O[0], y = s.u[1]*s.d - O[1], z = s.u[2]*s.d - O[2], r = Math.hypot(x, y, z); if(r < 0.05) continue;
     const m = s.v + 5*Math.log10(r/s.d); if(m >= LIM) continue;
     if(exclui && sepG(P, s.u) < 0.03 && Math.abs(s.d - dP) < dP*0.12) continue;   /* a própria estrela do sistema */
-    out.push([Math.atan2(y, x)/D2R, Math.asin(z/r)/D2R, m, corDe(s.bv), r]);
+    out.push([Math.atan2(y, x)/D2R, Math.asin(z/r)/D2R, m, corDe(s.bv), r, s]);
   }
   return out;
+}
+/* as estrelas com planeta no censo (exo.js), para dizer isso na ficha: [direção, anos-luz, número] */
+let _EXO = null;
+function censo(){ if(_EXO) return _EXO; const w = {}; new Function('window', fs.readFileSync(path.join(RAIZ, 'exo.js'), 'utf8'))(w); const D = w.EXO; return (_EXO = D.h.map((h, i)=>h[4] ? [dir(h[1]*15, h[2]), h[3], i] : null).filter(Boolean)); }
+function comPlaneta(s){ for(const e of censo()){ if(Math.abs(e[0][2] - s.u[2]) > 0.0008) continue; if(sepG(e[0], s.u) < 0.02 && Math.abs(e[1] - s.d*3.26156) < e[1]*0.12) return e[2]; } return -1; }
+/* quem é cada uma: a distância até lá (logaritmo, 2 bytes: 0,1 a 100 mil anos-luz em passos de 0,02%) e o número Hipparcos
+   (3 bytes, zero quando não tem); os números do Gaia das que não têm Hipparcos vão num bloco à parte, 8 bytes cada, na ordem */
+const LD0 = Math.log(0.1), LD1 = Math.log(1e5);
+function quemSao(L){
+  const b = Buffer.alloc(L.length*5), semHip = [];
+  L.forEach((s, i)=>{ const q = Math.max(0, Math.min(65535, Math.round((Math.log(s[4]*3.26156) - LD0)/(LD1 - LD0)*65535))), h = s[5].hip || 0; b.writeUInt16BE(q, i*5); b.writeUIntBE(h, i*5 + 2, 3); if(!h) semHip.push(s[5].id || '0'); });
+  const g = Buffer.alloc(semHip.length*8); semHip.forEach((id, i)=>g.writeBigUInt64BE(BigInt(id), i*8));
+  const p = []; L.forEach((s, i)=>{ const e = comPlaneta(s[5]); if(e >= 0) p.push([i, e]); });
+  return {q:b.toString('base64'), g:g.toString('base64'), p, nG:semHip.length};
 }
 function empacota(L){
   const b = Buffer.alloc(L.length*5);
@@ -137,16 +163,18 @@ function empacota(L){
     return;
   }
   fs.mkdirSync(SAIDA, {recursive:true});
-  for(const [chave, ra, dec, ly] of SIS){
-    if(args.length && args.indexOf(chave) < 0) continue;
+  const quais = SIS.filter(q=>!args.length || args.indexOf(q[0]) >= 0);
+  await emFila(quais, 4, async q=>{ await cones(q[0], q[1], q[2], q[3]/3.26156); console.log('baixado ' + q[0]); });   /* os cones de todos, quatro por vez; a conta vem depois */
+  for(const [chave, ra, dec, ly] of quais){
     const dP = ly/3.26156, P = dir(ra, dec);
-    const extra = (await cones(chave, ra, dec, dP)).map(c=>({u:dir(c[0], c[1]), d:1000/c[2], v:vDe(c[4], c[5]), bv:bvDe(c[5])}));
+    const extra = (await cones(chave, ra, dec, dP)).map(c=>({u:dir(c[0], c[1]), d:1000/c[2], v:vDe(c[4], c[5]), bv:bvDe(c[5]), id:c[6], hip:C.HG.get(c[6]) || 0}));
     const L = vistoDe(C.lista.concat(extra), P, dP, true).sort((a, b)=>a[2] - b[2]);
-    const nCone = vistoDe(extra, P, dP, true).length, perto = L.filter(s=>s[4] < 10).length;
+    const nCone = vistoDe(extra, P, dP, true).length, perto = L.filter(s=>s[4] < 10).length, Q = quemSao(L);
     const js = '/* r346 · o ceu visto de ' + chave + ': as estrelas que chegam a olho nu vistas de la (tools/ceuviz.js, catalogo Gaia DR3 da ESA e\n'
-      + '   Hipparcos). Cinco bytes por estrela: AR e Dec vistas de la, magnitude e cor. */\n'
-      + "(window.CEUVIZ = window.CEUVIZ || {})['" + chave + "'] = {n:" + L.length + ', ly:' + ly + ", d:'" + empacota(L) + "'};\n";
+      + '   Hipparcos). d: cinco bytes por estrela (AR e Dec vistas de la, magnitude e cor). q (r350): mais cinco, a distancia ate la e\n'
+      + '   o numero Hipparcos. g: o numero do Gaia das que nao tem Hipparcos, oito bytes cada, na ordem. p: as que tem planeta no censo. */\n'
+      + "(window.CEUVIZ = window.CEUVIZ || {})['" + chave + "'] = {n:" + L.length + ', ly:' + ly + ", d:'" + empacota(L) + "', q:'" + Q.q + "', g:'" + Q.g + "', p:" + JSON.stringify(Q.p) + "};\n";
     fs.writeFileSync(path.join(SAIDA, chave + '.js'), js);
-    console.log(chave.padEnd(14) + String(ly).padStart(7) + ' al · ' + String(L.length).padStart(5) + ' estrelas (' + nCone + ' dos cones, ' + perto + ' a menos de 33 al) · a mais brilhante ' + L[0][2].toFixed(1) + ' · ' + (js.length/1024).toFixed(0) + ' KB');
+    console.log(chave.padEnd(14) + String(ly).padStart(7) + ' al · ' + String(L.length).padStart(5) + ' estrelas (' + nCone + ' dos cones, ' + perto + ' a menos de 33 al) · a mais brilhante ' + L[0][2].toFixed(1) + ' · ' + (L.length - Q.nG) + ' com Hipparcos, ' + Q.p.length + ' com planeta no censo · ' + (js.length/1024).toFixed(0) + ' KB');
   }
 })().catch(e=>{ console.error('ERRO', e.message); process.exit(1); });

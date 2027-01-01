@@ -11,6 +11,7 @@ const pousou = async ms=>{ await ate(()=>!CAMTW && !VOOCEU && !DIVE, ms || 12000
 const ent = ()=>{ const c = currentEntity(); return (c && c.b) || c || {}; };
 const clica = el=>{ if(el) el.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true})); return !!el; };
 const cena0 = ACT;
+//@ comeco
 ok('geral', 'a cena é o mapa 1:1 do Sol', ACT.kind === 'system' && !!ACT.escr && ST.sys === 'sol');
 
 /* 1 · entrar sem trocar de cena */
@@ -133,6 +134,7 @@ await tenta('r313', 'entrar em Kepler-442', async ()=>{
   voltarParaCasa(); await pousou(15000);
 });
 
+//@ corte
 /* 9 · trocar de modo guarda o lugar */
 await tenta('r185', 'troca de modo', async ()=>{
   CAMTW = null; ZOOM = null; CAM.pivot.set(0, 0, 0); CAM.dist = 30000*AL; await dorme(700);
@@ -183,14 +185,14 @@ await tenta('r339', 'troca de modo de dentro de outro sistema', async ()=>{
   { const cenaS = ACT; trocaEscala(); await dorme(900);
     ok('r339', 'dentro do sistema, o cênico mantém a cena, avisa e esquece o caminho de volta ao mapa', !ESCR.on && ACT === cenaS && ST.sys === 'sgra' && !DE11 && /DESENHADO NOS DOIS MODOS/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent); }
   /* os outros lugares */
-  /* r343 · TRAPPIST-1 ganhou cena 1:1 própria (a sonda 75 confere); r344 · os sistemas do censo também; r345 · e Kepler-16. O exemplo de sistema SEM cena própria passa a ser Fomalhaut: o único corpo dele é Dagon, o planeta que virou nuvem de poeira, sem órbita medida em lugar nenhum */
-  await noCenico('fomalhaut'); trocaEscala(); await noMapa();
-  { const ly = CAM.pivot.length()/AL, lb = ACT.labels.find(l=>l.sisId === 'fomalhaut');
-    ok('r339', 'Fomalhaut: o mapa para a 25 anos-luz com a ficha do sistema', ly > 23 && ly < 27 && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'fomalhaut' && !!document.getElementById('navgo'), ly.toFixed(1) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : ''));
+  /* r343 · TRAPPIST-1 ganhou cena 1:1 própria (a sonda 75 confere); r344 · os sistemas do censo também; r345 · e Kepler-16. r350 · e Fomalhaut. O exemplo de sistema SEM cena própria passa a ser a Nebulosa do Anel: uma nuvem, que é desenhada nos dois modos */
+  await noCenico('m57'); trocaEscala(); await noMapa();
+  { const ly = CAM.pivot.length()/AL, lb = ACT.labels.find(l=>l.sisId === 'm57');
+    ok('r339', 'a Nebulosa do Anel: o mapa para a uns 2.500 anos-luz com a ficha do sistema', ly > 1900 && ly < 2900 && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'm57' && !!document.getElementById('navgo'), ly.toFixed(1) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : ''));
     ok('r339', 'o sistema que está na ficha aparece no mapa mesmo de perto (o nome dele no centro da tela)', !!lb && lb._vis === true, lb ? 'rótulo ' + (lb._vis ? 'à vista' : 'escondido') : 'sem rótulo'); }
   /* com a ficha fechada o estacionamento ainda lembra de qual sistema é */
-  fecharFicha(); await dorme(400); trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'fomalhaut' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
-  ok('r339', 'parado em Fomalhaut com a ficha fechada, o cênico ainda cai dentro dele', !ESCR.on && ST.sys === 'fomalhaut' && ACT.kind === 'system', ST.sys + ' · ' + ST.level);
+  fecharFicha(); await dorme(400); trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'm57' && ACT.kind === 'system' && !FADEIN, 25000); await dorme(600);
+  ok('r339', 'parado na Nebulosa do Anel com a ficha fechada, o cênico ainda cai dentro dela', !ESCR.on && ST.sys === 'm57' && ACT.kind === 'system', ST.sys + ' · ' + ST.level);
   /* o Olho de Gato tem duas entradas no atlas e só uma no céu do mapa: vale o lugar da outra */
   await noCenico('gato'); trocaEscala(); await noMapa();
   ok('r339', 'o Olho de Gato (a entrada sem marcador próprio) para no lugar da nebulosa, a uns 3.300 anos-luz', CAM.pivot.length()/AL > 3000 && CAM.pivot.length()/AL < 3600 && ST.mapCard && ST.mapCard.type === 'starsys' && !!document.getElementById('navgo'), Math.round(CAM.pivot.length()/AL) + ' al · ' + (ST.mapCard ? ST.mapCard.type + ':' + ST.mapCard.id : 'sem ficha'));
@@ -206,18 +208,19 @@ await tenta('r339', 'troca de modo de dentro de outro sistema', async ()=>{
     trocaEscala(); await ate(()=>!ESCR.on && ST.sys === 'exo_' + iK && ACT.kind === 'system' && !FADEIN, 25000); await dorme(500);
     ok('r339', 'e de lá o cênico volta para dentro do sistema do censo', ST.sys === 'exo_' + iK, ST.sys);
     if(!eraOn){ EXO.on = false; store.set('carto:exo', '0'); cfgSync(); } }
-  await noCenico('fomalhaut', 'fomalhautb'); trocaEscala(); await noMapa();
-  ok('r339', 'de dentro de um corpo (Dagon, em Fomalhaut): o mapa para no sistema dele', CAM.pivot.length()/AL > 23 && CAM.pivot.length()/AL < 27 && ST.mapCard && ST.mapCard.id === 'fomalhaut', (CAM.pivot.length()/AL).toFixed(1) + ' al');
-  await noCenico('vega'); trocaEscala(); await noMapa();   /* r346 · Sírius ganhou cena 1:1 própria: o exemplo de estrela do céu sem cena passou a ser Vega (disco e candidato a planeta, sem órbita medida) */
+  await noCenico('m16', 'pilares'); trocaEscala(); await noMapa();   /* r350 · Fomalhaut ganhou cena 1:1: o exemplo de sistema sem ela passa a ser a Nebulosa da Águia, que é uma nuvem e não vai ter */
+  ok('r339', 'de dentro de um corpo (os Pilares, na Nebulosa da Águia): o mapa para no sistema dele', CAM.pivot.length()/AL > 5000 && CAM.pivot.length()/AL < 7500 && ST.mapCard && ST.mapCard.id === 'm16', (CAM.pivot.length()/AL).toFixed(1) + ' al');
+  await noCenico('vega'); trocaEscala(); await ate(()=>ESCR.on && ST.sys === 'vega' && !!ACT.escr && !FADEIN && !PREP.hold, 30000); await dorme(900);   /* r350 · Vega também ganhou: o botão troca a cena dela, e o zoom out é que para o mapa no lugar da estrela */
+  fecharFicha(); await dorme(300); for(let k = 0; k < 16 && ST.sys === 'vega'; k++){ for(let i = 0; i < 6; i++) dolly(1.6); await dorme(450); } await noMapa();
   ok('r339', 'Vega: o mapa para a 25 anos-luz com a ficha da estrela do céu', Math.abs(CAM.pivot.length()/AL - 25) < 0.5 && ST.mapCard && ST.mapCard.type === 'estrela' && ST.mapCard.id === 'vegaceu' && !!document.getElementById('navgo'), (CAM.pivot.length()/AL).toFixed(2) + ' al');
   await noCenico('pa99'); trocaEscala(); await noMapa();
   ok('r346', 'um sistema de Andrômeda: o mapa para no lugar DELE dentro da galáxia, a 2,5 milhões de anos-luz, com a ficha do sistema', CAM.pivot.length()/AL > 2.4e6 && ST.mapCard && ST.mapCard.type === 'starsys' && ST.mapCard.id === 'pa99' && /ANDRÔMEDA/.test(rastro()) && !/VIA LÁCTEA/.test(rastro()) && CAM.dist/AL < 110000, Math.round(CAM.pivot.length()/AL) + ' al · zoom ' + Math.round(CAM.dist/AL) + ' al · ' + rastro());
   trocaEscala(); await ate(()=>!ESCR.on && ACT.kind === 'system' && ST.sys === 'pa99' && !FADEIN, 25000); await dorme(600);
   ok('r346', 'e de lá o cênico volta para dentro do sistema', ST.level === 'system' && ST.sys === 'pa99', ST.level + ' · ' + ST.sys);
-  await noCenico('m51uls'); trocaEscala(); await noMapa();
-  ok('r339', 'um sistema que o mapa não tem (o do Redemoinho): o 1:1 abre em casa e diz por quê', ST.sys === 'sol' && !!ACT.escr && CAM.pivot.length() < 1 && !VOOLONGE && /NÃO TEM LUGAR NO MAPA 1:1/.test(document.getElementById('hint').textContent), document.getElementById('hint').textContent);
+  await noCenico('m51uls'); trocaEscala(); await noMapa();   /* r350 · o Redemoinho entrou no mapa */
+  ok('r350', 'o sistema do Redemoinho: o mapa para no lugar dele, a 28 milhões de anos-luz, com o rastro da galáxia', Math.abs(CAM.pivot.length()/AL - 28e6) < 1e5 && ST.mapCard && ST.mapCard.id === 'm51uls' && /REDEMOINHO/.test(rastro()), Math.round(CAM.pivot.length()/AL) + ' al · ' + rastro());
   { const sem = Object.keys(SYS).filter(k=>k !== 'sol' && !/^exo_/.test(k) && !lugarNoMapa(k));
-    ok('r339', 'todo sistema do atlas tem lugar no mapa 1:1, menos os de galáxias que o mapa não desenha', sem.every(k=>(SYS[k].gal || 'vialactea') !== 'vialactea' && !ACT.ceuAlvos[SYS[k].gal]), sem.length ? 'sem lugar: ' + sem.join(', ') : 'todos'); }
+    ok('r350', 'todo sistema do atlas tem lugar no mapa 1:1, sem exceção', !sem.length, sem.length ? 'sem lugar: ' + sem.join(', ') : 'todos'); }
   ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; ST.mapCard = null; voarNivel('sistema'); await pousou();
 });
 /* r332 · no 1:1 o fenômeno de uma lua de Júpiter leva a câmera com a luneta cheia (18 vezes: a 160 raios, campo de 3 graus) */
@@ -238,6 +241,7 @@ await tenta('r332', 'a luneta no 1:1', async ()=>{
   ok('r332', 'afastar o zoom além de duas vezes e meia desliga a luneta', await ate(()=>CAM.tele === 1, 5000), 'luneta ' + CAM.tele.toFixed(2));
   fecharFicha(); SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(300);
 });
+//@ corte
 /* r334 · UM NOME SÓ PARA A NOSSA CASA: SOL até o primeiro vizinho entrar na vista, SISTEMA SOLAR dali até a galáxia virar mancha */
 await tenta('r334', 'o nome da nossa casa', async ()=>{
   if(ST.mapCard) fecharFicha(); await dorme(300);
@@ -359,6 +363,7 @@ await tenta('r345', 'o nome da casa, o núcleo da galáxia, o botão de modo e o
   VOOLONGE = null; DE11 = null; location.hash = '#sistema=sol&escala=real'; await dorme(300);
 });
 
+//@ corte
 /* r346 · A FICHA DA CASA DE LONGE, E AS GALÁXIAS VIZINHAS NO MESMO MAPA: o ENTRAR de Andrômeda e das Nuvens de Magalhães voa
    até a galáxia sem trocar de cena; parado nela, o zoom mostra os lugares do atlas que moram lá (os maiores primeiro), e
    cada um abre a própria ficha, entra no sistema e devolve ao mapa no lugar dele */

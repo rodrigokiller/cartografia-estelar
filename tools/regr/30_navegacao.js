@@ -99,7 +99,7 @@ gotoSystem('sol'); await ate(()=>ACT.kind === 'system' && ST.sys === 'sol', 8000
 
 /* 6 · o registro de bordo */
 missOpen(); await dorme(250);
-ok('r114', 'registro: cabeçalho com corpos, sistemas e galáxias', /253/.test(document.getElementById('misscard').textContent) && /57 SISTEMAS/.test(document.getElementById('misscard').textContent) && /7 GAL/.test(document.getElementById('misscard').textContent), (document.getElementById('misscnt') || {}).textContent);
+ok('r114', 'registro: cabeçalho com corpos, sistemas e galáxias', /255/.test(document.getElementById('misscard').textContent) && /58 SISTEMAS/.test(document.getElementById('misscard').textContent) && /7 GAL/.test(document.getElementById('misscard').textContent), (document.getElementById('misscnt') || {}).textContent);
 { const chips = [...document.querySelectorAll('#missfilt button, #misschips button')];
   ok('r307', 'registro: chips de filtro (conquistas, sistemas, onde chegamos...)', chips.length >= 9, chips.map(c=>c.textContent.trim()).join(' | ').slice(0, 200));
   const cq = chips.find(c=>/CONQUISTAS/.test(c.textContent)); clica(cq); await dorme(250);

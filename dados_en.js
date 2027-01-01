@@ -1546,9 +1546,9 @@ yr4: {"kind":"The scare of 2025 and the close shave past the Moon in 2032","quic
 /* ---- fase 3, parte 2 (r245): os exoticos (Vega, Fomalhaut, Barnard, Cygnus X-1, Kepler-16, o pulsar e os exoplanetas famosos) ---- */
 vegastar: {
   kind: 'The standard star of the sky',
-  quick: [['TYPE','A0V'],['MASS','2.1 Sun'],['RADIUS','~2.5 R☉'],['SURF. TEMP.','9,300 °C'],['DISTANCE','25 ly'],['DAY','12.5 h (!)']],
+  quick: [['TYPE','A0V'],['MASS','2.1 Sun'],['RADIUS','2.4 to 2.7 R☉'],['SURF. TEMP.','9,300 °C'],['DISTANCE','25 ly'],['DAY','17 h (!)']],
   sections: [
-    {t:'STRUCTURE', rows:[['Rotation','It spins in 12.5 hours, at ~90% of the speed that would tear it apart'],['Shape','Flattened: the equator is ~20% wider than the poles'],['Seen from here','We look almost straight down at its pole'],['Brightness','40 × the luminosity of the Sun']]},
+    {t:'STRUCTURE', rows:[['Rotation','It spins in 17 hours; the Sun, much smaller, takes 25 days'],['Shape','Flattened by the spin: 2.73 solar radii at the equator and 2.42 at the poles, a 13% difference'],['Seen from here','We look almost straight down at its pole'],['Brightness','40 × the luminosity of the Sun']]},
     {t:'RECORD', rows:[['The ruler','For decades it was the definition of magnitude 0, the brightness standard of the sky'],['1850','The first star ever photographed (daguerreotype, Harvard)'],['North Star','It was the north in 12,000 BC and will be again around 13,700 AD'],['Vega b?','A planet candidate (2021) remains unconfirmed: it is there in the orbit']]}
   ],
   facts: ['In 1983, IRAS discovered here the first dust disk outside the Solar System.', 'The first star to be photographed and the first to have its spectrum recorded.'],
@@ -1559,16 +1559,16 @@ vegab: {
   kind: 'The planet that may exist',
   quick: [['STATUS','candidate (2021)'],['MASS','~20 M⊕ (if real)'],['RADIUS','~4 R⊕ (est.)'],['YEAR','2.43 d'],['TEMP','~2,700 °C'],['METHOD','radial velocity']],
   sections: [
-    {t:'RECORD', rows:[['The signal','A 2.43-day wobble in the light of Vega (Lick Observatory, 2021)'],['If it is real','A grazing "hot Neptune", with rock evaporating at ~2,700 °C'],['The difficulty','Vega spins so fast that the star itself mimics planet signals'],['Verdict','Candidate. The jury (and James Webb) is still out']]}
+    {t:'RECORD', rows:[['The signal','A 2.43-day wobble in the light of Vega, in ten years of measurements (Whipple Observatory, 2021)'],['The place','At 0.046 AU: eight times closer to the star than Mercury is to the Sun'],['If it is real','A grazing "hot Neptune", with rock evaporating at ~2,700 °C'],['The difficulty','Vega spins so fast that the star itself mimics planet signals'],['Verdict','Candidate. The jury (and James Webb) is still out']]}
   ],
   facts: ['If confirmed, it will be one of the hottest planets ever seen, around the star of Contact.'],
   fict: 'The "maybe-planet" of the most famous star in science fiction.'
 },
 vegadisk: {
   kind: 'The first ring of dust seen beyond the Sun',
-  quick: [['EXTENT','~70 to 100 AU'],['DISCOVERED','1983 · IRAS'],['MATERIAL','dust and planetesimals'],['TEMP','−190 °C'],['NICKNAME','the "Vega phenomenon"'],['PORTRAIT','JWST · 2024']],
+  quick: [['EXTENT','80 to 170 AU'],['DISCOVERED','1983 · IRAS'],['MATERIAL','dust and planetesimals'],['TEMP','−190 °C'],['NICKNAME','the "Vega phenomenon"'],['PORTRAIT','JWST · 2024']],
   sections: [
-    {t:'RECORD', rows:[['1983','The IRAS satellite noticed too much heat coming from Vega: warm dust, the 1st debris disk of another star'],['What it is','A belt of rubble like our Kuiper belt, seen face-on'],['JWST (2024)','Photographed the disk: smooth, without gaps. A sign that there may be NO giant planets there'],['Legacy','The "Vega phenomenon" became the classic method for catching systems in formation']]}
+    {t:'RECORD', rows:[['1983','The IRAS satellite noticed too much heat coming from Vega: warm dust, the 1st debris disk of another star'],['What it is','A belt of rubble like our Kuiper belt, seen face-on'],['JWST (2024)','Photographed the disk: smooth and round, with a single shallow gap at 60 AU. A Saturn-sized planet beyond 10 AU would have left a mark'],['Further in','Warm dust continues to within 3 to 5 AU of the star, and a faint halo reaches 250 AU'],['Legacy','The "Vega phenomenon" became the classic method for catching systems in formation']]}
   ],
   facts: ['It was the first evidence that other stars also build planetary systems.'],
   fict: null
@@ -1587,7 +1587,7 @@ fomalhautb: {
   kind: 'The planet that became a cloud of dust',
   quick: [['STATUS','probably does not exist'],['ANNOUNCED','2008 · Hubble'],['VANISHED','2020'],['ORBIT','~1,700 years'],['HYPOTHESIS','asteroid collision'],['NAME','Dagon']],
   sections: [
-    {t:'ORBIT & ROTATION', rows:[['Orbit','Very eccentric, crossing the dust ring'],['Year','~1,700 Earth years'],['Position here','Symbolic, in the middle of the ring where it was photographed']]},
+    {t:'ORBIT & ROTATION', rows:[['Orbit','Very eccentric, crossing the dust ring'],['Year','~1,700 Earth years'],['Its course','Escaping the star: 123 AU in 2004 and 130 in 2013, the last time it was seen'],['Position here','On the scenic map, symbolic; on the 1:1 scale, where it was in May 2013']]},
     {t:'RECORD', rows:[['2008','Hubble announced the FIRST photo of an exoplanet in visible light. World headlines.'],['The nuisance','It shone too much for a planet and did not show up in infrared, where planets shine'],['2020','Reanalysis: the dot kept growing and fading until it disappeared'],['The verdict','It was not a planet, it was the debris cloud of two ~200 km rocks that collided around 2004'],['The name','It was even named Dagon by the IAU before it evaporated']]}
   ],
   facts: ['We photographed the moment right after a collision between asteroids 25 light-years away. Odds of catching that: nearly zero.', 'It was the first exoplanet photographed in visible light, and also the first to be un-photographed.'],
@@ -1597,7 +1597,7 @@ fomdisk: {
   kind: 'The Eye of Sauron up close',
   quick: [['RADIUS','~140 AU'],['WIDTH','~14 AU'],['RINGS','3 nested'],['EDGE','too sharp'],['DISCOVERED','1998 · sub-mm'],['PORTRAIT','JWST · 2023']],
   sections: [
-    {t:'RECORD', rows:[['The shape','An eccentric ring, offset from the center, as if something were pulling it'],['The edge','So sharp that it demands a gravitational "shepherd" sweeping the inside'],['JWST (2023)','Found two more inner rings and a cloud of freshly collided debris'],['What it means','A planetary system under construction, with collisions happening now']]}
+    {t:'RECORD', rows:[['The shape','An eccentric ring, offset from the center, as if something were pulling it'],['The edge','So sharp that it demands a gravitational "shepherd" sweeping the inside'],['JWST (2023)','Found a tilted belt between 83 and 104 AU, a disk starting about 10 AU from the star and a great dust cloud inside the ring'],['What it means','A planetary system under construction, with collisions happening now']]}
   ],
   facts: ['The 2008 photo of this ring, with the star masked at the center, is one of the most reproduced images in astronomy.'],
   fict: null
@@ -2092,6 +2092,28 @@ tuc47: {
   facts: ['It touches the Small Magellanic Cloud in the sky, but it is fifteen times closer to us.', 'It is as old as the universe itself, with an error margin of less than a billion years.', 'They searched for planets there and found none: maybe the crowding does not let systems form.'],
   fict: null
 },
+ngc604: {
+  desig: 'TRIANGULUM · CLUSTER',
+  kind: 'The largest nursery in the Triangulum galaxy',
+  quick: [['TYPE','young cluster'],['RADIUS','~12 R☉ (the largest)'],['STARS','more than 200 hot giants'],['AGE','~3.5 million years'],['DISTANCE','2.73 million ly'],['GALAXY','Triangulum']],
+  sections: [
+    {t:'STRUCTURE', rows:[['What it is','More than 200 of the hottest and most massive stars there are, of types O and B, born almost together'],['The rare part','There is no similar region in the Milky Way: so many of them in one place is hard to find nearby'],['The age','About 3.5 million years: when they lit up, our ancestors were already walking upright']]},
+    {t:'RECORD', rows:[['1784','William Herschel found the patch while sweeping the sky, and it got its own number inside another galaxy'],['JWST (2024)','Two infrared images showed empty bubbles blown by the stellar winds and filaments of dust between them'],['The fate','The largest ones here explode in a few million years'],['Scale note','Symbolic scene: the region is more than a thousand light-years across']]}
+  ],
+  facts: ['It is one of the few stellar nurseries in another galaxy that can be seen with a backyard telescope.'],
+  fict: null
+},
+nuvem604: {
+  desig: 'TRIANGULUM · HII REGION',
+  kind: 'More than a thousand light-years of glowing gas',
+  quick: [['DISTANCE','2.73 million ly'],['WIDTH','~1,300 light-years'],['GALAXY','Triangulum'],['GAS','ionized hydrogen'],['BUBBLES','blown by the wind'],['PORTRAIT','JWST · 2024']],
+  sections: [
+    {t:'SCALE', rows:[['Size','About 1,300 light-years: in the place of the Orion Nebula, it would cover a good part of our sky'],['Comparison','Orion is about 24 light-years across; this one is more than fifty times wider'],['Position here','Symbolic: the cloud surrounds the cluster']]},
+    {t:'RECORD', rows:[['The glow','The ultraviolet light of the stars strips the electrons from the hydrogen, and the gas lights up'],['The caverns','The stellar winds push the gas and leave voids hundreds of light-years wide, visible in the Hubble and Webb images'],['The neighborhood','In the Local Group, only the Tarantula Nebula, in the Large Magellanic Cloud, is more active']]}
+  ],
+  facts: ['Put in the place of the Orion Nebula, it would span about 50 degrees of the sky: a hundred full Moons in a row.', 'Its caverns were dug by the wind of a few hundred stars.'],
+  fict: null
+},
 ngc346: {
   kind: 'A nursery in a neighboring galaxy',
   quick: [['TYPE','young cluster'],['RADIUS','~15 R☉ (the largest)'],['STARS','~2,500'],['AGE','~3 million years'],['DISTANCE','200,000 ly'],['GALAXY','Small Cloud']],
@@ -2362,7 +2384,7 @@ __gal: {
     facts: ['When it collides with the Milky Way, almost no stars will hit each other: space is too empty.'] },
   triangulo: { desig: 'GALAXY · 2.7 MILLION LY', kind: 'Spiral',
     quick: [['DISTANCE','2.73 million ly'],['DIAMETER','~60,000 ly'],['STARS','~40 billion'],['RANK','3rd in the Local Group']],
-    sections: [{t:'RECORD', rows:[['Local Group','The 3rd largest, behind Andromeda and the Milky Way'],['Highlight','NGC 604: a stellar nursery 40 × larger than the Orion Nebula']]}],
+    sections: [{t:'RECORD', rows:[['Local Group','The 3rd largest, behind Andromeda and the Milky Way'],['Highlight','NGC 604: a stellar nursery more than fifty times wider than the Orion Nebula, and you can enter it']]}],
     facts: ['It may be a giant "moon" of Andromeda: the two seem gravitationally bound.'] },
   magalhaes: { desig: 'SATELLITE GALAXY · 160,000 LY', kind: 'Irregular dwarf spiral',
     quick: [['DISTANCE','160,000 ly'],['DIAMETER','~32,000 ly'],['STARS','~20 billion'],['VISIBLE','from the south ✓']],
@@ -2718,6 +2740,10 @@ __sys: {
     quick: [['DISTANCE','13,000 ly'],['STARS','~1 million'],['DIAMETER','~120 ly'],['AGE','13 billion years'],['NAKED EYE','yes'],['PULSARS','25']],
     sections: [{t:'RECORD', rows:[['The rank','Behind only Omega Centauri in brightness'],['The illusion','It seems to sit inside the Small Magellanic Cloud, but it is much closer'],['The crowding','Stars collide and merge at the center']]}],
     facts: ['Almost as old as the universe, and visible to the naked eye from the southern hemisphere.'] } },
+  ngc604: { hint: 'THE LARGEST NURSERY IN TRIANGULUM, 2.7 MILLION LIGHT-YEARS AWAY', card: { desig: 'GIANT NURSERY · TRIANGULUM', kind: 'Fifty times wider than the Orion Nebula',
+    quick: [['GALAXY','Triangulum'],['DISTANCE','2.73 million ly'],['WIDTH','~1,300 ly'],['AGE','~3.5 million years'],['GIANTS','more than 200'],['JWST','2024']],
+    sections: [{t:'RECORD', rows:[['What it is','One of the largest star-forming regions of the Local Group'],['The center','More than 200 stars of types O and B, the hottest there are'],['The bubbles','Their wind opened caverns in the gas, photographed by Hubble and James Webb']]}],
+    facts: ['In the Local Group, only the Tarantula is more active.'] } },
   ngc346: { hint: 'HOW STARS WERE BORN IN THE YOUNG UNIVERSE', card: { desig: 'NURSERY · SMALL CLOUD', kind: 'The window onto the young universe',
     quick: [['GALAXY','Small Cloud'],['DISTANCE','200,000 ly'],['STARS','~2,500'],['AGE','~3 million years'],['METALS','few'],['JWST','2023 and 2024']],
     sections: [{t:'RECORD', rows:[['Why it matters','The galaxy is poor in heavy elements, like those of the young universe'],['The surprise','James Webb found protoplanetary disks where theory did not predict them'],['The conclusion','Planets may form in far harsher conditions than once thought']]}],
@@ -2771,7 +2797,7 @@ __sys: {
     sections: [{t:'RECORD', rows:[['2021','A 3-hour transit blacked out the binary\'s X-rays'],['The candidate','The size of Saturn, orbiting the remains of a dead star'],['Why it matters','It proved you can search for planets in other galaxies']]}],
     facts: ['A thousand times farther than any confirmed exoplanet.'] } },
   vega: { hint: 'THE STAR OF "CONTACT", OWNER OF THE 1ST DUST DISK EVER SEEN', card: { desig: 'STAR SYSTEM · LYRA', kind: 'The standard star',
-    quick: [['STAR','A0V blue-white'],['DISTANCE','25 ly'],['DISK','yes, the 1st discovered'],['PLANETS','1 candidate'],['ROTATION','12.5 h'],['FUTURE','North Star in 13,700 AD']],
+    quick: [['STAR','A0V blue-white'],['DISTANCE','25 ly'],['DISK','yes, the 1st discovered'],['PLANETS','1 candidate'],['ROTATION','17 h'],['FUTURE','North Star in 13,700 AD']],
     sections: [{t:'RECORD', rows:[['The ruler of the sky','It defined magnitude 0: every stellar brightness has been measured against it'],['The disk','IRAS (1983) found here the 1st debris belt beyond the Sun'],['JWST (2024)','Photographed the disk too smooth: maybe there are no giant planets']]}],
     facts: ['The first star photographed (1850) and the first with a recorded spectrum.'],
     fict: 'Contact (Carl Sagan): the signal comes from here. · In Tanabata, she is the weaver Orihime.' } },

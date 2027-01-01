@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r349 a r325**, o que entrou nesta rodada (179 itens).
+1. **r350 a r325**, o que entrou nesta rodada (191 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1122 conferências em 14 sondas (384 no r325; as outras entraram do r326 ao r349) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1192 conferências em 18 sondas (384 no r325; as outras entraram do r326 ao r350) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,22 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r350 · as estrelas com nome, as outras galáxias e os discos de Vega e de Fomalhaut
+
+- [ ] **Tocar numa estrela.** No planetário da Terra, de noite, toque num ponto sem nome: a ficha diz qual é, a distância, o ano em que a luz saiu de lá e quanto ela brilha de verdade, e uma mira marca a estrela. Os nomes em latim (TAU PHOENICIS) servem, ou prefere em português?
+- [ ] **O dedo no celular.** O toque acerta a estrela que você quis? A folga é de 26 px no dedo; entre duas coladas ganha a mais brilhante.
+- [ ] **No céu de outro sol.** Pelo planetário de Kepler-452b ou de TOI-700 d, toque nas estrelas: a ficha traz a distância de lá e a de casa. Muitas só têm número (HD, HIP ou GAIA DR3): é o nome que existe.
+- [ ] **As que têm planeta.** Beta Cancri (TARF), em Câncer, tem o botão TEM PLANETA: ABRIR NO CENSO. Abre no lugar certo do mapa?
+- [ ] **A viagem ao Redemoinho.** Pelo VER da novidade, ou pela busca (REDEMOINHO), segundo toque: a câmera voa até lá. O desenho, com a companheira na ponta do braço, convence?
+- [ ] **O Sombrero e o Triângulo.** O Sombrero quase de perfil com a faixa de poeira; o Triângulo em flocos. Gire em volta dos dois.
+- [ ] **NGC 604.** O lugar novo do Triângulo: entre pelo nome, no 1:1 ou no cênico. A ficha e a cena estão boas?
+- [ ] **O fundo de galáxias.** Afaste o zoom depois de Andrômeda: os pontos são 7 mil galáxias reais, e dá para ver os aglomerados. Claro demais, apagado demais?
+- [ ] **O teto do zoom.** Foi de 4 para 100 milhões de anos-luz. Ficou longo demais para voltar, ou está bom?
+- [ ] **Vega no 1:1.** O disco de poeira no tamanho medido, com a órbita de Netuno para comparar. Entre no VEGA B · CANDIDATO: a estrela enche o céu.
+- [ ] **Fomalhaut no 1:1.** O anel de fora deslocado, o cinturão do meio torto e a nuvem onde Fomalhaut b sumiu. É bonito ou confuso?
+- [ ] **No celular.** A ficha de uma estrela, a chegada ao Redemoinho, Vega e Fomalhaut. Esquentou ou travou em algum?
+- [ ] **O ✕ livre no celular.** Abra o ESTA NOITE, feche o planetário sem fechar o balão e abra uma ficha: o balão tem que ter saído junto. E o aviso de clima espacial não cai mais em cima do ✕ de uma ficha aberta inteira.
 
 ## r349 · o planetário da Terra abre no lugar do aparelho
 
@@ -54,7 +70,6 @@ O que a bateria anotou sem ser falha:
 - [ ] **A galáxia atrás da ficha.** Na chegada a galáxia fica no centro da tela, e no computador a ficha cobre a metade direita dela. Incomoda?
 - [ ] **Sírius no 1:1.** Entre em Sírius com a escala 1:1: as duas estrelas em lados opostos do centro comum. Acelere o relógio (1 s = 1 mês) para ver a volta de 50 anos. Procyon igual, em 41 anos.
 - [ ] **Betelgeuse no tamanho real.** Entre em Betelgeuse no 1:1: a estrela enorme, com as órbitas de Júpiter e de Saturno do nosso Sol em volta para dar a medida. Os anéis ajudam ou confundem? Vale também para Antares, Rigel, Deneb, Aldebaran, Polaris e Altair (esta sem anel: é pequena demais).
-- [ ] **Vega e Fomalhaut ficaram de fora** de propósito (o disco e o candidato a planeta não têm órbita medida): no 1:1 o botão diz MAPA CÊNICO lá. Concorda?
 - [ ] **O céu de Kepler-452b.** Pelo VER da novidade: agora com 3,5 mil estrelas, do catálogo Gaia (eram menos de 600, as que sobravam do nosso céu).
 - [ ] **O céu de TOI-700.** Na ficha de um planeta de TOI-700, a porta do céu: a estrela mais forte é Alpha Pictoris, a 9 anos-luz de lá, mais brilhante que a nossa Sírius.
 - [ ] **O céu de Lich.** No pulsar PSR B1257+12 o catálogo mostra só umas 600 estrelas: ele fica 1.900 anos-luz acima do disco da galáxia. E Kepler-90 (KOI-351 na busca) mostra 1,5 mil, menos do que deve haver de verdade, porque a poeira e a distância escondem parte. O aviso diz quantas o catálogo mostra; é honesto o bastante?

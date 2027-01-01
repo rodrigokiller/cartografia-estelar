@@ -7,6 +7,7 @@
 const G = Math.PI/180, clica = el=>el && el.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true}));
 const digita = (id, txt)=>{ const e = document.getElementById(id); e.value = txt; e.dispatchEvent(new Event('input', {bubbles:true})); };
 const AGORA = Date.now();
+//@ comeco
 
 /* 1 · abrir em São Paulo */
 localAbre(-23.55, -46.63); await dorme(600);
@@ -286,6 +287,7 @@ await tenta('r335', 'os radiantes das chuvas de meteoros', async ()=>{
     ok('r335', 'nos eventos, as Perseidas de 2027 caem em 13 AGO (a longitude do Sol, não um dia fixo)', pe.length === 1 && /^2027-08-13T0[6-9]/.test(pe[0].d), pe.map(e=>e.d).join(' ')); }
   localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
 });
+//@ corte localAbre(-23.55, -46.63); await ate(()=>LOCAL.cat6 === 'ok' && !!LOCAL.p6a, 15000); await dorme(500);
 /* r336 · URANO E NETUNO. Do JPL Horizons, vistos do centro da Terra em 1 OUT 2027 0h UT: Urano 3,732" com a Terra 78,83
    graus ao norte do equador dele (79,33 planetodéticos), Titânia a 31,2" no ângulo de posição 134,0 e Oberon a 42,4" em
    186,4; Netuno 2,365", a -18,09 (planetocêntrica), e Tritão a 11,56" em 168,9 */
@@ -386,6 +388,7 @@ await tenta('r336', 'os meteoros no céu', async ()=>{
     ok('r336', 'de dia não cai meteoro nenhum, nem com o radiante no céu', M.taxa === 0 && M.total === n1, 'taxa ' + M.taxa + ' · ' + (M.total - n1) + ' riscos'); }
   localFecha(); SIMT.pausado = false; SIMT.vel = 'real'; SIMT.data = Date.now(); await dorme(200);
 });
+//@ corte localAbre(-23.55, -46.63); await ate(()=>LOCAL.cat6 === 'ok' && !!LOCAL.p6a, 15000); await dorme(500);
 /* r338 · AS OCULTAÇÕES, OS COMETAS E A AGENDA. As referências são do JPL Horizons, baixadas antes do código:
    (a) o eclipse do Sol de 6 FEV 2027 visto de São Paulo (Sol e Lua topocêntricos de minuto em minuto, lon -46,63 lat -23,55):
        começa às 14:31:23, máximo às 16:21:39 com 78,1 por cento da área coberta e o Sol a 73,5 graus, termina às 17:59:24 UT;
@@ -545,6 +548,7 @@ await tenta('r343', 'os cometas de órbita aberta', async ()=>{
   ok('r343', 'a do 67P e a da Terra não têm', sem67 && !document.getElementById('cometaver'));
   ST.mapCard = null; uiSync(); await dorme(200);
 });
+//@ corte localAbre(-23.55, -46.63); await ate(()=>LOCAL.cat6 === 'ok' && !!LOCAL.p6a, 15000); await dorme(500);
 /* r344 · O CÉU VISTO DE OUTRO SOL. Os fatos conhecidos de antemão: visto de Alpha Centauri o Sol é uma estrela de magnitude 0,4
    em Cassiopeia e Sírius fica colada em Betelgeuse; visto de TRAPPIST-1e a estrela tem 2,2 graus (quatro vezes o Sol daqui),
    os vizinhos chegam a meio grau, e o Sol é uma estrela fraca no Leão */
