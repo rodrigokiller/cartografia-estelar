@@ -553,13 +553,8 @@ async function missaoPouso(spec){
       const dir = uni(add(mul(uni(eiR), 1 - suave(u)), mul(uni(alvo), suave(u))));
       pus(g, jd, mul(dir, nrm(eiR) + (R_T - nrm(eiR))*suave(Math.pow(u, 0.6))));
     } }
-  /* o módulo lunar: desce da órbita na última meia volta e meia antes do pouso, fica no chão, sobe e alcança o comando */
-  const jDesce = jPouso - 1.5*(2*Math.PI/orb.w)/DIA;
-  for(let jd = jDesce; jd <= jPouso + 1e-9; jd += 1/1440){
-    const u = (jd - jDesce)/(jPouso - jDesce);
-    const dir = uni(relLua(jd));
-    pus(lm, jd, add(hermite(LUA, jd), mul(dir, R_L + (orb.r - R_L)*(1 - suave(Math.pow(u, 1.6))))));
-  }
+  /* o módulo lunar: a descida (r355, descidaModulo), o chão, a subida e a acoplagem com o comando */
+  for(const p of descidaModulo({jPouso, n:orb.n, w:orb.w, r:orb.r, comando:relLua, lat:spec.pouso.lat, lon:spec.pouso.lon})) pus(lm, p.jd, add(hermite(LUA, p.jd), p.r));
   /* o ponto EXATO do pouso (o passo de 1 min parava segundos antes, dezenas de km antes do local) */
   if(lm[lm.length - 1][0] < jPouso - 1e-9) pus(lm, jPouso, add(hermite(LUA, jPouso), sitioLua(spec.pouso.lat, spec.pouso.lon, jPouso, 0)));
   for(let jd = jPouso + 10/1440; jd < jDeco; jd += 20/1440) pus(lm, jd, add(hermite(LUA, jd), sitioLua(spec.pouso.lat, spec.pouso.lon, jd, 0)));
@@ -578,6 +573,32 @@ async function missaoPouso(spec){
   const ev = {tli:jTLI, loi:orb.jd, pouso:jPouso, deco:jDeco, acop:jAcop, tei:jTEI, ei:jEI, splash:jSpl};
   const seg = [{a:jLOI2, b:jAcop, u:rotEixo(u0, n, nu2), n, r:rC, w:wC*DIA}, {a:jAcop, b:jTEI, u:rotEixo(u0, n, thAcop), n, r:rC, w:w3()*DIA}];
   return {jL, g, lm, ev, seg, pouso:{lat:spec.pouso.lat, lon:spec.pouso.lon}, lmNome:spec.lmNome};
+}
+/* ---------- r355 · A DESCIDA DO MÓDULO LUNAR ----------
+   Até o r354 a altura caía numa curva suave, da órbita ao chão: a 12 minutos do pouso o módulo estava a 3 km, e o de verdade a 15. Agora são
+   os passos da missão: o módulo se solta, freia do outro lado da Lua (a queima que baixa a órbita, meia volta antes), desce numa elipse até
+   15 km de altura a uns 480 km do local, e dali o motor freia até o chão em doze minutos. A descida com motor é a tabela de eventos da
+   Apollo 11 (F. V. Bennett, NASA TN D-6846, tabela 1): minuto, velocidade e altura. O que passou do previsto (a Águia pairou uns 40 s a
+   mais, procurando lugar) entra no fim, a poucos metros do chão. o: {jPouso, n e w da órbita do comando, r, comando(jd), lat, lon} */
+const PES = 0.0003048, DESCIDA = [[0, 5560, 48814], [26, 5529, 48725], [176, 4000, 44934], [258, 3065, 39201], [384, 1456, 24639], [402, 1315, 22644], [506, 506, 7515], [606, 68, 512], [714, 0, 0]];
+function descidaModulo(o){
+  const MUL = 4902.8, dL = uni(sitioLua(o.lat, o.lon, o.jPouso, 0)), nP = uni(sub(o.n, mul(dL, dot(dL, o.n)))), sg = o.w < 0 ? -1 : 1, W = Math.abs(o.w);
+  const total = o.total || 755, sobra = total - 714, T = DESCIDA.map(p=>[p[0] + (p[0] > 606 ? sobra : 0), p[1]*PES, p[2]*PES]);
+  const em = (s, k)=>{ let i = 1; while(i < T.length - 1 && T[i][0] < s) i++; const a = T[i - 1], b = T[i], h = b[0] - a[0], u = Math.max(0, Math.min(1, (s - a[0])/h));
+    const inc = (j, l)=>(T[l][k] - T[j][k])/(T[l][0] - T[j][0]), m = j=>{ if(j === 0) return k === 2 ? 0 : inc(0, 1); if(j === T.length - 1) return k === 2 ? -0.0006 : 0; const p = inc(j - 1, j), q = inc(j, j + 1); return p*q <= 0 ? 0 : 2*p*q/(p + q); };   /* Hermite que não passa do ponto */
+    const ma = m(i - 1)*h, mb = m(i)*h, u2 = u*u, u3 = u2*u; return (2*u3 - 3*u2 + 1)*a[k] + (u3 - 2*u2 + u)*ma + (-2*u3 + 3*u2)*b[k] + (u3 - u2)*mb; };
+  /* o caminho no chão que falta, somado de trás para a frente */
+  const passo = 2, falta = new Float64Array(Math.round(total/passo) + 1); for(let i = falta.length - 2; i >= 0; i--){ const s = (i + 0.5)*passo; falta[i] = falta[i + 1] + em(s, 1)*passo*R_L/(R_L + em(s, 2)); }
+  const P = [], ponto = (jd, ang, h)=>P.push({jd, r:mul(rotEixo(dL, nP, -sg*ang), R_L + h)}), jMotor = o.jPouso - total/DIA, angM = falta[0]/R_L, hM = T[0][2];
+  const rp = R_L + hM, ra = o.r, a = (rp + ra)/2, e = (ra - rp)/(ra + rp), nK = Math.sqrt(MUL/(a*a*a)), meia = Math.PI/nK, jQueima = jMotor - meia/DIA, jSolta = jQueima - 60/1440;
+  /* solto e ainda junto do comando: a distância entre os dois cresce devagar até o lugar da queima */
+  const nC = uni(o.n), angC = jd=>{ const q = uni(o.comando(jd)), x = dot(q, dL), y = dot(q, crs(nP, dL)); let A = Math.atan2(-sg*y, x); return A; }, alvoQ = angM + Math.PI; let atraso = alvoQ - angC(jQueima); atraso = ((atraso + Math.PI) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI) - Math.PI;
+  for(let jd = jSolta; jd < jQueima - 1e-9; jd += 2/1440){ const u = suave((jd - jSolta)/(jQueima - jSolta)), q = rotEixo(uni(o.comando(jd)), nC, -sg*atraso*u); P.push({jd, r:mul(q, o.r)}); }
+  /* a elipse: M conta do ponto mais baixo, que é onde o motor acende */
+  for(let k = 0; k <= 57; k++){ const M = -Math.PI*(1 - k/57); let E = M; for(let i = 0; i < 12; i++) E -= (E - e*Math.sin(E) - M)/(1 - e*Math.cos(E)); const nu = 2*Math.atan2(Math.sqrt(1 + e)*Math.sin(E/2), Math.sqrt(1 - e)*Math.cos(E/2)); ponto(jMotor + M/nK/DIA, angM - nu, a*(1 - e*Math.cos(E)) - R_L); }
+  for(let s = 4; s < total; s += 4) ponto(jMotor + s/DIA, falta[Math.round(s/passo)]/R_L, Math.max(0.004, em(s, 2)));
+  ponto(o.jPouso, 0, 0.004);
+  return Object.assign(P, {graus:angM/D2R, km:falta[0], jMotor, jQueima, atraso:atraso/D2R});
 }
 /* o polo da Lua (IAU) na eclíptica: para mirar a INCLINAÇÃO da órbita lunar */
 function poloLua(){
@@ -975,10 +996,11 @@ function grava(id, M, fonte){
     g2.sort((p, q)=>p[0] - q[0]);
     M.g = g2;
   }
+  const TOL_LM = P=>{ const m = hermite(LUA, P[0]); return 0.004 + 0.012*Math.max(0, Math.hypot(P[1] - m[0], P[2] - m[1], P[3] - m[2]) - R_L); };   /* r355 · metros perto do chão */
   const tol = P=>{ const dT = Math.hypot(P[1], P[2], P[3]), m = hermite(LUA, P[0]), dL = Math.hypot(P[1] - m[0], P[2] - m[1], P[3] - m[2]);
     const base = (longa ? 4 + 2.5e-3*Math.min(dT, dL) : 0.5 + 2e-4*Math.min(dT, dL))*(M.tolK || 1);
     return Math.min(base, 0.2 + 0.05*Math.max(0, Math.min(dT - R_T, dL - R_L))); };
-  const gD = decimaKm(M.g, tol), lmD = M.lm && M.lm.length ? decimaKm(M.lm, tol) : [];
+  const gD = decimaKm(M.g, tol), lmD = M.lm && M.lm.length ? decimaKm(M.lm, TOL_LM) : [];
   const jA = M.g[0][0] - 0.25, jB = M.g[M.g.length - 1][0] + 0.25, passoM = (jB - jA) > 30 ? 0.25 : 0.125;
   const mD = []; for(let jd = jA; jd <= jB + passoM; jd += passoM){ const m = hermite(LUA, jd); mD.push([jd, m[0], m[1], m[2]]); }
   const flat = a=>{ const o = []; for(const p of a) o.push(+(p[0] - jd0).toFixed(6), Math.round(p[1]*10)/10, Math.round(p[2]*10)/10, Math.round(p[3]*10)/10); return o; };
@@ -987,7 +1009,7 @@ function grava(id, M, fonte){
   if(M.pouso) obj.pouso = M.pouso;
   if(M.seg && M.seg.length) obj.seg = M.seg.map(sg=>({a:+(sg.a - jd0).toFixed(7), b:+(sg.b - jd0).toFixed(7), u:sg.u.map(v=>+v.toFixed(8)), n:sg.n.map(v=>+v.toFixed(8)), r:+sg.r.toFixed(2), w:sg.w}));
   if(M.lmNome) obj.lmNome = M.lmNome;
-  if(lmD.length) obj.lm = flat(lmD);
+  if(lmD.length){ obj.lm = []; for(const p of lmD) obj.lm.push(+(p[0] - jd0).toFixed(7), +p[1].toFixed(3), +p[2].toFixed(3), +p[3].toFixed(3)); }
   const dia = new Date().toISOString().slice(0, 10);
   const js = '/* trajetória de ' + id + ' · ' + fonte + ' · a Lua e o Sol do JPL Horizons · gerado por tools/lunar.js em ' + dia + ' · não editar a mão */\n'
     + '(window.EFEM = window.EFEM || {})[' + JSON.stringify(id) + '] = ' + JSON.stringify(obj) + ';\n';
@@ -1029,7 +1051,27 @@ const MISSOES = [
     defeitos:[['2023-09-11 02:35', '2023-09-11 03:05'], ['2023-12-25 23:45', '2024-01-09 00:05']],
     pouso:{t:'2024-01-19 15:19:57', lat:-13.295493, lon:25.224867, alt:-0.79}, depois:0.5, tolK:3, costuras:true}
 ];
+/* r355 · node tools/lunar.js --modulo: refaz só a rota do módulo lunar em efem/apollo11.js e apollo17.js, com a órbita do comando e a Lua que já
+   estão no arquivo. A Lua sai da mesma interpolação do app, para o chão do pouso ser o chão desenhado */
+function soModulo(){
+  for(const id of ['apollo11', 'apollo17']){
+    const F = path.join(__dirname, '..', 'efem', id + '.js'), txt = fs.readFileSync(F, 'utf8'), i0 = txt.indexOf('] = ') + 4, G = JSON.parse(txt.slice(i0, txt.lastIndexOf(';'))), m = G.m, n = m.length/4, dt = G.mdt;
+    const lua = t=>{ const f = Math.max(0, Math.min(n - 1.000001, (t - m[0])/dt)), i = Math.floor(f), u = f - i, k = [Math.max(0, i - 1), i, Math.min(n - 1, i + 1), Math.min(n - 1, i + 2)]; return [1, 2, 3].map(c=>{ const [a, b, d, e] = k.map(q=>m[q*4 + c]); return 0.5*(2*b + (-a + d)*u + (2*a - 5*b + 4*d - e)*u*u + (-a + 3*b - 3*d + e)*u*u*u); }); };
+    const sg = G.seg[0], jP = G.jd0 + G.ev.pouso, comando = jd=>mul(rotEixo(sg.u, sg.n, sg.w*(jd - G.jd0 - sg.a)), sg.r);
+    const D = descidaModulo({jPouso:jP, n:sg.n, w:sg.w, r:sg.r, comando, lat:G.pouso.lat, lon:G.pouso.lon, total:id === 'apollo11' ? 755 : 725});
+    const novo = D.map(p=>[p.jd - G.jd0].concat(add(lua(p.jd - G.jd0), p.r)));
+    /* o chão, na mesma interpolação da Lua, e a subida que já estava no arquivo */
+    const tDeco = G.ev.deco, chao = []; for(let t = G.ev.pouso + 5/1440; t < tDeco; t += 15/1440) chao.push([t].concat(add(lua(t), sitioLua(G.pouso.lat, G.pouso.lon, G.jd0 + t, 0.004))));
+    chao.push([tDeco].concat(add(lua(tDeco), sitioLua(G.pouso.lat, G.pouso.lon, G.jd0 + tDeco, 0.004))));
+    const sobe = []; for(let k = 0; k < G.lm.length; k += 4) if(G.lm[k] > tDeco + 1/1440) sobe.push(G.lm.slice(k, k + 4));
+    const tol = P=>{ const q = lua(P[0]); return 0.004 + 0.012*Math.max(0, Math.hypot(P[1] - q[0], P[2] - q[1], P[3] - q[2]) - R_L); }, L = decimaKm(novo.concat(chao), tol).concat(sobe);
+    G.lm = []; for(const p of L) G.lm.push(+p[0].toFixed(7), +p[1].toFixed(3), +p[2].toFixed(3), +p[3].toFixed(3));
+    fs.writeFileSync(F, txt.slice(0, i0) + JSON.stringify(G) + ';\n');
+    console.log(id + ': ' + L.length + ' pontos do módulo · o motor acende a ' + D.km.toFixed(0) + ' km do local (' + D.graus.toFixed(1) + ' graus), ' + ((jP - D.jMotor)*1440).toFixed(1) + ' min antes; a órbita baixa ' + ((jP - D.jQueima)*1440).toFixed(1) + ' min antes; o módulo abre ' + D.atraso.toFixed(1) + ' graus do comando');
+  }
+}
 async function principal(){
+  if(process.argv[2] === '--modulo'){ soModulo(); return; }
   const pedidos = process.argv.slice(2);
   for(const spec of MISSOES.filter(m=>!pedidos.length || pedidos.includes(m.id))){
     console.log('\n' + spec.id + ' ...');

@@ -234,6 +234,14 @@ desses números.
 - **O lugar das naves**: as mesmas rotas da linha do tempo (JPL Horizons e a integração do tools/lunar.js) e os mesmos elementos de órbita do CelesTrak.
 - **O que é escolha do app**: as molduras (janela, cúpula, mira de câmera, escudo) são desenhos inspirados nas naves, não réplicas; o olhar vira sozinho para o assunto, e não segue a atitude histórica da nave; a fase do James Webb no halo em volta de L2 é desenhada.
 
+## O pouso visto do módulo, os momentos e a família de Andrômeda (r355)
+
+- **A descida da Apollo 11**: a tabela 1 de *Apollo Experience Report: Mission Planning for Lunar Module Descent and Ascent* (Floyd V. Bennett, NASA TN D-6846, 1972), em domínio público: a altura e a velocidade do módulo do acendimento do motor ao chão. A Apollo 17 usa a mesma tabela, deslocada para o lugar e a hora dela. As órbitas e as horas são as dos relatórios das missões.
+- **O chão**: o mosaico da câmera de grande campo da sonda LRO (NASA, Goddard e Universidade Estadual do Arizona), pelo NASA Trek, com 83 metros por ponto.
+- **As galáxias satélites de Andrômeda**: o mesmo Local Volume Database, versão 1.1.3 (Pace 2025, arXiv 2411.07424), em domínio público (CC0).
+- **As histórias**: o passado da M32 de D'Souza e Bell (2018, arXiv 1807.08819); a fusão da Andrômeda II de Amorisco, Evans e van de Ven (2014, arXiv 1402.5142); a Andrômeda XXXV de Arias et al. (2025, arXiv 2502.19516); a família torta para o nosso lado de Kanehisa, Pawlowski e Libeskind (2025, arXiv 2504.08047); o plano fino de Ibata et al. (2013, arXiv 1301.0446). As outras vêm dos artigos da Wikipédia em inglês, com as referências de lá.
+- **O que é escolha do app**: as crateras com menos de uns 200 metros no chão visto do módulo são calculadas, não fotografadas; a janela é um desenho, não uma réplica; cada momento anda mais depressa do que foi, e o texto diz quanto; as estrelas das galáxias são sorteadas dentro das medidas.
+
 ## As galáxias satélites e as correntes de estrelas (r354)
 
 - **As galáxias satélites**: o Local Volume Database, versão 1.1.3 (Pace 2025, *The Local Volume Database: a library of the observed properties of nearby dwarf galaxies and star clusters*, arXiv 2411.07424; github.com/apace7/local_volume_database), em domínio público (CC0): a posição, a distância, o tamanho, a forma, o brilho, os metais, a massa e a velocidade de cada uma, com os artigos originais citados lá.

@@ -370,6 +370,38 @@ let codigo = 0;
     await print('99-fecha-r354', FECHA + " if(typeof findClose === 'function') findClose(); fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(3000);
     });
+    bloco(async ()=>{
+    /* r355 · os momentos, o pouso de dentro do módulo e a rota A BORDO */
+    await print('99s-momento', FECHA + " SIMT.vel = 'real'; momentoAbre('pousoaguia');");
+    await dorme(6500); await print('99s1-descida', "hideHint(); window.pP = (TRAJ.geo.jd0 + TRAJ.geo.ev.pouso - 2440587.5)*86400000; TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(window.pP - 75000);");
+    await print('99s2-no-chao', "TRAJ.prog = trajProgDeMs(window.pP);");
+    await print('99s3-nasce', "momentoAbre('terranasce');");
+    await dorme(6000); await print('99s4-nasce-dentro', "TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(Date.UTC(1968, 11, 24, 16, 38));");
+    await print('99s5-tour', "dentroLiga(false); trajLimpar(); fecharFicha(); ROTAS.abordo.lista.forEach(function(p){ p.ms = 90000; }); tourRota('abordo', true); tourStart();");
+    await dorme(6000); await print('99s6-tour-pouso', "tourAvanca();");
+    await dorme(5500); await print('99s7-tour-pouso-dentro', "TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(window.pP - 60000);");
+    await print('99s8-tour-saturno', "tourAvanca(); tourAvanca();");
+    await dorme(6500); await print('99s9-tour-saturno-dentro', "TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(Date.UTC(1980, 10, 12, 21));");
+    await print('99s10-rotas', "tourStop(true); tourPopAbre();");
+    await print('99s11-rotas-fim', "var tl = document.getElementById('tourpoplista'); tl.scrollTop = 9999; if(tl.parentElement) tl.parentElement.scrollTop = 9999;");
+    await print('99s12-guia', FECHA + " if(TRAJ) trajLimpar(); fecharFicha(); MISS.filtro = 'missoes'; missOpen(); setTimeout(function(){ var m = document.querySelector('[data-gmom]'); if(m) m.scrollIntoView({block:'start'}); }, 300);");
+    await print('99-fecha-r355', "MISS.filtro = 'tudo'; " + FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(3000);
+    });
+    bloco(async ()=>{
+    /* r355 · a família de Andrômeda */
+    await print('99t-1para1', FECHA + " SIMT.vel = 'real'; ESCR.on = true; store.set('carto:escr', '1'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(5500); await print('99t1-andromeda', "voarAteGalaxia('andromeda');");
+    await dorme(6500); await print('99t2-andromeda-chegada', "ZOOM = null;");
+    await print('99t3-andromeda-folha', "if(typeof folhaPoe === 'function') folhaPoe(2); setTimeout(function(){ document.querySelectorAll('#panelbody .mk.dob').forEach(function(e){ e.click(); }); }, 400);");
+    await print('99t4-familia', "if(typeof folhaPoe === 'function') folhaPoe(0); ZOOM = null; CAM.dist = 9e5*LY_UA*ESCR_UA;");
+    await print('99t5-m32', "voarAteGalaxia('an_m32');");
+    await dorme(6500); await print('99t6-m32-chegada', "ZOOM = null;");
+    await print('99t7-m32-folha', "if(typeof folhaPoe === 'function') folhaPoe(2);");
+    await print('99t8-busca', "fecharFicha(); findOpen(); document.getElementById('findin').value = 'andromeda'; findRender('andromeda');");
+    await print('99-fecha-r355b', FECHA + " if(typeof findClose === 'function') findClose(); fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(3000);
+    });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */

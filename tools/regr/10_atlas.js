@@ -78,7 +78,7 @@ ok('r142', 'toda estrela do céu tem nome e distância', ESTRELAS_CEU.every(e=>C
     let fala = ''; try{ fala = tourNarra(p); }catch(e){ fala = ''; }
     if(!fala) ruins.push(k + ':sem fala ' + JSON.stringify(p).slice(0, 40));
   }
-  ok('geral', '11 rotas no tour, toda parada com destino válido e fala', Object.keys(ROTAS).length === 11 && !ruins.length, ruins.slice(0, 5).join(' | ') || Object.keys(ROTAS).map(k=>k + ' ' + ROTAS[k].lista.length).join(' · ')); }
+  ok('geral', '12 rotas no tour, toda parada com destino válido e fala', Object.keys(ROTAS).length === 12 && !ruins.length, ruins.slice(0, 5).join(' | ') || Object.keys(ROTAS).map(k=>k + ' ' + ROTAS[k].lista.length).join(' · ')); }
 ok('r254', 'rota AS CHUVAS DE ESTRELAS com cinco paradas', ROTAS.chuvas && ROTAS.chuvas.lista.length === 5);
 ok('r243', 'rota MUNDOS DE ÁGUA com nove oceanos e o fecho', ROTAS.aguas.lista.length === 10 && ['calisto', 'mimas', 'dione', 'tritao', 'ceres'].every(i=>ROTAS.aguas.lista.some(p=>p.corpo === i)));
 ok('r237', 'rota AS VIAJANTES passa pelo 3I/ATLAS e pelo Tsuchinshan', ['atlas3i', 'tsuchinshan'].every(i=>ROTAS.viajantes.lista.some(p=>p.corpo === i)));

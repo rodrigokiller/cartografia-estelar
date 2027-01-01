@@ -296,16 +296,29 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
   for(const p of R){ const s = p.fundo; if(!(SYS[s] || P.some(o=>o.id === s) || GALAXIES.some(g=>g.id === s) || fama.includes("{id:'" + s + "'") || (s.slice(0, 3) === 'gl_' && todo.includes('["' + s.slice(3) + '",')) )) erros.push('a rota do céu profundo para num lugar que não existe: ' + s); if(!UI[p.texto]) erros.push('a fala da parada "' + s + '" não tem inglês'); }
   console.log(P.length + ' restos de supernova e aglomerados abertos · ' + nE + ' estrelas do Gaia neles · ' + R.length + ' paradas na rota do céu profundo'); }
 
-/* 15. r354 · AS GALÁXIAS SATÉLITES. Cada linha do SATG inteira e sem repetição, cada história e cada corrente com a ficha em inglês, e o
+/* 15. r354 e r355 · AS GALÁXIAS SATÉLITES (SATG, da Via Láctea; SATM, de Andrômeda). Cada linha inteira e sem repetição, cada história e cada corrente com a ficha em inglês, e o
        traçado de cada corrente em trios. Tabela colada por ferramenta que sai pela metade não dá erro nenhum no app: só some gente. */
 { const bloco = (ini, fim)=>{ const i = todo.indexOf(ini); if(i < 0){ erros.push('sumiu do index.html: ' + ini); return '[]'; } return todo.slice(i + ini.length - 1, todo.indexOf(fim, i) + fim.length - 1); };
-  let S = [], H = {}, T = {}, C = []; try{ S = new Function('return ' + bloco('const SATG = [', '\n];'))(); T = new Function('return ' + bloco('const CORR_TRILHA = {', '\n};'))(); H = new Function('return ' + bloco('const SATG_FATOS = {', '\n};'))(); C = new Function('return ' + bloco('const CORRENTES = [', '\n];'))(); }catch(e){ erros.push('as tabelas das galáxias satélites não executam: ' + e.message); }
+  let S = [], M = [], H = {}, T = {}, C = []; try{ S = new Function('return ' + bloco('const SATG = [', '\n];'))(); M = new Function('return ' + bloco('const SATM = [', '\n];'))(); T = new Function('return ' + bloco('const CORR_TRILHA = {', '\n};'))(); H = new Function('return ' + bloco('const SATG_FATOS = {', '\n};'))(); C = new Function('return ' + bloco('const CORRENTES = [', '\n];'))(); }catch(e){ erros.push('as tabelas das galáxias satélites não executam: ' + e.message); }
   const w = {}; for(const f of ['dados_en.js', 'en.js']){ try{ new Function('window', fs.readFileSync(path.join(RAIZ, f), 'utf8'))(w); }catch(e){} } const DE = w.DADOS_EN || {}, NG = (w.I18N_EN || {}).gal || {}, ids = new Set();
-  for(const g of S){ if(g.length !== 16 || ids.has(g[0]) || !g[1] || !g[2] || g.slice(3).some(v=>typeof v !== 'number' || !isFinite(v)) || !(g[5] > 50000 && g[6] > 0)) erros.push('galáxia satélite com a linha errada ou repetida: ' + g[0]); ids.add(g[0]); }
+  for(const g of S.concat(M)){ if(g.length !== 16 || ids.has(g[0]) || !g[1] || !g[2] || g.slice(3).some(v=>typeof v !== 'number' || !isFinite(v)) || !(g[5] > 50000 && g[6] > 0)) erros.push('galáxia satélite com a linha errada ou repetida: ' + g[0]); ids.add(g[0]); }
   if(S.length < 60) erros.push('o SATG tem só ' + S.length + ' galáxias (rode node tools/satelites_vl.js)');
-  for(const k of Object.keys(H)){ if(!ids.has(k)) erros.push('SATG_FATOS fala de uma galáxia que não está no SATG: ' + k); const e = DE.__satg && DE.__satg[k]; if(!e || e.facts.length !== H[k].facts.length || !!e.sec !== !!H[k].sec) erros.push('a satélite ' + k + ' não tem a história inteira em inglês (dados_en.js, __satg)'); }
+  if(M.length < 40 || M.some(g=>!(g[5] > 1.5e6 && g[5] < 4.5e6))) erros.push('o SATM tem ' + M.length + ' galáxias, ou uma fora da vizinhança de Andrômeda (rode node tools/satelites_vl.js)');
+  { const X = {}; try{ new Function('window', fs.readFileSync(path.join(RAIZ, 'galax.js'), 'utf8'))(X); }catch(e){} const no = new Set(String((X.GALAX || {}).m || '').split(',')); if(no.size < 100) erros.push('a lista de nomes do galax.js não foi lida'); for(const n of ['M32', 'N221', 'M110', 'N205', 'N147', 'N185', 'IC10', 'I10', 'SCULPTOR', 'FORNAX', 'DRACO']) if(no.has(n)) erros.push('a satélite ' + n + ' também está no fundo de galáxias (rode node tools/galax.js)'); }
+  for(const k of Object.keys(H)){ if(!ids.has(k)) erros.push('SATG_FATOS fala de uma galáxia que não está nas tabelas: ' + k); const e = DE.__satg && DE.__satg[k]; if(!e || e.facts.length !== H[k].facts.length || !!e.sec !== !!H[k].sec) erros.push('a satélite ' + k + ' não tem a história inteira em inglês (dados_en.js, __satg)'); }
   for(const c of C){ const p = T[c.trilha]; if(!p || p.length % 3 || p.length < 60) erros.push('a corrente ' + c.id + ' está sem traçado'); if(!(DE.__gal && DE.__gal[c.id]) || !NG[c.id]) erros.push('a corrente ' + c.id + ' não tem ficha ou nome em inglês'); }
-  console.log(S.length + ' galáxias satélites da Via Láctea · ' + Object.keys(H).length + ' com história · ' + C.length + ' correntes de estrelas'); }
+  console.log(S.length + ' galáxias satélites da Via Láctea e ' + M.length + ' de Andrômeda · ' + Object.keys(H).length + ' com história · ' + C.length + ' correntes de estrelas'); }
+
+/* 16. r355 · OS MOMENTOS e as FOTOS de dentro das naves. A nave existe, a hora cai dentro da viagem dela, a foto está no disco e tudo o que
+       aparece na tela tem inglês */
+{ const bloco = ini=>{ const i = todo.indexOf(ini); return i < 0 ? '[]' : todo.slice(i + ini.length - 1, todo.indexOf('\n];', i) + 2); }; let M = [], F = [];
+  try{ M = new Function('return ' + bloco('const MOMENTOS = ['))(); F = new Function('return ' + bloco('const FOTOS = ['))(); }catch(e){ erros.push('os momentos não executam: ' + e.message); }
+  const w = {}; try{ new Function('window', fs.readFileSync(path.join(RAIZ, 'en.js'), 'utf8'))(w); }catch(e){} const UI = (w.I18N_EN || {}).ui || {}, ids = new Set();
+  if(M.length < 8) erros.push('sumiram momentos: só há ' + M.length);
+  for(const m of M){ const b = ALLBODIES[m.corpo]; if(!b) erros.push('o momento ' + m.id + ' abre uma nave que não existe: ' + m.corpo); if(ids.has(m.id)) erros.push('momento repetido: ' + m.id); ids.add(m.id);
+    if(!m.lapso && !m.pouso && !(m.de < m.ate && m.x > 0)) erros.push('o momento ' + m.id + ' está sem hora ou sem passo'); for(const c of [m.nome, m.sub, m.tx]) if(!UI[c] && !/^\d{1,2} [A-Z]{3} \d{4} · /.test(c)) erros.push('o momento ' + m.id + ' tem texto sem inglês: ' + String(c).slice(0, 50)); }
+  for(const f of F){ if(!ALLBODIES[f.corpo] || !fs.existsSync(path.join(RAIZ, f.img))) erros.push('a foto ' + f.id + ' está sem nave ou sem arquivo'); for(const c of [f.nome, f.sub, f.tx]) if(!UI[c] && !/^\d{1,2} [A-Z]{3} \d{4} · /.test(c)) erros.push('a foto ' + f.id + ' tem texto sem inglês: ' + String(c).slice(0, 50)); }
+  console.log(M.length + ' momentos e ' + F.length + ' fotos famosas vistos de dentro'); }
 
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

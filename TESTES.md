@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r354 a r325**, o que entrou nesta rodada (240 itens).
+1. **r355 a r325**, o que entrou nesta rodada (252 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1434 conferências em 25 sondas (384 no r325; as outras entraram do r326 ao r354) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1512 conferências em 28 sondas (384 no r325; as outras entraram do r326 ao r355) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,21 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r355 · o pouso na Lua visto do módulo, a rota A BORDO e a família de Andrômeda
+
+- [ ] **O pouso da Águia.** Pelo VER da novidade: os últimos quatro minutos da Apollo 11, de dentro do módulo lunar, com a altura e a velocidade da tabela da NASA. Dura uns 20 segundos. Depressa demais?
+- [ ] **O chão da Lua de perto.** A foto da NASA tem 83 metros por ponto; as crateras menores são calculadas. Convence?
+- [ ] **Cápsula e módulo.** Nas Apollo 11 e 17, perto da Lua, o botão IR PARA O MÓDULO troca de nave, e IR PARA A CÁPSULA volta. Ficou fácil de achar?
+- [ ] **A rota A BORDO.** Tecla T, ou o ► TOUR do registro de bordo: oito vistas de dentro em três minutos, da Apollo 8 à estação espacial agora. O ritmo está bom? As frases também?
+- [ ] **O fim da rota.** Sai da nave sozinha e volta ao mapa de onde você partiu, cênico ou 1:1.
+- [ ] **Em aula.** www.universatlas.com/?aula=abordo começa a rota sem os botões de configuração.
+- [ ] **Os momentos, um a um.** Registro de bordo ▤ · MISSÕES: a Terra nascendo, Júpiter, Saturno, a casa vista de longe, Plutão, a Terra se pondo, a estação. Faltou algum que você queria?
+- [ ] **A COR NO CELULAR.** O chão visto do módulo tem um desenho novo. No seu aparelho ele aparece cinza, com crateras e sombras? Alguma coisa preta ou chapada?
+- [ ] **A família de Andrômeda.** No 1:1, ENTRAR em Andrômeda e afastar um pouco: 42 galáxias satélites em volta. A ficha dela ganhou a lista.
+- [ ] **As fichas.** M32 (o caroço de uma galáxia engolida), NGC 147 e NGC 185, IC 10, Andrômeda XVIII. Os textos prendem?
+- [ ] **As duas famílias juntas.** Afastando até uns 3 milhões de anos-luz aparecem a nossa e a dela, cada uma em volta da sua.
+- [ ] **Os links.** #momento=pousoaguia e #galaxia=m32 abrem no lugar.
 
 ## r354 · as galáxias satélites da Via Láctea e as correntes de estrelas
 

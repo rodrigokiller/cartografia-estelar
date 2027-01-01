@@ -392,7 +392,7 @@ await tenta('r346', 'a ficha da nossa casa de longe e o voo até as galáxias vi
   { const pk = ACT.pickables.find(p=>p.userData && p.userData.id === 'nucleoM31'); ok('r346', 'o alvo de toque do núcleo não vale enquanto o nome não aparece', !!pk && pk.userData.escondido === true); }
   ZOOM = null; CAM.dist = 110000*AL*1.3; await dorme(900);
   { const r = rot(), pk = ACT.pickables.find(p=>p.userData && p.userData.id === 'nucleoM31');
-    ok('r346', 'com o zoom dentro dela o nome da galáxia sai e o núcleo aparece, com o alvo de toque', !r.some(x=>/^ANDRÔMEDA/.test(x)) && r.some(x=>/NÚCLEO/.test(x)) && pk.userData.escondido === false, r.join(' | ')); }
+    ok('r346', 'com o zoom dentro dela o nome da galáxia sai e o núcleo aparece, com o alvo de toque', !r.some(x=>/^ANDRÔMEDA( ·|$)/.test(x)) && r.some(x=>/NÚCLEO/.test(x)) && pk.userData.escondido === false, r.join(' | ')); }
   ACTION('sys', 'mayall2'); await dorme(1900);
   { const p = ACT.ceuAlvos.mayall2.clone().project(camera);
     ok('r347', 'tocar num lugar de dentro (Mayall II) centraliza nele: o pivô sai do centro da galáxia e vai até o aglomerado', CAM.pivot.distanceTo(ACT.ceuAlvos.mayall2) < 800*AL && Math.abs(p.x) < 0.02 && Math.abs(p.y) < 0.02 && !!document.getElementById('navgo'), 'pivô a ' + Math.round(CAM.pivot.distanceTo(ACT.ceuAlvos.mayall2)/AL) + ' al do aglomerado'); }

@@ -45,6 +45,11 @@ const DESENHADAS = [[80.894, -69.756, 4], [13.187, -72.829, 2.5], [10.685, 41.26
 /* r351 · as galáxias famosas que o app desenha e nomeia (GAL_FAMA, no index.html): o ponto delas sai daqui, senão ficariam duas no mesmo lugar */
 const FAMOSAS = [[148.888, 69.065], [148.968, 69.680], [201.365, -43.019], [204.254, -29.866], [210.802, 54.349], [11.888, -25.288], [187.706, 12.391], [53.402, -36.140], [189.087, 25.988], [180.471, -18.868], [180.474, -18.886],
   [338.967, 33.945], [338.986, 33.966], [338.993, 33.966], [339.015, 33.976], [339.014, 33.948], [9.421, -33.716]];
+/* r355 · as galáxias satélites da nossa e as de Andrômeda (SATG e SATM, do tools/satelites_vl.js) têm ponto próprio, na distância do outro
+   catálogo: aqui elas repetiam, algumas a mais de um milhão de anos-luz do lugar. A Bol 520 é um aglomerado globular que o catálogo lista junto */
+const LVDB = path.join(CACHE, 'lvdb_v1.1.3.csv');
+function satelites(){ if(!fs.existsSync(LVDB)) throw new Error('falta ' + LVDB + ': rode antes node tools/satelites_vl.js --lista'); const L = fs.readFileSync(LVDB, 'utf8').split(/\r?\n/), h = L[0].split(','), k = ['ra', 'dec', 'table', 'confirmed_real'].map(x=>h.indexOf(x)), q = l=>{ const c = []; let v = '', a = false; for(const x of l){ if(x === '"') a = !a; else if(x === ',' && !a){ c.push(v); v = ''; } else v += x; } c.push(v); return c; };
+  return L.slice(1).filter(Boolean).map(q).filter(c=>/^dwarf_(mw|m31)$/.test(c[k[2]]) && +c[k[3]] === 1).map(c=>[+c[k[0]], +c[k[1]]]); }
 /* as galáxias do catálogo de Messier, que os dois levantamentos às vezes chamam só pelo número NGC */
 const MESSIER = {221:32, 4472:49, 4579:58, 4621:59, 4649:60, 4303:61, 5055:63, 4826:64, 3623:65, 3627:66, 628:74, 1068:77, 4374:84, 4382:85, 4406:86, 4501:88, 4552:89, 4569:90, 4548:91, 4736:94, 3351:95, 3368:96, 4192:98, 4254:99, 4321:100, 5866:102, 3379:105, 4258:106, 3556:108, 3992:109, 205:110};
 function sorteio(i){ const x = Math.sin(i*127.1 + 311.7)*43758.5453; return x - Math.floor(x); }
@@ -57,12 +62,14 @@ function sorteio(i){ const x = Math.sin(i*127.1 + 311.7)*43758.5453; return x - 
   if(process.argv[2] === '--baixa') return;
   const fora = u=>DESENHADAS.some(q=>sep(dir(q[0], q[1]), u) < q[2]), famosa = u=>FAMOSAS.some(q=>sep(dir(q[0], q[1]), u) < 0.022);
   /* r351 · o nome de catálogo de cada uma (o toque numa galáxia abre a ficha dela): MESSIER_049 vira M49, NGC_0253 vira N253 (o app escreve por extenso) */
+  const SAT = satelites().map(q=>dir(q[0], q[1])); let nSat = 0;   /* r355 */
   const nomes = {}; for(const q of le(await guarda('gal_2mrs_nomes.xml', 'select name, alt_name from twomassrsc where ks_mag_0_tot < 11.9'))) if(q.alt_name) nomes[q.name] = q.alt_name;
   const curto = (s, perto)=>{ const w = String(s || '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim(); let m;
     if((m = w.match(/^(?:MESSIER|M) ?0*(\d+)$/i))) return 'M' + m[1]; if((m = w.match(/^NGC ?0*(\d+\w?)$/i))) return MESSIER[m[1]] ? 'M' + MESSIER[m[1]] : 'N' + m[1]; if((m = w.match(/^IC ?0*(\d+\w?)$/i))) return 'I' + m[1]; if((m = w.match(/^UGC ?0*(\d+\w?)$/i))) return 'U' + m[1]; if((m = w.match(/^ESO ?(\d+)[- ]*G? ?0*(\d+\w?)$/i))) return 'E' + (+m[1]) + '-' + m[2];
     return (/^(UGCA|DDO|KDG|KK|KKH|KKR|MCG|CGCG|MRK|ARK|PGC|LEO|SEXTANS|MAFFEI|HOLMBERG|HO|CIRCINUS|DWINGELOO|FAIRALL|ARP|VV|III ZW|II ZW|VII ZW|WLM|PHOENIX|TUCANA|CETUS|DRACO|CARINA|FORNAX|SCULPTOR|ANTLIA|PEGASUS|AND|CANIS|SAGITTARIUS|SAG)/i.test(w) && w.length < 20) ? w.toUpperCase().replace(/[,|']/g, '') : (perto ? w.replace(/\[[^\]]*\]/g, '').toUpperCase().replace(/[,|']/g, '').trim().slice(0, 20) : ''); };   /* as próximas têm todas nome, mesmo que seja o de um levantamento de rádio */
   const out = []; let nFora = 0, nAgl = {};
   for(const g of perto){ const u = dir(g.ra, g.dec), dM = g.distance; if(!(dM > 0.02) || famosa(u)) { nFora++; continue; }
+    if(dM < 1.6 && (/^(BOL520|SMC|LMC)$/i.test(String(g.name).trim()) || SAT.some(q=>sep(q, u) < 0.12))){ nSat++; continue; }
     if(fora(u) && dM < 20 && (dM < 0.095 || dM > 0.7)){ const q = DESENHADAS.find(x=>sep(dir(x[0], x[1]), u) < x[2]); if(sep(dir(q[0], q[1]), u) < 0.02){ nFora++; continue; } }
     const MB = isFinite(g.abs_bmag) ? g.abs_bmag : -12; out.push({ra:g.ra, dec:g.dec, ly:dM*MPC, lum:MB < -19 ? 3 : (MB < -16 ? 2 : (MB < -12.5 ? 1 : 0)), tipo:g.morph_type < 0 ? 0 : (g.morph_type <= 4 ? 1 : 2), u, perto:1, nome:g.name}); }
   const nP = out.length;
@@ -87,7 +94,7 @@ function sorteio(i){ const x = Math.sin(i*127.1 + 311.7)*43758.5453; return x - 
     + 'window.GALAX = {n:' + out.length + ', nPerto:' + nP + ", d:'" + b.toString('base64') + "',\nm:'" + N.join(',') + "'};\n";
   fs.writeFileSync(path.join(RAIZ, 'galax.js'), js);
   const faixa = [[0, 4], [4, 12], [12, 36], [36, 70], [70, 120], [120, 200], [200, 330]].map(q=>q[0] + ' a ' + q[1] + ': ' + out.filter(g=>g.ly >= q[0] && g.ly < q[1]).length).join(' · ');
-  console.log(out.length + ' galáxias (' + nP + ' com distância medida, ' + nFora + ' fora por já estarem desenhadas ou sem distância) · aglomerados ' + JSON.stringify(nAgl) + '\npor distância, em milhões de anos-luz: ' + faixa + '\n' + (js.length/1024).toFixed(0) + ' KB');
+  console.log(out.length + ' galáxias (' + nP + ' com distância medida, ' + nFora + ' fora por já estarem desenhadas ou sem distância, ' + nSat + ' satélites da nossa e de Andrômeda) · aglomerados ' + JSON.stringify(nAgl) + '\npor distância, em milhões de anos-luz: ' + faixa + '\n' + (js.length/1024).toFixed(0) + ' KB');
   console.log(comNome + ' com nome de catálogo · perto sem nome: ' + out.filter((g, i)=>g.perto && !N[i]).length);
   /* conferência com distâncias conhecidas de outra fonte */
   for(const q of [['M81 (fora)', 148.888, 69.065, 0], ['M87 (fora)', 187.706, 12.391, 0], ['M49', 187.445, 8.000, 54], ['M106', 184.740, 47.304, 24.7], ['NGC 4945', 196.364, -49.468, 12], ['NGC 1316', 50.674, -37.208, 62], ['M104 (fora)', 189.998, -11.623, 0]]){ const u = dir(q[1], q[2]), g = out.filter(x=>sep(x.u, u) < 0.06).sort((a, c)=>c.lum - a.lum)[0]; console.log('  ' + q[0] + ': ' + (g ? g.ly.toFixed(1) : 'não está') + ' (conhecida: ' + q[3] + ')'); }

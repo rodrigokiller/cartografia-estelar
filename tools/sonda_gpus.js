@@ -35,6 +35,17 @@ if(!window.__run){ window.__run = (async()=>{ try{
       await dorme(900);
       const mede = (fora, abaixo)=>{ const p = borda(fora, abaixo).v; camera.up.copy(DENTRO.corpos[0].n).negate(); camera.lookAt(p); camera.updateMatrixWorld(true); DENTRO.ar.forEach(a=>{ a.m.material.uniforms.uS.value.copy(DENTRO.corpos[0].v).negate().normalize().applyQuaternion(camera.quaternion.clone().invert()); }); return brilho(p); };
       res.c['ar: borda'] = mede(1.0016, 1); res.c['ar: chao'] = mede(1, 0.8); camera.up.set(0, 1, 0);
+      /* r355 · o chão da Lua visto do módulo (shader próprio): a 75 s do pouso, com os ladrilhos no lugar. A média de um quadrado grande, e
+         o contraste dentro dele (as crateras miúdas vêm da conta, não da foto). Sem rede fica -3 em todos */
+      if(typeof momentoAbre === 'function'){
+        dentroLiga(false); trajLimpar(); await dorme(300); momentoAbre('pousoaguia'); for(let k = 0; k < 80 && !(DENTRO.on && DENTRO.mom && !MOM_VEU); k++) await dorme(250);
+        TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs((TRAJ.geo.jd0 + TRAJ.geo.ev.pouso - 2440587.5)*86400000 - 75000); await dorme(1200);
+        for(let k = 0; k < 40 && (LADR.emVoo || !LADR.grupo || LADR.grupo.children.length < 4); k++) await dorme(200); await dorme(500);
+        if(!LADR.grupo || LADR.grupo.children.length < 4){ res.c['chao da Lua'] = -3; } else {
+          const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, w = 160, px = new Uint8Array(4*w*w); renderer.render(ACT.scene, camera); gl.readPixels((W - w) >> 1, Math.round(H*0.36), w, w, gl.RGBA, gl.UNSIGNED_BYTE, px);
+          let s = 0, q = 0; for(let k = 0; k < w*w; k++){ const v = (px[k*4] + px[k*4 + 1] + px[k*4 + 2])/3; s += v; q += v*v; } s /= w*w; res.c['chao da Lua'] = Math.round(s); res.c['chao: crateras'] = Math.round(Math.sqrt(Math.max(0, q/(w*w) - s*s)));
+        }
+      }
     }
   } else {
     /* o cênico: a cena de foco (toda pele é criada na hora) e um sistema de fora */
