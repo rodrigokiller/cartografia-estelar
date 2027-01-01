@@ -340,5 +340,12 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
   const UI = (w.I18N_EN || {}).ui || {}, i = todo.indexOf('function milMarcosMonta('), f = todo.slice(i, todo.indexOf('\n}', i)), T = [...f.matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(m=>m[1]).filter(x=>x.length >= 12); if(i < 0 || T.length < 19) erros.push('não achei os marcos dos milênios (' + T.length + ')'); for(const c of T) if(!UI[c]) erros.push('marco dos milênios sem inglês: ' + c.slice(0, 60));
   console.log(n + ' estrelas com o movimento medido nos milênios, ' + X.length + ' que vão acender · ' + T.length + ' textos dos marcos'); }
 
+/* 19. r358 · A VIDA DO SOL. A tabela SOL_VIDA (tools/sol.js) só anda para a frente, com brilho, tamanho e massa que fazem sentido, as três
+       órbitas só na subida; e os catorze marcos têm título e texto nos dois idiomas */
+{ const i = todo.indexOf('/*SOLV:ini*/'), j = todo.indexOf('/*SOLV:fim*/'); let T = null; try{ T = new Function(todo.slice(i, j) + '; return {V:SOL_VIDA, E:SOL_ENGOLE, t:SOL_TOPO, a:SOL_AGB};')(); }catch(e){ erros.push('a vida do Sol não executa: ' + e.message); }
+  if(T){ if(T.V.length < 380 || T.E.length !== 3) erros.push('SOL_VIDA incompleta (rode node tools/sol.js --cola)'); T.V.forEach((v, k)=>{ const a = T.V[k-1], orb = v.length === 7; if((v.length !== 4 && !orb) || !v.every(Number.isFinite) || v[1] <= 0 || v[2] <= 0 || v[3] < 0.5 || v[3] > 1 || (a && (v[0] < a[0] || v[3] > a[3] + 1e-4)) || orb !== (k >= 136 && k < 264)) erros.push('linha ' + k + ' da SOL_VIDA: ' + v); }); if(!(T.E[0] < T.E[1] && T.E[1] < T.E[2] && T.E[2] < T.t && T.t < T.a)) erros.push('a ordem dos fatos da vida do Sol'); }
+  const w = {}; try{ new Function('window', fs.readFileSync(path.join(RAIZ, 'en.js'), 'utf8'))(w); }catch(e){} const UI = (w.I18N_EN || {}).ui || {}, p = todo.indexOf('function vsMarcos('), f = todo.slice(p, todo.indexOf('\n}', p)), X = [...f.matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(m=>m[1]).filter(x=>x.length >= 6); if(p < 0 || X.length < 26) erros.push('não achei os marcos da vida do Sol (' + X.length + ')'); for(const c of X) if(!UI[c]) erros.push('marco da vida do Sol sem inglês: ' + c.slice(0, 60));
+  console.log((T ? T.V.length : 0) + ' instantes na vida do Sol · ' + X.length + ' textos dos marcos'); }
+
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

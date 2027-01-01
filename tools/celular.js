@@ -436,6 +436,15 @@ let codigo = 0;
     await print('99-fecha-r357', FECHA + " if(LOCAL.on) localFecha(); fecharFicha();");
     await dorme(1500);
     });
+    bloco(async ()=>{
+    /* r358 · a vida do Sol */
+    await print('99w-ficha', FECHA + " ACTION('focus', 'sol'); if(body.touch) folhaPoe(2);".replace('if(body.touch) ', 'if(typeof folhaPoe === "function") '));
+    await print('99w1-abre', "document.querySelector('#panelbody [data-vidasol]').click();"); await dorme(2500); await print('99w2-anda', "VSOL.pausado = true;");
+    await print('99w3-mercurio', "vsVai(VSOL.marcos[5][4], true); VSOL.chega = 3;"); await print('99w4-topo', "vsVai(VSOL.marcos[8][4], true); VSOL.chega = 3;"); await print('99w5-calmaria', "vsVai(VSOL.marcos[9][4], true); VSOL.chega = 3;"); await print('99w6-casca', "vsVai(VSOL.marcos[11][4], true); VSOL.chega = 3;");
+    await print('99w7-sol-gigante', "vsVista('sol'); vsVai(vsP(7575), true); VSOL.chega = 3;"); await print('99w8-sol-ana', "vsVai(VSOL.marcos[12][4], true); VSOL.chega = 3;"); await print('99w9-terra-hoje', "vsVai(VSOL.marcos[1][4], true); vsVista('terra');"); await dorme(300); await print('99x-terra-gigante', "vsVai(vsP(7580), true); vsVista('terra');"); await print('99x1-terra-acabou', "vsVai(VSOL.marcos[9][4], true);");
+    await print('99-fecha-r358', "vsFecha(true); " + FECHA + " fecharFicha();");
+    await dorme(800);
+    });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */

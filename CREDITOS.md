@@ -264,3 +264,10 @@ desses números.
 - **O movimento das estrelas**: a nova redução do Hipparcos (van Leeuwen 2007), pelo arquivo da Agência Espacial Europeia. **A velocidade com que vêm ou vão**: o satélite Gaia (DR3, ESA/Gaia/DPAC) e o Bright Star Catalogue, quinta edição (Hoffleit e Warren 1991, Universidade Yale).
 - **Alpha Centauri**: o movimento do centro de massa do par, de Kervella, Thévenin e Lovis (2017, arXiv 1611.03495).
 - **O encaixe da figura de hoje sobre a de outro tempo**: Horn (1987), *Closed-form solution of absolute orientation using unit quaternions*.
+
+## A vida do Sol (r358)
+
+- **O brilho, o tamanho, a massa e o destino dos planetas**: Schröder e Smith (2008), *Distant future of the Sun and Earth revisited*, Monthly Notices of the Royal Astronomical Society 386, 155 (arXiv 0801.4031), com a perda de massa de Schröder e Cuntz (2005).
+- **O caminho entre um ponto e outro**: a trilha de uma massa solar do projeto MIST, versão 1.2 (Dotter 2016; Choi et al. 2016), calculada com o código MESA (Paxton et al. 2011, 2013, 2015).
+- **O esfriamento da anã branca**: as tabelas da Universidade de Montréal (Bédard, Bergeron, Brassard e Fontaine 2020).
+- **A zona habitável**: os limites de Kasting, Whitmire e Reynolds (1993), levados com a raiz do brilho, como no artigo de Schröder e Smith.

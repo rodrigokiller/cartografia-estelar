@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r357 a r325**, o que entrou nesta rodada (276 itens).
+1. **r358 a r325**, o que entrou nesta rodada (288 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1680 conferências em 32 sondas (384 no r325; as outras entraram do r326 ao r357) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1753 conferências em 34 sondas (384 no r325; as outras entraram do r326 ao r358) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,21 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r358 · a vida do Sol
+
+- [ ] **Achar o botão.** A VIDA DO SOL, na ficha do Sol e na do Sistema Solar. Também está no » do relógio e na busca. Ficou fácil?
+- [ ] **Aperte o play.** A barra inteira leva um minuto e meio. Devagar, depressa?
+- [ ] **O Sol cresce.** Ele engole Mercúrio, Vênus e a Terra, um de cada vez. Dá para entender quem sumiu?
+- [ ] **O Sol de hoje ao lado.** Uma bolinha amarela para comparar. Ajuda ou atrapalha?
+- [ ] **A faixa verde.** É onde caberia água líquida. Ela passa por Marte e chega em Júpiter. Deu para perceber?
+- [ ] **DA TERRA.** A vista de quem está no chão, com o mar secando. A paisagem é desenho meu: gostou?
+- [ ] **A casca de gás.** O fim do Sol como estrela. Está bonita, ou fraca demais?
+- [ ] **A anã branca.** A Terra aparece ao lado para comparar. Ficou claro que o Sol virou aquilo?
+- [ ] **Os textos.** Os 14 losangos da barra contam a história. Algum está difícil?
+- [ ] **No celular.** Os botões das vistas em duas linhas. Cobrem demais?
+- [ ] **Sair.** O ✕ ou o ESC: o mapa tem que voltar como estava.
+- [ ] **O link.** O endereço leva a data e a vista. Mande para alguém.
 
 ## r357 · o céu através dos milênios
 

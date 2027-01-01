@@ -753,6 +753,54 @@ body.relogal #labels .lbl:not(.rg){visibility:hidden;pointer-events:none}
 #labels .lbl.rg{pointer-events:none}
 body.relogal #hint{bottom:150px !important}
 body.photo #relogal{opacity:0 !important;visibility:hidden}
+/* r358 · a vida do Sol: a mesma casa do relógio da galáxia */
+#vidasol{position:absolute;inset:0;z-index:9;pointer-events:none;display:none;font-family:var(--mono)}
+body.vidasol #vidasol{display:block}
+#vstop{position:absolute;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top, 0px));display:flex;align-items:center;gap:8px}
+#vsnome{flex:1 1 auto;min-width:0;font-size:11px;letter-spacing:2.4px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 6px #000,0 0 2px #000}
+#vsnome i{font-style:normal;color:var(--amber)}
+#vsx{pointer-events:auto;flex:0 0 auto;height:28px;min-width:28px;border:1px solid var(--line2);background:rgba(6,12,24,.78);color:var(--ion);font-family:var(--mono);font-size:11px;cursor:pointer}
+body.touch #vsx{height:32px;min-width:32px}
+body:not(.touch) #vsx:hover{border-color:var(--ion)}
+#vsfrase{position:absolute;left:50%;top:calc(50px + env(safe-area-inset-top, 0px));transform:translateX(-50%);width:min(560px, calc(100vw - 28px));text-align:center;opacity:0;transition:opacity .6s;background:rgba(4,8,16,.62);padding:9px 14px 10px}
+#vsfrase.on{opacity:1}
+#vsfrase b{display:block;font-weight:400;font-size:10px;letter-spacing:2.6px;color:var(--amber);margin-bottom:4px}
+#vsfrase span{font-family:var(--body, inherit);font-size:13px;line-height:1.45;letter-spacing:.2px;color:var(--txt)}
+#vsbaixo{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 10px}
+#vsolha{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#vsolha i{width:10px}
+#vsolha button{background:rgba(6,12,24,.94)}
+#vsolha button.on{background:rgba(30,28,30,.95)}
+#vsbar{pointer-events:auto;width:min(680px, 100%);display:flex;flex-direction:column;gap:6px;font-size:10.5px;letter-spacing:2px;color:var(--amber);background:rgba(6,12,24,.95);border:1px solid var(--line);padding:8px 12px}
+#vsbar button{width:30px;height:26px;border:1px solid var(--line);background:rgba(6,12,24,.6);color:var(--ion);font-family:var(--mono);font-size:11px;cursor:pointer;flex:0 0 auto;line-height:1}
+body.touch #vsbar button{width:34px;height:30px}
+#vsbar .trow1{display:flex;align-items:center;gap:10px}
+#vsbar .tcol{display:flex;flex-direction:column;gap:3px;flex:1 1 auto}
+#vsbar .tbar{width:100%;height:7px;background:rgba(63,140,255,.18);position:relative;cursor:pointer;touch-action:none}
+#vsbar .tbar::before{content:'';position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+#vsbar .tbar>i{position:absolute;left:0;top:0;bottom:0;background:var(--amber);width:0}
+#vsbar .tbar b.tmk{position:absolute;top:50%;width:8px;height:8px;cursor:pointer;transform:translate(-50%,-50%) rotate(45deg);background:#0a1526;border:1px solid var(--amber);opacity:.85}
+#vsbar .tbar b.tmk.mflash{animation:marcopulsa 1.8s ease-out}
+#vsbar .tanos{display:flex;justify-content:space-between;font-size:8px;letter-spacing:1px;color:var(--dim2)}
+#vsbar .ttx{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.3em;width:100%;letter-spacing:1.4px}
+@media (max-width:700px){ #vsbar .ttx{white-space:normal;letter-spacing:1.2px;line-height:1.5} }
+@media (max-width:560px){ #vsolha i{width:100%;height:0} .bolha{padding:0 10px} }
+@media (max-height:430px){ #vsfrase{top:calc(44px + env(safe-area-inset-top, 0px));padding:5px 12px 6px} #vsfrase span{font-size:12px;line-height:1.35} }
+body.vidasol #topbar,body.vidasol #topright,body.vidasol #navpod,body.vidasol #simclock,body.vidasol .chev,body.vidasol #zoomui,body.vidasol #panel,body.vidasol .corner,body.vidasol #tourbar,body.vidasol #solalerta,body.vidasol #solflare,body.vidasol #reguabar{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
+body.vidasol #hint{bottom:150px !important}
+body.photo #vidasol{opacity:0 !important;visibility:hidden}
+body.vidasol #labels,body.vidasol #hint,body.vidasol #reguabar,body.vidasol #trajclock,body.vidasol #tourbar{visibility:hidden;pointer-events:none}
+#vstoque{position:absolute;inset:0;pointer-events:auto;touch-action:none;cursor:grab}
+#vschao{position:absolute;inset:0;width:100%;height:100%;display:none} #vschao.on{display:block}
+#vsnomes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.vsn{position:absolute;left:0;top:0;display:none;white-space:nowrap;font-size:9.5px;letter-spacing:1.8px;color:#a9c8f0;text-shadow:0 0 5px #000,0 0 2px #000} .vsn.on{display:block}
+.vsn.sol{color:var(--amber)} .vsn.hoje{color:#e6d3a4;font-size:8.5px} .vsn.zona{color:#8fe0ac;font-size:8.5px}
+@media (max-width:430px){ #vsolha{gap:4px} #vsolha button{padding-left:6px;padding-right:6px;letter-spacing:.7px} }
+#vsbar #vstxt{letter-spacing:1.3px;white-space:normal;overflow:visible;text-overflow:clip;text-align:center;line-height:1.5}
+body.vidasol #mtoast{bottom:auto;top:calc(5px + env(safe-area-inset-top, 0px))}
+#velvida{display:block;width:100%;margin-top:7px;padding:8px 6px;border:1px solid var(--line);background:rgba(6,12,24,.5);color:var(--dim);font-family:var(--mono);font-size:8.5px;letter-spacing:1.2px;cursor:pointer}
+body:not(.touch) #velvida:hover{color:var(--ion);border-color:var(--ion)}
+body.touch #velvida{min-height:32px}
 #velgal{display:block;width:100%;margin-top:11px;padding:8px 6px;border:1px solid var(--line);background:rgba(6,12,24,.5);color:var(--dim);font-family:var(--mono);font-size:8.5px;letter-spacing:1.2px;cursor:pointer}
 body:not(.touch) #velgal:hover{color:var(--ion);border-color:var(--ion)}
 body.touch #velgal{min-height:32px}
@@ -1673,6 +1721,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
     </div>
     <div id="vellegenda">1 SEGUNDO = 1 SEGUNDO</div>
     <button id="velgal">↻ EM MILHÕES DE ANOS: O RELÓGIO DA GALÁXIA</button>
+    <button id="velvida">↻ EM BILHÕES DE ANOS: A VIDA DO SOL</button>
   </div>
   <div id="filtpop">
     <button class="fpx">✕</button>
@@ -1739,6 +1788,18 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       </div>
     </div>
   </div>
+  <div id="vidasol">
+    <canvas id="vschao"></canvas><div id="vsnomes"></div><div id="vstoque"></div>
+    <div id="vstop"><span id="vsnome"><i>↻</i> <span>A VIDA DO SOL</span></span><button id="vsx" title="Fechar">✕</button></div>
+    <div id="vsfrase"></div>
+    <div id="vsbaixo">
+      <div id="vsolha"><button class="bolha" data-vsc="auto">AUTO</button><button class="bolha" data-vsc="dentro">DE PERTO</button><button class="bolha" data-vsc="fora">ATÉ NETUNO</button><button class="bolha" data-vsc="sol">O SOL</button><button class="bolha" data-vsc="terra" title="O Sol no céu da Terra, no tamanho certo">DA TERRA</button></div>
+      <div id="vsbar">
+        <div class="trow1"><button id="vsplay" title="Pausar e continuar"></button><div class="tcol"><div class="tbar" id="vstrilho"><i id="vsfill"></i></div><div class="tanos"><span>NASCE</span><span>ANÃ BRANCA</span></div></div><button id="vsvel" title="Velocidade">1×</button></div>
+        <div class="ttx" id="vstxt"></div>
+      </div>
+    </div>
+  </div>
   <div id="trajclock">
     <div class="trow1">
       <button id="trajplay" title="Pausar e continuar" data-ico="pausa"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
@@ -1781,6 +1842,7 @@ body.photo #tourbar{opacity:0;visibility:hidden;transition:opacity .3s,visibilit
       <p><b>◫ Comparar:</b> toque no botão do card, abra outro corpo e toque de novo: os dois lado a lado em escala real. <b>◉ Bancada:</b> até doze mundos girando juntos em escala, com grupos prontos, busca para acrescentar qualquer corpo, e ⧉ para copiar o link da sua bancada.</p>
       <p><b>▤ Registro de bordo:</b> a lista completa do catálogo, o que você já visitou, sua patente e as <b>⬡ conquistas</b>: cada uma vale 2 corpos na carreira. Busca e filtros por habitáveis, planetas, luas, estrelas, regiões e onde já chegamos. Em <b>◉ MISSÕES</b> estão todas as viagens, as estações e as fotos famosas, com a linha do tempo e a vista de bordo de cada uma.</p>
       <p><b>Relógio do sistema:</b> a data real corre no canto inferior esquerdo, com pause, a velocidade no » (do tempo real a 1 s = 1 mês) e o disquinho com a fase da Lua. O <b>◈</b> vai a qualquer data ou a um <b>evento do céu</b>: eclipses (o <b>MAPA</b> de cada um mostra a faixa da sombra na Terra, onde é total e onde é parcial, e a hora no lugar que você tocar; de lá dá para ver a sombra atravessar o globo ou abrir o planetário daquele lugar), trânsitos de Mercúrio e de Vênus (com <b>MAPA</b> também, e a luneta no Sol), oposições, conjunções (escolher uma abre o planetário na melhor hora do seu lugar), estações, chuvas de meteoros, os lançamentos e os fenômenos das luas de Júpiter, com as sombras duplas até 2032 (escolher um leva a câmera até lá). Tudo no mapa segue o relógio, das órbitas ao planetário.</p>
+      <p><b>↻ A vida do Sol</b> (na ficha do Sol, na velocidade do relógio e na busca): do nascimento, 4,6 bilhões de anos atrás, à anã branca, na escala de verdade. O Sol esquenta, vira gigante vermelho, engole Mercúrio, Vênus e provavelmente a Terra, perde metade da massa e termina do tamanho de um planeta; as órbitas se abrem, e a <b>zona habitável</b>, em verde, passa por Marte e chega às luas de Júpiter. A barra não é regular: os últimos milhões de anos ocupam o meio dela, porque é ali que tudo acontece. <b>DE PERTO</b>, <b>ATÉ NETUNO</b> e <b>O SOL</b> mudam a vista, e <b>DA TERRA</b> mostra o Sol no nosso céu, no tamanho certo para cada época.</p>
       <p><b>↻ Os milênios</b> (no planetário da Terra): o céu do seu lugar de 98.000 a.C. ao ano 102.000. O eixo da Terra roda como um pião, uma volta em 26 mil anos, e a <b>estrela polar</b> troca: a linha âmbar é o caminho do polo entre as estrelas, com as datas. E cada estrela anda para o lado dela: escolha <b>ÓRION</b>, o <b>CRUZEIRO</b> ou a <b>URSA MAIOR</b> e veja a figura se desmanchar, com a de hoje desenhada por cima. Os losangos da barra são os marcos: tocar num deles leva ao ano e ao que olhar. Não há Sol, Lua nem planetas aqui, porque as contas deles não valem tão longe.</p>
       <p><b>↻ O relógio da galáxia</b> (na ficha da Via Láctea, na de Andrômeda e no » do relógio): aqui o tempo anda em milhões de anos por segundo. O Sol dá a volta na galáxia, as galáxias anãs e os aglomerados andam nas órbitas medidas, a Grande Nuvem de Magalhães é engolida e Andrômeda chega. Arraste a barra para ir a qualquer época, de 1 bilhão de anos atrás a 10 bilhões à frente; os losangos são os marcos. Ninguém sabe se Andrômeda acerta ou passa de lado, e os botões <b>ELA ACERTA</b> e <b>ELA PASSA</b> mostram os dois futuros.</p>
       <p><b>≋ Linha do tempo</b> (o ≋ dentro do card): sondas, cometas, visitantes e o Apophis de 2029 seguem a trajetória real do JPL; as Apollo, as Luna e a Chang’e 4 refazem a viagem pela física, com os horários e os lugares dos relatórios oficiais, e Artemis I e II e a SLIM seguem a rota medida. Os planetas ficam na data certa, os marcos são clicáveis e a nave é acompanhada de perto.</p>
@@ -19924,6 +19986,7 @@ function swapScene(built, continuo){
   /* r324 · a cena velha só é descartada DEPOIS da guarda olhar a nova: enquanto os materiais dela vivem, os programas
      iguais da cena nova são reaproveitados do cache do three e só o que é novo de verdade vai compilar no fundo */
   if(RGT.on) rgFecha(true);   /* r356 */
+  if(VSOL.on) vsFecha(true);   /* r358 */
   const velha = ACT; ACT = built;
   prepCaptura(true);
   disposeScene(velha); setCam(ACT.cam);
@@ -20024,6 +20087,7 @@ function anlCaminho(){
   if(typeof LOCAL !== 'undefined' && LOCAL && LOCAL.on) return '/planetario/' + (LOCAL.mundo || 'terra');
   const hp = document.getElementById('habpop'); if(hp && hp.classList.contains('on')) return '/bancada';
   if(typeof RGT !== 'undefined' && RGT.on) return '/relogio/' + RG_FUT[RGT.fut].id;   /* r356 */
+  if(typeof VSOL !== 'undefined' && VSOL.on) return '/vida-do-sol';   /* r358 */
   if(typeof DENTRO !== 'undefined' && DENTRO.on) return DENTRO.foto ? '/foto/' + DENTRO.foto.id : DENTRO.mom ? '/momento/' + DENTRO.mom.id : '/abordo/' + (DENTRO.id || 'satelite');   /* r353 */
   if(typeof ST === 'undefined' || !ST) return '/';
   if(ST.level === 'focus' && ST.body) return '/corpo/' + ST.body;
@@ -20984,6 +21048,7 @@ function syncHash(){
   if(ST.level === 'system' && ST.sys === 'sol' && ST.mapCard && (ST.mapCard.type === 'constel' || ST.mapCard.type === 'estrela')) h = (ST.mapCard.type === 'constel' ? '#constelacao=' : '#estrela=') + ST.mapCard.id;
   if(ST.level === 'system' && ST.sys === 'sol') h = profHash(ST.mapCard) || h;   /* r351 · #galaxia=m87, #aglomerado=ngc6205 */
   if(RGT.on) h = '#relogio=' + Math.round(RGT.ano) + '~' + RG_FUT[RGT.fut].id;   /* r356 */
+  if(VSOL.on) h = vsHash();   /* r358 */
   if(ESCR.on) h += '&escala=real';   /* o link leva junto o modo de escala */
   try{ history.replaceState(null, '', h); }catch(e){}
   store.set('carto:loc', h);
@@ -22332,7 +22397,7 @@ const CONQ_DESC = {visita:'Selecione um corpo e entre nele.', sondas:'No filtro 
   sondatempo:'Abra a ≋ LINHA DO TEMPO de uma sonda (Voyager, Cassini, Parker...).',
   chuva:'No relógio · ◈ · EVENTOS, chip CHUVAS DE METEOROS: escolha uma no mapa do Sol.',
   planetariofora:'No card de Marte ou da Lua, abra ◎ O CÉU VISTO DE lá.',
-  abordo:'Entre numa nave, numa estação ou numa sonda pelo botão A BORDO.', fotosfamosas:'No registro de bordo, em ◉ MISSÕES, abra as quatro fotos famosas.', anogalactico:'Na ficha da Via Láctea, abra O RELÓGIO DA GALÁXIA e espere o Sol dar uma volta.', milenios:'No planetário da Terra, abra os MILÊNIOS.'};
+  abordo:'Entre numa nave, numa estação ou numa sonda pelo botão A BORDO.', fotosfamosas:'No registro de bordo, em ◉ MISSÕES, abra as quatro fotos famosas.', anogalactico:'Na ficha da Via Láctea, abra O RELÓGIO DA GALÁXIA e espere o Sol dar uma volta.', milenios:'No planetário da Terra, abra os MILÊNIOS.', vidasol:'Na ficha do Sol, abra A VIDA DO SOL e vá até o fim da barra.'};
 const MISS_ROT = {visita:'CAD-01 · VISITAR UM CORPO', sondas:'CAD-02 · LIGAR A LINHA DAS SONDAS',
   busca:'CAD-03 · LOCALIZAR PELA BUSCA', cinco:'CAD-04 · VISITAR 5 CORPOS DO SISTEMA SOLAR',
   pause:'CAD-05 · PAUSAR E RETOMAR O RELÓGIO', galaxia:'CAD-06 · SUBIR ATÉ A GALÁXIA',
@@ -22356,7 +22421,7 @@ const MISS_ROT = {visita:'CAD-01 · VISITAR UM CORPO', sondas:'CAD-02 · LIGAR A
   lancamento:'VIV-04 · IR AO T-0 DE UM LANÇAMENTO', ladrilhos:'VIV-05 · CHEGAR AO CHÃO EM LADRILHOS',
   bancada6:'TIM-07 · SEIS MUNDOS NA BANCADA', cartao:'TIM-08 · COMPARTILHAR UM CARTÃO', vista:'TIM-09 · COPIAR O LINK DE UMA VISTA',
   sondatempo:'TIM-10 · A LINHA DO TEMPO DE UMA SONDA', chuva:'CEU-05 · CATALOGAR UMA CHUVA DE METEOROS',
-  planetariofora:'OBS-04 · O CÉU DE OUTRO MUNDO', abordo:'EXP-06 · A BORDO', fotosfamosas:'EXP-07 · AS QUATRO FOTOS', anogalactico:'TIM-11 · UM ANO DA GALÁXIA', milenios:'OBS-05 · O CÉU DE OUTRO TEMPO'};   /* r353 */   /* r308 */
+  planetariofora:'OBS-04 · O CÉU DE OUTRO MUNDO', abordo:'EXP-06 · A BORDO', fotosfamosas:'EXP-07 · AS QUATRO FOTOS', anogalactico:'TIM-11 · UM ANO DA GALÁXIA', milenios:'OBS-05 · O CÉU DE OUTRO TEMPO', vidasol:'TIM-12 · DO NASCIMENTO À ANÃ BRANCA'};   /* r353 */   /* r308 */
 function feito(k){
   if(FEITO.has(k)) return;
   FEITO.add(k);
@@ -23817,6 +23882,7 @@ function buildFindIdx(){
   for(const g of GAL_FAMA) FINDIDX.push({name:g.name, sub:t(g.regiao ? 'REGIÃO' : 'GALÁXIA') + ' · ' + profLy(g.ly).toUpperCase(), k:norm(g.name + ' galaxia ' + g.id), go:()=>profAbre(g.id)});
   for(const g of CEU_PERTO) FINDIDX.push({name:g.name, sub:t(g.tipo === 'resto' ? 'RESTO DE SUPERNOVA' : 'AGLOMERADO ABERTO') + ' · ' + profLy(g.ly).toUpperCase(), k:norm(g.name + ' ' + g.id + (g.tipo === 'resto' ? ' supernova' : ' aglomerado aberto')), go:()=>profAbre(g.id)});   /* r352 */
   for(const [n, o] of [['O CÉU DOS MILÊNIOS', {}], ['A ESTRELA POLAR ATRAVÉS DO TEMPO', {ano:-3600, alvo:'polo', sul:false}], ['A URSA MAIOR DAQUI A 100 MIL ANOS', {ano:60000, alvo:'ursamaior'}]]) FINDIDX.push({name:t(n), sub:t('PLANETÁRIO · 200 MIL ANOS DE CÉU'), k:norm(n + ' ' + t(n) + ' milenios precessao polaris vega thuban movimento estrelas futuro passado constelacoes'), go:()=>milAbre(o)});   /* r357 */
+  for(const [n, o] of [['A VIDA DO SOL', {}], ['O SOL GIGANTE VERMELHO', {t:7583.5}], ['O FIM DA TERRA', {t:7584.6}], ['O SOL ANÃ BRANCA', {t:7800, cam:'sol'}]]) FINDIDX.push({name:t(n), sub:t('DAQUI A BILHÕES DE ANOS'), k:norm(n + ' ' + t(n) + ' futuro morte do sol gigante vermelha engole mercurio venus nebulosa planetaria zona habitavel'), go:()=>vsAbre(o)});   /* r358 */
   for(const [n, a] of [['O RELÓGIO DA GALÁXIA', 0], ['LACTÔMEDA', 7000], ['A COLISÃO COM ANDRÔMEDA', 3300]]) FINDIDX.push({name:t(n), sub:t('DAQUI A MILHÕES DE ANOS'), k:norm(n + ' ' + t(n) + ' futuro fusao relogio galaxia tempo'), go:()=>rgAbre({ano:a})});   /* r356 */
   for(const g of SATG.concat(SATM)) FINDIDX.push({name:satgNome(g), sub:t(satgM31(g) ? (g[15] & 1 ? 'SATÉLITE DO TRIÂNGULO' : 'SATÉLITE DE ANDRÔMEDA') : 'GALÁXIA SATÉLITE') + ' · ' + profLy(g[5]).toUpperCase(), k:norm(g[1] + ' ' + g[2] + ' ' + g[0] + ' galaxia ana satelite'), go:()=>profAbre('an_' + g[0])});   /* r354 */
   for(const c of CORRENTES) FINDIDX.push({name:c.name, sub:t('CORRENTE DE ESTRELAS'), k:norm(c.name + ' ' + c.id + ' corrente estelar stream'), go:()=>profAbre(c.id)});
@@ -24409,6 +24475,182 @@ function rgFecha(calado){
 }
 function rgTecla(e){ if(!RGT.on) return false; const k = e.key; if(k === 'Escape'){ rgFecha(); return true; } if(k === ' '){ e.preventDefault(); RGT.pausado = !RGT.pausado; if(!RGT.pausado && RGT.ano >= RG_T1) rgVai(0, false); rgBarra(); return true; } if(k === 'ArrowRight' || k === 'ArrowLeft'){ const m = RGT.marcos.map(x=>x[0]), a = RGT.ano, p = k === 'ArrowRight' ? m.find(x=>x > a + 1) : m.filter(x=>x < a - 1).pop(); if(p !== undefined) rgVai(p, RGT.pausado); return true; } if(/^[\/sSmMtT]$/.test(k)){ rgFecha(true); } return false; }
 function rgAbreLink(v){ const [a, f] = String(v).split('~'), ano = parseFloat(a), k = RG_FUT.findIndex(q=>q.id === f); rgAbre({ano:isFinite(ano) ? ano : 0, fut:k < 0 ? 0 : k}); }
+/* ===================== r358 · A VIDA DO SOL =====================
+   O mesmo jeito do relógio da galáxia, no Sistema Solar: do nascimento do Sol à anã branca, em 17 bilhões de anos. A trilha (brilho, tamanho,
+   massa) e as órbitas dos três planetas que são engolidos vêm do tools/sol.js; o resto é conta daqui: as outras órbitas abrem na medida em que
+   o Sol perde massa (o raio vezes a massa não muda) e a zona habitável anda com a raiz do brilho. A cena é própria, com câmera própria, em
+   unidades astronômicas e na escala de verdade; quem recebe o dedo e a roda é a camada #vstoque, e nada do mapa responde. O giro dos planetas
+   é desenho. A vista DA TERRA é pintada num canvas: o Sol tem o tamanho certo no céu, a paisagem é ilustração com as datas dos estudos */
+/*SOLV:ini*/
+const SOL_VIDA = [
+  [-4580,0.7,0.89,1],[-4506.5,0.7039,0.8914,1],[-4432.9,0.7077,0.8928,1],[-4359.4,0.7116,0.8943,1],[-4285.9,0.7154,0.8957,1],[-4212.4,0.7193,0.8972,1],[-4138.8,0.7232,0.8986,1],[-4065.3,0.7271,0.9001,1],[-3991.8,0.731,0.9015,1],[-3918.2,0.7349,0.903,1],[-3844.7,0.7389,0.9045,1],[-3771.2,0.7428,0.906,1],
+  [-3697.6,0.7468,0.9075,1],[-3624.1,0.7508,0.909,1],[-3550.6,0.7548,0.9105,1],[-3477.1,0.7588,0.9121,1],[-3403.5,0.7628,0.9136,1],[-3330,0.7669,0.9152,1],[-3256.5,0.771,0.9167,1],[-3182.9,0.7751,0.9183,1],[-3109.4,0.7793,0.9199,1],[-3035.9,0.7835,0.9215,1],[-2962.4,0.7877,0.9231,1],[-2888.8,0.792,0.9247,1],
+  [-2815.3,0.7962,0.9263,1],[-2741.8,0.8006,0.928,1],[-2668.2,0.8049,0.9296,1],[-2594.7,0.8093,0.9313,1],[-2521.2,0.8137,0.933,1],[-2447.6,0.8182,0.9347,1],[-2374.1,0.8227,0.9364,1],[-2300.6,0.8273,0.9381,1],[-2227.1,0.8319,0.9398,1],[-2153.5,0.8366,0.9416,1],[-2080,0.8413,0.9433,1],[-2006.5,0.846,0.9451,1],
+  [-1932.9,0.8508,0.9469,1],[-1859.4,0.8557,0.9487,1],[-1785.9,0.8606,0.9505,1],[-1712.4,0.8655,0.9524,1],[-1638.8,0.8705,0.9542,1],[-1565.3,0.8756,0.9561,1],[-1491.8,0.8808,0.958,1],[-1418.2,0.886,0.9599,1],[-1344.7,0.8912,0.9618,1],[-1271.2,0.8965,0.9637,1],[-1197.6,0.9019,0.9657,1],[-1124.1,0.9074,0.9676,1],
+  [-1050.6,0.9129,0.9696,1],[-977.1,0.9185,0.9716,1],[-903.5,0.9242,0.9736,1],[-830,0.9299,0.9757,1],[-756.5,0.9357,0.9777,1],[-682.9,0.9416,0.9798,1],[-609.4,0.9475,0.9819,1],[-535.9,0.9536,0.984,1],[-462.4,0.9597,0.9861,1],[-388.8,0.9659,0.9883,1],[-315.3,0.9721,0.9905,1],[-241.8,0.9785,0.9927,1],
+  [-168.2,0.9849,0.9949,1],[-94.7,0.9915,0.9971,1],[-21.2,0.9981,0.9993,1],[52.4,1.005,1.002,1],[125.9,1.011,1.004,1],[199.4,1.018,1.006,1],[272.9,1.025,1.009,1],[346.5,1.031,1.011,1],[420,1.038,1.014,1],[493.5,1.044,1.016,1],[567.1,1.051,1.019,1],[640.6,1.057,1.021,1],
+  [714.1,1.064,1.024,1],[787.6,1.071,1.027,1],[861.2,1.077,1.03,1],[934.7,1.084,1.032,1],[1008.2,1.091,1.035,1],[1081.8,1.097,1.038,1],[1155.3,1.104,1.041,1],[1228.8,1.111,1.044,1],[1302.4,1.118,1.047,1],[1375.9,1.126,1.051,1],[1449.4,1.133,1.054,1],[1522.9,1.14,1.057,1],
+  [1596.5,1.148,1.06,1],[1670,1.155,1.064,1],[1743.5,1.163,1.067,1],[1817.1,1.171,1.071,1],[1890.6,1.179,1.074,1],[1964.1,1.187,1.078,1],[2037.6,1.196,1.082,1],[2111.2,1.204,1.086,1],[2184.7,1.213,1.09,1],[2258.2,1.222,1.094,1],[2331.8,1.231,1.098,1],[2405.3,1.241,1.102,1],
+  [2478.8,1.25,1.106,1],[2552.4,1.26,1.11,1],[2625.9,1.27,1.115,1],[2699.4,1.281,1.119,1],[2772.9,1.291,1.124,1],[2846.5,1.302,1.128,1],[2920,1.314,1.133,1],[2993.5,1.325,1.138,1],[3067.1,1.337,1.144,1],[3140.6,1.349,1.149,1],[3214.1,1.361,1.154,1],[3287.6,1.373,1.16,1],
+  [3361.2,1.386,1.166,1],[3434.7,1.399,1.171,1],[3508.2,1.412,1.177,1],[3581.8,1.426,1.183,1],[3655.3,1.44,1.19,1],[3728.8,1.454,1.196,1],[3802.4,1.468,1.202,1],[3875.9,1.482,1.209,1],[3949.4,1.497,1.215,1],[4022.9,1.512,1.222,1],[4096.5,1.527,1.229,1],[4170,1.543,1.236,1],
+  [4243.5,1.558,1.243,1],[4317.1,1.574,1.25,1],[4390.6,1.591,1.258,1],[4464.1,1.607,1.265,1],[4537.6,1.624,1.273,1],[4611.2,1.64,1.28,1],[4684.7,1.657,1.288,1],[4758.2,1.675,1.296,1],[4831.8,1.692,1.304,1],[4905.3,1.71,1.312,1],[4978.8,1.728,1.32,1],[5052.4,1.746,1.328,1],
+  [5125.9,1.764,1.336,1],[5199.4,1.783,1.344,1],[5272.9,1.802,1.353,1],[5346.5,1.821,1.361,1],[5420,1.84,1.37,1,0.3871,0.7233,1],[5598.2,1.911,1.402,0.9999,0.3872,0.7234,1],[5761.8,1.982,1.435,0.9997,0.3872,0.7235,1],[5911.9,2.052,1.469,0.9996,0.3872,0.7236,1],[6049.7,2.121,1.504,0.9995,0.3873,0.7237,1],[6176.1,2.189,1.541,0.9994,0.3873,0.7237,1.001],[6292.2,2.255,1.582,0.9993,0.3874,0.7238,1.001],[6398.7,2.316,1.625,0.9992,0.3874,0.7239,1.001],
+  [6496.4,2.369,1.668,0.9991,0.3875,0.724,1.001],[6586.1,2.411,1.714,0.999,0.3875,0.724,1.001],[6668.4,2.44,1.763,0.9989,0.3875,0.7241,1.001],[6744,2.452,1.818,0.9988,0.3876,0.7241,1.001],[6813.3,2.443,1.88,0.9988,0.3876,0.7242,1.001],[6877,2.429,1.954,0.9987,0.3876,0.7242,1.001],[6935.4,2.446,2.046,0.9987,0.3876,0.7243,1.001],[6989,2.537,2.16,0.9986,0.3876,0.7243,1.001],[7038.2,2.717,2.293,0.9986,0.3877,0.7243,1.001],[7083.3,2.978,2.44,0.9985,0.3877,0.7244,1.001],[7124.7,3.307,2.599,0.9985,0.3877,0.7244,1.002],[7162.8,3.696,2.766,0.9984,0.3877,0.7245,1.002],
+  [7197.6,4.143,2.944,0.9983,0.3877,0.7245,1.002],[7229.7,4.65,3.131,0.9983,0.3878,0.7245,1.002],[7259.1,5.225,3.332,0.9982,0.3878,0.7246,1.002],[7286,5.874,3.547,0.9981,0.3878,0.7247,1.002],[7310.8,6.609,3.779,0.998,0.3879,0.7247,1.002],[7333.5,7.445,4.03,0.998,0.3879,0.7248,1.002],[7354.4,8.404,4.306,0.9979,0.3879,0.7249,1.002],[7373.5,9.503,4.606,0.9977,0.388,0.7249,1.002],[7391.1,10.77,4.936,0.9976,0.388,0.725,1.002],[7407.2,12.23,5.31,0.9975,0.3881,0.7251,1.003],[7422,13.93,5.729,0.9973,0.3881,0.7252,1.003],[7435.6,15.91,6.192,0.9972,0.3882,0.7253,1.003],
+  [7448,18.2,6.704,0.997,0.3883,0.7255,1.003],[7459.4,20.85,7.271,0.9968,0.3883,0.7256,1.003],[7469.9,23.87,7.886,0.9966,0.3884,0.7258,1.003],[7479.6,27.1,8.514,0.9963,0.3885,0.726,1.004],[7488.4,29.69,8.997,0.996,0.3886,0.7262,1.004],[7496.5,29.3,8.911,0.9958,0.3887,0.7264,1.004],[7504,27.82,8.617,0.9955,0.3888,0.7265,1.004],[7510.8,29.9,8.998,0.9953,0.3889,0.7267,1.005],[7517.1,33.18,9.591,0.9951,0.389,0.7269,1.005],[7522.8,36.83,10.23,0.9949,0.3891,0.727,1.005],[7528.1,40.88,10.91,0.9946,0.3892,0.7272,1.005],[7533,45.39,11.65,0.9943,0.3893,0.7274,1.006],
+  [7537.4,50.43,12.44,0.994,0.3894,0.7276,1.006],[7541.5,55.99,13.29,0.9937,0.3895,0.7279,1.006],[7545.2,62.15,14.2,0.9934,0.3897,0.7281,1.007],[7548.7,69.01,15.17,0.993,0.3898,0.7284,1.007],[7551.8,76.6,16.22,0.9927,0.39,0.7287,1.007],[7554.7,85.03,17.34,0.9922,0.3901,0.729,1.008],[7557.4,94.37,18.61,0.9918,0.3903,0.7293,1.008],[7559.8,104.7,20.02,0.9913,0.3905,0.7296,1.009],[7562.1,116.2,21.55,0.9908,0.3907,0.73,1.009],[7564.1,128.9,23.19,0.9903,0.3909,0.7304,1.01],[7566,143,24.97,0.9897,0.3911,0.7308,1.01],[7567.7,158.5,26.87,0.9891,0.3913,0.7313,1.011],
+  [7569.3,175.6,28.93,0.9885,0.3916,0.7317,1.012],[7570.8,194.5,31.15,0.9877,0.3919,0.7323,1.012],[7572.1,215.3,33.52,0.987,0.3921,0.7328,1.013],[7573.3,238.1,36.06,0.9861,0.3924,0.7335,1.014],[7574.5,263,38.78,0.9852,0.3927,0.7341,1.015],[7575.5,290.3,41.69,0.9842,0.393,0.7348,1.016],[7576.5,320,44.8,0.9831,0.3933,0.7356,1.017],[7577.3,352.3,48.1,0.9819,0.3935,0.7365,1.018],[7578.1,387.3,51.6,0.9806,0.3936,0.7374,1.02],[7578.9,425,55.29,0.9792,0.3935,0.7383,1.021],[7579.5,465.6,59.17,0.9776,0.393,0.7393,1.023],[7580.1455,509.1,63.28,0.9759,0.392,0.7403,1.025],
+  [7580.7125,555.3,67.56,0.974,0.39,0.7413,1.027],[7581.2329,604.4,72.03,0.9719,0.3865,0.7422,1.029],[7581.7106,656.5,76.68,0.9696,0.3804,0.743,1.031],[7582.1489,711,81.47,0.967,0,0.7434,1.034],[7582.5512,768.3,86.43,0.9642,0,0.7434,1.036],[7582.9204,827.9,91.52,0.9611,0,0.7425,1.039],[7583.2592,889.8,96.74,0.9578,0,0.7404,1.042],[7583.5701,953.6,102.1,0.9541,0,0.7365,1.046],[7583.8555,1019,107.5,0.9501,0,0.7297,1.049],[7584.1174,1086,112.9,0.9458,0,0.7183,1.052],[7584.3578,1154,118.5,0.941,0,0.6988,1.056],[7584.5784,1223,124,0.936,0,0.6621,1.059],
+  [7584.7809,1292,129.5,0.9306,0,0,1.063],[7584.9667,1361,135,0.9249,0,0,1.066],[7585.1372,1430,140.5,0.9188,0,0,1.068],[7585.2937,1499,145.9,0.9124,0,0,1.07],[7585.4373,1566,151.2,0.9058,0,0,1.071],[7585.5691,1632,156.5,0.8988,0,0,1.071],[7585.6901,1697,161.6,0.8914,0,0,1.07],[7585.8011,1760,166.7,0.8839,0,0,1.066],[7585.903,1821,171.6,0.8764,0,0,1.061],[7585.9965,1881,176.4,0.8684,0,0,1.053],[7586.0824,1938,181,0.8604,0,0,1.042],[7586.1611,1992,185.5,0.8523,0,0,1.025],
+  [7586.2334,2045,189.9,0.8441,0,0,1.001],[7586.2998,2095,194,0.836,0,0,0.9645],[7586.3606,2142,198,0.8278,0,0,0],[7586.4165,2187,201.9,0.8195,0,0,0],[7586.4678,2230,205.5,0.8119,0,0,0],[7586.5149,2270,209.1,0.8034,0,0,0],[7586.558,2308,212.5,0.7956,0,0,0],[7586.5977,2344,215.7,0.7884,0,0,0],[7586.6341,2377,218.8,0.7804,0,0,0],[7586.6674,2408,221.7,0.7729,0,0,0],[7586.6981,2438,224.4,0.766,0,0,0],[7586.7262,2465,226.9,0.7597,0,0,0],
+  [7586.752,2490,229.4,0.7526,0,0,0],[7586.7757,2513,231.8,0.7459,0,0,0],[7586.7974,2535,234,0.7396,0,0,0],[7586.8174,2555,236,0.7339,0,0,0],[7586.8357,2573,237.9,0.7287,0,0,0],[7586.8525,2591,239.6,0.7239,0,0,0],[7586.8679,2605,241.3,0.7187,0,0,0],[7586.8821,2619,242.8,0.7133,0,0,0],[7586.8951,2631,244.2,0.7084,0,0,0],[7586.907,2642,245.5,0.7038,0,0,0],[7586.9179,2652,246.7,0.6997,0,0,0],[7586.928,2661,247.8,0.6959,0,0,0],
+  [7586.9372,2670,248.9,0.6924,0,0,0],[7586.9456,2678,249.8,0.6892,0,0,0],[7586.9534,2685,250.7,0.6862,0,0,0],[7586.9605,2692,251.5,0.6835,0,0,0],[7586.9671,2698,252.2,0.6811,0,0,0],[7586.9731,2704,252.9,0.6788,0,0,0],[7586.9786,2709,253.5,0.6767,0,0,0],[7586.9836,2714,254.1,0.6748,0,0,0],[7586.9883,2719,254.7,0.673,0,0,0],[7586.9925,2723,255.1,0.6714,0,0,0],[7586.9964,2727,255.6,0.6699,0,0,0],[7587,2730,256,0.6686,0,0,0],
+  [7587.0042,2174,211.2,0.6667],[7587.0045,1161,127.2,0.6667],[7587.0051,606.3,76.05,0.6667],[7587.0074,315,45.64,0.6667],[7587.0144,162.8,27.5,0.6666],[7587.0314,83.66,16.66,0.6666],[7587.0509,56.53,12.8,0.6666],[7587.0643,106.7,19.87,0.6666],[7587.1237,156.2,25.94,0.6666],[7587.1883,95.28,17.84,0.6666],[7587.285,112,19.94,0.6666],[7587.4034,75.61,14.83,0.6665],
+  [7587.5797,77.88,14.94,0.6665],[7587.8445,58.78,12.1,0.6665],[7588.2476,56.44,11.73,0.6664],[7588.7362,53.7,11.21,0.6663],[7592.9872,54.13,11.99,0.6658],[7597.2383,54.54,12.05,0.6652],[7601.4894,54.86,12.1,0.6647],[7605.7405,54.44,12.03,0.6642],[7609.9916,54.03,11.96,0.6636],[7614.2427,53.73,11.91,0.6631],[7618.4938,53.5,11.87,0.6626],[7622.7449,53.28,11.83,0.662],
+  [7626.9959,53.12,11.8,0.6615],[7631.247,52.95,11.77,0.661],[7635.4981,52.8,11.75,0.6605],[7639.7492,52.74,11.73,0.6599],[7644.0003,52.67,11.72,0.6594],[7648.2514,52.61,11.71,0.6589],[7652.5025,52.55,11.69,0.6584],[7656.7535,52.74,11.72,0.6578],[7661.0046,53.03,11.77,0.6573],[7665.2557,53.31,11.82,0.6568],[7669.5068,53.67,11.88,0.6563],[7673.7579,54.08,11.96,0.6557],
+  [7678.009,55.29,12.17,0.6552],[7682.2601,56.43,12.38,0.6546],[7686.5111,59.36,12.89,0.654],[7690.7622,62.57,13.48,0.6534],[7695.7342,68.35,14.59,0.6525],[7699.6034,147.2,25.18,0.6512],[7702.6143,152,25.76,0.6495],[7704.9575,177,28.64,0.6479],[7706.7809,211.5,32.44,0.6463],[7708.1998,256.8,37.16,0.6446],[7709.3041,314.6,42.63,0.6426],[7710.1634,380.7,47.68,0.6404],
+  [7710.8321,454.9,52.96,0.6379],[7711.3524,554.7,59.58,0.635],[7711.7574,691.4,67.97,0.6315],[7712.0725,874.7,78.35,0.627],[7712.3178,1074,88.76,0.621],[7712.5086,1246,97.75,0.614],[7712.6571,1403,107.3,0.6062],[7712.7727,1538,115.4,0.598],[7712.8627,1652,122.3,0.59],[7712.9326,1747,127.9,0.5824],[7712.9871,1824,132.6,0.5755],[7713.0295,1886,136.4,0.5694],
+  [7713.0625,1937,139.5,0.5642],[7713.0881,1977,141.9,0.5598],[7713.1081,2008,143.9,0.5561],[7713.1237,2033,145.5,0.5531],[7713.1358,2053,146.7,0.5506],[7713.1452,2068,147.7,0.5487],[7713.1525,2081,148.4,0.5472],[7713.1582,2090,149,0.546],[7713.1584,2600,158,0.5458],[7713.1584,2730,160.1,0.5457],[7713.1585,2897,162.6,0.5455],[7713.1585,3111,165.7,0.5453],
+  [7713.1586,3391,169.5,0.5451],[7713.1587,3762,174.2,0.5448],[7713.1588,4156,178.9,0.5445],[7713.1589,4064,178,0.5444],[7713.1591,3955,176.9,0.5443],[7713.1593,3828,175.5,0.5443],[7713.1595,3679,174,0.5441],[7713.1598,3508,172.1,0.544],[7713.1601,3428,165.6,0.544],[7713.1605,3365,159.8,0.544],[7713.161,3367,158.8,0.544],[7713.1616,3370,157.7,0.5439],
+  [7713.1623,3373,156.3,0.5439],[7713.1631,3376,154.2,0.5438],[7713.1641,3379,151.4,0.5438],[7713.1654,3379,146.5,0.5436],[7713.1668,3385,133.9,0.5433],[7713.1686,3393,107.5,0.5424],[7713.1708,3329,3.198,0.5405],[7713.1734,3251,1.071,0.5405],[7713.1766,3130,0.5508,0.5405],[7713.1804,2847,0.2934,0.5405],[7713.185,2228,0.1508,0.5405],[7713.1905,1049,0.07437,0.5405],
+  [7713.1972,160.7,0.04237,0.5405],[7713.2053,150.1,0.04094,0.5405],[7713.215,136.5,0.03946,0.5405],[7713.2268,112.4,0.03753,0.5405],[7713.241,91.55,0.03573,0.5405],[7713.2582,75.85,0.03418,0.5405],[7713.2935,56.56,0.03199,0.5405],[7713.3412,42.3,0.03005,0.5405],[7713.4057,31.56,0.02829,0.5405],[7713.493,23.37,0.02668,0.5405],[7713.611,17.04,0.02517,0.5405],[7713.7707,12.15,0.02376,0.5405],
+  [7713.9867,8.413,0.02243,0.5405],[7714.2789,5.623,0.02121,0.5405],[7714.6741,3.621,0.0201,0.5405],[7715.2086,2.256,0.01912,0.5405],[7715.9317,1.398,0.01828,0.5405],[7716.9097,0.8192,0.0174,0.5405],[7718.2327,0.3975,0.01628,0.5405],[7720.0222,0.2523,0.01583,0.5405],[7722.4428,0.1638,0.0155,0.5405],[7725.717,0.1166,0.01529,0.5405],[7730.1458,0.07765,0.01504,0.5405],[7736.1364,0.06361,0.01494,0.5405],
+  [7744.2,0.04856,0.01481,0.5405],[7755.2,0.03371,0.01464,0.5405],[7770,0.02621,0.01453,0.5405],[7790.1,0.02017,0.01442,0.5405],[7817.2,0.0145,0.0143,0.5405],[7853.9,0.01059,0.0142,0.5405],[7903.5,0.007508,0.0141,0.5405],[7970.7,0.005146,0.014,0.5405],[8061.5,0.003407,0.0139,0.5405],[8184.3,0.002183,0.01379,0.5405],[8350.5,0.001366,0.0137,0.5405],[8575.2,0.0008437,0.01361,0.5405],
+  [8879.2,0.0005164,0.01352,0.5405],[9290.4,0.0003208,0.01345,0.5405],[9846.6,0.0002,0.01335,0.5405],[10599,0.000138,0.01325,0.5405],[11616.6,0.0001119,0.01318,0.5405],[12993.2,0.00009293,0.01313,0.5405]
+], SOL_ENGOLE = [7582.03, 7584.74, 7586.35], SOL_ENGOLE_A = [0.3728, 0.5966, 0.9172], SOL_TOPO = 7587, SOL_AGB = 7713.158, SOL_MARTE = 1.522;
+/*SOLV:fim*/
+const VS_PL = [['mercurio', 'MERCÚRIO', 0.3871, 0xc9b49a], ['venus', 'VÊNUS', 0.7233, 0xefd09a], ['terra', 'TERRA', 1, 0x7fc0ff], ['marte', 'MARTE', 1.5237, 0xef8a58], ['jupiter', 'JÚPITER', 5.2034, 0xe2bd92], ['saturno', 'SATURNO', 9.5371, 0xead6a0], ['urano', 'URANO', 19.1913, 0xa9e6ea], ['netuno', 'NETUNO', 30.069, 0x7c98ff]];
+const VS_RS = 0.00465047, VS_RT = 4.2635e-5, VS_HZ = [0.95, 1.67], VS_K0 = 136, VS_K1 = 264;   /* raio do Sol e da Terra em UA; a zona habitável de hoje; as linhas da tabela que trazem as órbitas */
+const VSOL = {on:false, p:0, pausado:false, vel:1, cam:'auto', zf:1, yaw:0.75, pitch:0.66, rho:2.4, cena:null, marcos:[], mi:undefined, salto:false, fraseT:0, ang:null, E:null, arrasta:false, ponts:new Map()};
+const vsT = (L, R)=>5774*Math.pow(L/R/R, 0.25), vsNum = (x, c)=>x.toLocaleString(LANG === 'en' ? 'en-US' : 'pt-BR', {maximumFractionDigits:c || 0, minimumFractionDigits:c || 0});
+/* o estado do Sol e dos planetas num ponto da barra (0 a 1) */
+function vsEm(p){
+  const N = SOL_VIDA.length - 1, x = Math.max(0, Math.min(1, p))*N, i = Math.min(N - 1, Math.floor(x)), f = x - i, a = SOL_VIDA[i], b = SOL_VIDA[i+1], lg = k=>a[k]*Math.pow(b[k]/a[k], f), o = {t:a[0] + (b[0] - a[0])*f, L:lg(1), R:lg(2), M:a[3] + (b[3] - a[3])*f, a:[]}; o.T = vsT(o.L, o.R); o.Rua = o.R*VS_RS;
+  for(let k = 0; k < 8; k++){ const a0 = VS_PL[k][2]; if(k > 2){ o.a.push((k === 3 ? a0*(o.t > SOL_TOPO - 2 ? SOL_MARTE/a0 : 1) : a0)/o.M); continue; } if(o.t >= SOL_ENGOLE[k]){ o.a.push(0); continue; } const q = a[4+k], r = b[4+k]; o.a.push(q === undefined || !q ? a0 : (r ? q + (r - q)*f : q + (SOL_ENGOLE_A[k] - q)*Math.max(0, Math.min(1, (o.t - a[0])/Math.max(1e-9, SOL_ENGOLE[k] - a[0]))))); }
+  return o;
+}
+function vsP(tm){ const S = SOL_VIDA; let a = 0, b = S.length - 1; if(tm <= S[0][0]) return 0; if(tm >= S[b][0]) return 1; while(b - a > 1){ const m = (a + b) >> 1; if(S[m][0] <= tm) a = m; else b = m; } return (a + (tm - S[a][0])/Math.max(1e-9, S[b][0] - S[a][0]))/(S.length - 1); }
+/* o primeiro instante depois de hoje em que o brilho passa de um valor, na subida */
+function vsBrilho(L){ for(let i = 1; i < SOL_VIDA.length; i++){ const a = SOL_VIDA[i-1], b = SOL_VIDA[i]; if(b[0] > 0 && b[1] >= L && a[1] < L) return a[0] + (b[0] - a[0])*Math.log(L/a[1])/Math.log(b[1]/a[1]); } return 0; }
+function vsQuando(a){ if(a > -12 && a < 30) return t('HOJE'); const q = Math.abs(a), fino = a > 7400 && a < 7760; const s = q < 995 ? t('{n} MILHÕES DE ANOS').replace('{n}', vsNum(Math.round(q/5)*5)) : t(q < 1995 ? '{n} BILHÃO DE ANOS' : '{n} BILHÕES DE ANOS').replace('{n}', vsNum(q/1000, fino ? 3 : 2)); return t(a < 0 ? 'HÁ {q}' : 'DAQUI A {q}').replace('{q}', s); }
+function vsRitmo(){ const d = 0.004, a = vsEm(Math.max(0, VSOL.p - d)), b = vsEm(Math.min(1, VSOL.p + d)); return (b.t - a.t)/Math.max(1e-6, Math.min(1, VSOL.p + d) - Math.max(0, VSOL.p - d))*VSOL.vel/VS_DURA; }   /* milhões de anos por segundo */
+const VS_DURA = 84;   /* segundos da barra inteira no ritmo 1 */
+function vsMarcos(){
+  const ms = x=>vsNum(Math.round(x)), E = SOL_ENGOLE, gelo = vsBrilho(Math.pow(VS_PL[4][2]/Math.sqrt(VS_HZ[0]*VS_HZ[1]), 2)), hz = vsBrilho(Math.pow(1/VS_HZ[0], 2)), fim = SOL_VIDA[SOL_VIDA.length-1], tp = SOL_AGB;
+  return [
+    [SOL_VIDA[0][0], 'O SOL NASCE', 'Com 70% do brilho de hoje e um pouco menor. A Terra ainda está se juntando, e os primeiros oceanos só chegam 200 milhões de anos depois.'],
+    [0, 'HOJE', 'No meio da vida. O Sol ganha 1% de brilho a cada 110 milhões de anos: pouco para nós, muito para a Terra.'],
+    [hz, 'OS OCEANOS COMEÇAM A IR EMBORA', 'Dez por cento mais brilho bastam. A zona onde a água fica líquida, em verde, passa da Terra, e o mar evapora para o espaço.'],
+    [5420, 'ACABA O HIDROGÊNIO DO CENTRO', 'O miolo encolhe e as camadas de fora começam a crescer. O Sol brilha quase o dobro, e quem está na zona habitável é Marte.'],
+    [gelo, 'O DEGELO DAS LUAS', 'O Sol brilha {n} vezes mais, e Júpiter recebe a luz que a Terra recebia. O gelo de Europa derrete, e o de Encélado vem logo depois. Dura algumas dezenas de milhões de anos.', ms(vsEm(vsP(gelo)).L)],
+    [E[0], 'MERCÚRIO É ENGOLIDO', 'O Sol chega até ele, {n} vezes maior que hoje. Faltam uns 5 milhões de anos para o maior tamanho.', ms(vsEm(vsP(E[0])).R)],
+    [E[1], 'VÊNUS É ENGOLIDA', 'Com menos massa o Sol segura menos, e as órbitas se afastam. Mas a maré que ela levanta no gigante a puxa de volta.'],
+    [E[2], 'A TERRA É ENGOLIDA', 'Ela se afastou um pouco, e não o bastante. Os estudos ainda discutem o fim dela: este é o mais provável. A superfície já era lava havia milhões de anos.'],
+    [SOL_TOPO, 'O MAIOR TAMANHO', '{n} vezes o de hoje, maior que a órbita da Terra, e um terço da massa já foi embora com o vento. Então o hélio do miolo acende de uma vez, e o Sol encolhe.', ms(vsEm(vsP(SOL_TOPO)).R)],
+    [SOL_TOPO + 30, 'A SEGUNDA CALMARIA', 'Por uns 100 milhões de anos ele queima hélio, 50 vezes mais brilhante que hoje. A zona habitável fica em Júpiter e nas luas dele.'],
+    [tp, 'A ÚLTIMA SUBIDA', 'O hélio também acaba. O Sol incha de novo, aos soluços, até {n} vezes o tamanho de hoje, e perde o resto do que tinha por fora.', ms(vsEm(vsP(tp)).R)],
+    [tp + 0.022, 'AS CAMADAS VÃO EMBORA', 'Sobra pouco gás para uma nebulosa vistosa, um centésimo do que o Sol tem hoje, e ele já vai longe quando o miolo nu aparece, {n} vezes mais quente que a superfície de hoje.', ms(vsEm(vsP(tp + 0.022)).T/5774)],
+    [tp + 60, 'ANÃ BRANCA', 'Metade da massa do Sol numa bola pouco maior que a Terra. Uma colher de chá pesa quase duas toneladas. Nada mais queima: ela só esfria.'],
+    [fim[0], 'A BRASA', 'Cinco bilhões de anos depois ela ainda brilha, amarelada, {n} vezes mais fraca que o Sol de hoje. Marte e os quatro gigantes seguem em volta, quase duas vezes mais longe.', ms(Math.round(1/fim[1]/100)*100)]];
+}
+/* as cores pela temperatura: a pele (duas cores do desenho do Sol) e o clarão */
+const VS_COR = [[2500, 0x7a1604, 0xf0561a, 0xff6a2a], [3200, 0x9a2606, 0xff7a24, 0xff7c34], [4500, 0xd4520f, 0xffb04a, 0xffa04a], [5774, 0xff7a1e, 0xffd76b, 0xffc070], [8000, 0xffe0b8, 0xffffff, 0xfff0dc], [14000, 0xbcd4ff, 0xffffff, 0xcfe0ff], [60000, 0x8fb4ff, 0xe8f0ff, 0xa8c6ff]].map(q=>[q[0], C(q[1]), C(q[2]), C(q[3])]);
+function vsCor(T, k, o){ const L = VS_COR; let i = 1; while(i < L.length - 1 && L[i][0] < T) i++; const f = Math.max(0, Math.min(1, Math.log(T/L[i-1][0])/Math.log(L[i][0]/L[i-1][0]))); return o.copy(L[i-1][k]).lerp(L[i][k], f); }
+function vsMonta(){
+  const S = VSOL, cena = S.cena = new THREE.Scene(), rnd = (()=>{ let s = 358; return ()=>(s = (s*16807) % 2147483647)/2147483647; })(); S.camera = new THREE.PerspectiveCamera(46, 1, 0.001, 1000); S.G = new THREE.Group(); cena.add(S.G);
+  { const n = QLOW ? 900 : 1500, p = new Float32Array(n*3), c = new Float32Array(n*3); for(let i = 0; i < n; i++){ const z = 2*rnd() - 1, a = rnd()*6.2832, r = Math.sqrt(1 - z*z), b = 0.42 + 0.58*Math.pow(rnd(), 4); p[i*3] = r*Math.cos(a); p[i*3+1] = z; p[i*3+2] = r*Math.sin(a); c[i*3] = b; c[i*3+1] = b*0.95; c[i*3+2] = b*(0.85 + 0.2*rnd()); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); S.ceu = new THREE.Points(g, new THREE.PointsMaterial({size:2.6, sizeAttenuation:false, map:TEX_DOT, vertexColors:true, transparent:true, opacity:0.75, depthTest:false, depthWrite:false})); S.ceu.renderOrder = -5; S.ceu.frustumCulled = false; cena.add(S.ceu); }
+  S.sol = new THREE.Mesh(new THREE.SphereGeometry(1, 72, 56), sunMaterial(SUN.visual)); S.G.add(S.sol); S.glow = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_GLOW_BRANCO, transparent:true, depthTest:false, depthWrite:false, blending:THREE.AdditiveBlending})); S.glow.renderOrder = -1; S.G.add(S.glow);
+  const circ = (n, cor, op, seg)=>{ const p = new Float32Array(n*3); for(let i = 0; i < n; i++){ const a = i/n*Math.PI*2; p[i*3] = Math.cos(a); p[i*3+2] = -Math.sin(a); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const l = new (seg ? THREE.LineSegments : THREE.LineLoop)(g, new THREE.LineBasicMaterial({color:cor, transparent:true, opacity:op, depthWrite:false})); l.frustumCulled = false; S.G.add(l); return l; };
+  S.orb = VS_PL.map((q, k)=>({l:circ(k > 3 ? 320 : 256, LINHA_VS, 0.62), h:circ(180, LINHA_VS, 0.3, true), d:(()=>{ const s = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_DOT, color:q[3], transparent:true, depthWrite:false})); S.G.add(s); return s; })()}));
+  S.hz = new THREE.Mesh(new THREE.RingGeometry(1, VS_HZ[1]/VS_HZ[0], 160, 1), new THREE.MeshBasicMaterial({color:0x3ec46e, transparent:true, opacity:0.13, side:THREE.DoubleSide, depthWrite:false})); S.hz.rotation.x = -Math.PI/2; S.hz.renderOrder = -2; S.G.add(S.hz);
+  /* o Sol de hoje, ao lado, para comparar (e um ponto que não some quando ele fica menor que um ponto da tela); e a Terra ao lado da anã branca */
+  S.hojeG = new THREE.Group(); S.hojeG.add(new THREE.Mesh(new THREE.SphereGeometry(VS_RS, 40, 28), sunMaterial(SUN.visual))); S.hojeP = new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_DOT, color:0xffd76b, transparent:true, depthWrite:false})); S.hojeG.add(S.hojeP); S.G.add(S.hojeG);
+  S.terra = new THREE.Mesh(new THREE.SphereGeometry(VS_RT, 48, 32), new THREE.MeshBasicMaterial({map:texturaTerra()})); S.G.add(S.terra);
+  { const n = QLOW ? 2200 : 4200, p = new Float32Array(n*3), c = new Float32Array(n*3); for(let i = 0; i < n; i++){ const z = 2*rnd() - 1, a = rnd()*6.2832, r = Math.sqrt(1 - z*z), k = 0.9 + 0.1*rnd() + 0.05*Math.sin(a*3 + z*4) - (rnd() < 0.2 ? 0.45*rnd() : 0), e = 1 + 0.16*Math.abs(z); p[i*3] = r*Math.cos(a)*k; p[i*3+1] = z*k*e; p[i*3+2] = r*Math.sin(a)*k; const v = k > 0.93 ? 0.72 : 0.12, m = Math.min(1, v + 0.25*rnd()); c[i*3] = 0.25 + 0.7*m; c[i*3+1] = 0.8 - 0.5*m; c[i*3+2] = 0.78 - 0.44*m; }   /* oxigênio por dentro, hidrogênio por fora */ const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); S.casca = new THREE.Points(g, new THREE.PointsMaterial({size:0.2, map:TEX_GAS, vertexColors:true, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending})); S.casca.frustumCulled = false; S.G.add(S.casca); }
+  S.nomes = []; S.ang = VS_PL.map((q, k)=>k*2.39996 + 0.6);
+}
+const LINHA_VS = 0x4f79b8;
+function vsNome(i){ const S = VSOL; let e = S.nomes[i]; if(!e){ e = document.createElement('div'); e.className = 'vsn'; $('#vsnomes').appendChild(e); S.nomes[i] = e; } return e; }
+/* quanto cabe na tela em cada vista, em UA */
+function vsAlcance(E){
+  const S = VSOL, c = S.cam; if(c === 'dentro') return Math.max(1.95/E.M*1.02, E.Rua*1.25); if(c === 'fora') return 33/E.M; if(c === 'sol') return E.t > SOL_AGB + 0.05 ? E.Rua*3.4 : E.Rua*(E.R > 1.25 && E.R < 6 ? 1.5 + 1.1/E.R : 1.5);
+  const dA = E.t - SOL_AGB; if(dA > 0.0003 && dA < 0.04) return Math.max(8, vsCasca(E)*1.5); if(E.t > SOL_AGB + 0.05) return 12;
+  if(E.t > SOL_TOPO + 1.4 && E.t < SOL_AGB - 1) return 13; if(E.t > SOL_ENGOLE[0] - 2.5) return 2.7/E.M*0.9; const hz = VS_HZ[1]*Math.sqrt(E.L); return Math.max(2.05, Math.min(19, hz*1.12));
+}
+const vsCasca = E=>Math.max(0, (E.t - SOL_AGB - 0.0003)*1e6*3.1);   /* 15 km por segundo, em UA */
+const _vsA = new THREE.Vector3(), _vsB = new THREE.Vector3();
+function vsQuadro(dt){
+  const S = VSOL; if(!S.on) return; if(!S.pausado && !S.arrasta){ S.p = Math.min(1, S.p + Math.min(0.1, dt)*S.vel/VS_DURA); if(S.p >= 1){ S.pausado = true; vsBarra(); vsEndereco(); } }
+  const E = S.E = vsEm(S.p), W = innerWidth, H = innerHeight, cam = S.camera, naTerra = S.cam === 'terra'; if(naTerra && !E.a[2]){ S.cam = 'auto'; S.chega = 3; vsBarra(); vsAviso('A TERRA JÁ NÃO EXISTE NESTA HORA'); }
+  const alvo = vsAlcance(E)*S.zf; if(S.chega){ S.rho = alvo; S.chega--; } else S.rho *= Math.pow(alvo/S.rho, 1 - Math.exp(-(S.casca.visible ? 9 : 2.6)*dt)); if(!S.pego) S.yaw += dt*0.018;
+  const asp = W/Math.max(1, H), pe = $('#vsbaixo').offsetHeight + 12, util = Math.max(0.4, (H - pe - 70)/H), d = S.rho/Math.tan(23*D2R)*Math.max(1/asp, (S.cam === 'sol' ? 1 : 0.2 + 0.95*Math.abs(Math.sin(S.pitch)))/util); cam.aspect = asp; cam.near = d*0.002; cam.far = d*40; cam.setViewOffset(W, H, 0, (pe - 70)/2, W, H); cam.position.set(Math.sin(S.yaw)*Math.cos(S.pitch), Math.sin(S.pitch), Math.cos(S.yaw)*Math.cos(S.pitch)).multiplyScalar(d); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); S.ceu.position.copy(cam.position); S.ceu.scale.setScalar(d*10);
+  const px = 2*d*Math.tan(23*D2R)/H; /* uma unidade por ponto da tela, na distância do Sol */
+  S.sol.scale.setScalar(E.Rua); vsCor(E.T, 1, S.sol.material.uniforms.uC1.value); vsCor(E.T, 2, S.sol.material.uniforms.uC2.value); vsCor(E.T, 3, S.glow.material.color); S.glow.scale.setScalar(Math.max(E.Rua*2*(1.9 + 0.5*Math.min(1, Math.log10(E.L + 1)/3)), px*(26 + 13*Math.max(0, Math.log10(E.L*30 + 1)))*2)); S.glow.material.opacity = E.Rua/px > 12 ? 0.5 : 0.95;
+  const oS = S.cam === 'sol' && E.Rua < 0.05 ? 0 : 1, hzA = VS_HZ[0]*Math.sqrt(E.L); S.hz.scale.setScalar(hzA); S.hz.visible = oS && hzA > E.Rua*1.05 && hzA/px > 5 && S.rho < 400; S.hz.material.opacity = 0.13*Math.max(0, Math.min(1, 1.6 - hzA*VS_HZ[0]/S.rho));
+  const N = [], V = (x, y, z, n, c, dy)=>{ _vsA.set(x, y, z).project(cam); if(_vsA.z > 1) return; N.push([(_vsA.x*0.5 + 0.5)*W, (-_vsA.y*0.5 + 0.5)*H + (dy || 0), n, c || '']); };
+  S.orb.forEach((o, k)=>{ const a = E.a[k], a0 = VS_PL[k][2], some = !a, perto = a/px > 9 && oS && S.rho < 500; o.l.visible = o.d.visible = !some && perto; o.h.visible = oS && S.rho < 500 && a0/px > 9 && (some || Math.abs(a/a0 - 1) > 0.02) && a0 > E.Rua*1.01; o.h.scale.setScalar(a0); if(some){ o.foi = o.foi || S.p; return; } o.foi = 0; if(!S.pausado || !o.posto) S.ang[k] += dt*0.5*Math.pow(a, -1.5)*(k < 4 ? 1 : 4); o.posto = 1; o.l.scale.setScalar(a); const x = Math.cos(S.ang[k])*a, z = -Math.sin(S.ang[k])*a; o.d.position.set(x, 0, z); const esc = cam.position.distanceTo(o.d.position)/d; o.d.scale.setScalar(px*(k > 3 ? 11 : 9)*esc); if(perto) V(x, 0, z, t(VS_PL[k][1]), '', 15); });
+  const seg = S.cam === 'sol'; S.hojeG.visible = seg && E.R > 1.25; if(S.hojeG.visible){ const em = asp < 0.9; _vsB.set(em ? 0 : E.Rua*1.38 + VS_RS*1.3, em ? E.Rua*1.16 + VS_RS*1.3 : 0, 0).applyQuaternion(cam.quaternion); S.hojeG.position.copy(_vsB); S.hojeP.visible = VS_RS/px < 2.5; S.hojeP.scale.setScalar(px*6); V(_vsB.x, _vsB.y, _vsB.z, t('O SOL DE HOJE'), 'hoje', VS_RS/px + 13); }
+  S.terra.visible = seg && E.R < 0.1; if(S.terra.visible){ _vsB.set(asp < 0.9 ? 0 : E.Rua*2.3, asp < 0.9 ? E.Rua*2.2 : 0, 0).applyQuaternion(cam.quaternion); S.terra.position.copy(_vsB); S.terra.rotation.y += dt*0.25; V(_vsB.x, _vsB.y, _vsB.z, t('A TERRA, NO MESMO TAMANHO'), 'hoje', VS_RT/px + 16); }
+  { const r = vsCasca(E), dA = E.t - SOL_AGB; S.casca.visible = r > 0 && dA < 0.045; if(S.casca.visible){ S.casca.scale.setScalar(r); S.casca.material.size = 0.11*r; S.casca.material.opacity = 0.42*Math.min(1, dA/0.002)*Math.max(0, 1 - dA/0.045); if(r/px > 40) V(0, r*1.16, 0, t('O QUE O SOL SOPROU'), 'hoje', 0); } }
+  if(S.hz.visible && S.hz.material.opacity > 0.03){ const rm = hzA*(1 + VS_HZ[1]/VS_HZ[0])/2, q = S.yaw - Math.PI/2 + 0.9; V(Math.cos(q)*rm, 0, -Math.sin(q)*rm, t('ZONA HABITÁVEL'), 'zona', 0); }
+  V(0, 0, 0, E.t > SOL_AGB + 0.05 ? t('ANÃ BRANCA') : t('SOL'), 'sol', Math.max(16, Math.min(E.Rua/px*Math.cos(S.pitch*0.2) + 14, H*0.3)));
+  /* os nomes: quem cai em cima de outro já posto espera */
+  const caixas = [], ordem = N.map((n, i)=>i).sort((a, b)=>(N[a][3] === 'sol' ? -2 : N[a][3] ? -1 : 0) - (N[b][3] === 'sol' ? -2 : N[b][3] ? -1 : 0)), cx = cam.position; let u = 0; for(const i of ordem){ const [x, y, n, c] = N[i], w = n.length*7.6 + 8, b = [x - w/2, y - 7, x + w/2, y + 7]; if(b[2] < 0 || b[0] > W || y < 50 || y > H - pe - 4 || caixas.some(q=>b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) continue; caixas.push(b); const e = vsNome(u++); if(e.textContent !== n) e.textContent = n; const cl = 'vsn on ' + c; if(e.className !== cl) e.className = cl; e.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; } for(; u < S.nomes.length; u++) if(S.nomes[u].className !== 'vsn') S.nomes[u].className = 'vsn'; void cx;
+  const cv = $('#vschao'), chao = S.cam === 'terra'; cv.classList.toggle('on', chao); $('#vsnomes').style.visibility = chao ? 'hidden' : ''; if(chao) vsChao(E); vsTexto(E);
+  renderer.autoClear = true; if(!chao) renderer.render(S.cena, cam);
+}
+/* ---------- DA TERRA: o Sol no tamanho certo, a paisagem pintada ---------- */
+function vsPais(){ const S = VSOL; if(S.pais) return S.pais; let s = 77; const r = ()=>(s = (s*16807) % 2147483647)/2147483647, serra = (n, a)=>{ const L = []; let h = 0.5; for(let i = 0; i <= n; i++){ h += (r() - 0.5)*a; h = Math.max(0.1, Math.min(1, h)); L.push(h); } return L; }; S.pais = {longe:serra(60, 0.32), rachas:Array.from({length:46}, ()=>{ const y = Math.pow(r(), 1.6), x = r()*1.3 - 0.15, L = [[x, y]]; let a = r()*6.28; for(let i = 0; i < 7; i++){ a += (r() - 0.5)*1.5; L.push([L[i][0] + Math.cos(a)*0.035*(0.4 + y), Math.max(0.01, L[i][1] + Math.sin(a)*0.05*(0.3 + y))]); } return L; }), est:Array.from({length:150}, ()=>[r(), r(), 0.3 + 0.7*r()]), brilho:Array.from({length:60}, ()=>[r(), r(), r()])}; return S.pais; }
+function vsMix(a, b, f){ const q = x=>[x >> 16 & 255, x >> 8 & 255, x & 255], A = q(a), B = q(b), k = Math.max(0, Math.min(1, f)); return 'rgb(' + A.map((v, i)=>Math.round(v + (B[i] - v)*k)).join(',') + ')'; }
+/* as idades da paisagem: [milhões de anos, céu em cima, céu embaixo, chão, água de 0 a 1, lava de 0 a 1, ar de 0 a 1] */
+const VS_IDADE = [[-4580, 0x1a0804, 0x5a1c0a, 0x2a0c06, 0, 1, 0.5], [-4430, 0x2a120a, 0x6a3018, 0x2c140c, 0, 0.75, 0.8], [-4300, 0x5a3a22, 0xa86a3c, 0x3a2a22, 0.8, 0.12, 1], [-3800, 0x6a4a2c, 0xc08a52, 0x40342a, 1, 0, 1], [-2600, 0x6a5236, 0xc6a06a, 0x463a2e, 1, 0, 1], [-2300, 0x35608e, 0xb4c0c2, 0x4a4234, 1, 0, 1], [-500, 0x2a62a6, 0xa8cbe4, 0x4c4a34, 1, 0, 1], [0, 0x2464b0, 0xa6cdee, 0x3c5230, 1, 0, 1], [700, 0x3a74b4, 0xbcd6e6, 0x5a5a34, 0.97, 0, 1], [1150, 0x7e9cb6, 0xdbe0de, 0x7a6a44, 0.8, 0, 1], [1700, 0xb4b6ac, 0xe8dec4, 0x8a7048, 0.25, 0, 1], [2200, 0xa8906a, 0xe2c894, 0x8e6c42, 0, 0, 1], [5400, 0x8a6236, 0xd8a45e, 0x7e5430, 0, 0, 0.95], [7200, 0x5a3014, 0xb06a2c, 0x5e3a20, 0, 0, 0.7], [7540, 0x2a1208, 0x6a2e10, 0x40241a, 0, 0.05, 0.35], [7570, 0x120604, 0x38120a, 0x2e1610, 0, 0.45, 0.12], [7583, 0x0a0302, 0x2a0a04, 0x260c06, 0, 1, 0.03], [7590, 0x0a0302, 0x2a0a04, 0x260c06, 0, 1, 0]];
+function vsChao(E){
+  const S = VSOL, cv = $('#vschao'), dpr = Math.min(1.5, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight; if(cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); } const g = S.g2 || (S.g2 = cv.getContext('2d')); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const P = vsPais(), I = VS_IDADE; let i = 1; while(i < I.length - 1 && I[i][0] < E.t) i++; const A = I[i-1], B = I[i], f = Math.max(0, Math.min(1, (E.t - A[0])/(B[0] - A[0]))), m = k=>vsMix(A[k], B[k], f), v = k=>A[k] + (B[k] - A[k])*f, agua = v(4), lava = v(5), ar = v(6), pe = $('#vsbaixo').offsetHeight + 10, hz = Math.round((H - pe)*0.66), tq = performance.now()/1000;
+  const grau = H/62, raio = Math.asin(Math.min(1, E.Rua/E.a[2]))/D2R*grau, sx = W*0.5, sy = hz - 15*grau, c1 = vsCor(E.T, 1, _vsC1), c2 = vsCor(E.T, 2, _vsC2), rgb = (c, a)=>'rgba(' + Math.round(c.r*255) + ',' + Math.round(c.g*255) + ',' + Math.round(c.b*255) + ',' + a + ')';
+  let q = g.createLinearGradient(0, 0, 0, hz); q.addColorStop(0, m(1)); q.addColorStop(1, m(2)); g.globalAlpha = 1; g.fillStyle = '#020308'; g.fillRect(0, 0, W, H); g.globalAlpha = ar; g.fillStyle = q; g.fillRect(0, 0, W, hz); g.globalAlpha = 1;
+  if(ar < 0.5){ g.fillStyle = '#fff'; for(const e of P.est){ g.globalAlpha = (1 - ar*2)*e[2]*0.8; g.fillRect(e[0]*W, e[1]*hz, 1.4, 1.4); } g.globalAlpha = 1; }
+  const cl = raio + grau*(5 + 9*ar); q = g.createRadialGradient(sx, sy, raio*0.9, sx, sy, cl); q.addColorStop(0, rgb(c2, 0.75)); q.addColorStop(0.3, rgb(c2, 0.28)); q.addColorStop(1, rgb(c2, 0)); g.fillStyle = q; g.fillRect(0, 0, W, hz);
+  q = g.createRadialGradient(sx, sy, 0, sx, sy, Math.max(1, raio)); const gr = Math.max(0, Math.min(1, (raio/grau - 2)/8)); q.addColorStop(0, rgb(c2, 1)); q.addColorStop(0.7, rgb(c2, 1)); q.addColorStop(1, gr > 0 ? rgb(c1.clone().lerp(c2, 0.35*(1 - gr) + 0.1), 1) : rgb(c2, 1)); g.fillStyle = q; g.beginPath(); g.arc(sx, sy, Math.max(1, raio), 0, 7); g.fill();
+  const serra = (L, b, h, cor)=>{ g.fillStyle = cor; g.beginPath(); g.moveTo(0, b); L.forEach((y, k)=>g.lineTo(k/(L.length - 1)*W, b - y*h)); g.lineTo(W, b); g.fill(); }; serra(P.longe, hz + 1, H*0.055, vsMix(parseInt(hexDe(m(2)), 16), parseInt(hexDe(m(3)), 16), 0.45)); const base = hz;
+  q = g.createLinearGradient(0, base, 0, H); q.addColorStop(0, m(3)); q.addColorStop(1, '#0a0705'); g.fillStyle = q; g.fillRect(0, base, W, H - base);
+  /* a água: o nível desce com o tempo */
+  if(agua > 0.01){ const top = base + (H - pe - base)*(1 - agua)*0.9 + 1; q = g.createLinearGradient(0, top, 0, H); q.addColorStop(0, m(2)); q.addColorStop(0.25, vsMix(0x1f4f74, parseInt(hexDe(m(1)), 16), 0.45)); q.addColorStop(1, '#06121e'); g.fillStyle = q; g.beginPath(); g.moveTo(0, H); g.lineTo(0, top + 8*(1 - agua)); for(let x = 0; x <= 24; x++) g.lineTo(x/24*W, top + 8*(1 - agua)*Math.abs(Math.sin(x*1.3))); g.lineTo(W, H); g.fill(); for(const b of P.brilho){ const y = top + Math.pow(b[1], 1.7)*(H - pe - top), l = (6 + 26*b[1])*(0.6 + 0.6*Math.sin(tq*1.6 + b[2]*20)), x = sx + (b[0] - 0.5)*(raio*2 + 24 + 130*b[1]); if(l < 2) continue; g.fillStyle = rgb(c2, 0.55*(1 - b[1]*0.5)); g.fillRect(x - l/2, y, l, 1.6); } }
+  if(agua < 0.35 && lava < 0.3){ g.strokeStyle = 'rgba(30,18,10,' + 0.55*(1 - agua/0.35)*(1 - lava/0.3) + ')'; g.lineCap = 'round'; for(const L of P.rachas){ g.lineWidth = 0.6 + 2.2*L[0][1]; g.beginPath(); L.forEach((k, j)=>{ const x = k[0]*W, y = base + k[1]*(H - base); if(j) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); } }
+  /* a pedra derretida */
+  if(lava > 0.01){ q = g.createLinearGradient(0, base, 0, H); q.addColorStop(0, 'rgba(255,120,30,' + 0.5*lava + ')'); q.addColorStop(1, 'rgba(190,40,8,' + 0.42*lava + ')'); g.fillStyle = q; g.fillRect(0, base, W, H - base); g.lineCap = 'round'; for(const [lw, cor, al] of [[7, '255,90,20', 0.3], [2.4, '255,196,96', 0.9]]){ g.strokeStyle = 'rgba(' + cor + ',' + al*lava*(0.85 + 0.15*Math.sin(tq*1.3)) + ')'; for(const L of P.rachas){ g.lineWidth = lw*(0.3 + L[0][1]); g.beginPath(); L.forEach((k, j)=>{ const x = k[0]*W, y = base + k[1]*(H - base); if(j) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); } } }
+  q = g.createLinearGradient(0, H - pe - 30, 0, H); q.addColorStop(0, 'rgba(3,6,12,0)'); q.addColorStop(1, 'rgba(3,6,12,.8)'); g.fillStyle = q; g.fillRect(0, H - pe - 30, W, pe + 30);
+}
+const _vsC1 = new THREE.Color(), _vsC2 = new THREE.Color(), hexDe = s=>s.match(/\d+/g).slice(0, 3).map(x=>(+x).toString(16).padStart(2, '0')).join('');
+/* ---------- a barra ---------- */
+function vsTexto(E){
+  const S = VSOL, m = S.marcos; $('#vsfill').style.width = (S.p*100).toFixed(2) + '%'; const v = (x, c)=>x >= 10 ? vsNum(x >= 1000 ? Math.round(x/10)*10 : Math.round(x)) : x >= 0.1 ? vsNum(x, c) : x >= 0.01 ? vsNum(x, 3) : null, br = v(E.L, 2), ta = v(E.R, 2), r = Math.abs(vsRitmo());
+  let tx = vsQuando(E.t) + ' · '; if(S.cam === 'terra'){ const q = Math.asin(Math.min(1, E.Rua/E.a[2]))/Math.asin(VS_RS); tx += t('O SOL NO CÉU: {n} VEZES O DE HOJE').replace('{n}', v(q, 1)); } else tx += t('BRILHO {n}').replace('{n}', br ? br + '×' : t('{n} VEZES MENOR').replace('{n}', vsNum(+(1/E.L).toPrecision(2)))) + ' · ' + t('TAMANHO {n}').replace('{n}', ta ? ta + '×' : t('{n} VEZES MENOR').replace('{n}', vsNum(Math.round(1/E.R)))); tx += ' · ' + vsNum(E.T > 20000 ? Math.round(E.T/1000)*1000 : Math.round((E.T - 273)/10)*10) + ' °C · ' + (r >= 1 ? t('1 S = {n} MI DE ANOS').replace('{n}', vsNum(r >= 20 ? Math.round(r/5)*5 : r, r < 20 ? 1 : 0)) : t('1 S = {n} ANOS').replace('{n}', vsNum(Math.max(10, +(r*1e6).toPrecision(2))))); if(S.tx !== tx){ S.tx = tx; $('#vstxt').textContent = tx; }
+  let i = -1; m.forEach((x, k)=>{ if(S.p >= x[4] - 0.0006) i = k; }); if(i !== S.mi){ const pulo = S.mi === undefined || S.salto; S.mi = i; S.salto = false; if(i < 0 || pulo) $('#vsfrase').classList.remove('on'); if(i >= 0 && (!pulo || Math.abs(S.p - m[i][4]) < 0.004)) vsFrase(m[i]); const el = S.mk && S.mk[i]; if(el && !pulo){ el.classList.remove('mflash'); void el.offsetWidth; el.classList.add('mflash'); } }
+  if(S.fraseT && performance.now() > S.fraseT && !S.pausado){ S.fraseT = 0; $('#vsfrase').classList.remove('on'); } if(S.p >= 1 && typeof feito === 'function') feito('vidasol');
+}
+function vsFrase(m){ const e = $('#vsfrase'); e.innerHTML = '<b>' + esc(t(m[1])) + '</b><span>' + esc(t(m[2]).replace('{n}', m[3] || '')) + '</span>'; e.classList.add('on'); VSOL.fraseT = performance.now() + 11000; }
+function vsAviso(s){ const e = $('#vsfrase'); e.innerHTML = '<b>' + esc(t(s)) + '</b>'; e.classList.add('on'); VSOL.fraseT = performance.now() + 4200; }
+function vsBarra(){ const S = VSOL; icoPoe($('#vsplay'), S.pausado ? 'tocar' : 'pausa'); $('#vsvel').textContent = (S.vel < 1 ? '½' : S.vel) + '×'; for(const b of document.querySelectorAll('#vsolha [data-vsc]')) b.classList.toggle('on', b.dataset.vsc === S.cam); }
+function vsMarcas(){ const S = VSOL, tr = $('#vstrilho'); S.marcos = vsMarcos(); S.marcos.forEach(m=>{ m[4] = vsP(m[0]); }); tr.querySelectorAll('.tmk').forEach(e=>e.remove()); S.mk = S.marcos.map((m, k)=>{ const b = document.createElement('b'); b.className = 'tmk'; b.style.left = (m[4]*100).toFixed(2) + '%'; b.dataset.tip = vsQuando(m[0]) + ' · ' + t(m[1]); b.dataset.k = k; tr.appendChild(b); return b; }); S.mi = undefined; }
+function vsVai(p, para){ const S = VSOL; S.p = Math.max(0, Math.min(1, p)); S.salto = true; S.mi = undefined; if(para !== undefined) S.pausado = para; vsBarra(); vsEndereco(); }
+function vsVista(c){ const S = VSOL; if(c === 'terra' && !vsEm(S.p).a[2]){ vsAviso('A TERRA JÁ NÃO EXISTE NESTA HORA'); return; } S.cam = c; S.zf = 1; S.pego = false; vsBarra(); vsEndereco(); }
+function vsEndereco(){ if(!VSOL.on) return; clearTimeout(vsEndereco._t); vsEndereco._t = setTimeout(()=>{ if(VSOL.on) syncHash(); }, 400); }
+/* ---------- abrir e fechar ---------- */
+function vsAbre(o){
+  o = o || {}; const S = VSOL, poe = ()=>{ if(o.cam) S.cam = o.cam; if(o.t !== undefined) vsVai(vsP(o.t), !!o.para); else if(o.p !== undefined) vsVai(o.p, !!o.para); }; if(typeof missClose === 'function') missClose(); if(TOUR.on) tourStop(true); if(DENTRO.on) dentroLiga(false); if(TRAJ) trajLimpar(); if(LOCAL.on) localFecha(); if(RGT.on) rgFecha(true);
+  if(S.on){ poe(); vsBarra(); return; }
+  const f = $('#fader'); $('#fadertxt').textContent = t('A VIDA DO SOL'); f.classList.remove('quick'); f.classList.add('on'); setTimeout(()=>{
+    try{ if(!S.cena) vsMonta(); S.on = true; S.volta = SIMT.pausado; SIMT.pausado = true; S.p = vsP(0); S.pausado = !!o.para; S.vel = 1; S.cam = 'auto'; S.zf = 1; S.yaw = 0.75; S.pitch = 0.66; S.pego = false; S.chega = 4; S.tx = ''; S.ponts.clear(); document.body.classList.add('vidasol'); vsMarcas(); poe(); vsBarra(); hideHint(); syncHash(); anlEvento('relogio', {acao:'vidasol'}); }catch(e){ try{ console.error('vida do sol: ' + e.message, e); }catch(_){} vsFecha(true); }
+    setTimeout(()=>f.classList.remove('on', 'quick'), 240); }, 300);
+}
+function vsFecha(calado){ const S = VSOL; document.body.classList.remove('vidasol'); if(!S.on) return; S.on = false; $('#vsfrase').classList.remove('on'); $('#vschao').classList.remove('on'); for(const e of S.nomes || []) e.className = 'vsn'; SIMT.pausado = !!S.volta; if(calado) return; uiSync(); syncHash(); showHint('DE VOLTA A HOJE'); }
+function vsTecla(e){ const S = VSOL, k = e.key; if(!S.on) return false; if(k === 'Escape'){ vsFecha(); return true; } if(k === ' '){ e.preventDefault(); vsPlay(); return true; } if(k === 'ArrowRight' || k === 'ArrowLeft'){ const m = S.marcos.map(x=>x[4]), q = k === 'ArrowRight' ? m.find(x=>x > S.p + 0.002) : m.filter(x=>x < S.p - 0.002).pop(); if(q !== undefined) vsVai(q, S.pausado); return true; } if(k === '+' || k === '=' || k === '-'){ vsZoom(k === '-' ? 1.25 : 0.8); return true; } if(/^[\/sSmMtT]$/.test(k)) vsFecha(true); return false; }
+function vsPlay(){ const S = VSOL; S.pausado = !S.pausado; if(!S.pausado && S.p >= 1) vsVai(0, false); vsBarra(); }
+function vsZoom(f){ const S = VSOL; if(S.cam === 'terra') return; S.zf = Math.max(0.02, Math.min(60, S.zf*f)); }
+function vsAbreLink(v){ const [a, c] = String(v).split('~'), x = parseFloat(a); vsAbre({t:isFinite(x) ? x : 0, cam:['dentro', 'fora', 'sol', 'terra'].includes(c) ? c : 'auto', para:true}); }
+const vsHash = ()=>'#vidadosol=' + +vsEm(VSOL.p).t.toFixed(VSOL.p > vsP(7400) && VSOL.p < vsP(7760) ? 4 : 0) + '~' + VSOL.cam;
+
 function voltarParaCasa(){
   if(!VOOLONGE) return false;
   VOOLONGE = null;
@@ -24833,6 +25075,7 @@ function cardRender(){
     else if(bHab && bHab.id && bHab.visual && bHab.quick && !bHab.region)
       h += '<button class="xbtn" id="btnhabadd" data-habid="' + bHab.id + '">'+t('◉ PÔR NA BANCADA')+'</button>';
     /* r289 · o COMPARTILHAR virou um ícone ao lado do ✕ do card (o desenho dele é o icoCompartilhar do r327) (ele achou o botão grande demais) */ }
+  if(cur.b && (cur.b.id === 'sol' || (ST.level === 'system' && ST.sys === 'sol' && (!ST.mapCard || (ST.mapCard.type === 'starsys' && ST.mapCard.id === 'sol')) && (nivel1x1() || 'sistema') === 'sistema'))) h += '<button class="xbtn" data-vidasol="1">' + t('↻ A VIDA DO SOL') + '</button>';   /* r358 */
   /* r191 · o card da VIA LÁCTEA no zoom galáctico: centralizar de cima e a
      fileira IR PARA, com o SISTEMA SOLAR primeiro (a volta rápida que ele
      pediu) e as galáxias famosas do atlas em seguida */
@@ -25104,6 +25347,7 @@ function cardRender(){
     fecharFicha();   /* r290 · a lógica do fechar mora em fecharFicha (r193, r276, r277, r280) */
   });
   for(const br of document.querySelectorAll('#panel [data-relogio]')) br.addEventListener('click', ()=>rgAbre({ano:+br.dataset.relogio}));   /* r356 */
+  for(const bv of document.querySelectorAll('#panel [data-vidasol]')) bv.addEventListener('click', ()=>vsAbre());   /* r358 */
   const bgc = $('#btngalcima'); if(bgc) bgc.addEventListener('click', ()=>{
     if(!(ACT && ACT.galCentro)) return;
     ST.mapCard = {type:'galviz', id:'vialactea', act:'galviz', t:performance.now()};
@@ -25300,6 +25544,7 @@ let hintT = null;
 function showHint(txt){
   if(TOUR.on && TOUR.rota === 'abordo' && DENTRO.momTour) return;   /* r355 · na rota A BORDO quem fala é a faixa do tour */
   if(document.body.classList.contains('relogal')) return;   /* r356 · os avisos do mapa não valem no relógio da galáxia */
+  if(document.body.classList.contains('vidasol')) return;   /* r358 */
   txt = t(txt);   /* r232 */
   const el = $('#hint'); el.textContent = txt; el.classList.add('on');
   el.style.setProperty('--hinth', el.offsetHeight + 'px');   /* r345 · a altura do aviso entra na conta do lugar dele: com a ficha aberta num celular pequeno ou deitado ele saía pelo topo da tela */
@@ -25866,6 +26111,7 @@ window.addEventListener('keydown', e=>{
   const tag = e.target && e.target.tagName;
   if(tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT' || (e.target && e.target.isContentEditable)) return;   /* r290 */
   if(LOCAL.on && LOCAL.mundo === 'milenios'){ if(e.key === 'Escape'){ milSai(); return; } if(e.key === ' '){ e.preventDefault(); MIL.pausado = !MIL.pausado; if(!MIL.pausado && MIL.ano >= MIL_A1) milVai(2027, false); milBarra(); return; } if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ const L = MIL.marcos, k = e.key === 'ArrowRight' ? L.findIndex(m=>m[0] > MIL.ano + 1) : L.map(m=>m[0] < MIL.ano - 1).lastIndexOf(true); if(k >= 0) milMarco(k); return; } }   /* r357 */
+  if(VSOL.on && vsTecla(e)) return;   /* r358 */
   if(RGT.on && rgTecla(e)) return;   /* r356 */
   if(e.key==='ArrowRight') step(1);
   else if(e.key==='ArrowLeft') step(-1);
@@ -25937,7 +26183,7 @@ folhaMede();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ nomeAjusta(); folhaMede(); });   /* a letra do nome chega depois: mede de novo */
 
 /* ============================ BOOT & LOOP ============================ */
-const BUILD = 'r357';
+const BUILD = 'r358';
 const RLOG = [];
 /* r320 · A COMPILAÇÃO NARRADA: a fila de programas que o boot compila um a um, contando no console
    (COMPILANDO · VÊNUS...), em vez de um renderer.compile só que congelava a tela de carregamento. Enquanto
@@ -26048,6 +26294,8 @@ resize();
   } else if(k==='relogio'){   /* r356 · link do relógio da galáxia */
     ESCR.on = true; store.set('carto:escr', '1'); ST.sys='sol'; swapScene(buildSystem('sol'));
     const vR = v; setTimeout(()=>{ TUT.v.add('boasvindas'); rgAbreLink(vR); }, 900);
+  } else if(k==='vidadosol'){   /* r358 */
+    ST.sys='sol'; swapScene(buildSystem('sol')); const vV = v; setTimeout(()=>{ TUT.v.add('boasvindas'); vsAbreLink(vV); }, 900);
   } else if(k==='abordo' || k==='foto' || k==='momento'){   /* r353 */
     ST.sys='sol'; swapScene(buildSystem('sol'));
     const kB = k, vB = v; setTimeout(()=>{ TUT.v.add('boasvindas'); bordoAbreLink(kB, vB); }, 1600);
@@ -26196,6 +26444,7 @@ window.addEventListener('hashchange', ()=>{
     if(!(ST.mapCard && ST.mapCard.type === 'galviz' && ST.mapCard.id === idP)) profAbre(idP);
   }
   else if(k==='relogio') rgAbreLink(v);   /* r356 */
+  else if(k==='vidadosol') vsAbreLink(v);   /* r358 */
   else if(k==='momento'){ if(!(DENTRO.on && DENTRO.mom && DENTRO.mom.id === v)) bordoAbreLink(k, v); }   /* r355 */
   else if(k==='abordo' || k==='foto'){ if(!(DENTRO.on && (k === 'foto' ? (DENTRO.foto && DENTRO.foto.id === v) : (DENTRO.id === v && !DENTRO.foto)))) bordoAbreLink(k, v); }   /* r353 */
   else if(k==='planetario'){
@@ -26686,6 +26935,11 @@ const CORRECOES = [
   {d:'21 SET 2026', l:'Em inglês, a linha de estado do planetário dizia TONIGHT em vez de NIGHT.'},
 ];
 const NOVIDADES = [
+  {b:'r358', d:'1 JAN 2027', t:"A VIDA DO SOL: DO NASCIMENTO À ANÃ BRANCA", ls:[
+    "Na ficha do Sol, A VIDA DO SOL anda 17 bilhões de anos na escala de verdade: ele esquenta, vira gigante, engole Mercúrio, Vênus e provavelmente a Terra, e termina do tamanho de um planeta.",
+    "As órbitas se abrem conforme ele perde massa, e a zona habitável passa por Marte e chega às luas de Júpiter.",
+    "O botão DA TERRA mostra o Sol no nosso céu, no tamanho certo para cada época, até ele tomar o céu inteiro."],
+   ver:()=>vsAbre()},
   {b:'r357', d:'1 JAN 2027', t:"O CÉU ATRAVÉS DOS MILÊNIOS: 200 MIL ANOS DE ESTRELAS", ls:[
     "No planetário, o botão MILÊNIOS leva o céu do seu lugar de 98.000 a.C. ao ano 102.000, com o movimento medido de 5 mil estrelas.",
     "A estrela polar troca: Thuban na época das pirâmides, a Polaris hoje, Alsephina no polo sul daqui a 7 mil anos, Vega de volta daqui a 11 mil.",
@@ -27841,6 +28095,10 @@ $('#bordofoto').addEventListener('click', fotoMostra);
 $('#bordolapso').addEventListener('click', ()=>{ const i = BORDO_LAPSOS.indexOf(DENTRO.lapso); bordoLapso(BORDO_LAPSOS[(i + 1) % BORDO_LAPSOS.length]); });
 /* r356 · o relógio da galáxia */
 $('#velgal').addEventListener('click', ()=>{ $('#velpop').classList.remove('on'); rgAbre(); });
+/* r358 · a vida do Sol */
+$('#velvida').addEventListener('click', ()=>{ $('#velpop').classList.remove('on'); vsAbre(); }); $('#vsx').addEventListener('click', ()=>vsFecha()); $('#vsplay').addEventListener('click', vsPlay); $('#vsvel').addEventListener('click', ()=>{ const V = [0.5, 1, 2, 4], S = VSOL; S.vel = V[(V.indexOf(S.vel) + 1) % V.length]; vsBarra(); }); $('#vsolha').addEventListener('click', e=>{ const b = e.target.closest('[data-vsc]'); if(b) vsVista(b.dataset.vsc); });
+{ const tr = $('#vstrilho'), vai = e=>{ const r = tr.getBoundingClientRect(); let p = Math.max(0, Math.min(1, (e.clientX - r.left)/Math.max(1, r.width))); for(const m of VSOL.marcos) if(Math.abs(m[4] - p) < 0.007) p = m[4]; vsVai(p); }; tr.addEventListener('pointerdown', e=>{ const k = e.target.closest('.tmk'); if(k){ vsVai(VSOL.marcos[+k.dataset.k][4], true); return; } VSOL.arrasta = true; try{ tr.setPointerCapture(e.pointerId); }catch(_){} vai(e); }); tr.addEventListener('pointermove', e=>{ if(VSOL.arrasta) vai(e); }); for(const ev of ['pointerup', 'pointercancel']) tr.addEventListener(ev, ()=>{ VSOL.arrasta = false; }); }
+{ const q = $('#vstoque'), P = VSOL.ponts; let dist = 0; const abre2 = ()=>{ const v = [...P.values()]; return Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); }; q.addEventListener('pointerdown', e=>{ P.set(e.pointerId, [e.clientX, e.clientY]); try{ q.setPointerCapture(e.pointerId); }catch(_){} if(P.size === 2) dist = abre2(); }); q.addEventListener('pointermove', e=>{ const a = P.get(e.pointerId); if(!a) return; const dx = e.clientX - a[0], dy = e.clientY - a[1]; P.set(e.pointerId, [e.clientX, e.clientY]); if(P.size === 2){ const d = abre2(); if(dist > 0) vsZoom(dist/Math.max(20, d)); dist = d; return; } VSOL.yaw -= dx*0.006; VSOL.pitch = Math.max(-1.5, Math.min(1.5, VSOL.pitch + dy*0.005)); VSOL.pego = true; }); for(const ev of ['pointerup', 'pointercancel']) q.addEventListener(ev, e=>{ P.delete(e.pointerId); dist = 0; }); q.addEventListener('wheel', e=>{ e.preventDefault(); vsZoom(e.deltaY > 0 ? 1.13 : 0.885); }, {passive:false}); }
 $('#rgx').addEventListener('click', ()=>rgFecha());
 $('#rgplay').addEventListener('click', ()=>{ const R = RGT; R.pausado = !R.pausado; if(!R.pausado && R.ano >= RG_T1) rgVai(0, false); rgBarra(); });
 $('#rgvel').addEventListener('click', ()=>{ const V = [0.5, 1, 2, 4], R = RGT; R.vel = V[(V.indexOf(R.vel) + 1) % V.length]; rgBarra(); });
@@ -28467,6 +28725,7 @@ function loop(){
     /* as constelações acendem em qualquer cena que tenha céu profundo */
     if(ACT.ceuLinhas && ACT.kind === 'focus' && ACT.ceuLinhas.visible && ACT.ceuLinhas.material.opacity < 0.3)
       ACT.ceuLinhas.material.opacity = Math.min(0.3, ACT.ceuLinhas.material.opacity + 0.006);
+    if(VSOL.on && !BOOTCOMP.pendente){ vsQuadro(dt); return; }   /* r358 · a vida do Sol tem a cena e a câmera dela: o mapa descansa */
     prepPasso();   /* r324 · a guarda: o que é novo neste quadro compila no fundo antes de ser desenhado */
     if(!TAPADO && !BOOTCOMP.pendente && !PREP.hold){   /* r299 · nada a desenhar atrás de um modal opaco de tela cheia; r320 · nem antes de a fila de compilação do boot passar; r324 · nem com a cena nova compilando */
     if(ACT.sceneCeu){
