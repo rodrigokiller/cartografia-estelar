@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r358 a r325**, o que entrou nesta rodada (288 itens).
+1. **r359 a r325**, o que entrou nesta rodada (298 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1753 conferências em 34 sondas (384 no r325; as outras entraram do r326 ao r358) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1798 conferências em 35 sondas (384 no r325; as outras entraram do r326 ao r359) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,19 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r359 · a volta da Águia
+
+- [ ] **A Águia sobe.** Registro de bordo, ◉ MISSÕES, MOMENTOS. Sete minutos de subida em 40 segundos. Devagar, depressa?
+- [ ] **O encontro.** A Águia volta com a Terra nascendo atrás. Este é o que eu mais quero saber se emociona.
+- [ ] **O desenho da Águia.** É meu, com as medidas de verdade. Parece o módulo lunar?
+- [ ] **Todos menos um.** A quinta foto famosa. Abra A FOTO DE VERDADE e compare. Ficou parecido?
+- [ ] **A Treze atrás da Lua.** Começa no escuro, o Sol nasce, e no fim o olhar vira sozinho para a Terra. Deu para entender?
+- [ ] **Mexer no olhar.** Se você escolher outro botão, ele não vira sozinho. Está certo assim?
+- [ ] **A rota A BORDO.** Agora são onze paradas, quase cinco minutos. Ficou longa?
+- [ ] **Os textos.** Eles entram quando a tela clareia, e o crédito das imagens só depois. Dá tempo de ler?
+- [ ] **A linha do tempo da Apollo 11.** Siga o módulo saindo da Lua até a cápsula, por fora.
+- [ ] **No celular deitado.** A janela é baixa: a Terra e a Águia cabem nela?
 
 ## r358 · a vida do Sol
 

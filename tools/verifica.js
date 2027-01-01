@@ -309,14 +309,14 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
   for(const c of C){ const p = T[c.trilha]; if(!p || p.length % 3 || p.length < 60) erros.push('a corrente ' + c.id + ' está sem traçado'); if(!(DE.__gal && DE.__gal[c.id]) || !NG[c.id]) erros.push('a corrente ' + c.id + ' não tem ficha ou nome em inglês'); }
   console.log(S.length + ' galáxias satélites da Via Láctea e ' + M.length + ' de Andrômeda · ' + Object.keys(H).length + ' com história · ' + C.length + ' correntes de estrelas'); }
 
-/* 16. r355 · OS MOMENTOS e as FOTOS de dentro das naves. A nave existe, a hora cai dentro da viagem dela, a foto está no disco e tudo o que
+/* 16. r355 e r359 · OS MOMENTOS e as FOTOS de dentro das naves. A nave existe, a hora cai dentro da viagem dela, a foto está no disco e tudo o que
        aparece na tela tem inglês */
 { const bloco = ini=>{ const i = todo.indexOf(ini); return i < 0 ? '[]' : todo.slice(i + ini.length - 1, todo.indexOf('\n];', i) + 2); }; let M = [], F = [];
   try{ M = new Function('return ' + bloco('const MOMENTOS = ['))(); F = new Function('return ' + bloco('const FOTOS = ['))(); }catch(e){ erros.push('os momentos não executam: ' + e.message); }
   const w = {}; try{ new Function('window', fs.readFileSync(path.join(RAIZ, 'en.js'), 'utf8'))(w); }catch(e){} const UI = (w.I18N_EN || {}).ui || {}, ids = new Set();
-  if(M.length < 8) erros.push('sumiram momentos: só há ' + M.length);
+  if(M.length < 11) erros.push('sumiram momentos: só há ' + M.length); if(F.length < 5) erros.push('sumiram fotos famosas: só há ' + F.length);
   for(const m of M){ const b = ALLBODIES[m.corpo]; if(!b) erros.push('o momento ' + m.id + ' abre uma nave que não existe: ' + m.corpo); if(ids.has(m.id)) erros.push('momento repetido: ' + m.id); ids.add(m.id);
-    if(!m.lapso && !m.pouso && !(m.de < m.ate && m.x > 0)) erros.push('o momento ' + m.id + ' está sem hora ou sem passo'); for(const c of [m.nome, m.sub, m.tx]) if(!UI[c] && !/^\d{1,2} [A-Z]{3} \d{4} · /.test(c)) erros.push('o momento ' + m.id + ' tem texto sem inglês: ' + String(c).slice(0, 50)); }
+    if(!m.lapso && !((m.pouso || m.sobe > 0) ? m.antes > 0 && m.x > 0 && m.modulo : m.de < m.ate && m.x > 0)) erros.push('o momento ' + m.id + ' está sem hora ou sem passo'); for(const c of [m.nome, m.sub, m.tx]) if(!UI[c] && !/^\d{1,2} [A-Z]{3} \d{4} · /.test(c)) erros.push('o momento ' + m.id + ' tem texto sem inglês: ' + String(c).slice(0, 50)); }
   for(const f of F){ if(!ALLBODIES[f.corpo] || !fs.existsSync(path.join(RAIZ, f.img))) erros.push('a foto ' + f.id + ' está sem nave ou sem arquivo'); for(const c of [f.nome, f.sub, f.tx]) if(!UI[c] && !/^\d{1,2} [A-Z]{3} \d{4} · /.test(c)) erros.push('a foto ' + f.id + ' tem texto sem inglês: ' + String(c).slice(0, 50)); }
   console.log(M.length + ' momentos e ' + F.length + ' fotos famosas vistos de dentro'); }
 

@@ -1,7 +1,7 @@
 //@ hash=sistema=sol&escala=real
 //@ lang=pt-BR
 //@ tempo=150
-/* OS MOMENTOS E A ROTA A BORDO (r355): oito instantes vistos de dentro, cada um no segundo certo e no passo dele. O que se confere vem de
+/* OS MOMENTOS E A ROTA A BORDO (r355; três a mais no r359, conferidos na 95): onze instantes vistos de dentro, cada um no segundo certo e no passo dele. O que se confere vem de
    fora: a tabela de descida da Apollo 11 (NASA TN D-6846), o lugar do pouso, a hora e a distância das passagens da Voyager 1 e da New
    Horizons, e a hora em que a Artemis II viu a Terra se pôr. */
 const GR = Math.PI/180, D = DENTRO, V3 = ()=>new THREE.Vector3(), olho = ()=>V3().set(0, 0, -1).applyQuaternion(camera.quaternion);
@@ -51,19 +51,19 @@ await tenta('r355', 'os momentos das viagens', async ()=>{
   await sai(); ok('r355', 'sair de um momento devolve o mapa', !D.on && !TRAJ && visto('#panel') && !/momento/.test(location.hash), location.hash);
   location.hash = '#momento=plutao&escala=real'; await ate(()=>D.on && D.mom && D.mom.id === 'plutao', 15000); ok('r355', 'o link de um momento abre direto nele', D.on && TRAJ && TRAJ.id === 'newhorizons'); await sai();
   /* a guia do registro */
-  missOpen(); await dorme(200); document.querySelector('#misschips [data-k="missoes"]').click(); await dorme(250); { const n = MOMENTOS.filter(m=>document.querySelector('#misslist [data-gmom="' + m.id + '"]')).length; ok('r355', 'a guia MISSÕES lista os oito momentos', n === MOMENTOS.length, n + ' de ' + MOMENTOS.length); const b = document.querySelector('#misslist [data-gmom="terrasepoe"]'); if(b) b.click(); await ate(()=>D.on && D.mom && D.mom.id === 'terrasepoe', 15000); ok('r355', 'e a linha abre o momento', D.on && TRAJ && TRAJ.id === 'artemis2' && !document.getElementById('mission').classList.contains('on')); }
+  missOpen(); await dorme(200); document.querySelector('#misschips [data-k="missoes"]').click(); await dorme(250); { const n = MOMENTOS.filter(m=>document.querySelector('#misslist [data-gmom="' + m.id + '"]')).length; ok('r355', 'a guia MISSÕES lista os onze momentos', n === MOMENTOS.length, n + ' de ' + MOMENTOS.length); const b = document.querySelector('#misslist [data-gmom="terrasepoe"]'); if(b) b.click(); await ate(()=>D.on && D.mom && D.mom.id === 'terrasepoe', 15000); ok('r355', 'e a linha abre o momento', D.on && TRAJ && TRAJ.id === 'artemis2' && !document.getElementById('mission').classList.contains('on')); }
   await sai();
 });
 //@ corte
 await tenta('r355', 'a rota A BORDO', async ()=>{
-  const L = ROTAS.abordo.lista, ms0 = L.map(p=>p.ms); ok('r355', 'a rota tem as oito paradas, todas com texto', L.length === 8 && L.every(p=>p.momento && p.texto && p.ms >= 12000), L.length + ' paradas, ' + Math.round(ms0.reduce((a, b)=>a + b, 0)/1000) + ' s');
+  const L = ROTAS.abordo.lista, ms0 = L.map(p=>p.ms); ok('r355', 'a rota tem as onze paradas, todas com texto', L.length === 11 && L.every(p=>p.momento && p.texto && p.ms >= 12000), L.length + ' paradas, ' + Math.round(ms0.reduce((a, b)=>a + b, 0)/1000) + ' s');
   /* parte do mapa cênico: a rota liga a escala 1:1 e devolve o cênico no fim */
   if(ESCR.on){ trocaEscala(); await ate(()=>ACT && !ACT.escr && ACT.kind === 'system', 9000); await dorme(600); }
   L.forEach(p=>{ p.ms = 1500; }); tourRota('abordo', true); tourStart();
   const vistos = [], textos = new Set(), avisos = new Set(); let limpo = true; hideHint();
   await ate(()=>{ if(D.on && D.mom && vistos[vistos.length - 1] !== D.mom.id){ vistos.push(D.mom.id); } if(D.on && D.mom && TOUR.on){ const b = document.getElementById('tourbar'); textos.add(b.textContent.replace(/\s+/g, ' ')); { const h = document.getElementById('hint'); if(h.classList.contains('on')) avisos.add(h.textContent); } if(getComputedStyle(b).visibility === 'hidden' || getComputedStyle(b).display === 'none') limpo = false; } return !TOUR.on; }, 75000);
-  ok('r355', 'as oito vistas em ordem, sem tocar em nada', vistos.join() === MOMENTOS.map(m=>m.id).join(), vistos.join(' › '));
-  ok('r355', 'a faixa do tour aparece de dentro da nave, com a fala de cada parada', limpo && textos.size >= 8 && [...textos].some(x=>/Plutão/.test(x)), textos.size + ' textos');
+  ok('r355', 'as onze vistas em ordem, sem tocar em nada', vistos.join() === MOMENTOS.map(m=>m.id).join(), vistos.join(' › '));
+  ok('r355', 'a faixa do tour aparece de dentro da nave, com a fala de cada parada', limpo && textos.size >= 11 && [...textos].some(x=>/Plutão/.test(x)), textos.size + ' textos');
   await ate(()=>ACT && ACT.kind === 'system' && !ACT.escr && !TRAJ && !D.on, 15000); await dorme(700);
   ok('r355', 'no fim a rota sai da nave, tira a viagem e devolve o mapa cênico', !D.on && !TRAJ && !ESCR.on && ACT.kind === 'system' && ST.sys === 'sol' && !document.body.classList.contains('tour') && !document.body.classList.contains('dentro'), (ACT.escr ? '1:1' : 'cênico') + ' ' + location.hash);
   ok('r355', 'e fica marcada como concluída', ROTAS_OK.has('abordo'));
@@ -74,6 +74,6 @@ await tenta('r355', 'a rota A BORDO', async ()=>{
   document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true})); await ate(()=>!TOUR.on && !D.on, 4000); await ate(()=>!TRAJ && !CAMTW, 6000); await dorme(300);
   ok('r355', 'o ESC encerra a rota, sai da nave e não deixa viagem aberta', !TOUR.on && !D.on && !TRAJ && ACT.escrSol, 'zoom ' + CAM.dist.toFixed(0));
   /* parar no meio de uma sonda também tira a viagem (a Voyager ficava no mapa) */
-  await dorme(400); tourStart(); tourAvanca(); tourAvanca(); await ate(()=>D.on && D.mom && D.mom.id === 'jupiterperto' && !MOM_VEU, 20000); tourAvanca(); await ate(()=>D.on && D.mom && D.mom.id === 'saturnoperto' && !MOM_VEU, 20000); tourStop(true); await dorme(500); ok('r355', 'parar a rota dentro da Voyager também tira a viagem do mapa', !TRAJ && !D.on && TRAJ_TOUR === null && !document.getElementById('fader').classList.contains('on'));
+  await dorme(400); tourStart(); for(let i = MOMENTOS.findIndex(m=>m.id === 'jupiterperto'); i > 0; i--) tourAvanca(); await ate(()=>D.on && D.mom && D.mom.id === 'jupiterperto' && !MOM_VEU, 20000); tourAvanca(); await ate(()=>D.on && D.mom && D.mom.id === 'saturnoperto' && !MOM_VEU, 20000); tourStop(true); await dorme(500); ok('r355', 'parar a rota dentro da Voyager também tira a viagem do mapa', !TRAJ && !D.on && TRAJ_TOUR === null && !document.getElementById('fader').classList.contains('on'));
   L.forEach((p, i)=>{ p.ms = ms0[i]; }); await sai();
 });

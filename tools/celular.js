@@ -80,6 +80,8 @@ let codigo = 0;
     async function print(nome, prep){
       try{ if(prep) await cdp.eval('(function(){ try{ ' + prep + ' }catch(e){ return "erro: " + e.message; } return "ok"; })()').then(r=>{ if(r !== 'ok') console.log(nome + ': ' + r); }); }catch(e){ console.log(nome + ': ' + e.message); }
       await dorme(1400);
+      /* r359 · com o véu de uma troca na frente não há tela para conferir: espera ele sair (até 8 s) */
+      for(let i = 0; i < 40; i++){ if(!(await cdp.eval("document.getElementById('fader').classList.contains('on')"))){ if(i) await dorme(700); break; } await dorme(200); }
       const sh = await cdp.send('Page.captureScreenshot', {format:'png'});
       fs.writeFileSync(path.join(SAIDA, nome + '.png'), Buffer.from(sh.data, 'base64'));
       feitos.push(nome);
@@ -380,7 +382,7 @@ let codigo = 0;
     await print('99s5-tour', "dentroLiga(false); trajLimpar(); fecharFicha(); ROTAS.abordo.lista.forEach(function(p){ p.ms = 90000; }); tourRota('abordo', true); tourStart();");
     await dorme(6000); await print('99s6-tour-pouso', "tourAvanca();");
     await dorme(5500); await print('99s7-tour-pouso-dentro', "TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(window.pP - 60000);");
-    await print('99s8-tour-saturno', "tourAvanca(); tourAvanca();");
+    await print('99s8-tour-saturno', "for(var i = TOUR.i; i < 6; i++) tourAvanca();");
     await dorme(6500); await print('99s9-tour-saturno-dentro', "TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(Date.UTC(1980, 10, 12, 21));");
     await print('99s10-rotas', "tourStop(true); tourPopAbre();");
     await print('99s11-rotas-fim', "var tl = document.getElementById('tourpoplista'); tl.scrollTop = 9999; if(tl.parentElement) tl.parentElement.scrollTop = 9999;");
@@ -444,6 +446,16 @@ let codigo = 0;
     await print('99w7-sol-gigante', "vsVista('sol'); vsVai(vsP(7575), true); VSOL.chega = 3;"); await print('99w8-sol-ana', "vsVai(VSOL.marcos[12][4], true); VSOL.chega = 3;"); await print('99w9-terra-hoje', "vsVai(VSOL.marcos[1][4], true); vsVista('terra');"); await dorme(300); await print('99x-terra-gigante', "vsVai(vsP(7580), true); vsVista('terra');"); await print('99x1-terra-acabou', "vsVai(VSOL.marcos[9][4], true);");
     await print('99-fecha-r358', "vsFecha(true); " + FECHA + " fecharFicha();");
     await dorme(800);
+    });
+    bloco(async ()=>{
+    /* r359 · a volta da Águia */
+    await print('99y-sobe', FECHA + " SIMT.vel = 'real'; momentoAbre('subidaaguia');"); await dorme(7500);
+    await print('99y1-subindo', "hideHint(); window.dP = (TRAJ.geo.jd0 + TRAJ.geo.ev.deco - 2440587.5)*86400000; TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(window.dP + 150000);"); await dorme(1500);
+    await print('99y2-encontro', "TRAJ.pausado = false; momentoAbre('encontro');"); await dorme(7000); await print('99y3-encontro-terra', "TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(Date.UTC(1969, 6, 21, 21, 25, 50));");
+    await print('99y4-foto', "fotoAbre('todosmenosum');"); await dorme(4500); await print('99y5-foto-de-verdade', "document.getElementById('bordofotob').click();"); await print('99y6-treze', "momentoAbre('trezelua');"); await dorme(8000);
+    await print('99y7-treze-terra', "TRAJ.passo = null; TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(Date.UTC(1970, 3, 15, 0, 49, 30));"); await dorme(3500);
+    await print('99-fecha-r359', "dentroLiga(false); if(TRAJ) trajLimpar(); " + FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(3000);
     });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);

@@ -271,3 +271,10 @@ desses números.
 - **O caminho entre um ponto e outro**: a trilha de uma massa solar do projeto MIST, versão 1.2 (Dotter 2016; Choi et al. 2016), calculada com o código MESA (Paxton et al. 2011, 2013, 2015).
 - **O esfriamento da anã branca**: as tabelas da Universidade de Montréal (Bédard, Bergeron, Brassard e Fontaine 2020).
 - **A zona habitável**: os limites de Kasting, Whitmire e Reynolds (1993), levados com a raiz do brilho, como no artigo de Schröder e Smith.
+
+## A volta da Águia e a Apollo 13 atrás da Lua (r359)
+
+- **A subida da Apollo 11**: as velocidades e as alturas lidas no rádio durante o voo, do *Apollo 11 Lunar Surface Journal*, capítulo *The Return to Orbit* (Eric M. Jones, NASA). **O encontro e a acoplagem**: as horas do *Apollo 11 Flight Journal* (W. David Woods, Ken MacTaggart e Frank O'Brien, NASA).
+- **A Apollo 13**: a passagem atrás da Lua, do *Apollo 13 Flight Journal* (W. David Woods, Johannes Kemppanen, Frank O'Brien, Alexander Turhanov e Lennox J. Waugh, NASA).
+- **A foto TODOS MENOS UM**: Michael Collins, NASA AS11-44-6642, 21 de julho de 1969, domínio público.
+- **O que é escolha do app**: o módulo visto da janela é um desenho com as medidas de verdade; o giro dele foi ajustado para passar pela posição da foto; o olhar abaixo da Terra é o enquadramento de Collins.

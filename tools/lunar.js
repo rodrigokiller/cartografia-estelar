@@ -1051,6 +1051,34 @@ const MISSOES = [
     defeitos:[['2023-09-11 02:35', '2023-09-11 03:05'], ['2023-12-25 23:45', '2024-01-09 00:05']],
     pouso:{t:'2024-01-19 15:19:57', lat:-13.295493, lon:25.224867, alt:-0.79}, depois:0.5, tolK:3, costuras:true}
 ];
+/* ---------- r359 · A SUBIDA DO MÓDULO LUNAR ----------
+   Até o r358 o módulo ia do chão à cápsula numa curva suave, já na velocidade da órbita na hora de decolar. Agora são os passos da missão:
+   1) o motor de subida: 7 minutos e 15 segundos, pelos números que Aldrin foi lendo no painel (Apollo 11 Lunar Surface Journal, 'The Return
+      to Orbit': aos 97 s, 700 pés por segundo para a frente, 150 para cima e 9.000 pés de altura; aos 125 s, 1.000, 170 e 14.000; aos 157 s,
+      1.500 e 185; no corte, 5.537 e 32). A altura é a soma das velocidades, e as alturas lidas servem de conferência;
+   2) a órbita baixa, de 17,6 por 87,6 km; 3) a de cima, redonda, uns 25 km abaixo da cápsula; 4) o último trecho, da queima final (TPI) até o
+      encontro (horários do Apollo 11 Flight Journal). O que faltar ou sobrar de caminho para a cápsula estar lá é espalhado nas duas horas do
+      meio. o: {jDeco, jAcop, n, w, r, comando(jd), lat, lon, csi, tpi, freia (segundos depois da decolagem)} */
+const SUBIDA_VH = [[0, 0], [12, 0], [97, 700], [125, 1000], [157, 1500], [435, 5537]], SUBIDA_VV = [[0, 0], [9, 31], [97, 150], [125, 170], [157, 185], [196, 190], [312, 155], [435, 32]];
+function curva(T, s){ if(s >= T[T.length-1][0]) return T[T.length-1][1]; let i = 1; while(i < T.length - 1 && T[i][0] < s) i++; const a = T[i-1], b = T[i], h = b[0] - a[0], u = Math.max(0, Math.min(1, (s - a[0])/h)), inc = (j, l)=>(T[l][1] - T[j][1])/(T[l][0] - T[j][0]), m = j=>{ if(j === 0) return inc(0, 1); if(j === T.length - 1) return inc(j - 1, j); const p = inc(j - 1, j), q = inc(j, j + 1); return p*q <= 0 ? 0 : 2*p*q/(p + q); }, ma = m(i - 1)*h, mb = m(i)*h, u2 = u*u, u3 = u2*u; return (2*u3 - 3*u2 + 1)*a[1] + (u3 - 2*u2 + u)*ma + (-2*u3 + 3*u2)*b[1] + (u3 - u2)*mb; }
+function subidaModulo(o){
+  const MUL = 4902.8, dL = uni(sitioLua(o.lat, o.lon, o.jDeco, 0)), n = uni(o.n), fora = dot(dL, n), d0 = uni(sub(dL, mul(n, fora))), sg = o.w < 0 ? -1 : 1, P = [], V = {};
+  /* ang = o caminho andado no plano da cápsula, em radianos; o módulo sai um pouco fora do plano e entra nele aos poucos */
+  const fimS = (o.jAcop - o.jDeco)*DIA, poe = (s, ang, h)=>{ const k = 1 - suave(Math.max(0, Math.min(1, s/(fimS*0.8)))); P.push({jd:o.jDeco + s/DIA, r:mul(uni(add(rotEixo(d0, n, sg*ang), mul(n, fora*Math.cos(ang)*k))), R_L + h)}); };
+  let h = 0, ang = 0; const TM = 435.5, dt = 0.5; for(let s = 0; s < TM; s += dt){ if(Math.abs(s % 2) < 1e-9) poe(s, ang, h); const q = s + dt/2; h += curva(SUBIDA_VV, q)*PES*dt; ang += curva(SUBIDA_VH, q)*PES*dt/(R_L + h); if(Math.abs(s + dt - 97) < 0.01) V.h97 = h/PES; if(Math.abs(s + dt - 125) < 0.01) V.h125 = h/PES; }
+  V.hc = h/PES; V.km = ang*R_L;
+  /* a órbita baixa: do ponto mais baixo para o mais alto */
+  const rp = R_L + h, ra = R_L + 87.6, a = (rp + ra)/2, e = (ra - rp)/(ra + rp), nK = Math.sqrt(MUL/(a*a*a)), B = [], kep = s=>{ const M = nK*s; let E = M; for(let i = 0; i < 20; i++) E -= (E - e*Math.sin(E) - M)/(1 - e*Math.cos(E)); return [2*Math.atan2(Math.sqrt(1 + e)*Math.sin(E/2), Math.sqrt(1 - e)*Math.cos(E/2)), a*(1 - e*Math.cos(E))]; };
+  for(let s = TM; s <= o.csi; s += 20){ const q = kep(s - TM); B.push([s, ang + q[0], q[1] - R_L]); } const fb = B[B.length-1];
+  /* a de cima, e o último trecho: a altura sobe da órbita de espera à da cápsula */
+  const hC = o.r - R_L, wr = r=>Math.sqrt(MUL/(r*r*r)); let g = fb[1], s0 = fb[0]; for(let s = fb[0] + 20; s <= o.freia + 1e-6; s += 20){ const k = suave(Math.max(0, Math.min(1, (s - o.tpi)/(o.freia - o.tpi)))), hh = 85 + (fb[2] - 85)*Math.exp(-(s - fb[0])/600), H = hh + (hC - hh)*k; g += wr(R_L + H)*(s - s0); s0 = s; B.push([s, g, H]); }
+  /* onde a cápsula está, no mesmo ângulo */
+  const angC = s=>{ const q = uni(o.comando(o.jDeco + s/DIA)), x = dot(q, d0), y = dot(q, crs(n, d0)); return Math.atan2(sg*y, x); }, ult = B[B.length-1]; let falta = angC(ult[0]) - ult[1]; falta = ((falta + Math.PI) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI) - Math.PI; V.falta = falta/D2R;
+  { let c0 = angC(0); V.comando = c0/D2R; }
+  for(const q of B) poe(q[0], q[1] + falta*suave(Math.max(0, Math.min(1, (q[0] - o.csi*0.5)/(o.freia - o.csi*0.5)))), q[2]);
+  /* parado ao lado da cápsula, a uns 40 m, até encostar */
+  for(let s = ult[0] + 30; s <= fimS + 1e-6; s += 30){ const k = Math.max(0, Math.min(1, (fimS - s)/240)), c = o.comando(o.jDeco + s/DIA); P.push({jd:o.jDeco + s/DIA, r:add(c, mul(uni(c), -0.02*k))}); } P.push({jd:o.jAcop, r:o.comando(o.jAcop)}); P.V = V; return P;
+}
 /* r355 · node tools/lunar.js --modulo: refaz só a rota do módulo lunar em efem/apollo11.js e apollo17.js, com a órbita do comando e a Lua que já
    estão no arquivo. A Lua sai da mesma interpolação do app, para o chão do pouso ser o chão desenhado */
 function soModulo(){
@@ -1063,10 +1091,15 @@ function soModulo(){
     /* o chão, na mesma interpolação da Lua, e a subida que já estava no arquivo */
     const tDeco = G.ev.deco, chao = []; for(let t = G.ev.pouso + 5/1440; t < tDeco; t += 15/1440) chao.push([t].concat(add(lua(t), sitioLua(G.pouso.lat, G.pouso.lon, G.jd0 + t, 0.004))));
     chao.push([tDeco].concat(add(lua(tDeco), sitioLua(G.pouso.lat, G.pouso.lon, G.jd0 + tDeco, 0.004))));
-    const sobe = []; for(let k = 0; k < G.lm.length; k += 4) if(G.lm[k] > tDeco + 1/1440) sobe.push(G.lm.slice(k, k + 4));
-    const tol = P=>{ const q = lua(P[0]); return 0.004 + 0.012*Math.max(0, Math.hypot(P[1] - q[0], P[2] - q[1], P[3] - q[2]) - R_L); }, L = decimaKm(novo.concat(chao), tol).concat(sobe);
+    /* r359 · a cápsula no lugar certo na hora da decolagem. Na Apollo 17 ela estava 120 graus à frente, do outro lado da Lua: a fase só estava
+       amarrada ao pouso e à partida para casa. As voltas do meio mudam de duração em 1% para a cápsula estar onde o módulo chega */
+    const A11 = id === 'apollo11', fimS = (G.ev.acop - tDeco)*DIA, cmd = jd=>{ const t = jd - G.jd0, q = G.seg.find(x=>t <= x.b + 1e-9) || G.seg[G.seg.length-1]; return mul(rotEixo(q.u, q.n, q.w*(t - q.a)), q.r); }, faz = ()=>subidaModulo({jDeco:G.jd0 + tDeco, jAcop:G.jd0 + G.ev.acop, n:sg.n, w:sg.w, r:sg.r, comando:cmd, lat:G.pouso.lat, lon:G.pouso.lon, csi:A11 ? 3454 : Math.min(3454, fimS*0.42), tpi:A11 ? 9711 : fimS*0.62, freia:A11 ? 12600 : fimS - 900}); let U = faz();
+    if(Math.abs(U.V.falta) > 10){ const s = G.seg, sn = sg.w < 0 ? -1 : 1, tP = G.ev.pouso, tA = G.ev.acop; if(s.length === 2) s.splice(1, 0, {a:tP, b:tA, u:rotEixo(s[0].u, s[0].n, s[0].w*(tP - s[0].a)), n:s[0].n, r:s[0].r, w:s[0].w}); s[0].b = tP; for(let v = 0; v < 4 && Math.abs(U.V.falta) > 0.05; v++){ const d = sn*U.V.falta*D2R; s[1].w -= d/(tA - tP); s[2].u = rotEixo(s[2].u, s[2].n, -d); s[2].w += d/(s[2].b - s[2].a); U = faz(); } console.log(id + ' · as voltas da cápsula entre o pouso e o encontro: ' + (2*Math.PI/Math.abs(s[1].w)*24).toFixed(3) + ' h, e depois dele ' + (2*Math.PI/Math.abs(s[2].w)*24).toFixed(3) + ' h'); }
+    const sobe = U.slice(1).map(p=>[p.jd - G.jd0].concat(add(lua(p.jd - G.jd0), p.r)));
+    const tol = P=>{ const q = lua(P[0]); return 0.004 + 0.012*Math.max(0, Math.hypot(P[1] - q[0], P[2] - q[1], P[3] - q[2]) - R_L); }, L = decimaKm(novo.concat(chao), tol).concat(decimaKm(sobe, tol));
     G.lm = []; for(const p of L) G.lm.push(+p[0].toFixed(7), +p[1].toFixed(3), +p[2].toFixed(3), +p[3].toFixed(3));
-    fs.writeFileSync(F, txt.slice(0, i0) + JSON.stringify(G) + ';\n');
+    const para = (process.argv.find(x=>x.startsWith('--para=')) || '').slice(7); fs.writeFileSync(para ? path.join(para, id + '.js') : F, txt.slice(0, i0) + JSON.stringify(G) + ';\n');
+    console.log(id + ' · a subida: aos 97 s ' + U.V.h97.toFixed(0) + ' pés (Aldrin leu 9.000), aos 125 s ' + U.V.h125.toFixed(0) + ' (14.000), no corte ' + U.V.hc.toFixed(0) + ' (60.000), a ' + U.V.km.toFixed(0) + ' km do local; a cápsula estava ' + U.V.comando.toFixed(1) + ' graus à frente na decolagem; no encontro faltavam ' + U.V.falta.toFixed(1) + ' graus');
     console.log(id + ': ' + L.length + ' pontos do módulo · o motor acende a ' + D.km.toFixed(0) + ' km do local (' + D.graus.toFixed(1) + ' graus), ' + ((jP - D.jMotor)*1440).toFixed(1) + ' min antes; a órbita baixa ' + ((jP - D.jQueima)*1440).toFixed(1) + ' min antes; o módulo abre ' + D.atraso.toFixed(1) + ' graus do comando');
   }
 }
