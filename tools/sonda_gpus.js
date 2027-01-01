@@ -25,6 +25,17 @@ if(!window.__run){ window.__run = (async()=>{ try{
       CAM.yaw = Math.atan2(-v.x, -v.z); CAM.pitch = 0.15; applyCam(); await dorme(800);
       res.c[id] = brilho(acharPick(id).getWorldPosition(new THREE.Vector3()));
     }
+    /* r353 · o ar da Terra visto de dentro (shader próprio): a Apollo 17 em órbita baixa, a borda do planeta e o chão logo abaixo
+       dela, no primeiro minuto em que o Sol bate ali. Sem os ladrilhos, que dependem da rede */
+    if(typeof aBordo === 'function'){
+      aBordo('apollo17'); for(let k = 0; k < 60 && !(DENTRO.on && TRAJ && TRAJ.fase === 'vai'); k++) await dorme(250);
+      TRAJ.pausado = true; LADR.on = false; ladrLimpa(true);
+      const borda = (fora, abaixo)=>{ const c = DENTRO.corpos.find(x=>x.id === 'terra'), n = c.n.clone().negate(), sol = c.v.clone().negate().normalize(), e = sol.clone().addScaledVector(n, -sol.dot(n)).normalize(), th = Math.acos(c.r/c.d)*abaixo, u = n.clone().multiplyScalar(Math.cos(th)).addScaledVector(e, Math.sin(th)); return {v:c.v.clone().addScaledVector(u, c.r*fora), mu:u.dot(sol)}; };
+      for(let m = 14; m < 130; m++){ TRAJ.prog = trajProgDeMs(TRAJ.ms0 + m*60000); await dorme(60); const q = borda(1.001, 1).mu; if(q > 0.25 && q < 0.7) break; }
+      await dorme(900);
+      const mede = (fora, abaixo)=>{ const p = borda(fora, abaixo).v; camera.up.copy(DENTRO.corpos[0].n).negate(); camera.lookAt(p); camera.updateMatrixWorld(true); DENTRO.ar.forEach(a=>{ a.m.material.uniforms.uS.value.copy(DENTRO.corpos[0].v).negate().normalize().applyQuaternion(camera.quaternion.clone().invert()); }); return brilho(p); };
+      res.c['ar: borda'] = mede(1.0016, 1); res.c['ar: chao'] = mede(1, 0.8); camera.up.set(0, 1, 0);
+    }
   } else {
     /* o cênico: a cena de foco (toda pele é criada na hora) e um sistema de fora */
     for(const id of ['venus', 'terra', 'saturno', 'europa', 't1e', 'kepler452b']){

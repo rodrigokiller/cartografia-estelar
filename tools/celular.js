@@ -44,11 +44,14 @@ let codigo = 0;
     var hi = document.getElementById('hint'); if(hi && hi.classList.contains('on') && vis(hi)){ var rh0 = hi.getBoundingClientRect(); if(rh0.top < -1 || rh0.bottom > H + 1 || rh0.left < -1 || rh0.right > W + 1) out.push('o aviso sai da tela [' + Math.round(rh0.left) + ',' + Math.round(rh0.top) + ' ' + Math.round(rh0.width) + 'x' + Math.round(rh0.height) + ']'); var lp0 = document.getElementById('localpop'), lh0 = (lp0 && lp0.classList.contains('on')) ? lp0.querySelector('.lphead') : null; if(lh0 && rh0.top < lh0.getBoundingClientRect().bottom - 1) out.push('o aviso cai em cima do cabeçalho do planetário'); }
     var els = Array.prototype.slice.call(document.querySelectorAll('button, a[href], input, select, .mbadge, .xbtn')).filter(vis);
     els.forEach(function(e){ if(e.closest('#labels') || rola(e)) return; var r = e.getBoundingClientRect(); if(r.right > W + 2 || r.left < -2 || r.bottom > H + 2 || r.top < -2) out.push('fora da tela: ' + nome(e) + ' [' + Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ']'); });
-    var xs = Array.prototype.slice.call(document.querySelectorAll('.fpx, #cardx2, #localx, #helpx, #missx, #cmpx, #findx, #habpopx, #evtpopx, #novopopx, #playerx, .tphead button, #solalerta .fpx')).filter(vis);
+    var xs = Array.prototype.slice.call(document.querySelectorAll('.fpx, #cardx2, #localx, #helpx, #missx, #cmpx, #findx, #habpopx, #evtpopx, #novopopx, #playerx, .tphead button, #solalerta .fpx, #bordox')).filter(vis);
     xs.forEach(function(x){ var r = x.getBoundingClientRect(), topo = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2);
       if(!(r.left >= 0 && r.right <= W + 1 && r.top >= 0 && r.bottom <= H + 1)) out.push('✕ fora da tela: ' + nome(x));
       else if(topo !== x && !x.contains(topo) && !x.closest('#solalerta:not(.on)')){    var P = '#help,#cmp,#mission,#finder,#habpop,#evtpop,#eclpop,#satpop,#tourpop,#novopop,#datepop,#cfgpop,#filtpop,#velpop,#player,#localpop,#panel', pa = topo ? topo.closest(P) : null, pb = x.closest(P); if(!(pa && pa !== pb)) out.push('✕ coberto por ' + nome(topo) + ': ' + nome(x)); }
       if(Math.min(r.width, r.height) < 27.5) out.push('✕ pequeno para o dedo (' + Math.round(r.width) + 'x' + Math.round(r.height) + '): ' + nome(x)); });
+    /* r353 · a bordo: a faixa de baixo não cai em cima da barra da viagem, e o nome da nave cabe ao lado dos botões */
+    var bb = document.getElementById('bordobaixo'), tcb = document.getElementById('trajclock'), bn = document.getElementById('bordonome');
+    if(bb && vis(bb)){ var rb = bb.getBoundingClientRect(), rc = tcb && vis(tcb) ? tcb.getBoundingClientRect() : null; if(rc && rb.bottom > rc.top + 1) out.push('os botões de olhar caem na barra da viagem'); if(rb.top < 90) out.push('a faixa de baixo toma a tela inteira'); if(bn && bn.scrollWidth > bn.clientWidth + 2) out.push('o nome da nave não cabe: ' + bn.textContent); var cb = document.getElementById('bordocap').getBoundingClientRect(); if(cb.left < 0 || cb.right > W + 1) out.push('a legenda da mira sai da tela'); }
     /* r329 · o card no celular: o ENTRAR mora no cabeçalho e fica inteiro na tela; o nome que não cabe corre (ou ganha
        reticências); e o cabeçalho inteiro aparece com a folha recolhida */
     var pn = document.getElementById('panel'), hd = document.getElementById('panelhead'), ng = document.getElementById('navgo');
@@ -329,10 +332,34 @@ let codigo = 0;
     await print('96-fecha-r352', FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
     await dorme(3000);
     });
+    bloco(async ()=>{
+    /* r353 · a bordo: a cápsula, as fotos famosas, a estação, a sonda, o cometa, o Webb e a guia do registro */
+    await print('97-abordo-capsula', FECHA + " SIMT.vel = 'real'; aBordo('apollo11');");
+    await dorme(6500); await print('97b-capsula-dentro', "TRAJ.pausado = true;");
+    await print('97c-foto', "fotoAbre('nascerdaterra');");
+    await dorme(9500); await print('97d-foto-aberta', "hideHint();");
+    await print('97e-foto-de-verdade', "fotoMostra();");
+    await print('97f-foto-artemis', "fotoMostra(); fotoAbre('pordaterra');");
+    await dorme(7500); await print('97g-artemis', "");
+    await print('98-iss', "aBordo('iss');");
+    await dorme(6000); await print('98b-iss-sol', "bordoOlha('sol');");
+    await print('98c-webb', "aBordo('jwst');");
+    await print('98d-voyager', "aBordo('voyager2');");
+    await dorme(6500); await print('98e-voyager-saturno', "TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(Date.UTC(1981, 7, 25, 22));");
+    await print('98f-halley', "aBordo('halley');");
+    await dorme(6000); await print('98g-halley-dentro', "TRAJ.pausado = true; TRAJ.prog = trajProgDeMs(Date.UTC(1986, 1, 9));");
+    await print('99-guia', "trajLimpar(); fecharFicha(); MISS.filtro = 'missoes'; missOpen();");
+    await print('99b-guia-meio', "document.getElementById('misslist').scrollTop = 520;");
+    await print('99c-guia-busca', "document.getElementById('misslist').scrollTop = 0; MISS.q = 'apollo'; missRender();");
+    await print('99-fecha-r353', "MISS.q = ''; MISS.filtro = 'tudo'; " + FECHA + " fecharFicha(); ESCR.on = false; store.set('carto:escr', '0'); cfgSync(); VOOLONGE = null; DE11 = null; gotoSystem('sol');");
+    await dorme(3000);
+    });
+    /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
+    if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */
     { const peso = f=>{ const t = f.toString(); return (t.match(/await print\(/g) || []).length*1500 + (t.match(/await dorme\((\d+)\)/g) || []).reduce((n, x)=>n + +x.match(/\d+/)[0], 0); }, carga = new Array(PARTE[1]).fill(0), meus = new Set();
       BL.map((f, i)=>({i, p:peso(f)})).sort((a, b)=>b.p - a.p).forEach(q=>{ const k = carga.indexOf(Math.min(...carga)); carga[k] += q.p; if(k === PARTE[0] - 1) meus.add(q.i); });
-      for(let i = 0; i < BL.length; i++) if(meus.has(i)){ await BL[i](); await cdp.eval('(function(){ try{ ' + FECHA + ' if(typeof TRAJ !== "undefined" && TRAJ) trajLimpar(); }catch(e){} return 1; })()').catch(()=>{}); } }
+      for(let i = 0; i < BL.length; i++) if(meus.has(i)){ await BL[i](); await cdp.eval('(function(){ try{ ' + FECHA + ' if(DENTRO.on) dentroLiga(false); if(typeof TRAJ !== "undefined" && TRAJ) trajLimpar(); }catch(e){} return 1; })()').catch(()=>{}); } }
     await dorme(800);
     const erros = await cdp.eval('JSON.stringify((window.__err || []).slice(0, 5))').catch(()=>'?');
     console.log('prints: ' + feitos.length + ' em ' + SAIDA + ' (' + W + 'x' + H + ')\nerros de console: ' + erros + '\nlayout: ' + (achados.length ? achados.length + ' TELAS COM ACHADO' : 'nenhum botão fora da tela, nenhum ✕ coberto, pequeno ou fora, nenhuma rolagem lateral'));

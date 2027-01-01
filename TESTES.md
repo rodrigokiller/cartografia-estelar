@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r352 a r325**, o que entrou nesta rodada (216 itens).
+1. **r353 a r325**, o que entrou nesta rodada (231 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 1304 conferências em 21 sondas (384 no r325; as outras entraram do r326 ao r352) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 1389 conferências em 23 sondas (384 no r325; as outras entraram do r326 ao r353) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,24 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r353 · o modo A BORDO: a vista de dentro das naves, as estações ao vivo e as quatro fotos famosas
+
+- [ ] **O nascer da Terra.** Pelo VER da novidade, ou registro de bordo ▤ · MISSÕES · AS QUATRO FOTOS: a Apollo 8 no instante da foto, com a Terra subindo atrás da Lua. Toque na foto do canto para comparar.
+- [ ] **A bolinha azul, o pálido ponto azul e o pôr da Terra.** As outras três. Alguma ficou longe da foto de verdade?
+- [ ] **O guia MISSÕES.** Registro de bordo ▤, chip ◉ MISSÕES: é o lugar que você procurou e não achou. Está fácil agora? Faltou alguma viagem?
+- [ ] **A bordo da Apollo 11.** ◉ A BORDO numa missão: a janela da cápsula, sem linhas nem nomes. A viagem passa devagar o bastante perto da Lua?
+- [ ] **O botão ◉ na linha do tempo.** O ícone ficou o mesmo, como você pediu. No computador ganhou o nome A BORDO ao lado. Ficou bom, ou tiro?
+- [ ] **Os botões de olhar.** VISTA, FRENTE, TERRA, o destino e SOL, e o arrasto livre. Ficou claro?
+- [ ] **A Cúpula da ISS, ao vivo.** A Terra de verdade passando embaixo, com a foto de satélite da NASA. Acelere para 60 vezes e veja o pôr e o nascer do sol.
+- [ ] **A noite vista da ISS.** As luzes das cidades são as de 2012, da NASA. Bonito, ou forte demais?
+- [ ] **A bordo de uma sonda.** Voyager 1 passando por Júpiter e por Saturno, com a mira da câmera.
+- [ ] **As molduras.** Janela da cápsula, cúpula, mira, escudo da Parker. Gosta com ou sem? O botão do topo liga e desliga.
+- [ ] **No celular, a moldura cobre demais?** Em pé e deitado.
+- [ ] **O celular como janela.** O botão de apontar, a bordo: vire o aparelho e o olhar vira junto. O rumo e a rolagem estão certos?
+- [ ] **A COR NO CELULAR.** Este build tem um desenho novo do ar da Terra e de Marte visto de cima. Na Cúpula da ISS: o azul da borda aparece? Alguma coisa preta ou branca demais?
+- [ ] **O James Webb.** Foi para o lugar dele, a 1,5 milhão de km, do lado oposto ao Sol.
+- [ ] **Os links.** #abordo=iss e #foto=pontoazul abrem direto lá dentro.
 
 ## r352 · a rota do céu profundo, as supernovas históricas e os aglomerados estrela por estrela
 
@@ -440,7 +458,7 @@ Cada linha traz o build de origem; o texto inteiro do item está na parte 3, no 
 
 Não são testes: são escolhas que travam trabalho meu até você responder.
 
-- [ ] **O modo A BORDO.** A sua ideia de ver de dentro das naves, com uma guia de missões no registro de bordo. A proposta está no relatório do r352: diga se é esse o caminho, se o nome serve e por onde começar.
+- [x] **O modo A BORDO.** A sua ideia de ver de dentro das naves: aprovada em 1 JAN 2027 e feita no r353. Falta dizer se o nome serve.
 - [ ] **Licença do repositório.** O repo é público e carrega 89 MB de música autoral sua, mais dados de NASA, USGS, CelesTrak e Yale BSC5, e não tem arquivo LICENSE. Código e álbum podem ter licenças diferentes (por exemplo MIT no código e "todos os direitos reservados" na música).
 - [ ] **Terceiro idioma.** Se espanhol entra algum dia, vale generalizar a arquitetura ANTES (1 build, enquanto o custo é refatorar dois pontos). Se nunca entra, eu paro de pagar esse imposto em toda entrega. Custo medido por idioma depois da generalização: 13.023 strings.
 - [ ] **A oitava galáxia.** O Sombrero duplicado saiu e ficamos com 7. Quer que eu ponha uma galáxia de verdade no lugar (M81 ou M82, as duas da Ursa Maior, vizinhas e fotogênicas) para voltar a 8, ou fica em 7?

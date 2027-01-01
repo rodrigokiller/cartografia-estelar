@@ -226,3 +226,10 @@ desses números.
 - **SN 1006**: a distância e o brilho máximo de Winkler, Gupta e Long (2003, *The SN 1006 Remnant*, The Astrophysical Journal, 585, 324).
 - **Os relatos de quem viu, e os números das fichas dos aglomerados**: os artigos da Wikipédia em inglês sobre cada um, com as referências de lá.
 - **O que é escolha do app**: o desenho de cada resto (pontos sorteados na forma dele, com cores parecidas com as das imagens de raios X, que também são falsas); e a profundidade das estrelas do Duplo de Perseu e da Caixa de Joias, sorteada com a largura que os aglomerados têm no céu.
+
+## O modo A BORDO (r353)
+
+- **As quatro fotos** (pasta fotos/), todas da NASA, em domínio público: O nascer da Terra (AS08-14-2383, Apollo 8, William Anders, 24 de dezembro de 1968), A bolinha azul (AS17-148-22727, Apollo 17, 7 de dezembro de 1972), O pálido ponto azul (PIA23645, Voyager 1, 14 de fevereiro de 1990, NASA/JPL-Caltech, na versão reprocessada de 2020) e O pôr da Terra (art002e021278, Artemis II, 6 de abril de 2026). O instante e o lugar de cada uma são os das legendas da NASA.
+- **As luzes das cidades de noite**: a camada VIIRS City Lights 2012, pelo mesmo serviço GIBS da NASA das outras fotos de satélite (We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Observing System Data and Information System (EOSDIS)).
+- **O lugar das naves**: as mesmas rotas da linha do tempo (JPL Horizons e a integração do tools/lunar.js) e os mesmos elementos de órbita do CelesTrak.
+- **O que é escolha do app**: as molduras (janela, cúpula, mira de câmera, escudo) são desenhos inspirados nas naves, não réplicas; o olhar vira sozinho para o assunto, e não segue a atitude histórica da nave; a fase do James Webb no halo em volta de L2 é desenhada.
