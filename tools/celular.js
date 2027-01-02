@@ -499,6 +499,16 @@ let codigo = 0;
       await print('99zf-porta', FECHA + " SIMT.vel='seg'; ACTION('focus','tita'); folhaPoe && folhaPoe(2); { const b = document.querySelector('#panel [data-descida]'); b && b.scrollIntoView({block:'center'}); }"); await print('99zf1-fogo', abre('huygens', -62)); await dorme(3500); await print('99zf2-rios', "palVai(dsP(6200), true);"); await print('99zf3-chao', "palVai(1, true);"); await dorme(1500); await print('99zf4-foto', "dsFoto(0);");
       await print('99zf5-marte', "document.getElementById('palfoto').classList.remove('on');" + abre('perseverance', 300)); await dorme(3500); await print('99zf6-cima', "document.querySelector('#palolha [data-pal=\"cima\"]').click();"); await dorme(1500); await print('99zf7-venus', abre('venera13', 3750)); await dorme(3000); await print('99zf8-jupiter', abre('galileo', 420)); await dorme(3000); await print('99-fecha-r365', "palFecha(); fecharFicha();");
     });
+    /* r366 · por dentro dos mundos: a porta, a Terra inteira, o meio do caminho, o centro, e os mais diferentes */
+    bloco(async ()=>{
+      await print('99zg-porta', FECHA + " SIMT.vel='seg'; ACTION('focus','europa'); folhaPoe && folhaPoe(2); { const b = document.querySelector('#panel [data-dentro]'); b && b.scrollIntoView({block:'center'}); }"); await print('99zg1-terra', "ddAbre('terra', {refaz:1, para:true});"); await dorme(2500); await print('99zg2-manto', "palVai(0.35, true);"); await dorme(900); await print('99zg3-centro', "palVai(1, true);"); await dorme(900); await print('99zg4-inteiro', "document.querySelector('#palolha [data-pal=\"inteiro\"]').click();"); await dorme(900);
+      for(const id of ['europa', 'jupiter', 'sol']){ await print('99zg5-' + id, "ddAbre('" + id + "', {refaz:1, para:true});"); await dorme(1800); await print('99zg6-' + id + '-meio', "palVai(0.45, true);"); await dorme(600); } await print('99-fecha-r366', "palFecha(); fecharFicha();");
+    });
+    /* r367 · os anéis de perto: a porta, as oito paradas, o outro lado e a foto */
+    bloco(async ()=>{
+      await print('99zh-porta', FECHA + " SIMT.vel='seg'; ACTION('focus','saturno'); folhaPoe && folhaPoe(2); { const b = document.querySelector('#panel [data-aneis]'); b && b.scrollIntoView({block:'center'}); }"); await print('99zh1-todos', "anAbre({refaz:1, para:true});"); await dorme(3000); for(const k of ['cassini', 'onda', 'pan', 'dafne', 'grumos', 'blocos', 'dentro']){ await print('99zh2-' + k, "document.querySelector('#palmais [data-pal=\"a:" + k + "\"]').click(); AR.chega = 3;"); await dorme(500); }
+      await print('99zh3-contra', "document.querySelector('#palmais [data-pal=\"a:cassini\"]').click(); document.querySelector('#palolha [data-pal=\"contra\"]').click(); AR.chega = 3;"); await dorme(500); await print('99zh4-foto', "document.querySelector('#palolha [data-pal=\"foto\"]').click();"); await print('99-fecha-r367', "palFecha(); fecharFicha();");
+    });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */

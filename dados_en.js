@@ -195,7 +195,7 @@ europa: {
   kind: 'Ice moon',
   quick: [['DIAMETER','3,122 km'],['ORBIT','3.6 d'],['DISCOVERED','1610'],['OCEAN','yes']],
   sections: [
-    {t:'THE OCEAN', rows:[['The size','A global ocean ~100 km deep: twice all the water on Earth'],['The shell','15 to 25 km of ice on top, cracked by Jupiter\'s tides'],['The heating','The tide kneads the whole moon and warms the interior: liquid water for billions of years'],['The plumes','Hubble caught possible jets of water escaping through the ice']]},
+    {t:'THE OCEAN', rows:[['The size','A global ocean ~100 km deep: twice all the water on Earth'],['The shell','About 29 km of ice on top where Juno measured it, give or take 10; cracked by Jupiter\'s tides'],['The heating','The tide kneads the whole moon and warms the interior: liquid water for billions of years'],['The plumes','Hubble caught possible jets of water escaping through the ice']]},
     {t:'EUROPA CLIPPER', rows:[['The mission','Launched in 2024, arriving in 2030: the largest planetary probe NASA has ever built'],['The plan','49 low flybys measuring the ice with radar, without landing'],['The question','It does not look for life directly: it asks whether the ocean is HABITABLE'],['The plate','It carries the word water engraved in 103 languages, and a poem by Ada Limón']]},
     {t:'RECORD', rows:[['Discovered','1610 · Galileo'],['Surface','The smoothest in the system: almost no craters, young and renewed ice'],['Habitability','With water, energy and chemistry, one of the best candidates for life beyond Earth']]}
   ],
@@ -251,7 +251,7 @@ tita: {
   quick: [['DIAMETER','5,150 km'],['GRAVITY','0.14 g'],['ORBIT','15.9 d'],['ATMOSPHERE','N₂ · 1.5 atm'],['SEAS','liquid methane'],['DRONE','Dragonfly · 2028']],
   sections: [
     {t:'ORBIT & ROTATION', rows:[['Distance from Saturn','1.22 million km'],['Year','15.9 days'],['Rotation','Synchronous'],['Temperature','−179 °C, cold enough to freeze chemistry itself']]},
-    {t:'STRUCTURE', rows:[['Size','Larger than Mercury, the 2nd largest moon in the Solar System'],['Atmosphere','Dense nitrogen at 1.5 atm, the only moon with a real atmosphere'],['Methane cycle','It evaporates, forms clouds, rains and fills rivers, just like water here'],['Seas','Kraken, Ligeia and Punga Mare, of liquid methane and ethane'],['Underneath','A likely ocean of water and ammonia under the ice crust']]},
+    {t:'STRUCTURE', rows:[['Size','Larger than Mercury, the 2nd largest moon in the Solar System'],['Atmosphere','Dense nitrogen at 1.5 atm, the only moon with a real atmosphere'],['Methane cycle','It evaporates, forms clouds, rains and fills rivers, just like water here'],['Seas','Kraken, Ligeia and Punga Mare, of liquid methane and ethane'],['Underneath','For decades it was said to be an ocean. The 2025 analysis points to slushy ice with pockets of water: still debated']]},
     {t:'RECORD', rows:[['Discovered','1655 · Christiaan Huygens'],['The landing','2005: the Huygens probe parachuted down and photographed pebbles rounded by liquid'],['Dragonfly','A nuclear-powered drone with eight rotors that will FLY from dune to dune, hop by hop'],['Launch','July 2028, arrival in 2034, landing in the dunes of Shangri-La'],['Why fly','The atmosphere is dense and the gravity is low: flying there is easier than on Earth']]}
   ],
   facts: ['With the right pressure and low gravity, a human with wings strapped to the arms could fly on Titan.', 'It is the only other known place with stable liquid on the surface, except it is methane, not water.', 'Dragonfly will be the first aircraft to explore another world by hopping from place to place.'],
@@ -269,10 +269,10 @@ reia: {
 },
 encelado: {
   kind: 'The moon that spits its ocean into space',
-  quick: [['DIAMETER','504 km'],['GRAVITY','0.011 g'],['ORBIT','1.37 d'],['GEYSERS','101 jets'],['OCEAN','global, 10 km'],['ALBEDO','0.81 · record']],
+  quick: [['DIAMETER','504 km'],['GRAVITY','0.011 g'],['ORBIT','1.37 d'],['GEYSERS','101 jets'],['OCEAN','global, ~35 km'],['ALBEDO','0.81 · record']],
   sections: [
     {t:'ORBIT & ROTATION', rows:[['Distance from Saturn','238,000 km'],['Year','1.37 days'],['Rotation','Synchronous'],['The engine','Saturn\'s tide kneads and stretches the moon, and that friction melts the ice inside']]},
-    {t:'STRUCTURE', rows:[['Diameter','504 km, it would fit between London and Paris'],['Ocean','Global, ~10 km deep under 20 km of ice'],['Tiger stripes','Four fissures at the south pole, where the jets come out'],['Temperature','−201 °C on the surface, liquid water below']]},
+    {t:'STRUCTURE', rows:[['Diameter','504 km, it would fit between London and Paris'],['Ocean','Global, ~35 km deep under about 24 km of ice, and only about 5 at the south pole'],['Tiger stripes','Four fissures at the south pole, where the jets come out'],['Temperature','−201 °C on the surface, liquid water below']]},
     {t:'RECORD', rows:[['Discovered','1789 · William Herschel'],['The revelation','2005: Cassini caught plumes of vapor leaving the south pole'],['The plunge','2015: the probe flew THROUGH a jet, 49 km above the surface, and proved the water'],['What it found','Salt, silica from hydrothermal vents, methane and complex organic molecules'],['2023','James Webb saw a plume 10,000 km long, larger than the moon itself'],['Phosphate','2023: phosphorus detected, the last of the six ingredients of life that was missing']]}
   ],
   facts: ['Cassini proved there is an ocean of warm salt water down there, with hydrothermal activity like the vents where life may have started on Earth.', 'The geysers feed Saturn\'s E ring: this moon is literally painting one of the planet\'s rings.', 'It is the most reflective body in the Solar System, returning 81% of the light it receives.', 'A future mission would not even need to land: just fly through the plume and collect the ocean for free.'],
@@ -762,7 +762,7 @@ clipper: {
   kind: 'The hunter of the ocean of Europa',
   quick: [['LAUNCH','10/14/2024 · Falcon Heavy'],['ARRIVAL','April 2030, at Jupiter'],['THE TARGET','Europa, 49 flybys'],['CLOSEST','25 km from the surface'],['SIZE','30 m with the panels open'],['AGENCY','NASA']],
   sections: [
-    {t:'THE MISSION', rows:[['The target','The ocean of Europa, with twice the water of the Earth under some 20 km of ice'],['The tactic','It does not orbit Europa: the radiation of Jupiter would fry the probe in weeks; it orbits Jupiter and passes Europa 49 times, getting within 25 km'],['What it looks for','Whether the ocean has the ingredients of life: thin ice, plumes, surface chemistry'],['The size','The largest planetary probe of NASA: 30 meters end to end with the panels open']]},
+    {t:'THE MISSION', rows:[['The target','The ocean of Europa, with twice the water of the Earth under some 30 km of ice'],['The tactic','It does not orbit Europa: the radiation of Jupiter would fry the probe in weeks; it orbits Jupiter and passes Europa 49 times, getting within 25 km'],['What it looks for','Whether the ocean has the ingredients of life: thin ice, plumes, surface chemistry'],['The size','The largest planetary probe of NASA: 30 meters end to end with the panels open']]},
     {t:'RECORD', rows:[['Where it is now','On the way back to Earth for the slingshot of December 3, 2026, about 0.9 AU from the Sun'],['The scare','In 2024 its transistors turned out sensitive to radiation; NASA tested them and decided to launch anyway'],['The plaque','It carries a poem by Ada Limón and 2.6 million names etched on a chip'],['Here on the map','The real JPL route up to today; the timeline follows the planned route to Jupiter, in April 2030']]}
   ],
   facts: ['It is the largest planetary probe NASA has ever built: 30 meters with the panels open.', 'It will pass Europa 49 times, as close as 25 km from the surface, without ever orbiting it: the radiation does not allow it.', 'It reaches Jupiter in 2030, a year before the European JUICE.'],

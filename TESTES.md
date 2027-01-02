@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r365 a r325**, o que entrou nesta rodada (353 itens).
+1. **r367 a r325**, o que entrou nesta rodada (369 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 2188 conferências em 48 sondas (384 no r325; as outras entraram do r326 ao r365) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 2268 conferências em 52 sondas (384 no r325; as outras entraram do r326 ao r367) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,28 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r367 · os anéis de Saturno de perto
+
+- [ ] **O zoom inteiro.** Ficha de Saturno, ◎ OS ANÉIS DE PERTO, e deixe andar até o fim sem tocar. Algum tranco no caminho?
+- [ ] **Entre os blocos.** O fim, com Saturno atrás do gelo: dá a sensação de estar lá?
+- [ ] **A onda de Jano.** A parada com as linhas: compare com A FOTO. Parecem a mesma coisa?
+- [ ] **Pã e Dafne.** Aproxime com a roda ou com a pinça: as luas ficaram boas de perto?
+- [ ] **CONTRA A LUZ.** O outro lado do anel. Bonito ou escuro demais?
+- [ ] **No celular.** Os blocos de gelo rodam lisos no seu aparelho? É a parte mais pesada.
+- [ ] **As bolhas.** Oito paradas em cima e duas ou três embaixo. Está demais na tela?
+
+## r366 · por dentro dos mundos
+
+- [ ] **A Terra.** ◔ POR DENTRO, e deixe descer. O ritmo das camadas está bom? Dá para acompanhar a frase?
+- [ ] **O visual.** As texturas da rocha e do metal convencem, ou parecem pintura?
+- [ ] **Tocar numa camada.** Na face cortada e no nome. Vai para onde você esperava?
+- [ ] **Júpiter e o Sol.** Os mais diferentes. O gás virando líquido passa a ideia?
+- [ ] **Titã.** A frase conta que talvez não haja oceano. Está clara a dúvida?
+- [ ] **A linha de baixo.** Fundo, temperatura, pressão, peso e material. É informação demais numa linha?
+- [ ] **Os dezesseis botões.** Trocar de mundo pela fileira de cima, no celular: dá para achar?
+- [ ] **Falta algum?** Tritão, Calisto, Ceres ou Mimas fariam falta?
+- [ ] **No centro.** Sem peso. Funciona como final?
 
 ## r365 · as descidas em outros mundos
 

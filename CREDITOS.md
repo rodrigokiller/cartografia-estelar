@@ -272,6 +272,20 @@ desses números.
 - **O esfriamento da anã branca**: as tabelas da Universidade de Montréal (Bédard, Bergeron, Brassard e Fontaine 2020).
 - **A zona habitável**: os limites de Kasting, Whitmire e Reynolds (1993), levados com a raiz do brilho, como no artigo de Schröder e Smith.
 
+## Os anéis de Saturno de perto (r367)
+
+- **A transparência dos anéis, de quilômetro em quilômetro**: a passagem da estrela Beta Centauri por trás deles em 18 de agosto de 2008, medida pelo espectrógrafo ultravioleta da Cassini (UVIS; Colwell et al. 2010), PDS Ring-Moon Systems Node, volume COUVIS_8001. NASA/JPL/University of Colorado.
+- **As esteiras de Pã e de Dafne**: a teoria da passagem de Julian e Toomre (1966) e de Showalter et al. (1986), com as massas de Porco et al. (2007) e Weiss et al. (2009). O tamanho das luas: Buratti et al. (2019).
+- **O tamanho dos blocos e a espessura do anel**: Zebker, Marouf e Tyler (1985) e Cuzzi et al. (2009).
+- **As fotos**: NASA/JPL-Caltech/Space Science Institute, PIA11142, PIA11668, PIA21627, PIA21436 e PIA21056.
+
+## Por dentro dos mundos (r366)
+
+- **Terra**: o modelo PREM (Dziewonski e Anderson 1981). **Lua**: Briaud et al. (2023). **Mercúrio**: Genova et al. (2019), MESSENGER. **Vênus**: os modelos reunidos por Smrekar et al. (2018). **Marte**: a missão InSight, com Khan et al. e Samuel et al. (2023) e o núcleo sólido de Bi et al. (Nature, 2025).
+- **Júpiter e Saturno**: os núcleos borrados de Wahl et al. (2017), Juno, e de Mankovich e Fuller (2021), Cassini. **Urano e Netuno**: os modelos reunidos por Helled et al. (2020).
+- **Io**: Park et al. (Nature, 2024), Juno. **Europa**: Levin et al. (2025), Juno. **Ganimedes**: Vance et al. (2018). **Titã**: Petricca et al. (Nature, 2025), Cassini. **Encélado**: Thomas et al. (2016) e Postberg et al. (2023). **Plutão**: Nimmo et al. (2016), New Horizons.
+- **Sol**: o modelo solar padrão (Bahcall, Serenelli e Basu 2005).
+
 ## As descidas em outros mundos (r365)
 
 - **Huygens, em Titã**: a trajetória reconstruída pelo grupo de trajetória da descida (PDS, HPDTWG_0001), a temperatura e a pressão medidas pelo HASI (HPHASI_0001; Fulchignoni et al. 2005) e os mosaicos do chão feitos por Erich Karkoschka com as fotos do DISR (HPDISR_0001; ESA/NASA/JPL/University of Arizona). A foto do chão: PIA07232.
