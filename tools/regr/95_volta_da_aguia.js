@@ -39,7 +39,7 @@ await tenta('r359', 'o encontro visto da cápsula', async ()=>{
 });
 //@ corte
 await tenta('r359', 'a quinta foto', async ()=>{
-  const f = FOTOS.find(x=>x.id === 'todosmenosum'); ok('r359', 'são cinco fotos famosas', FOTOS.length === 5 && !!f, FOTOS.map(x=>x.id).join(', '));
+  const f = FOTOS.find(x=>x.id === 'todosmenosum'); ok('r359', 'a foto de Collins está entre as famosas', FOTOS.length === 16 && !!f, FOTOS.map(x=>x.id).join(', '));
   fotoAbre('todosmenosum'); await ate(()=>D.on && D.foto && D.foto.id === 'todosmenosum' && !D.tDe, 15000); await dorme(900);
   /* medido na foto de verdade: 1000 pontos para 38,6 graus; a Terra a 3,5 graus do horizonte e a Águia a 13,5 graus dela */
   perto('r359', 'a Terra está à altura da foto, acima do horizonte da Lua', alturaTerra(), 3.5, 0.5, ' graus'); perto('r359', 'e a Águia, à distância da foto, abaixo dela', AGUIA.g.position.clone().normalize().angleTo(corpo('terra').n)/GR, 13.5, 2, ' graus');

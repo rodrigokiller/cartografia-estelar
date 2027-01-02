@@ -30,7 +30,9 @@ const LISTA = {
   venus:        ['venus.jpg',        1024, 5],
   jupiter:      ['jupiter.jpg',      1600, 4],
   saturno:      ['saturno.jpg',      1600, 4],
-  netuno:       ['netuno.jpg',       1024, 5]
+  netuno:       ['netuno.jpg',       1024, 5],
+  /* r364 · o mapa em cores da New Horizons (PIA11707), girado meia volta; o sul que ela não viu leva a cor do que há em volta, lisa */
+  plutao:       ['plutao.jpg',       1600, 5]
   /* Urano ficou de fora de proposito: o unico mapa cilindrico que existe por
      ai e de terceiro (James Hastings-Trew), e o planeta e praticamente liso.
      Sem foto, ele volta para o shader procedural, que da conta */

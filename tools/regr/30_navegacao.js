@@ -103,7 +103,7 @@ ok('r114', 'registro: cabeçalho com corpos, sistemas e galáxias', /255/.test(d
 { const chips = [...document.querySelectorAll('#missfilt button, #misschips button')];
   ok('r307', 'registro: chips de filtro (conquistas, sistemas, onde chegamos...)', chips.length >= 9, chips.map(c=>c.textContent.trim()).join(' | ').slice(0, 200));
   const cq = chips.find(c=>/CONQUISTAS/.test(c.textContent)); clica(cq); await dorme(250);
-  ok('r307', 'aba ⬡ CONQUISTAS lista as 45, cada uma com como fazer', document.querySelectorAll('#misslist li').length === 45, document.querySelectorAll('#misslist li').length + ' linhas');
+  ok('r307', 'aba ⬡ CONQUISTAS lista as 46, cada uma com como fazer', document.querySelectorAll('#misslist li').length === 46, document.querySelectorAll('#misslist li').length + ' linhas');
   const ss = chips.find(c=>/SISTEMAS/.test(c.textContent)); clica(ss); await dorme(250);
   ok('r88', 'aba ★ SISTEMAS lista os 57 sistemas do atlas', document.querySelectorAll('#misslist li').length >= 57, document.querySelectorAll('#misslist li').length + ' linhas');
   const tudo = chips.find(c=>/TUDO/.test(c.textContent)); clica(tudo); await dorme(200); digita('missq', 'saturno'); await dorme(250);

@@ -35,6 +35,8 @@ if(!window.__run){ window.__run = (async()=>{ try{
       for(let k = 0; k < 60 && !(bordoPelePronta('terra') && BPELE.l.some(x=>x.id === 'terra')); k++) await dorme(200);   /* r363 · a foto da Terra chega quando quer: medir antes dela dava 73 num motor e 91 no outro */
       await dorme(900);
       const mede = (fora, abaixo)=>{ const p = borda(fora, abaixo).v; camera.up.copy(DENTRO.corpos[0].n).negate(); camera.lookAt(p); camera.updateMatrixWorld(true); DENTRO.ar.forEach(a=>{ a.m.material.uniforms.uS.value.copy(DENTRO.corpos[0].v).negate().normalize().applyQuaternion(camera.quaternion.clone().invert()); }); return brilho(p); };
+      /* r364 · a casca de nuvens gira com o relógio da máquina: com ela, cada motor media uma nuvem ou o mar (73 ou 91), conforme o segundo em que chegava */
+      { const e = ACT.detalhe.find(x=>x.id === 'terra'), u = e && e.mesh.material.uniforms; if(e){ e.mesh.parent.traverse(o=>{ if(o.userData && o.userData.isClouds) o.visible = false; }); if(u.uNuvOn) u.uNuvOn.value = 0; } }
       res.c['ar: borda'] = mede(1.0016, 1); res.c['ar: chao'] = mede(1, 0.8); camera.up.set(0, 1, 0);
       /* r355 · o chão da Lua visto do módulo (shader próprio): a 75 s do pouso, com os ladrilhos no lugar. A média de um quadrado grande, e
          o contraste dentro dele (as crateras miúdas vêm da conta, não da foto). Sem rede fica -3 em todos */

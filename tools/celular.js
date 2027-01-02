@@ -486,6 +486,13 @@ let codigo = 0;
     await print('99zc5-ouve', "document.getElementById('rdresp').click(); document.getElementById('rdouve').click();"); await print('99zc6-arecibo', "document.getElementById('rdouve').click(); rdEscolhe('arecibo');"); await print('99zc7-nasci', "document.getElementById('rdnasci').click();");
     await print('99zc8-voce', "document.getElementById('rdd').value = '21'; document.getElementById('rdm').value = '7'; document.getElementById('rda').value = '1985'; document.getElementById('rdver').click();"); await print('99zc9-2150', "rdEscolhe('berlim'); rdVaiMs(Date.UTC(2150, 0, 1), true); RAD.fraseT = 1;"); await print('99-fecha-r363', "rdFecha(); fecharFicha();");
     });
+    /* r364 · o álbum: as miniaturas na lista, a foto com a cortina no meio (em pé e com a foto deitada), a foto inteira, a Lua em desenho de perto e Plutão */
+    bloco(async ()=>{
+      const abre = (id)=>"BPELE.dentro = true; fotoAbre('" + id + "');", meio = "cortinaAbre(); DENTRO.cort.pega = true; DENTRO.cort.x = 0.5;";
+      await print('99zd-album', FECHA + " missOpen(); MISS.filtro = 'missoes'; missRender(); document.getElementById('misslist').scrollTop = 0;"); await print('99zd2-jupiter', abre('jupitereluas')); await dorme(5500); await print('99zd3-cortina', meio);
+      await print('99zd4-seta', "DENTRO.cort.pega = false; fotoPassa(1);"); await dorme(2000); await print('99zd5-foto', "fotoMostra();"); await print('99zd6-collins', abre('todosmenosum')); await dorme(6000); await print('99zd7-cortina', meio); await print('99zd8-plutao', abre('coracaodeplutao')); await dorme(5500); await print('99zd9-cortina', meio);
+      await print('99ze-luadesenho', "cortinaFecha(); BPELE.dentro = false; fotoAbre('nascerdaterra');"); await dorme(6000); await print('99-fecha-r364', "BPELE.dentro = true; dentroLiga(false); trajLimpar(); fecharFicha();");
+    });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */

@@ -272,6 +272,13 @@ desses números.
 - **O esfriamento da anã branca**: as tabelas da Universidade de Montréal (Bédard, Bergeron, Brassard e Fontaine 2020).
 - **A zona habitável**: os limites de Kasting, Whitmire e Reynolds (1993), levados com a raiz do brilho, como no artigo de Schröder e Smith.
 
+## O álbum das fotos famosas (r364)
+
+- **As fotos** (NASA, domínio público; uso de imagens da NASA/JPL-Caltech com crédito): a Terra da Apollo 11 (AS11-36-5355, 17 de julho de 1969) e a Lua inteira (AS11-44-6667, 22 de julho de 1969), NASA; a Terra e a Lua juntas, a Voyager 1 em Júpiter com Io e Europa, o adeus a Saturno, o adeus a Urano, e Netuno com Tritão, NASA/JPL-Caltech; Titã na frente de Saturno e O Dia em que a Terra Sorriu, NASA/JPL-Caltech/Space Science Institute; Plutão, NASA/JHUAPL/SwRI; o eclipse visto da Orion, NASA (Artemis II), clareado aqui. O código de cada uma está na legenda dela, no app.
+- **O mapa de Plutão**: NASA/JHUAPL/SwRI, PIA11707 (New Horizons, 2015); o sul que a sonda não viu foi preenchido com a cor vizinha.
+- **A posição das naves, das luas e dos planetas para medir cada foto**: JPL Horizons.
+- **O caminho da câmera nas viagens longas**: van Wijk e Nuij (2003), *Smooth and efficient zooming and panning*.
+
 ## A volta da Águia e a Apollo 13 atrás da Lua (r359)
 
 - **A subida da Apollo 11**: as velocidades e as alturas lidas no rádio durante o voo, do *Apollo 11 Lunar Surface Journal*, capítulo *The Return to Orbit* (Eric M. Jones, NASA). **O encontro e a acoplagem**: as horas do *Apollo 11 Flight Journal* (W. David Woods, Ken MacTaggart e Frank O'Brien, NASA).

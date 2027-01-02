@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r363 a r325**, o que entrou nesta rodada (336 itens).
+1. **r364 a r325**, o que entrou nesta rodada (345 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 2021 conferências em 43 sondas (384 no r325; as outras entraram do r326 ao r363) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 2097 conferências em 46 sondas (384 no r325; as outras entraram do r326 ao r364) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,18 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r364 · o álbum, a Lua desenhada e a viagem sem corte
+
+- [ ] **A viagem até o buraco negro.** Abra o link do buraco negro de novo: agora é um zoom só, com a galáxia no meio do caminho. Nove segundos é bom ou é muito?
+- [ ] **A volta.** O ESC (ou SISTEMA SOLAR no topo) faz o caminho inverso. Sem pulo no fim?
+- [ ] **As outras viagens.** Andrômeda, M87, a SN 1987A, um aglomerado: alguma ainda dá tranco?
+- [ ] **As onze fotos novas.** Registro de bordo, ◉ MISSÕES: qual é a sua preferida? Falta alguma famosa?
+- [ ] **COMPARAR.** A cortina encaixa? Io em cima da mancha de Júpiter é a melhor para testar.
+- [ ] **As setas.** Passar de uma foto para a outra, inclusive trocando de nave.
+- [ ] **A Lua desenhada.** A bordo da Apollo, com a meia lua no desenho: parece a Lua do resto do app?
+- [ ] **O pouso no desenho.** O módulo descendo com o chão desenhado: as crateras convencem de perto?
+- [ ] **Plutão.** Ganhou pele de foto, com o coração. Ficou bom no mapa?
 
 ## r363 · a bolha de rádio
 
