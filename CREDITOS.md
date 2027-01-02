@@ -272,6 +272,16 @@ desses números.
 - **O esfriamento da anã branca**: as tabelas da Universidade de Montréal (Bédard, Bergeron, Brassard e Fontaine 2020).
 - **A zona habitável**: os limites de Kasting, Whitmire e Reynolds (1993), levados com a raiz do brilho, como no artigo de Schröder e Smith.
 
+## Mais 23 mundos por dentro, e o eclipse por cidade (r368)
+
+- **Calisto**: Galileo, com a releitura de 2025 dos dados magnéticos (oceano muito provável). **Mimas**: Lainey et al. (Nature, 2024), o oceano jovem. **Dione**: Beuthe et al. (2016). **Reia**: Tortora et al. (2016). **Tétis, Jápeto e Hipérion**: as massas e as formas da Cassini.
+- **Ariel, Umbriel, Titânia, Oberon e Miranda**: Castillo-Rogez et al. (2023) e as massas de Jacobson (2014). **Tritão**: Voyager 2. **Caronte**: New Horizons.
+- **Ceres e Vesta**: Dawn (Park et al. 2016; Ermakov et al. 2017; para Vesta, também a releitura de 2025, que tira dela o núcleo grande). **Éris**: Nimmo e Brown (2023). **Haumea**: Dunham et al. (2019). **Makemake**: a massa pela lua dele (2025).
+- **Fobos e Deimos**: Mars Express e Hope. **Bennu**: Scheeres et al. (2020), OSIRIS-REx. **O cometa 67P**: Pätzold et al. (Nature, 2016), Rosetta.
+- **O que é calculado e o que é palpite**: cada mundo diz, na primeira linha da tela, se o corte vem de tremores, de sondas, de conta ou de palpite.
+- **O Sol visto de Vênus, de Marte e de Europa**: o tamanho dele sai da mesma tabela da vida do Sol (Schröder e Smith 2008); as paisagens são ilustração, e o oceano antigo de Vênus é uma hipótese (Way e Del Genio 2020).
+- **Os horários do eclipse em cada cidade**: a conta é do app, com a Lua presa às posições do JPL Horizons em 38 eclipses solares de 2023 a 2039 (tools/eclipses.js). Conferido com o Sol e a Lua do JPL vistos de cada lugar: em Porto Alegre, Rio de Janeiro, Recife e Manaus o começo, o máximo e o fim ficam a menos de 20 segundos; em Santa Vitória do Palmar, no Chuí e em Punta del Este a duração do anel fica a menos de 3.
+
 ## Os anéis de Saturno de perto (r367)
 
 - **A transparência dos anéis, de quilômetro em quilômetro**: a passagem da estrela Beta Centauri por trás deles em 18 de agosto de 2008, medida pelo espectrógrafo ultravioleta da Cassini (UVIS; Colwell et al. 2010), PDS Ring-Moon Systems Node, volume COUVIS_8001. NASA/JPL/University of Colorado.

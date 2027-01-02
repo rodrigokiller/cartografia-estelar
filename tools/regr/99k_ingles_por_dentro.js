@@ -1,8 +1,8 @@
 //@ hash=sistema=sol
 //@ lang=en-US
-//@ tempo=60
-/* r366 em inglês: os dezesseis cortes (nomes, estados, frases, a linha de baixo), o manual, a novidade, a correção, a busca e as três fichas novas */
-const PT = /\b(anos|ano|graus|terra|daqui|há|não|uma|dos|das|com|foi|onde|mais|luz|lá|núcleo|manto|crosta|rocha|gelo|oceano|água|ferro|gás|peso|fundo|centro|casca|mil|para|pelo|pela|quente|líquido|sólido)\b|ção|ções|ã[oe]\b|TITÃ|VÊNUS|JÚPITER|MARTE|ENCÉLADO|PLUTÃO/i, $i = id=>document.getElementById(id), limpo = s=>!PT.test(String(s));
+//@ tempo=100
+/* r366 em inglês: os 39 cortes (nomes, estados, frases, a linha de baixo), o manual, a novidade, a correção, a busca e as três fichas novas */
+const PT = /\b(anos|ano|graus|terra|daqui|há|não|uma|dos|das|com|foi|onde|mais|luz|lá|núcleo|manto|crosta|rocha|gelo|oceano|água|ferro|gás|peso|fundo|centro|casca|mil|para|pelo|pela|quente|líquido|sólido)\b|ção|ções|ã[oe]\b|TITÃ|VÊNUS|JÚPITER|MARTE|ENCÉLADO|PLUTÃO|PALPITE|MEDIDO|TREMORES|METROS|PEDRAS|LUAS|ANÕES/i, $i = id=>document.getElementById(id), limpo = s=>!PT.test(String(s));
 TUT.v.add('boasvindas');
 await tenta('r366', 'em inglês', async ()=>{
   const ruins = [], ve = (q, s)=>{ if(!limpo(s)) ruins.push(q + ': ' + String(s).match(PT)[0] + ' em ' + String(s).slice(0, 90)); };

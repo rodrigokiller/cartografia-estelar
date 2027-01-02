@@ -354,5 +354,20 @@ if(avisos.length){ console.log('\nAVISOS'); for(const a of avisos) console.log('
   const w = {}; try{ new Function('window', fs.readFileSync(path.join(RAIZ, 'en.js'), 'utf8'))(w); }catch(e){} const UI = (w.I18N_EN || {}).ui || {}, p = todo.indexOf('const ERA_MARCOS = ['), q = todo.indexOf('\n  [\'ÁFRICA\'', p), X2 = p < 0 ? [] : [...todo.slice(p, todo.indexOf('];', q)).matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(m=>m[1]).filter(x=>x.length > 2 && !/^(EUROPA|HOJE)$/.test(x)); if(X2.length < 50) erros.push('não achei os marcos das eras (' + X2.length + ')'); for(const c of X2) if(!UI[c]) erros.push('marco das eras sem inglês: ' + c.slice(0, 60));
   console.log(Z.t.length + ' mapas da Terra antiga e futura · ' + (Z.np || 0) + ' placas · ' + X2.length + ' textos'); }
 
+/* 21. r368 · A VERSÃO. O versao.txt (o que uma aba antiga consulta para saber se ficou para trás) diz o mesmo build do index.html: diferente,
+       toda visita por link recarregaria a página */
+{ const b = (todo.match(/const BUILD = '(r\d+)'/) || [])[1], v = fs.existsSync(path.join(RAIZ, 'versao.txt')) ? fs.readFileSync(path.join(RAIZ, 'versao.txt'), 'utf8').trim() : ''; if(b !== v) erros.push('versao.txt diz ' + (v || 'nada') + ' e o index.html diz ' + b); }
+
+/* 22. r368 · AS PÁGINAS LEVES. Toda cidade para a qual o COMPARTILHAR do eclipse manda o link tem página e figura em /eclipse/ (node
+       tools/paginas.js), e está no sitemap; e todo vídeo da /vitrine/ existe, com a figura de espera */
+{ const pega = (ini, fim)=>{ const i = todo.indexOf(ini); return todo.slice(i, todo.indexOf(fim, i) + fim.length); }; let L = [], ok = ()=>false, slug = x=>x;
+  try{ const o = new Function(pega('const LOCAL_CIDADES', '];') + pega('const ECC_FUSO', '};') + pega('function eccFuso(c)', '\n') + pega('const eccPagina', '\n') + 'return {L:LOCAL_CIDADES, ok:eccPagina};')(); L = o.L; ok = o.ok; slug = x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }catch(e){ erros.push('as cidades do eclipse não executam: ' + e.message); }
+  const mapa = fs.readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8'), C = L.filter(c=>!/^Polo |^Equador/.test(c[0]) && ok(c)); if(C.length < 80) erros.push('só ' + C.length + ' cidades com página do eclipse');
+  for(const c of C){ const s = slug(c[0]); if(!fs.existsSync(path.join(RAIZ, 'eclipse', s, 'index.html')) || !fs.existsSync(path.join(RAIZ, 'eclipse', 'img', s + '.jpg'))) erros.push('a cidade ' + c[0] + ' não tem página do eclipse (rode node tools/paginas.js)'); if(!mapa.includes('/eclipse/' + s + '/<')) erros.push('a página do eclipse de ' + c[0] + ' não está no sitemap.xml'); }
+  const V = fs.existsSync(path.join(RAIZ, 'vitrine', 'index.html')) ? fs.readFileSync(path.join(RAIZ, 'vitrine', 'index.html'), 'utf8') : '', v = [...new Set([...V.matchAll(/\/vitrine\/(v\/[\w.-]+|capa\.jpg)/g)].map(m=>m[1]).concat([...V.matchAll(/data-(?:largo|alto)="([\w-]+)"/g)].flatMap(m=>['v/' + m[1] + '.mp4', 'v/' + m[1] + '.jpg'])))];
+  for(const q of v) if(!fs.existsSync(path.join(RAIZ, 'vitrine', q))) erros.push('a vitrine pede um arquivo que não existe: ' + q); if(V && /[\u2013\u2014]/.test(V)) erros.push('travessão na vitrine');
+  for(const s of C.slice(0, 3).map(c=>slug(c[0]))) if(/[\u2013\u2014]/.test(fs.readFileSync(path.join(RAIZ, 'eclipse', s, 'index.html'), 'utf8'))) erros.push('travessão na página do eclipse de ' + s);
+  console.log(C.length + ' cidades com página do eclipse · ' + v.length + ' arquivos na vitrine'); }
+
 if(erros.length){ console.log('\nERROS'); for(const e of erros) console.log('  x ' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
 console.log('\nTudo íntegro.');

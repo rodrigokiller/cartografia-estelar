@@ -7,7 +7,7 @@ const passo = async (n, f, w)=>{ await tenta('r364', n, async ()=>{ f(); }); awa
 const UNL = LY_UA*ESCR_UA;
 function anda(){ /* anda o voo inteiro, sem esperar: devolve o maior pulo de escala, o maior deslizamento e o alto do caminho */
   const v = VOOCEU || CAMTW; if(!v) return null; const t0 = Math.max(v.t0, performance.now() - 30); let lz = 0, lp = 0, alto = 0, d = CAM.dist, n = 0, ult = 0; const p = CAM.pivot.clone(), ehVoo = !!VOOCEU;
-  const passo = now=>{ if(ehVoo) vooCeuStep(now); else { const C = CAMTW; if(C.unico && C.z === undefined){ C.z = zoomUnico(C.p0, C.p1, C.f.dist, C.t.dist); if(C.z) C.ms = C.z.ms; } const k = Math.min(1, (now - C.t0)/C.ms); if(C.z) zoomUnicoPasso(C.z, C.p0, C.p1, k, C.f.yaw, C.f.pitch); if(k >= 1) CAMTW = null; } };
+  const passo = now=>{ if(ehVoo) vooCeuStep(now); else camtwPasso(now); };
   const un = ()=>ehVoo ? (VOOCEU && VOOCEU.z) : (CAMTW && CAMTW.z); let z = null, ms = 0;
   for(let i = 1; i < 2000 && (ehVoo ? VOOCEU : CAMTW); i++){ passo(t0 + i*1000/60); if(un()) z = un(); if(ehVoo ? VOOCEU : CAMTW) ms = (ehVoo ? VOOCEU : CAMTW).ms; const a = Math.abs(Math.log(CAM.dist/d)), b = CAM.pivot.distanceTo(p)/Math.max(CAM.dist, d); lz = Math.max(lz, a); lp = Math.max(lp, b); ult = Math.max(a, b); alto = Math.max(alto, CAM.dist/UNL); d = CAM.dist; p.copy(CAM.pivot); n++; }
   return {lz, lp, alto, n, ult, z:!!z, s:ms/1000};

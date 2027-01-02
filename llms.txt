@@ -1,11 +1,29 @@
 # UNIVERSATLAS
 
-> Mapa 3D interativo do universo em portugues (pt-BR). Sistema Solar completo com planetas, luas, sondas, cometas e missoes tripuladas em posicoes reais; modo experimental de ESCALA REAL (distancias e tamanhos verdadeiros); relogio de simulacao com viagem no tempo; tours guiados; fichas com dados cientificos e referencias de cultura pop.
+> Mapa 3D interativo do universo, de graca e sem cadastro, que abre no navegador do celular e do computador. Em portugues (pt-BR) e em ingles. Sistema Solar na escala de verdade e na data de hoje, com planetas, luas, sondas, cometas e as missoes Apollo nas posicoes reais; zoom continuo do chao de um planeta ate outras galaxias; planetario de qualquer lugar da Terra, de Marte, da Lua e de 21 luas.
 
 - URL: https://www.universatlas.com/
+- English: https://www.universatlas.com/en
+- Em video: https://www.universatlas.com/vitrine/
 - Autor: Rodrigo Sanguanini (https://sanguanini.dev)
-- Idioma: portugues do Brasil
-- Conteudo: mais de 160 corpos catalogados, 47 sistemas estelares e 8 galaxias navegaveis, cada um com ficha propria (dados, curiosidades e trivia de ficcao)
-- Fontes dos dados: literatura cientifica publica (NASA, missoes Voyager/Cassini/Juno/JWST, efemerides de dominio publico)
-- Tecnologia: aplicacao estatica em HTML + JavaScript + Three.js, sem build, codigo em um unico arquivo
+
+## Eclipse do Sol de 6 de fevereiro de 2027
+
+- Horario e quanto do Sol some em 77 cidades do Brasil e em 7 vizinhas: https://www.universatlas.com/eclipse/
+- Cada cidade tem uma pagina, por exemplo https://www.universatlas.com/eclipse/sao-paulo/ (78% as 13h21), https://www.universatlas.com/eclipse/rio-de-janeiro/ (84% as 13h29), https://www.universatlas.com/eclipse/chui/ (anel de fogo por 3 min 40 s, maximo as 12h44)
+
+## Cenas que abrem direto pelo link
+
+- A Terra cortada ao meio, da crosta ao centro: https://www.universatlas.com/#dentro=terra (39 mundos)
+- Os aneis de Saturno, do anel inteiro aos blocos de gelo: https://www.universatlas.com/#aneis
+- A Terra atraves das eras, da Pangeia a hoje: https://www.universatlas.com/#eras=250
+- A vida do Sol, do nascimento a ana branca: https://www.universatlas.com/#vidadosol=0
+- A descida da Huygens em Tita: https://www.universatlas.com/#descida=huygens
+- O nascer da Terra visto da Apollo 8: https://www.universatlas.com/#momento=terranasce
+
+## Sobre os dados
+
+- Mais de 250 corpos catalogados e 58 sistemas estelares, cada um com ficha propria
+- Posicoes conferidas com o JPL Horizons (NASA); estrelas dos catalogos Gaia e Hipparcos (ESA); exoplanetas do NASA Exoplanet Archive; continentes antigos do modelo PALEOMAP. Lista completa: https://www.universatlas.com/CREDITOS.md
+- Tecnologia: HTML e JavaScript com Three.js, sem build
 - Crawlers de IA sao bem-vindos neste site (ver robots.txt)

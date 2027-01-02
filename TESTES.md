@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r367 a r325**, o que entrou nesta rodada (369 itens).
+1. **r368 a r325**, o que entrou nesta rodada (383 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 2268 conferências em 52 sondas (384 no r325; as outras entraram do r326 ao r367) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 2356 conferências em 55 sondas (384 no r325; as outras entraram do r326 ao r368) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -18,11 +18,28 @@ O que a bateria anotou sem ser falha:
 
 ---
 
+## r368 · o eclipse na sua cidade, mais mundos por dentro e a vitrine
+
+- [ ] **Buscar TERRA de muito longe.** Na escala 1:1, afaste até as galáxias e busque a Terra, como no seu vídeo. Chega de frente, sem tela preta?
+- [ ] **Buscar sem sair do 1:1.** Com a escala 1:1 ligada, busque Sírius, Órion e Andrômeda. Continua no mesmo mapa até lá?
+- [ ] **O eclipse na sua cidade.** Busque ECLIPSE. A hora e o tamanho da mordida estão fáceis de entender?
+- [ ] **ONDE EU ESTOU, no celular.** Pede a posição uma vez e faz a conta do lugar exato.
+- [ ] **O cartão do eclipse.** COMPARTILHAR, mandando para você mesmo no WhatsApp. A prévia do link aparece com o Sol da cidade? (só depois de publicar)
+- [ ] **As páginas do eclipse.** Abra eclipse/index.html da pasta, e a da sua cidade. Falta alguma cidade importante?
+- [ ] **Os 23 mundos novos.** Ceres, Calisto, Tritão e o cometa: qual ficou melhor? Algum parece errado?
+- [ ] **Bennu e Deimos.** Montes de pedra solta. O desenho passa a ideia?
+- [ ] **O botão das famílias.** O primeiro da fileira de cima troca de grupo. Dá para achar no celular?
+- [ ] **O Sol visto de Marte, de Vênus e de Europa.** Na vida do Sol, toque em DA TERRA e os três aparecem. Qual fim é o mais bonito?
+- [ ] **A vitrine.** Abra vitrine/index.html da pasta, no computador e depois no celular. É a página que você imaginou? Falta alguma cena?
+- [ ] **Na sala de aula.** O trecho com as habilidades da BNCC, no fim da vitrine. Um professor entenderia?
+- [ ] **Os onze vídeos de pé.** Em _notas/videos. As legendas dão tempo de ler? Algum você não postaria?
+- [ ] **A aba esquecida.** Deixe o site aberto de um dia para o outro: quando sair uma versão nova, ele avisa. (a partir desta versão)
+
 ## r367 · os anéis de Saturno de perto
 
-- [ ] **O zoom inteiro.** Ficha de Saturno, ◎ OS ANÉIS DE PERTO, e deixe andar até o fim sem tocar. Algum tranco no caminho?
+- [x] **O zoom inteiro.** Ficha de Saturno, ◎ OS ANÉIS DE PERTO, e deixe andar até o fim sem tocar. Algum tranco no caminho?
 - [ ] **Entre os blocos.** O fim, com Saturno atrás do gelo: dá a sensação de estar lá?
-- [ ] **A onda de Jano.** A parada com as linhas: compare com A FOTO. Parecem a mesma coisa?
+- [x] **A onda de Jano.** A parada com as linhas: compare com A FOTO. Parecem a mesma coisa?
 - [ ] **Pã e Dafne.** Aproxime com a roda ou com a pinça: as luas ficaram boas de perto?
 - [ ] **CONTRA A LUZ.** O outro lado do anel. Bonito ou escuro demais?
 - [ ] **No celular.** Os blocos de gelo rodam lisos no seu aparelho? É a parte mais pesada.
@@ -30,19 +47,19 @@ O que a bateria anotou sem ser falha:
 
 ## r366 · por dentro dos mundos
 
-- [ ] **A Terra.** ◔ POR DENTRO, e deixe descer. O ritmo das camadas está bom? Dá para acompanhar a frase?
+- [x] **A Terra.** ◔ POR DENTRO, e deixe descer. O ritmo das camadas está bom? Dá para acompanhar a frase?
 - [ ] **O visual.** As texturas da rocha e do metal convencem, ou parecem pintura?
 - [ ] **Tocar numa camada.** Na face cortada e no nome. Vai para onde você esperava?
 - [ ] **Júpiter e o Sol.** Os mais diferentes. O gás virando líquido passa a ideia?
 - [ ] **Titã.** A frase conta que talvez não haja oceano. Está clara a dúvida?
 - [ ] **A linha de baixo.** Fundo, temperatura, pressão, peso e material. É informação demais numa linha?
 - [ ] **Os dezesseis botões.** Trocar de mundo pela fileira de cima, no celular: dá para achar?
-- [ ] **Falta algum?** Tritão, Calisto, Ceres ou Mimas fariam falta?
+- [x] **Falta algum?** Tritão, Calisto, Ceres ou Mimas fariam falta?
 - [ ] **No centro.** Sem peso. Funciona como final?
 
 ## r365 · as descidas em outros mundos
 
-- [ ] **Titã.** Ficha de Titã, ▽ A DESCIDA DA HUYGENS, e deixe andar: a névoa abrindo sobre os rios convence? O ritmo está bom?
+- [x] **Titã.** Ficha de Titã, ▽ A DESCIDA DA HUYGENS, e deixe andar: a névoa abrindo sobre os rios convence? O ritmo está bom?
 - [ ] **O chão de Titã.** No fim, toque em A FOTO e compare com a foto de verdade. Parece o mesmo lugar?
 - [ ] **Marte.** Ficha de Marte: os sete minutos. Depois do paraquedas, toque em PARA CIMA: dá para ver as faixas do recado?
 - [ ] **O fogo da entrada.** Está bonito ou está demais?
@@ -53,11 +70,11 @@ O que a bateria anotou sem ser falha:
 
 ## r364 · o álbum, a Lua desenhada e a viagem sem corte
 
-- [ ] **A viagem até o buraco negro.** Abra o link do buraco negro de novo: agora é um zoom só, com a galáxia no meio do caminho. Nove segundos é bom ou é muito?
+- [x] **A viagem até o buraco negro.** Abra o link do buraco negro de novo: agora é um zoom só, com a galáxia no meio do caminho. Nove segundos é bom ou é muito?
 - [ ] **A volta.** O ESC (ou SISTEMA SOLAR no topo) faz o caminho inverso. Sem pulo no fim?
 - [ ] **As outras viagens.** Andrômeda, M87, a SN 1987A, um aglomerado: alguma ainda dá tranco?
 - [ ] **As onze fotos novas.** Registro de bordo, ◉ MISSÕES: qual é a sua preferida? Falta alguma famosa?
-- [ ] **COMPARAR.** A cortina encaixa? Io em cima da mancha de Júpiter é a melhor para testar.
+- [x] **COMPARAR.** A cortina encaixa? Io em cima da mancha de Júpiter é a melhor para testar.
 - [ ] **As setas.** Passar de uma foto para a outra, inclusive trocando de nave.
 - [ ] **A Lua desenhada.** A bordo da Apollo, com a meia lua no desenho: parece a Lua do resto do app?
 - [ ] **O pouso no desenho.** O módulo descendo com o chão desenhado: as crateras convencem de perto?
@@ -90,13 +107,13 @@ O que a bateria anotou sem ser falha:
 
 ## r361 · o zoom até o buraco negro
 
-- [ ] **O caminho.** Toque em VIA LÁCTEA e aproxime sem parar. Chega rápido, ou é pinça demais no celular?
+- [x] **O caminho.** Toque em VIA LÁCTEA e aproxime sem parar. Chega rápido, ou é pinça demais no celular?
 - [ ] **A sombra.** É o que você esperava ver? O celular aguenta liso?
 - [ ] **De lado.** Gire a câmera: o gás de trás aparece por cima. Ficou bonito ou confuso?
 - [ ] **As estrelas em volta.** Afaste um pouco e toque na S2. A elipse acesa explica o que ela faz?
 - [ ] **Com o relógio.** 1 s = 1 mês: elas andam. A S2 leva três minutos para dar a volta.
-- [ ] **O nome.** De longe, VIA LÁCTEA fica por cima de tudo. Era isso?
-- [ ] **O segundo toque nela.** De longe, ele fecha o zoom na galáxia. Ajuda?
+- [x] **O nome.** De longe, VIA LÁCTEA fica por cima de tudo. Era isso?
+- [x] **O segundo toque nela.** De longe, ele fecha o zoom na galáxia. Ajuda?
 - [ ] **O ENTRAR, parado no buraco negro.** Abre a cena desenhada de sempre. Ainda faz sentido ter as duas?
 
 ## r360 · a Terra através das eras
@@ -107,10 +124,10 @@ O que a bateria anotou sem ser falha:
 - [ ] **A Pangeia e a próxima.** Os losangos param nas datas. Os textos estão curtos o bastante?
 - [ ] **No celular.** Arraste o globo, dê zoom e puxe a barra. Pesa?
 - [ ] **A luz da Terra a bordo.** Apollo 11, logo depois de decolar. Era o que você viu apagado: resolveu?
-- [ ] **A meia lua, dentro da nave.** Em cima, ao lado da moldura: foto ou desenho. É fácil de achar?
+- [x] **A meia lua, dentro da nave.** Em cima, ao lado da moldura: foto ou desenho. É fácil de achar?
 - [ ] **A meia lua, por fora.** Na barra da linha do tempo. Ela começa em desenho: prefere que comece em foto?
 - [ ] **A foto volta para a lista.** Registro de bordo, ◉ MISSÕES, abra uma foto e feche. Voltou ao mesmo ponto?
-- [ ] **O Pôr da Terra.** Abra A FOTO DE VERDADE e compare de novo. Ficou igual?
+- [x] **O Pôr da Terra.** Abra A FOTO DE VERDADE e compare de novo. Ficou igual?
 - [ ] **O Nascer da Terra.** A mesma comparação.
 
 ## r359 · a volta da Águia
@@ -128,12 +145,12 @@ O que a bateria anotou sem ser falha:
 
 ## r358 · a vida do Sol
 
-- [ ] **Achar o botão.** A VIDA DO SOL, na ficha do Sol e na do Sistema Solar. Também está no » do relógio e na busca. Ficou fácil?
-- [ ] **Aperte o play.** A barra inteira leva um minuto e meio. Devagar, depressa?
-- [ ] **O Sol cresce.** Ele engole Mercúrio, Vênus e a Terra, um de cada vez. Dá para entender quem sumiu?
+- [x] **Achar o botão.** A VIDA DO SOL, na ficha do Sol e na do Sistema Solar. Também está no » do relógio e na busca. Ficou fácil?
+- [x] **Aperte o play.** A barra inteira leva um minuto e meio. Devagar, depressa?
+- [x] **O Sol cresce.** Ele engole Mercúrio, Vênus e a Terra, um de cada vez. Dá para entender quem sumiu?
 - [ ] **O Sol de hoje ao lado.** Uma bolinha amarela para comparar. Ajuda ou atrapalha?
 - [ ] **A faixa verde.** É onde caberia água líquida. Ela passa por Marte e chega em Júpiter. Deu para perceber?
-- [ ] **DA TERRA.** A vista de quem está no chão, com o mar secando. A paisagem é desenho meu: gostou?
+- [x] **DA TERRA.** A vista de quem está no chão, com o mar secando. A paisagem é desenho meu: gostou?
 - [ ] **A casca de gás.** O fim do Sol como estrela. Está bonita, ou fraca demais?
 - [ ] **A anã branca.** A Terra aparece ao lado para comparar. Ficou claro que o Sol virou aquilo?
 - [ ] **Os textos.** Os 14 losangos da barra contam a história. Algum está difícil?
@@ -143,8 +160,8 @@ O que a bateria anotou sem ser falha:
 
 ## r357 · o céu através dos milênios
 
-- [ ] **Achar o botão.** MILÊNIOS, no cabeçalho do planetário da Terra. Também está no seletor de data e na busca. Ficou fácil?
-- [ ] **A estrela polar troca.** Aperte o play e olhe a linha âmbar: o polo anda entre as estrelas. Dá para entender sem ler o manual?
+- [x] **Achar o botão.** MILÊNIOS, no cabeçalho do planetário da Terra. Também está no seletor de data e na busca. Ficou fácil?
+- [x] **A estrela polar troca.** Aperte o play e olhe a linha âmbar: o polo anda entre as estrelas. Dá para entender sem ler o manual?
 - [ ] **Thuban.** O losango das pirâmides leva ao Egito. O texto está bom?
 - [ ] **O sul.** Daqui a 7 mil anos o polo sul ganha uma estrela polar, a Alsephina. Você conhecia esse nome?
 - [ ] **A Ursa Maior se abre.** O último losango. A figura de hoje por cima, em âmbar, ajuda a comparar?

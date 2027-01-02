@@ -1,0 +1,12 @@
+//@ hash=eclipse=new-york
+//@ lang=en-US
+//@ tempo=60
+/* r368 em inglês: a tela do eclipse, as famílias dos cortes, as duas novidades, as quatro correções e o parágrafo do manual */
+const PT = /[ãõçáéíóúâêôà]|\b(ANO|ANOS|SOL|LUA|HOJE|DIAS|FALTAM|CIDADE|ONDE|MAPA|MÁXIMO|COMEÇA|TERMINA|COBERTO|NUNCA|ÓCULOS|PARA|COM|DOS|DAS|UMA|MAIS|QUANDO|AGORA)\b/i, $i = id=>document.getElementById(id), nome = /SÃO PAULO|BELÉM|BRASÍLIA|GOIÂNIA|FLORIANÓPOLIS|CHUÍ|CUIABÁ|MACAPÁ|São Paulo|Chuí/g, limpo = s=>!PT.test(String(s).replace(nome, '')), cid = n=>LOCAL_CIDADES.findIndex(c=>c[0] === n);
+TUT.v.add('boasvindas');
+await tenta('r368', 'o eclipse em inglês', async ()=>{
+  await ate(()=>PAL.on && PAL.M === M_ECL, 15000); eccTroca({i:cid('São Paulo')}); await dorme(300); const R = []; for(const c of ['São Paulo', 'Chuí', 'Manaus']){ eccTroca({i:cid(c)}); ECC.parou = true; for(const m of PAL.M.marcos.slice()){ palVai(m[0], true); await dorme(200); R.push($i('palfrase').textContent, $i('paltxt').textContent, t(m[1])); } } R.push($i('palnome').textContent, ...[...document.querySelectorAll('#palmais [data-pal]:not([data-pal^="c:"]), #palolha [data-pal]')].map(b=>b.textContent)); const ruins = R.filter(x=>!limpo(x)); ok('r368', 'frases, linha, marcos e botões', !ruins.length && R.length > 20, ruins.slice(0, 3).join(' | ') || R[0]);
+  ok('r368', 'a hora no formato do idioma', /\d\d:\d\d/.test($i('paltxt').textContent) && !/\d\dh\d\d/.test($i('paltxt').textContent), $i('paltxt').textContent); ok('r368', 'em inglês o link é o do mapa', /#eclipse=/.test(eccCartao({retorna:1}).link)); palFecha(true); });
+await tenta('r368', 'o que mudou, em inglês', async ()=>{
+  const L = NOVIDADES.filter(n=>n.b === 'r368').flatMap(n=>[n.t].concat(n.ls)), C = CORRECOES.slice(0, 4).map(c=>c.l); ok('r368', 'as duas novidades e as quatro correções têm tradução', L.length === 8 && L.concat(C).every(q=>t(q) !== q && limpo(t(q))), L.concat(C).filter(q=>t(q) === q || !limpo(t(q))).map(q=>q.slice(0, 50)).join(' | ')); const P = [...document.querySelectorAll('#helpcard p')].map(p=>p.textContent); ok('r368', 'os três parágrafos do manual', P.some(x=>/The eclipse in your city/.test(x) && limpo(x)) && P.some(x=>/on 39 cards/.test(x) && limpo(x)) && P.some(x=>/FROM EUROPA/.test(x)));
+  ok('r368', 'as famílias e a origem do que se sabe', CORTE_GRUPOS.every(g=>t(g[0]) !== g[0]) && Object.values(CORTE_SABE).every(s=>t(s) !== s && limpo(t(s))), CORTE_GRUPOS.filter(g=>t(g[0]) === g[0]).map(g=>g[0]).join()); });
