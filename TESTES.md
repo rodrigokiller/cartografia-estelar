@@ -3,13 +3,13 @@
 A lista acumulada de tudo que eu entreguei e você ainda não testou. Em 26 DEZ 2026 você pediu que eu passasse
 primeiro por tudo que uma máquina consegue conferir, e este arquivo mudou de forma por causa disso:
 
-1. **r364 a r325**, o que entrou nesta rodada (345 itens).
+1. **r365 a r325**, o que entrou nesta rodada (353 itens).
 2. **SÓ VOCÊ** (73 itens): o que nenhuma sonda julga, tirado da lista antiga. É gosto, é aparelho de verdade na mão, ou é conta com login.
 3. **A lista antiga por build** (311 itens, do r131 ao r324), agora com uma linha SONDA em cada build dizendo o que foi conferido por máquina.
 
 Como ler a parte 3: num build com a linha SONDA, os fatos listados nela já foram medidos no r325 e estão verdes. Dos 311 itens antigos, 73 pedem o seu olho (parte 2) e 238 são fatos; 171 desses fatos estão em builds com conferência direta da bateria. Marque com [x] o que já conferiu, ou me diga em qual build você parou e eu corto o resto.
 
-A bateria desta rodada: 2097 conferências em 46 sondas (384 no r325; as outras entraram do r326 ao r364) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
+A bateria desta rodada: 2188 conferências em 48 sondas (384 no r325; as outras entraram do r326 ao r365) (`node tools/regressao.js`), mais a comparação das posições com o JPL (`node tools/aovivo.js`), as 30 fontes de dados ao vivo (`node tools/fontes.js`), a auditoria das 26 missões (`node tools/missoes.js`), a fumaça nos quatro modos, o layout do celular em três tamanhos de tela (`node tools/celular.js`) e a travada da primeira abertura (`node tools/trava.js`). Tudo verde depois dos consertos do r325.
 
 O que a bateria anotou sem ser falha:
 
@@ -17,6 +17,17 @@ O que a bateria anotou sem ser falha:
 - linhas do tempo sem rota do JPL (seguem pelo Kepler do mapa): halebopp
 
 ---
+
+## r365 · as descidas em outros mundos
+
+- [ ] **Titã.** Ficha de Titã, ▽ A DESCIDA DA HUYGENS, e deixe andar: a névoa abrindo sobre os rios convence? O ritmo está bom?
+- [ ] **O chão de Titã.** No fim, toque em A FOTO e compare com a foto de verdade. Parece o mesmo lugar?
+- [ ] **Marte.** Ficha de Marte: os sete minutos. Depois do paraquedas, toque em PARA CIMA: dá para ver as faixas do recado?
+- [ ] **O fogo da entrada.** Está bonito ou está demais?
+- [ ] **Vênus.** O laranja sem fim, até o chão de lajes. Ficou monótono no meio?
+- [ ] **Júpiter.** A única sem chão: o fim, no escuro, funciona?
+- [ ] **Arrastar.** Olhar em volta com o dedo e com o mouse; AUTO devolve. Está suave no celular?
+- [ ] **O registro.** ◉ MISSÕES ganhou o grupo das descidas. Está no lugar certo da lista?
 
 ## r364 · o álbum, a Lua desenhada e a viagem sem corte
 

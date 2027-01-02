@@ -272,6 +272,13 @@ desses números.
 - **O esfriamento da anã branca**: as tabelas da Universidade de Montréal (Bédard, Bergeron, Brassard e Fontaine 2020).
 - **A zona habitável**: os limites de Kasting, Whitmire e Reynolds (1993), levados com a raiz do brilho, como no artigo de Schröder e Smith.
 
+## As descidas em outros mundos (r365)
+
+- **Huygens, em Titã**: a trajetória reconstruída pelo grupo de trajetória da descida (PDS, HPDTWG_0001), a temperatura e a pressão medidas pelo HASI (HPHASI_0001; Fulchignoni et al. 2005) e os mosaicos do chão feitos por Erich Karkoschka com as fotos do DISR (HPDISR_0001; ESA/NASA/JPL/University of Arizona). A foto do chão: PIA07232.
+- **Perseverance, em Marte**: a entrada, JPL Horizons; os números da descida, NASA/JPL-Caltech. O chão: o mosaico colorido das Viking (NASA Trek), e os mosaicos CTX e HiRISE que a nave usou para escolher o lugar (USGS Astrogeology, NASA/JPL/MSSS, NASA/JPL/University of Arizona). O recado do paraquedas: NASA/JPL-Caltech. As fotos: PIA24428 e PIA24430.
+- **Venera 13, em Vênus**: a atmosfera de referência internacional de Vênus (Seiff et al. 1985); os horários e as medidas do pouso, da literatura da missão. O chão: o radar da Magellan (NASA/JPL/USGS).
+- **A sonda da Galileo, em Júpiter**: as tabelas do Atmospheric Structure Instrument (PDS, GP_0001; Seiff et al. 1998).
+
 ## O álbum das fotos famosas (r364)
 
 - **As fotos** (NASA, domínio público; uso de imagens da NASA/JPL-Caltech com crédito): a Terra da Apollo 11 (AS11-36-5355, 17 de julho de 1969) e a Lua inteira (AS11-44-6667, 22 de julho de 1969), NASA; a Terra e a Lua juntas, a Voyager 1 em Júpiter com Io e Europa, o adeus a Saturno, o adeus a Urano, e Netuno com Tritão, NASA/JPL-Caltech; Titã na frente de Saturno e O Dia em que a Terra Sorriu, NASA/JPL-Caltech/Space Science Institute; Plutão, NASA/JHUAPL/SwRI; o eclipse visto da Orion, NASA (Artemis II), clareado aqui. O código de cada uma está na legenda dela, no app.

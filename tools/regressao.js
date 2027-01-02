@@ -30,6 +30,7 @@ if(!window.__run){
     ['help', 'cmp', 'mission', 'finder', 'habpop', 'evtpop', 'eclpop', 'satpop', 'tourpop', 'novopop', 'datepop', 'cfgpop', 'filtpop', 'velpop', 'player'].forEach(id=>{ const e = document.getElementById(id); if(e) e.classList.remove('on'); });
     if(typeof LOCAL !== 'undefined' && LOCAL.on) localFecha();
     if(typeof HAB !== 'undefined') HAB.rodando = false;
+    if(typeof PAL !== 'undefined' && PAL.on) palFecha(true);
     if(typeof TRAJ !== 'undefined' && TRAJ) trajLimpar();
     if(typeof TOUR !== 'undefined' && TOUR.on) tourStop(true);
     if(document.body.classList.contains('photo')) togglePhoto();

@@ -493,6 +493,12 @@ let codigo = 0;
       await print('99zd4-seta', "DENTRO.cort.pega = false; fotoPassa(1);"); await dorme(2000); await print('99zd5-foto', "fotoMostra();"); await print('99zd6-collins', abre('todosmenosum')); await dorme(6000); await print('99zd7-cortina', meio); await print('99zd8-plutao', abre('coracaodeplutao')); await dorme(5500); await print('99zd9-cortina', meio);
       await print('99ze-luadesenho', "cortinaFecha(); BPELE.dentro = false; fotoAbre('nascerdaterra');"); await dorme(6000); await print('99-fecha-r364', "BPELE.dentro = true; dentroLiga(false); trajLimpar(); fecharFicha();");
     });
+    /* r365 · as descidas: a porta, a entrada, o paraquedas visto de baixo, o chão de Titã, a foto, Marte, Vênus e Júpiter */
+    bloco(async ()=>{
+      const abre = (id, t)=>"dsAbre('" + id + "', {refaz:1, para:true, t:" + t + "});";
+      await print('99zf-porta', FECHA + " SIMT.vel='seg'; ACTION('focus','tita'); folhaPoe && folhaPoe(2); { const b = document.querySelector('#panel [data-descida]'); b && b.scrollIntoView({block:'center'}); }"); await print('99zf1-fogo', abre('huygens', -62)); await dorme(3500); await print('99zf2-rios', "palVai(dsP(6200), true);"); await print('99zf3-chao', "palVai(1, true);"); await dorme(1500); await print('99zf4-foto', "dsFoto(0);");
+      await print('99zf5-marte', "document.getElementById('palfoto').classList.remove('on');" + abre('perseverance', 300)); await dorme(3500); await print('99zf6-cima', "document.querySelector('#palolha [data-pal=\"cima\"]').click();"); await dorme(1500); await print('99zf7-venus', abre('venera13', 3750)); await dorme(3000); await print('99zf8-jupiter', abre('galileo', 420)); await dorme(3000); await print('99-fecha-r365', "palFecha(); fecharFicha();");
+    });
     /* CEL_SO=texto roda só os blocos que têm esse texto (para olhar uma coisa de cada vez) */
     if(process.env.CEL_SO) for(let i = BL.length - 1; i >= 0; i--) if(!BL[i].toString().includes(process.env.CEL_SO)) BL.splice(i, 1);
     /* a divisão é pelo tempo: cada bloco, do mais longo ao mais curto, vai para a parte mais folgada */
